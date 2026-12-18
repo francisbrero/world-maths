@@ -21,6 +21,12 @@
 - Gate B: GATE_B_NOT_VERIFIED (no marker)
 - Story pre-flight: gap (resolved) — no stories; Story 1 added to the issue body at the user's choice, re-check RESULT pass
 - Gate 1: asked and answered (scope, base map, placeholder, stories, size)
+- Simplify: by hand on src/content/levels/02-ancient.json, src/content/levels/levels.test.ts: nothing to change (one data file, one 16-line test block, no duplication with validate.ts, which checks types only); stale words 0/4 (all kept, see ## Decisions)
+  mirror: 1 hits: git grep -n "02-ancient" -- . ':!docs/dev'
+  stale: 4 hits: git grep -n "only base map" -- docs
+  PLAN_GREPS 2 greps; mirror 1 hits; stale 4 hits
+  check: npm run check → exit 0, gate-pass: passed in 0s, recorded for tree 95714c9a0bf4a88dc53befb8b4cfcbf37a726df5 at 182a9164e41b582d91d5bc477491a9133c553cff: npm run check
+  test: npm test → exit 0, Tests  43 passed (43), gate-pass: passed in 2s, recorded for tree 95714c9a0bf4a88dc53befb8b4cfcbf37a726df5 at 182a9164e41b582d91d5bc477491a9133c553cff: npm test
 
 ## Plan Review
 
@@ -66,6 +72,7 @@ Both applied after the round (plan now de6b19ae33f7). No round 3: the two fixes 
 ## Size
 
 Estimate: L by line count (one JSON file, about 550–650 lines, all content data; no code).
+Measured (pr-size.sh main, source: numstat): prod 591 lines / 1 file (src/content/levels/02-ancient.json) → L, as estimated. Tests: 16 lines (levels.test.ts). State folder not budgeted.
 
 ## Worktrees
 
