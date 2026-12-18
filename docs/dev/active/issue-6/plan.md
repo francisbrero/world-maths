@@ -25,4 +25,6 @@ Size: S. Plan review skipped (CLAUDE.md: under about 200 lines).
 - Region names live in a content data file, not in engine code (REVIEW.md failure 1). decided by: default
 - Level 1 (Alexandria) gets `ancient-world`, level 2 (Babylon) keeps `modern-world`, so the
   map goes from ancient to modern as the player advances. decided by: default
+- `03-ancient.json` (the Ancient content level from #21) switches to `ancient-world`, as
+  docs/content/eras.md already lists for Era 1. decided by: default
 - Transition: the map fades in over 600 ms each time the level changes, and on first load. decided by: default

@@ -3,7 +3,7 @@
   "order": 3,
   "title": "Ancient",
   "period": "c. 3000 BCE to 500 CE",
-  "map": "modern-world",
+  "map": "ancient-world",
   "geographies": [
     {
       "id": "babylon",
