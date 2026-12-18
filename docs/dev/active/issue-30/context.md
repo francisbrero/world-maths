@@ -13,14 +13,14 @@ See plan.md → Decisions (assumed defaults; the session could not ask the user)
 
 ## Region names and their sources
 
-Checked against the MacTutor pages eras.md cites, then Wikipedia for dates where MacTutor does not name the state (Britannica refused automated fetches).
+eras.md's rule is "MacTutor first, then a museum or encyclopedia page". Each name was checked against the MacTutor pages eras.md cites for the era where they name the region or state. For names MacTutor does not give, and for every date range, the encyclopedia is Wikipedia: Britannica refused automated fetches from this session. Names checked on Wikipedia only: Byzantium, Mali Empire, and the early modern names except Ming.
 
 Medieval (c. 500 to 1450):
-- Gurjara: MacTutor Brahmagupta, Bhillamala "the capital of the lands ruled by the Gurjara dynasty".
 - Abbasid Caliphate: MacTutor al-Khwarizmi, "the fifth Caliph of the Abbasid dynasty", ruled from Baghdad; Wikipedia 750 to 1258.
 - Khwarizm: MacTutor al-Khwarizmi, "Khwarizm south of the Aral Sea in central Asia".
 - Mongol Empire: MacTutor al-Tusi, the Mongols and Hulegu, "Hulegu had made Maragheh his capital"; Wikipedia 1206 to 1368.
 - Kerala: MacTutor Madhava, "born near Cochin on the coast in the Kerala state".
+- Gurjara (MacTutor Brahmagupta, "the lands ruled by the Gurjara dynasty") was dropped after review: at world scale the Bhillamala pin covers Gujarat and southern Rajasthan, and every clear spot was in the sea or another region.
 - Holy Roman Empire: MacTutor Fibonacci, "The Holy Roman emperor was Frederick II", who supported Pisa.
 - Song China: MacTutor Qin Jiushao, "born at the time of the Nan (Southern) Sung dynasty"; Wikipedia 960 to 1279.
 - Al-Andalus: MacTutor Arabic mathematics, the Islamic empire "to include most of Spain"; Wikipedia 711 to 1492.
@@ -35,15 +35,28 @@ Early modern (c. 1450 to 1700), all inside the era per Wikipedia:
 ## Test Evidence
 
 - WorldMap draws medieval-world and early-modern-world (theme, land without borders, graticule or not, region names equal to the map data) — src/engine/WorldMap.test.tsx — pass; red on: medieval theme set to ancient; red on: early-modern graticule off
-- Every base map has its own theme and its own region names — pass; red on: medieval theme set to ancient; red on: early-modern labels set to the ancient ones
-- Region names placed from lat/lon on all three historical maps, pins on all four — pass
+- Every base map has its own region names — pass; red on: early-modern labels set to the ancient ones
 - Every level names a known base map — src/content/levels/levels.test.ts (unchanged) — pass
+- npm run verify after rebasing on origin/main (57dc8eb, #32 and #33) and the review fixes: pass (102 tests, build)
 
 ## Story Evidence
 
 - npm run dev with a temporary level file (not committed) holding the eras.md pins of era 2, then of era 3, Chrome headless via playwright-core at 1280x800:
   evidence/1-medieval-world.png, evidence/2-early-modern-world.png.
-- Overlap check in the browser (getBoundingClientRect of region names, pin dots and pin names) at 1280 wide: no region name overlaps another or a pin. At 390 wide (phone) the fixed-size pins cover several names; same as ancient-world, and part of the crowded-pins issue (#29).
+- Overlap check in the browser (getBoundingClientRect of region names, pin names, and pin dots grown by 4px for their glow) at 1280 wide: no region name overlaps another or a pin. At 390 wide (phone) the fixed-size pins cover several names; same as ancient-world, and part of the crowded-pins issue (#29).
+
+## Code Review
+
+Round: 1/2
+Reviewer: hg:code-reviewer (external, codex hg)
+MATERIAL_FINDINGS: true
+- [high] region-name sources lean on Wikipedia, not recorded as such → fixed: the sources section says which names rest on Wikipedia and why (Britannica blocked)
+- [major] Gurjara and Kerala sat in the Arabian Sea, far from their land → Gurjara dropped (no clear spot on its land); Kerala kept just west of the Sangamagrama pin on its latitude, the closest spot the pin leaves clear (accepted, see PR)
+- [major] theme-uniqueness assertion duplicated the per-map theme checks → fixed: removed
+- [major] region and pin placement repeated on every map → fixed: back to the representative cases from #6
+- [major] no npm run verify record → fixed: recorded above
+- [minor] Al-Andalus, Byzantium, Khwarizm, Holy Roman Empire off their region; dots' glow clipping names → fixed: Khwarizm south of the Aral Sea (43.2, 63), Holy Roman Empire over Germany (51, 11); overlap check now grows dots by 4px. Al-Andalus stays half off the Portuguese coast and Byzantium in the Aegean south of Greece: the Pisa, Baghdad and Maragheh pins cover Iberia's east and Anatolia (accepted)
+- [minor] Muscovy near the Urals → moved to (61.5, 42), north of Moscow, the closest spot clear of the Edinburgh pin name; Ming China kept (ruled most of the era, to 1644)
 
 ## Docs Impact
 
