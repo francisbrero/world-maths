@@ -1,6 +1,6 @@
-import type { Level } from '../../engine/types'
-import { validateLevel } from '../../engine/validate'
-import placeholder from './01-placeholder.json'
+import { loadLevels } from '../../engine/loadLevels'
 
-// Levels are listed by hand until automatic discovery lands (#11).
-export const levels: Level[] = [validateLevel(placeholder, '01-placeholder.json')]
+// Every JSON file in this folder is a level: add a file, get a level, no code change.
+export const levelFiles: Record<string, unknown> = import.meta.glob('./*.json', { eager: true, import: 'default' })
+
+export const levels = loadLevels(levelFiles)

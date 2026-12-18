@@ -1,0 +1,34 @@
+{
+  "id": "fixture-first",
+  "order": 1,
+  "title": "Fixture level 1",
+  "period": "Fixture period",
+  "map": "modern-world",
+  "geographies": [
+    {
+      "id": "fixture-first-place",
+      "name": "Fixture place",
+      "lat": 0,
+      "lon": 0,
+      "card": {
+        "title": "Fixture card",
+        "date": "Fixture date",
+        "history": [
+          "Fixture history."
+        ]
+      },
+      "questions": [
+        {
+          "id": "fixture-first-q1",
+          "prompt": "Fixture question?",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "answerIndex": 0,
+          "hint": "Fixture hint."
+        }
+      ]
+    }
+  ]
+}
