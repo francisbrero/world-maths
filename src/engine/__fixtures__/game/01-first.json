@@ -1,7 +1,7 @@
 {
-  "id": "placeholder",
+  "id": "game-first",
   "order": 1,
-  "title": "Placeholder level",
+  "title": "Game fixture level 1",
   "period": "Lorem ipsum",
   "map": "ancient-world",
   "geographies": [

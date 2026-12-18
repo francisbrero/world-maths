@@ -1,0 +1,27 @@
+## Context
+
+The two placeholder levels (`01-placeholder.json`, `02-placeholder.json`) were scaffolding for V0 and V1. Once V1 lands (#6, #7), the game should start on real content: the Ancient level (#21, now `03-ancient.json`).
+
+## Goal
+
+- Delete `src/content/levels/01-placeholder.json` and `02-placeholder.json`.
+- The Ancient level becomes the first level: rename it `01-ancient.json` with `order: 1`. Later eras follow from order 2 (update `docs/content/eras.md` and `docs/content.md` if they mention orders or placeholder files).
+- Tests that read the placeholder levels (the strawberry question, the two-level progression, rotation through a placeholder pool) switch to test fixtures, so engine tests don't depend on real content.
+- The content-track test then applies to every level in `src/content/levels/`, with no placeholder exception.
+- Saved progress from a player who played the placeholder levels doesn't break the game: unknown level or location ids in localStorage are ignored.
+- Until a second real era exists, the game has a single level. Check that the timeline (#7) and level unlocking (#5) still behave with one level.
+
+## Acceptance criteria
+
+- [ ] No placeholder level files remain; the game opens on the Ancient level.
+- [ ] Engine tests use fixtures; `npm run verify` passes.
+- [ ] Old progress in localStorage with placeholder ids loads without errors (test).
+- [ ] Checked in the browser; screenshot in the PR.
+
+## Out of scope
+
+Writing eras 2 to 5 (#13).
+
+## Dependencies
+
+Blocked by: #6, #7, #10

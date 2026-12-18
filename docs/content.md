@@ -41,36 +41,45 @@ A question (multiple choice):
 
 Every string must be non-empty.
 
-## A full example
+## File names and orders
+
+Name a level file after its order and era: `01-ancient.json` is order 1.
+Era N of [eras.md](content/eras.md) is order N, so the Ancient level is order
+1 and the later eras take orders 2 to 5.
+
+## An example
+
+A shortened Ancient level: one location with one paragraph and one question.
+A real location has 2 or 3 paragraphs and 10 questions (see the rules below).
 
 ```json
 {
-  "id": "placeholder",
+  "id": "ancient",
   "order": 1,
-  "title": "Placeholder level",
-  "period": "Lorem ipsum",
-  "map": "modern-world",
+  "title": "Ancient",
+  "period": "c. 3000 BCE to 500 CE",
+  "map": "ancient-world",
   "geographies": [
     {
       "id": "alexandria",
       "name": "Alexandria",
-      "lat": 31.2001,
-      "lon": 29.9187,
+      "lat": 31.2,
+      "lon": 29.92,
       "card": {
-        "title": "Lorem ipsum",
-        "date": "Dolor sit amet",
+        "title": "Alexandria: Euclid's Elements",
+        "date": "c. 300 BCE",
         "history": [
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "Ut enim ad minim veniam, quis nostrud exercitation."
+          "Around 300 BCE Euclid taught mathematics in Alexandria, the Greek city on the coast of Egypt. His Elements, in 13 books, starts from a short list of definitions and axioms and proves its results from them, step by step."
         ]
       },
       "questions": [
         {
-          "id": "strawberry-rs",
-          "prompt": "How many Rs are there in strawberry?",
-          "options": ["1", "2", "3", "I don't know"],
+          "id": "books",
+          "prompt": "How many books make up Euclid's Elements?",
+          "options": ["5", "10", "13", "100"],
           "answerIndex": 2,
-          "hint": "Spell it out letter by letter."
+          "hint": "A little more than ten.",
+          "explanation": "The Elements has 13 books, from plane geometry to solid geometry."
         }
       ]
     }
@@ -80,8 +89,8 @@ Every string must be non-empty.
 
 ## Content-track rules
 
-These apply to real content. The checker doesn't enforce the first two yet, so
-placeholder levels with fewer questions still load.
+These apply to every level. `npm test` checks the first one, the hints and
+2 or 3 history paragraphs per card.
 
 - **10 questions per location.** After two wrong tries the card rotates to one
   of the other 9 at random, never one already failed (storyline.md, V2). A
@@ -118,7 +127,7 @@ Run `npm test`. Every file in `src/content/levels/` is checked, and a bad
 one fails with the file and the field named, for example:
 
 ```text
-Error: 02-ancient.json: geographies[0].lat must be a number from -90 to 90
+Error: 01-ancient.json: geographies[0].lat must be a number from -90 to 90
 ```
 
 Two levels with the same `id` or `order` fail too, naming both files.
