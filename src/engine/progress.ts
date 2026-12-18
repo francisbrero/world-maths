@@ -30,7 +30,7 @@ export function currentLevelIndex(levels: Level[], progress: Progress): number {
   return index > 0 && isLevelUnlocked(levels, index, progress) ? index : 0
 }
 
-/** Records \`geographyId\` as done in \`levelId\`, and \`levelId\` as the level the player is on. */
+/** Records `geographyId` as done in `levelId`, and `levelId` as the level the player is on. */
 export function markDone(progress: Progress, levelId: string, geographyId: string): Progress {
   const done = progress.done[levelId] ?? []
   return {

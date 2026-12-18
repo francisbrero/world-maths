@@ -1,7 +1,7 @@
 # Handoff → REVIEW   (from P3, 2026-12-18T21:27Z, HEAD e5af113f6345618994dde316410ca61bdf4d2bf7)
 ## Target
 Worktree: /Users/francis/world-maths/.claude/worktrees/issue-5-two-levels-progress
-Head: c620e5adac68475df922a63036ef827d9091286f
+Head: 2f1667a0c8266f6f9c852fbb3b5b61ea4e08c683
 Base: main
 Pending tasks: none
 ## Read first
