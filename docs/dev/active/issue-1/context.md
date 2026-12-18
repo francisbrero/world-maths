@@ -17,6 +17,7 @@
 - Story pre-flight: pass — no stories (confirmed) — story-less: engine plumbing, acceptance criteria and tests are the evidence (user, 2026-12-18)
 - Gate 1: requirements confirmed as written, size S (user, 2026-12-18)
 - GATE_B_NOT_VERIFIED (no marker)
+- Build: done 2026-12-18T20:39Z 371a11089e26f137b75616fcda8c052f00af0b2c
 - Simplify: by hand on src/engine/validate.ts, types.ts, checkAnswer.ts, src/content/levels/index.ts, 01-placeholder.json and both tests: validate.ts's duplicated non-empty-string check folded into Checker.text, the type annotation workaround dropped; stale words 0/0. The 10 mirror hits are the sites this change created (types, validator, checkAnswer, tests), all in Phase 1
   mirror: 10 hits: git grep -n -E 'answerIndex|checkAnswer' -- src
   PLAN_GREPS 1 greps; mirror 10 hits; stale 0 hits
