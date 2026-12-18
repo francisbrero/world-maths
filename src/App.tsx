@@ -60,7 +60,7 @@ function App() {
           )}
         </div>
       )}
-      <WorldMap mapId={level.map} geographies={level.geographies} doneIds={doneIds} onSelect={setOpenId} />
+      <WorldMap key={level.id} mapId={level.map} geographies={level.geographies} doneIds={doneIds} onSelect={setOpenId} />
       {open && (
         <div className="app__overlay">
           <LocationCard

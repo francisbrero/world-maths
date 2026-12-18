@@ -1,10 +1,14 @@
-import { geoNaturalEarth1 } from 'd3-geo'
+import { geoGraticule10, geoNaturalEarth1 } from 'd3-geo'
 import type { FeatureCollection } from 'geojson'
 import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
+import land110m from 'world-atlas/land-110m.json'
 import countries110m from 'world-atlas/countries-110m.json'
+import ancientWorld from '../content/maps/ancient-world.json'
 
-// Base maps a level can name in its `map` field. V1 adds more (#6).
+// Base maps a level can name in its `map` field. Shapes are Natural Earth 1:110m
+// (public domain) from the world-atlas package; labels are map data files in
+// src/content/maps/.
 
 export const MAP_WIDTH = 960
 export const MAP_HEIGHT = 500
@@ -12,14 +16,45 @@ export const MAP_HEIGHT = 500
 /** The projection every base map is drawn with, fitted to the map's viewBox. */
 export const projection = geoNaturalEarth1().fitSize([MAP_WIDTH, MAP_HEIGHT], { type: 'Sphere' })
 
-const modernWorld = countries110m as unknown as Topology<{ countries: GeometryCollection }>
-
-const baseMaps: Record<string, FeatureCollection> = {
-  'modern-world': feature(modernWorld, modernWorld.objects.countries),
+/** A place name printed on the map itself, e.g. a region as it was called in the era. */
+export interface MapLabel {
+  name: string
+  lat: number
+  lon: number
 }
 
-export function getBaseMap(mapId: string): FeatureCollection {
-  const map = baseMaps[mapId]
+export interface BaseMap {
+  /** Picks the look: `modern` draws country borders, `ancient` a parchment map of the land. */
+  theme: 'modern' | 'ancient'
+  shapes: FeatureCollection
+  labels: MapLabel[]
+  /** Draw lines of latitude and longitude. */
+  graticule: boolean
+}
+
+type Atlas<K extends string> = Topology<Record<K, GeometryCollection>>
+const countries = countries110m as unknown as Atlas<'countries'>
+const land = land110m as unknown as Atlas<'land'>
+
+const baseMaps: Record<string, BaseMap> = {
+  'modern-world': {
+    theme: 'modern',
+    shapes: feature(countries, countries.objects.countries),
+    labels: [],
+    graticule: false,
+  },
+  'ancient-world': {
+    theme: 'ancient',
+    shapes: feature(land, land.objects.land),
+    labels: ancientWorld.labels,
+    graticule: true,
+  },
+}
+
+export const graticule = geoGraticule10()
+
+export function getBaseMap(mapId: string): BaseMap {
+  const map = Object.hasOwn(baseMaps, mapId) ? baseMaps[mapId] : undefined
   if (!map) throw new Error(`Unknown base map "${mapId}"`)
   return map
 }

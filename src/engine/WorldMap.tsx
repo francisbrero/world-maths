@@ -1,6 +1,6 @@
 import { geoPath } from 'd3-geo'
 import { useMemo } from 'react'
-import { getBaseMap, MAP_HEIGHT, MAP_WIDTH, projection } from './maps'
+import { getBaseMap, graticule, MAP_HEIGHT, MAP_WIDTH, projection } from './maps'
 import type { Geography } from './types'
 import './WorldMap.css'
 
@@ -15,17 +15,27 @@ export interface WorldMapProps {
 
 const path = geoPath(projection)
 
-/** A world map as SVG with one pin button per geography. */
+/** A world map as SVG, drawn from the named base map, with one pin button per geography. */
 export function WorldMap({ mapId, geographies, doneIds = [], onSelect }: WorldMapProps) {
-  const countries = useMemo(() => getBaseMap(mapId).features.map((f) => path(f) ?? ''), [mapId])
+  const baseMap = getBaseMap(mapId)
+  const shapes = useMemo(() => baseMap.shapes.features.map((f) => path(f) ?? ''), [baseMap])
 
   return (
-    <div className="world-map">
+    <div className="world-map" data-map={mapId} data-theme={baseMap.theme}>
       <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} aria-hidden="true">
         <path className="world-map__sphere" d={path({ type: 'Sphere' }) ?? ''} />
-        {countries.map((d, i) => (
-          <path key={i} className="world-map__country" d={d} />
+        {baseMap.graticule && <path className="world-map__graticule" d={path(graticule) ?? ''} />}
+        {shapes.map((d, i) => (
+          <path key={i} className="world-map__shape" d={d} />
         ))}
+        {baseMap.labels.map(({ name, lat, lon }) => {
+          const [x, y] = projection([lon, lat]) ?? [0, 0]
+          return (
+            <text key={name} className="world-map__region" x={x} y={y} textAnchor="middle">
+              {name}
+            </text>
+          )
+        })}
       </svg>
       {geographies.map(({ id, name, lat, lon }) => {
         const [x, y] = projection([lon, lat]) ?? [0, 0]

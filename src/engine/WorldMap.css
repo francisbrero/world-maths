@@ -2,6 +2,17 @@
   position: relative;
   width: 100%;
   aspect-ratio: 960 / 500;
+  /* Remounted per level (keyed by level id), so the new era's map fades in. */
+  animation: world-map-in 600ms ease-out both;
+}
+
+@keyframes world-map-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .world-map svg {
@@ -15,10 +26,43 @@
   stroke: var(--border);
 }
 
-.world-map__country {
+.world-map__shape {
   fill: var(--code-bg);
   stroke: var(--border);
   stroke-width: 0.5;
+}
+
+/* The ancient theme: a parchment map of the land with no modern borders. */
+.world-map[data-theme='ancient'] .world-map__sphere {
+  fill: #dfe7df;
+  stroke: #8b6f47;
+}
+
+.world-map[data-theme='ancient'] .world-map__shape {
+  fill: #efe2c4;
+  stroke: #8b6f47;
+  stroke-width: 0.7;
+}
+
+.world-map[data-theme='ancient'] .world-map__pin {
+  color: #2b1d0e;
+}
+
+.world-map__graticule {
+  fill: none;
+  stroke: #8b6f47;
+  stroke-opacity: 0.2;
+  stroke-width: 0.5;
+}
+
+.world-map__region {
+  fill: #6b4f2a;
+  fill-opacity: 0.75;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 10px;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .world-map__pin {
@@ -51,6 +95,12 @@
 .world-map__pin[data-state='done'] .world-map__dot {
   background: #16a34a;
   box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-map {
+    animation: none;
+  }
 }
 
 .world-map__pin:focus-visible {
