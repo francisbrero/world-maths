@@ -39,6 +39,17 @@ Simplify: by hand on src/App.tsx, src/App.css, src/engine/progress.ts, src/engin
 
 ## Code Review
 
+### Round 1
+Round: 1/2
+Reviewer: external (codex hg)
+Reviewed head: c3266b3df58956b17bdc8cb65e8783793f8bd252
+MATERIAL_FINDINGS: false
+- 1 [major] stale save on level 2 then completing level 1 jumps to level 2 without Next → fixed in 525b95972596f7f4626d0bfacab32029469a5a4e (markDone sets levelId; test "completing level 1 after a stale save to level 2 still stops on level 1"; red on: markDone keeping progress.levelId → that test failed)
+- 2 [major] [test] storage unit tests had no recorded negative check → fixed (evidence only, no code): red on: loadProgress reading 'null' → "progress survives a save and load" failed; red on: done-list shape check removed → "loadProgress returns empty progress for a non-list of done ids" failed
+- 3 [major] [test] "currentLevelIndex returns a saved unlocked level" overlaps the App reload test → fixed in 525b95972596f7f4626d0bfacab32029469a5a4e (removed; App.test "restores the level and the done locations after a reload" guards it)
+- 4 [major] [out-of-scope] own-property lookup for level ids like "constructor" → accepted: level ids are content-controlled and none collides with an Object.prototype name; below the review bar (edge case nobody can hit in normal play)
+Marker: <!-- harness-review: head=c3266b3df58956b17bdc8cb65e8783793f8bd252 reviewer=external codex=hg -->
+
 ## Post-PR Review
 
 ## In-flight Re-check
@@ -84,8 +95,11 @@ Simplify: by hand on src/App.tsx, src/App.css, src/engine/progress.ts, src/engin
 - src/App.tsx — progress state loaded from localStorage and saved in an effect; plays currentLevelIndex; "Next level" in the banner when a next level exists, "You finished every level." on the last; "Reset progress" button sets empty progress (the effect saves it)
 - src/App.css — header with reset button, Next level button in banner
 - src/App.test.tsx — localStorage cleared between tests; three story tests; src/engine/progress.test.ts — unit tests for the rule and storage
+- Code review fix 525b959: markDone also sets levelId to the level being played, so a stale save can't skip Next level
 - Simplify removed clearProgress: reset saving empty progress through the effect already clears what's stored
 
 ### Review findings accepted as-is
+
+- Code review round 1 #4: prototype-name level ids (e.g. "constructor") would break the done lookup; content-controlled, none exist
 
 ### Unresolved / deferred findings
