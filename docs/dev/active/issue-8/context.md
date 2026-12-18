@@ -34,6 +34,12 @@
 
 ## Code Review
 
+- Round: void (REVIEWER: none, target-mismatch: handoff Head was prose; local main stale) — rerun with Head sha and base origin/main
+- Round: void (REVIEWER: none, target-mismatch: base spelled origin/main; review-brief.sh prefixes origin/ itself) — rerun with base main
+- Round: 1/2 — Reviewer: external (codex hg) — Reviewed head: ef54606d18936c4cb806d04930649f8f34c3b5af — MATERIAL_FINDINGS: false, findings: none
+- Converged at: ef54606d18936c4cb806d04930649f8f34c3b5af
+- Marker: <!-- harness-review: head=ef54606d18936c4cb806d04930649f8f34c3b5af reviewer=external codex=hg -->
+
 ## Post-PR Review
 
 ## In-flight Re-check

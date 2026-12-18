@@ -1,7 +1,7 @@
 # Handoff → REVIEW   (from P3, 2026-12-18T22:27:42.626Z, HEAD 8e7a767 + this handoff commit)
 ## Target
 Worktree: /Users/francis/Documents/MadKudu/google_game/world-maths/.claude/worktrees/issue-8-vercel-deploy
-Head: the commit that adds this handoff (parent 8e7a7675c95e33bc156a86a9306e0f6c0e1e5873)
+Head: ef54606d18936c4cb806d04930649f8f34c3b5af
 Base: main
 Pending tasks: none
 ## Read first
