@@ -1,0 +1,81 @@
+# Issue #7 context
+
+## Decisions
+
+- Story pre-flight: none; proceed with the Goal bullets as one implicit story, no edit to the issue. decided by: default (background session, user not reachable; low stakes)
+- Timeline placement: between the header and the level title, above the map. decided by: default
+- "Current level" = the level on screen; it gets the highlight and aria-current. decided by: default
+- Locked stops show title and period dimmed, plus "Locked". decided by: default (issue: "Locked levels show as locked")
+- A level picked on the timeline is saved as the current level and survives a reload (existing progress.levelId). decided by: default
+- Mouse wheel: vertical wheel scrolls the strip sideways only while it can move; at the ends the page scrolls. decided by: default
+- Worktree: accepted the session's worktree, branch feat/issue-7-history-timeline from origin/main (no EnterWorktree, per the launch brief). decided by: user brief
+
+## Gates
+
+GATE_B_NOT_VERIFIED (no marker)
+Blockers: READY (after #5)
+Nothing-left check: NOTHING_MERGED
+Story pre-flight: pass — no stories (confirmed by default: implicit Story 1 from the Goal)
+Gate 1: not asked (background session); requirements taken as written, size M
+Tracker: no Jira line, skipped
+Base: main
+
+## Plan Review
+
+Plan review: skipped — CLAUDE.md "Skip the plan review loop for changes under about 200 lines" (about 100 lines of TSX logic; the rest is CSS).
+
+## Code Review
+
+## Post-PR Review
+
+## In-flight Re-check
+
+## CI Green Gate
+
+## Verification
+
+## Test Evidence
+
+- Story 1, selecting a completed level switches to it — src/engine/Timeline.test.tsx "selecting a completed level calls onSelect with its index"; src/App.test.tsx "the timeline goes back to a completed level and keeps locked levels locked" — pass; red on: onClick no longer calls onSelect (both fail)
+- Story 1, a locked level can't be selected — Timeline.test.tsx "a locked level is disabled and cannot be selected"; same App test — pass; red on: `disabled={false}` (both fail)
+- Story 1, current level highlighted — Timeline.test.tsx "highlights the current level" — pass
+- Story 1, current level scrolled into view — Timeline.test.tsx "scrolls the current stop to the middle of the timeline" — pass; red on: scrollLeft assignment removed
+- Story 1, mouse wheel scrolls sideways — Timeline.test.tsx "turns a vertical mouse wheel into a sideways scroll while the timeline can move" — pass; red on: preventDefault and scroll removed
+- Stops in order with title and period — Timeline.test.tsx "shows one stop per level, in order, with its title, period and state" — pass
+- Existing V0/V1 loop tests in App.test.tsx unchanged and passing (Next level now goes through goTo).
+- No test over the 2 s budget (whole suite 1.7 s).
+
+## Story Evidence
+
+- Story 1 — `npx vite --port 5187`, playwright-core driving local Google Chrome headless, at 1280x800 (laptop) and 390x844 (phone): start (level 2 disabled, "Locked"); Alexandria → "3" → Close → Next level (heading "Placeholder level 2"); click the timeline stop "Placeholder level, Lorem ipsum (done)" → heading "Placeholder level", Alexandria pin done. Screenshots: evidence/{laptop,phone}-{1-start,2-level-2,3-back-to-level-1}.png
+- Overflow, scroll into view and mouse wheel — four extra placeholder levels added locally for the check only (not committed), progress set to levels 1-5 done and level 6 current: phone strip scrollWidth 960, clientWidth 324, scrollLeft 636 (the end: level 6 in view); after mouse.wheel(0, -400) scrollLeft 238 with page scrollY 0; laptop scrollWidth 1080, clientWidth 888, scrollLeft 192. Screenshots: evidence/phone-4-many-levels-current-in-view.png, phone-5-after-mouse-wheel.png, laptop-4-many-levels.png
+- Touch scrolling: not driven by a real touch device; it comes from `overflow-x: auto` (computed value checked in Chrome).
+
+## Docs Impact
+
+- storyline.md — N/A: V1 already lists the timeline; no decision changes
+- docs/content.md — N/A: no content format change (the timeline reads the existing title and period)
+- AGENTS.md, REVIEW.md — N/A: no rule or command changes
+
+## Size
+
+Estimate: M (about 220 prod lines, mostly CSS)
+Measured: M — prod 225 lines (Timeline.css 128, Timeline.tsx 90, App.tsx 7), 3 prod files; tests 121 (Timeline.test.tsx 97, App.test.tsx 24)
+source: numstat
+
+## Worktrees
+
+/Users/francis/world-maths/.claude/worktrees/agent-a10ee4c983f037b87 · feat/issue-7-history-timeline · (own, accepted)
+
+## Implementation Summary
+
+### What changed and why
+
+- src/engine/Timeline.tsx — new component: one stop per level with title, period, state (done/open/locked); unlocked stops call onSelect(index), locked ones are disabled; the current stop gets aria-current and is centred by setting the strip's scrollLeft; a non-passive wheel listener turns a vertical wheel sideways while the strip can move
+- src/engine/Timeline.css — horizontal strip with overflow-x auto, scroll snap, a connecting line, dots coloured by state, highlight on the current stop, centred when the stops fit
+- src/App.tsx — renders the Timeline under the header; goNext becomes goTo(index) shared by Next level and the timeline
+- src/engine/Timeline.test.tsx, src/App.test.tsx — tests listed under ## Test Evidence
+
+### Review findings accepted as-is
+
+### Unresolved / deferred findings
