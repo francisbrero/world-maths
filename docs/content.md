@@ -93,8 +93,22 @@ placeholder levels with fewer questions still load.
 
 ## Base maps
 
-The only base map today is `modern-world`. The list grows when the map work
-adds era maps (storyline.md, decision 4).
+A level's `map` names one of these (storyline.md, decision 4):
+
+| Id | What it shows |
+|---|---|
+| `ancient-world` | A parchment map of the land with no modern borders, a graticule and region names of the era (Egypt, Mesopotamia, Persia…). |
+| `modern-world` | Today's countries and borders. |
+
+Both are drawn from [Natural Earth](https://www.naturalearthdata.com/) 1:110m
+data (public domain), shipped by the `world-atlas` package (ISC licence). The
+region names on `ancient-world` live in `src/content/maps/ancient-world.json`
+as `{ "name", "lat", "lon" }` entries, placed like pins. Pins land in the same
+place on every base map, so a level needs only its geographies' lat/long.
+
+`npm test` fails when a level names a base map that doesn't exist. Adding a
+new base map (`medieval-world`, `early-modern-world` from
+[eras.md](content/eras.md)) is engine work in `src/engine/maps.ts`.
 
 ## Checking a file
 

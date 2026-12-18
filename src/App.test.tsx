@@ -91,6 +91,18 @@ describe('App', () => {
     expect(screen.queryByRole('alert')).toBeNull()
   })
 
+  it('draws each level on its own base map', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<App />)
+    const mapId = () => container.querySelector<HTMLElement>('.world-map')?.dataset.map
+    expect(mapId()).toBe(level.map)
+
+    await completeLevel(user, level)
+    await user.click(screen.getByRole('button', { name: 'Next level' }))
+    expect(mapId()).toBe(second.map)
+    expect(second.map).not.toBe(level.map)
+  })
+
   it('restores the level and the done locations after a reload', async () => {
     const user = userEvent.setup()
     render(<App />)

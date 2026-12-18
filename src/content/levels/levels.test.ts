@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { checkAnswer } from '../../engine/checkAnswer'
+import { getBaseMap } from '../../engine/maps'
 import { validateLevel } from '../../engine/validate'
 import { levelFiles, levels } from './index'
 
@@ -10,6 +11,17 @@ describe('level files', () => {
 
   it.each(Object.keys(levelFiles))('%s is a valid level', (path) => {
     expect(() => validateLevel(levelFiles[path], path)).not.toThrow()
+  })
+
+  it.each(levels.map((l) => [l.id, l.map]))('level %s names a known base map (%s)', (_id, map) => {
+    expect(() => getBaseMap(map)).not.toThrow()
+  })
+})
+
+describe('placeholder levels', () => {
+  it('use different base maps, the ancient one first', () => {
+    const maps = ['placeholder', 'placeholder-2'].map((id) => levels.find((l) => l.id === id)?.map)
+    expect(maps).toEqual(['ancient-world', 'modern-world'])
   })
 })
 
