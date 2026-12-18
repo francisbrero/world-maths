@@ -16,6 +16,7 @@ GATE_B_NOT_VERIFIED (no marker)
 Story pre-flight: gap (resolved) — the issue declared no stories; Story 1 added to issue #9 with the three criteria tied to it; spec-sections.sh: RESULT pass
 Gate 1: asked (user, 2026-12-18): build now, add stories, scope and size S confirmed
 Tracker: no Jira line, skipped
+Gate 3: Open the PR (user, 2026-12-18)
 Build: done 2026-12-18T22:27Z c04fde1a311ad1c078a09dc6899e691d19653d7f
 Pre-PR gate: gate-pass: passed in 2s, recorded for tree d0e32f758aef0f3d31c60a193afa9b7db3c931d3 at c04fde1a311ad1c078a09dc6899e691d19653d7f: npm run verify
 Simplify: by hand on src/engine/LocationCard.tsx, LocationCard.css, 01-placeholder.json, LocationCard.test.tsx: wrongPicks list → single wrongPick (the second wrong pick locks everything, so a list was never needed); stale words 0/0
@@ -46,6 +47,13 @@ Marker: <!-- harness-review: head=722f8c408b7e543934f315c9ffd5338cfa7064b2 revie
 ## In-flight Re-check
 
 ## CI Green Gate
+
+## Verification
+
+Verify subagent on f5ed4de8962250fc8e030bec26516d7eb8ae7620 (edited nothing: HEAD unchanged, tree clean)
+- CHECK: pass — gate-pass: passed in 1s, recorded for tree d0a4309711ebe3fc1ac5ca2602e409ebfe369ecf at f5ed4de8962250fc8e030bec26516d7eb8ae7620: npm run check
+- TEST: pass — Tests  40 passed (40) — gate-pass: passed in 1s, recorded for tree d0a4309711ebe3fc1ac5ca2602e409ebfe369ecf at f5ed4de8962250fc8e030bec26516d7eb8ae7620: npm test
+- PRE_PR: pass — gate-pass: passed in 2s, recorded for tree d0a4309711ebe3fc1ac5ca2602e409ebfe369ecf at f5ed4de8962250fc8e030bec26516d7eb8ae7620: npm run verify
 
 ## Test Evidence
 
@@ -84,7 +92,8 @@ source: numstat
 2	1	src/content/levels/01-placeholder.json
 4	0	src/engine/LocationCard.css
 41	8	src/engine/LocationCard.test.tsx
-20	4	src/engine/LocationCard.tsx
+20	4	src/engine/LocationCard.tsxP4 re-measure: S — 31 prod lines, 3 prod files (unchanged from P3; estimate S)
+
 ## Worktrees
 
 /Users/francis/world-maths/.claude/worktrees/issue-9-two-tries-hint · feat/issue-9-two-tries-hint · (own, created)
