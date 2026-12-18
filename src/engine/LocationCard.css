@@ -1,0 +1,25 @@
+.location-card {
+  position: relative;
+  max-width: 480px;
+  margin: 1rem auto;
+  padding: 1.5rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.location-card__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+.location-card__date {
+  font-style: italic;
+}
+
+.location-card__options {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
