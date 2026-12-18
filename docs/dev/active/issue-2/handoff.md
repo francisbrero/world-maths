@@ -1,7 +1,7 @@
 # Handoff → REVIEW   (from P3, 2026-12-18T20:54:43.508Z, HEAD <see Head>)
 ## Target
 Worktree: /Users/francis/world-maths/.claude/worktrees/issue-2-world-map
-Head: (the commit holding this handoff; build head 0158dd162379a595795511f13e3440ba1889b043)
+Head: 325d705f68daa2eb3a23f5dbaa894d3b3a439550
 Base: main
 Pending tasks: none
 ## Read first
