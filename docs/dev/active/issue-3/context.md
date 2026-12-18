@@ -22,6 +22,8 @@ Simplify: by hand on src/engine/LocationCard.tsx, LocationCard.css, LocationCard
   PLAN_GREPS 1 greps; mirror 5 hits; stale 0 hits
   (the 5 mirror hits are the new files themselves: no other site)
   check: npm run check → exit 0, gate-pass: passed in 0s, recorded for tree 8a7e7123cb029bdc62db1f9f9031ad31a0606f8f at 888e74eed93389aed4347793f9499af5b4a28772: npm run check
+Build: done 2026-12-18T20:51:03.170Z 55ac19e732b40d4f8ce3e101ba1743d1a046c1c7
+  full gate: gate-pass: passed in 2s, recorded for tree 0826f10a2d9bd8e637c14138c616f1a328d1a7fe at 55ac19e732b40d4f8ce3e101ba1743d1a046c1c7: npm run verify
   test: npm test → exit 0, Tests  22 passed (22), gate-pass: passed in 1s, recorded for tree 8a7e7123cb029bdc62db1f9f9031ad31a0606f8f at 888e74eed93389aed4347793f9499af5b4a28772: npm test
 
 ## Plan Review
@@ -56,6 +58,7 @@ AGENTS.md, README.md — N/A: no doc describes engine components
 
 ## Size
 
+Measured (pr-size.sh main, source: numstat): S — 86 prod lines (LocationCard.tsx 61, LocationCard.css 25), 2 prod files; tests 66 lines and the state folder listed beside
 Estimate: S (~120 prod lines, 1–2 prod files: src/engine/LocationCard.tsx and its CSS; tests listed beside)
 
 ## Worktrees
