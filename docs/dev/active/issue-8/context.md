@@ -54,6 +54,7 @@
 ## Size
 
 - Estimate: S (user-confirmed at Gate 1)
+- Measured: S — source: numstat; prod 1 line, 1 file (.gitignore); README.md doc +5; state folder not budgeted
 
 ## Worktrees
 
