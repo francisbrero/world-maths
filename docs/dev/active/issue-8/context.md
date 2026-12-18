@@ -10,6 +10,8 @@
 
 ## Gates
 
+- PR: https://github.com/francisbrero/world-maths/pull/23
+
 - Build: done 2026-12-18T22:27:42.604Z 8e7a7675c95e33bc156a86a9306e0f6c0e1e5873
   pre-PR gate: gate-pass: passed in 3s, recorded for tree 77f906b5ff4f54f9e9f3ce9d90229ef68b442b59 at 8e7a7675c95e33bc156a86a9306e0f6c0e1e5873: npm run verify
 
@@ -60,7 +62,7 @@
 ## Story Evidence
 
 - Story 1 — `vercel deploy --prod --yes` from the clean tree at origin/main d43687a → deployment dpl_95AHYNp5YLs9xaNYNrrC1MV5igYn READY, aliased https://world-maths-three.vercel.app — caller: the production URL in a browser — observed: `curl` HTML 200 with <title>World Maths</title>, /assets/index-CqXlkcJv.js 200 (354809 B); headless Chrome (CDP script /tmp/hg-issue8-scripts/cdp-play.mjs) on the production URL: pins ["Alexandria"]; clicked the pin → card dialog with history and question; picked "2" → "Not quite, try again."; picked "3" → "Correct!", stamp "✓ ACCOMPLISHED"; closed → pin "Alexandria (done)", banner "Level complete! You finished Placeholder level." Screenshots /tmp/hg-issue8-evidence/prod-{home,card,answered,after-close}.png. Reload resets progress: expected, persistence is V1 (storyline.md decision 3).
-- Story 2 — pending: shown in P5 on this PR's Vercel preview deployment (Git integration connected: `vercel git connect` → "Connected").
+- Story 2 — opened PR #23 (push of f1ba329) — caller: GitHub PR → Vercel Git integration — observed: commit status "Vercel success", Vercel bot comment on the PR with Preview https://world-maths-git-chore-issue-8-ver-e261f3-francisbreros-projects.vercel.app; `vercel inspect` → dpl_FdWGjsh16i2bwTH3ipcgcmum7yXy target preview, Ready; unauthenticated curl → HTTP 302 (Vercel deployment protection, the assumed default).
 
 ## Docs Impact
 
@@ -75,7 +77,7 @@
 
 ## Worktrees
 
-- /Users/francis/Documents/MadKudu/google_game/world-maths/.claude/worktrees/issue-8-vercel-deploy · chore/issue-8-vercel-deploy · PR # (own, created)
+- /Users/francis/Documents/MadKudu/google_game/world-maths/.claude/worktrees/issue-8-vercel-deploy · chore/issue-8-vercel-deploy · PR #23 (own, created)
 
 ## Implementation Summary
 
