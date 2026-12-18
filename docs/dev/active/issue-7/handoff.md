@@ -1,7 +1,7 @@
-# Handoff → REVIEW   (from P3, 2026-12-18T23:02Z, HEAD 4b765c7)
+# Handoff → REVIEW   (from P3, 2026-12-18T23:02Z, HEAD 55fa7e6)
 ## Target
 Worktree: /Users/francis/world-maths/.claude/worktrees/agent-a10ee4c983f037b87
-Head: 4b765c73d272cb57d00fcba285536f1d3bc7a2fd
+Head: 55fa7e67d3acd90bce8e258bf27d0132e48fe5ef
 Base: main
 Pending tasks: none
 ## Read first
@@ -12,10 +12,12 @@ Files: src/engine/Timeline.tsx, src/engine/Timeline.css, src/engine/Timeline.tes
 ## Settled
 All of context.md ## Decisions (defaults: placement, current = on-screen level, locked look, persistence through progress.levelId)
 ## Done and verified
-Build commit 4b765c73d272cb57d00fcba285536f1d3bc7a2fd; npm run verify passed on it (check, 65/65 tests, build); state-folder commit follows
+Rebased on origin/main (now with the Ancient level, order 3). gate-pass: passed in 4s, recorded for tree f9f0305d836593cbc4406017ea8c0d228b8a1a1f at 55fa7e67d3acd90bce8e258bf27d0132e48fe5ef: npm run verify
+Round 1 (codex) findings triaged in context.md ## Code Review; fixes in 0625297
 ## Open
 Look hardest at the wheel handler (passive listener, ends of the strip) and that App's goTo cannot move to a locked level
 ## Do not
+Re-raise r1 finding "selection tests duplicated at component and App level" (accepted: the issue asks for component tests; App test covers wiring)
 Flag the missing base map per level or animated travel (#6); flag Gate 1 not asked (background session)
 ## Size
 M — 225 prod lines, 3 prod files (CSS 128)

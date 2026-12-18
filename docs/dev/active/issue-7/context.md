@@ -44,6 +44,8 @@ MATERIAL_FINDINGS: false
 
 ## Verification
 
+After rebase on origin/main (55fa7e6): gate-pass: passed in 4s, recorded for tree f9f0305d836593cbc4406017ea8c0d228b8a1a1f at 55fa7e67d3acd90bce8e258bf27d0132e48fe5ef: npm run verify
+
 ## Test Evidence
 
 - Story 1, selecting a completed level switches to it — src/engine/Timeline.test.tsx "selecting a completed level calls onSelect with its index"; src/App.test.tsx "the timeline goes back to a completed level and keeps locked levels locked" — pass; red on: onClick no longer calls onSelect (both fail)
@@ -57,7 +59,7 @@ MATERIAL_FINDINGS: false
 
 ## Story Evidence
 
-- Story 1 — `npx vite --port 5187`, playwright-core driving local Google Chrome headless, at 1280x800 (laptop) and 390x844 (phone): start (level 2 disabled, "Locked"); Alexandria → "3" → Close → Next level (heading "Placeholder level 2"); click the timeline stop "Placeholder level, Lorem ipsum (done)" → heading "Placeholder level", Alexandria pin done. Screenshots: evidence/{laptop,phone}-{1-start,2-level-2,3-back-to-level-1}.png
+- Story 1 — `npx vite --port 5187`, playwright-core driving local Google Chrome headless, at 1280x800 (laptop) and 390x844 (phone): start (level 2 disabled, "Locked"); Alexandria → "3" → Close → Next level (heading "Placeholder level 2"); click the timeline stop "Placeholder level, Lorem ipsum (done)" → heading "Placeholder level", Alexandria pin done. Re-shot after rebasing on origin/main, so the timeline also shows the Ancient level (03-ancient.json, locked). At phone width the three stops overflow and the strip scrolls. Screenshots: evidence/{laptop,phone}-{1-start,2-level-2,3-back-to-level-1}.png
 - Overflow, scroll into view and mouse wheel — four extra placeholder levels added locally for the check only (not committed), progress set to levels 1-5 done and level 6 current: phone strip scrollWidth 960, clientWidth 324, scrollLeft 636 (the end: level 6 in view); five mouse.wheel(0, -40) steps took scrollLeft from 636 to 436 (each step kept), then mouse.wheel(0, -400) to 36, page scrollY 0; laptop scrollWidth 1080, clientWidth 888, scrollLeft 192. Screenshots: evidence/phone-4-many-levels-current-in-view.png, phone-5-after-mouse-wheel.png, laptop-4-many-levels.png
 - Touch scrolling: not driven by a real touch device; it comes from `overflow-x: auto` (computed value checked in Chrome).
 
