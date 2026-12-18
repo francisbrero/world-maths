@@ -91,16 +91,19 @@ describe('App', () => {
     expect(screen.queryByRole('alert')).toBeNull()
   })
 
-  it('draws each level on its own base map', async () => {
+  it('draws each level on its own base map, fading the new one in', async () => {
     const user = userEvent.setup()
     const { container } = render(<App />)
-    const mapId = () => container.querySelector<HTMLElement>('.world-map')?.dataset.map
-    expect(mapId()).toBe(level.map)
+    const map = () => container.querySelector<HTMLElement>('.world-map')
+    const first = map()
+    expect(first?.dataset.map).toBe(level.map)
 
     await completeLevel(user, level)
     await user.click(screen.getByRole('button', { name: 'Next level' }))
-    expect(mapId()).toBe(second.map)
+    expect(map()?.dataset.map).toBe(second.map)
     expect(second.map).not.toBe(level.map)
+    // A new map element, so its fade-in animation plays again.
+    expect(map()).not.toBe(first)
   })
 
   it('restores the level and the done locations after a reload', async () => {

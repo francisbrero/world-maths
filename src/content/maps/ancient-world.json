@@ -1,14 +1,14 @@
 {
   "labels": [
     {
-      "name": "Carthage",
-      "lat": 34,
-      "lon": 9
+      "name": "Italy",
+      "lat": 43,
+      "lon": 12
     },
     {
       "name": "Greece",
-      "lat": 40.5,
-      "lon": 22
+      "lat": 38.5,
+      "lon": 22.5
     },
     {
       "name": "Scythia",
@@ -17,13 +17,13 @@
     },
     {
       "name": "Egypt",
-      "lat": 24,
+      "lat": 25.5,
       "lon": 30.5
     },
     {
       "name": "Mesopotamia",
-      "lat": 35.5,
-      "lon": 45
+      "lat": 34.5,
+      "lon": 45.5
     },
     {
       "name": "Arabia",
@@ -32,7 +32,7 @@
     },
     {
       "name": "Persia",
-      "lat": 30.5,
+      "lat": 30,
       "lon": 58
     },
     {

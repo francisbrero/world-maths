@@ -54,7 +54,7 @@ const baseMaps: Record<string, BaseMap> = {
 export const graticule = geoGraticule10()
 
 export function getBaseMap(mapId: string): BaseMap {
-  const map = baseMaps[mapId]
+  const map = Object.hasOwn(baseMaps, mapId) ? baseMaps[mapId] : undefined
   if (!map) throw new Error(`Unknown base map "${mapId}"`)
   return map
 }
