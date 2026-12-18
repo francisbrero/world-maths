@@ -1,0 +1,591 @@
+{
+  "id": "early-modern",
+  "order": 3,
+  "title": "Renaissance and early modern",
+  "period": "c. 1450 to 1700",
+  "map": "modern-world",
+  "geographies": [
+    {
+      "id": "bologna",
+      "name": "Bologna",
+      "lat": 44.49,
+      "lon": 11.34,
+      "card": {
+        "title": "Bologna: the cubic formula and complex numbers",
+        "date": "Early 16th century; 1572",
+        "history": [
+          "Scipione del Ferro lectured in arithmetic and geometry at the University of Bologna from 1496 until his death in 1526. There, in the early 16th century, he became the first person to find a formula for solving a cubic equation, one with an x³ term: the case 'cubes and unknowns equal to a number', x³ + mx = n in today's notation (he may have solved the other main case too). He never published it. He shared it with a few friends and students and wrote it in a notebook, and none of his writings survive.",
+          "His student Antonio Maria Fior knew the method and met Niccolò Tartaglia in a contest in 1535, but Tartaglia found the method again for himself. Gerolamo Cardano learned it from Tartaglia under a promise of secrecy. When Cardano saw del Ferro's notebook in Bologna in 1543, he felt free to publish the method in his Ars Magna (1545), writing that del Ferro had found it 'almost thirty years ago'.",
+          "Rafael Bombelli was born in Bologna in 1526, the year del Ferro died, but he wrote his Algebra elsewhere: he began it while his marsh-draining work in the Val di Chiana was paused, and revised it after visits to Rome. Its first three books came out in 1572. It sets out the rules for signed numbers, such as minus times minus makes plus, and Bombelli was the first to write down rules for adding, subtracting and multiplying square roots of negative numbers, what we now call complex numbers. He showed that with them the cubic formula gives correct real answers even when such roots appear along the way."
+        ]
+      },
+      "questions": [
+        {
+          "id": "cubic",
+          "prompt": "What was Scipione del Ferro, a lecturer at Bologna, the first to find?",
+          "options": ["Logarithms", "A formula for solving cubic equations", "The law of gravity", "The value of π to 10 places"],
+          "answerIndex": 1,
+          "hint": "A cubic equation has an x³ term in it.",
+          "explanation": "Del Ferro was the first to find a formula for solving a cubic equation, in the early 16th century, for the case x³ + mx = n. The quadratic formula had been known in some form since Babylonian times; the cubic was one of the great open problems."
+        },
+        {
+          "id": "solve-cubic",
+          "prompt": "Del Ferro's case of the cubic was 'cubes and unknowns equal to a number', for example x³ + 6x = 20. Which whole number x solves it?",
+          "options": ["1", "2", "3", "4"],
+          "answerIndex": 1,
+          "hint": "Try small whole numbers: cube x, then add 6 times x.",
+          "explanation": "x = 2: 2³ + 6 × 2 = 8 + 12 = 20. x = 1 gives 1 + 6 = 7, and x = 3 gives 27 + 18 = 45, so only 2 works."
+        },
+        {
+          "id": "published",
+          "prompt": "Who first published the cubic formula, in his book Ars Magna (1545)?",
+          "options": ["Del Ferro", "Tartaglia", "Cardano", "Bombelli"],
+          "answerIndex": 2,
+          "hint": "Not the man who found it first, nor the man who found it again.",
+          "explanation": "Del Ferro never published. Tartaglia found the method again and showed it to Cardano under a promise of secrecy. After seeing del Ferro's notebook, Cardano published it in Ars Magna in 1545, crediting del Ferro."
+        },
+        {
+          "id": "thirty-years",
+          "prompt": "In 1545 Cardano wrote that del Ferro had solved the cubic 'almost thirty years ago'. Roughly when was that?",
+          "options": ["c. 1485", "c. 1515", "c. 1545", "c. 1575"],
+          "answerIndex": 1,
+          "hint": "Subtract 30 from 1545.",
+          "explanation": "1545 − 30 = 1515, so around 1515: in the early 16th century, while del Ferro was teaching at Bologna."
+        },
+        {
+          "id": "notebook",
+          "prompt": "Why do we know so little about del Ferro's own work?",
+          "options": ["None of his writings survive", "He wrote only in code", "His books were burned by order of the Pope", "He wrote in a language no one can read"],
+          "answerIndex": 0,
+          "hint": "He shared his results with only a few people.",
+          "explanation": "He never published and shared his results only with a few friends and students. His notebook passed to his son-in-law Hannibal Nave, but it is lost: no writings of del Ferro survive."
+        },
+        {
+          "id": "where-written",
+          "prompt": "Bombelli was born in Bologna. Where did he write his Algebra?",
+          "options": ["At the University of Bologna", "In prison in Milan", "While working in the Val di Chiana and Rome", "At the court of the King of France"],
+          "answerIndex": 2,
+          "hint": "He was an engineer who drained marshes.",
+          "explanation": "He began it while a marsh-draining project in the Val di Chiana was suspended (work stopped in 1555; he was writing by 1557), and revised it after seeing a manuscript of Diophantus in Rome. The first three books came out in 1572."
+        },
+        {
+          "id": "minus-times-minus",
+          "prompt": "Bombelli's Algebra spells out how to multiply signed numbers. What is minus 5 times minus 6?",
+          "options": ["−30", "−11", "11", "30"],
+          "answerIndex": 3,
+          "hint": "Minus times minus makes ...",
+          "explanation": "Minus times minus makes plus: (−5) × (−6) = +30. This is one of Bombelli's own worked examples."
+        },
+        {
+          "id": "square-root-minus-one",
+          "prompt": "Bombelli's rule: 'plus of minus times plus of minus makes minus'. In today's notation, what is √−1 × √−1?",
+          "options": ["−1", "0", "1", "√2"],
+          "answerIndex": 0,
+          "hint": "√4 × √4 = 4. Do the same with −1.",
+          "explanation": "Multiplying a square root by itself gives back the number under it, so √−1 × √−1 = −1. That is Bombelli's 'makes minus'. Today we write √−1 as i, so i² = −1."
+        },
+        {
+          "id": "add-complex",
+          "prompt": "Bombelli also gave rules for adding complex numbers. What is (2 + √−1) + (3 − √−1)?",
+          "options": ["1", "5", "6", "5 + 2√−1"],
+          "answerIndex": 1,
+          "hint": "Add the ordinary numbers, then the √−1 parts.",
+          "explanation": "2 + 3 = 5, and √−1 − √−1 = 0, so the sum is just 5."
+        },
+        {
+          "id": "why-complex",
+          "prompt": "What did Bombelli show complex numbers could do?",
+          "options": ["Measure the distance to the Moon", "Prove there are infinitely many primes", "Give correct real answers from the cubic formula when it involves square roots of negative numbers", "Replace multiplication with addition"],
+          "answerIndex": 2,
+          "hint": "He used them on the equations del Ferro had solved.",
+          "explanation": "The cubic formula sometimes runs through square roots of negative numbers even when the answer is an ordinary real number. Bombelli's rules let him calculate through those steps and reach the correct real answer."
+        }
+      ]
+    },
+    {
+      "id": "edinburgh",
+      "name": "Edinburgh",
+      "lat": 55.95,
+      "lon": -3.19,
+      "card": {
+        "title": "Edinburgh: Napier's logarithms",
+        "date": "1614",
+        "history": [
+          "John Napier was born in 1550 at Merchiston Castle in Edinburgh, into a family of Scottish landowners. Mathematics was only a hobby for him. He ran the family estates, and he thought his most important work was a book on the Revelation of St John (1593).",
+          "In 1614 he published Mirifici Logarithmorum Canonis Descriptio (A Description of the Wonderful Table of Logarithms). Its preface says nothing troubles calculators more than multiplying, dividing and taking roots of large numbers, and logarithms replace those mostly with addition and subtraction. Napier's logarithms were not quite ours: they were built around the number 10⁷, and the logarithm of 1 was not 0.",
+          "Henry Briggs read the book and travelled from London to Edinburgh in 1615 to meet Napier. They agreed that new tables should use base 10 with log 1 = 0, and Briggs went on to make them. Napier also invented 'Napier's bones', numbered ivory rods for multiplying, described in a book of 1617, the year he died. Laplace later said that logarithms, by shortening the labour, had doubled the life of the astronomer."
+        ]
+      },
+      "questions": [
+        {
+          "id": "invention",
+          "prompt": "What did John Napier publish in 1614?",
+          "options": ["Complex numbers", "Coordinates for curves", "Logarithms", "The rules of probability"],
+          "answerIndex": 2,
+          "hint": "His table made long multiplications far less tedious.",
+          "explanation": "His Mirifici Logarithmorum Canonis Descriptio (1614) introduced logarithms and gave a table of them."
+        },
+        {
+          "id": "multiply-by-adding",
+          "prompt": "Logarithms turn a multiplication into which easier operation?",
+          "options": ["An addition", "A division", "A square root", "A subtraction"],
+          "answerIndex": 0,
+          "hint": "log(a × b) = log a + log b.",
+          "explanation": "log(a × b) = log a + log b. To multiply two numbers, look up their logs, add them, and look up which number has that sum as its log."
+        },
+        {
+          "id": "divide",
+          "prompt": "To divide one number by another with logarithms, what do you do with their logs?",
+          "options": ["Add them", "Multiply them", "Subtract them", "Divide them"],
+          "answerIndex": 2,
+          "hint": "Division undoes multiplication; what undoes addition?",
+          "explanation": "log(a ÷ b) = log a − log b. Napier's preface promises to replace multiplication and division by addition and subtraction."
+        },
+        {
+          "id": "log-1000",
+          "prompt": "With Briggs's base-10 logarithms, what is log 1000?",
+          "options": ["2", "3", "10", "100"],
+          "answerIndex": 1,
+          "hint": "How many 10s multiply together to make 1000?",
+          "explanation": "1000 = 10 × 10 × 10 = 10³, so log 1000 = 3."
+        },
+        {
+          "id": "log-sum",
+          "prompt": "In base 10, log 100 = 2 and log 1000 = 3. Their sum is 5. Which number has log 5, and so equals 100 × 1000?",
+          "options": ["1,100", "5,000", "100,000", "1,000,000"],
+          "answerIndex": 2,
+          "hint": "5 is the number of zeros.",
+          "explanation": "10⁵ = 100,000, and 100 × 1000 = 100,000. Adding logs (2 + 3 = 5) did the multiplication."
+        },
+        {
+          "id": "log-of-one",
+          "prompt": "What did Napier and Briggs agree the logarithm of 1 should be in the new tables?",
+          "options": ["0", "1", "10", "10,000,000"],
+          "answerIndex": 0,
+          "hint": "10 to the power of what equals 1?",
+          "explanation": "10⁰ = 1, so in base 10, log 1 = 0. In Napier's 1614 table the log of 1 was not 0, which made it less convenient."
+        },
+        {
+          "id": "ten-to-the-seven",
+          "prompt": "Napier built his logarithms around the number 10⁷. Written out, how many zeros does it have?",
+          "options": ["6", "7", "8", "10"],
+          "answerIndex": 1,
+          "hint": "10² = 100 has two zeros.",
+          "explanation": "10⁷ = 10,000,000: a 1 followed by 7 zeros. He chose it because the best sine tables of his day were given to seven decimal places."
+        },
+        {
+          "id": "briggs",
+          "prompt": "Who travelled from London to Edinburgh in 1615 to meet Napier, and then made base-10 tables of logarithms?",
+          "options": ["Isaac Newton", "Henry Briggs", "Johannes Kepler", "René Descartes"],
+          "answerIndex": 1,
+          "hint": "Newton was not born until 1643.",
+          "explanation": "Henry Briggs visited Napier in 1615 and again in 1616, and built the base-10 tables they had agreed on, with log 1 = 0."
+        },
+        {
+          "id": "bones",
+          "prompt": "What were 'Napier's bones'?",
+          "options": ["Numbered rods for multiplying", "A skeleton he studied", "Dice for games of chance", "A set of rulers for drawing circles"],
+          "answerIndex": 0,
+          "hint": "They were made of ivory, which is how they got the name.",
+          "explanation": "Rods marked with numbers. Placed side by side, they let you read off products. They were made of ivory, hence 'bones'. Napier described them in Rabdologiae (1617)."
+        },
+        {
+          "id": "hobby",
+          "prompt": "Which of his works did Napier himself think the most important?",
+          "options": ["His table of logarithms", "Napier's bones", "A book on the Revelation of St John", "A map of Scotland"],
+          "answerIndex": 2,
+          "hint": "For him, mathematics was only a hobby.",
+          "explanation": "He thought his Plaine Discovery of the Whole Revelation of St John (1593) his most important work. Mathematics was a hobby, fitted in around theology and running his estates."
+        }
+      ]
+    },
+    {
+      "id": "leiden",
+      "name": "Leiden",
+      "lat": 52.16,
+      "lon": 4.49,
+      "card": {
+        "title": "Leiden: Descartes joins algebra and geometry",
+        "date": "1637",
+        "history": [
+          "René Descartes, born in France in 1596, settled in the Dutch Republic in 1628 to work in peace, away from the bustle of Paris. He stayed about twenty years, keeping his address secret from all but a few, such as his friend Marin Mersenne.",
+          "In 1637 his Discourse on Method was published in Leiden with three appendices: one on optics, one on the weather, and La Géométrie. La Géométrie was by far the most important. It joined algebra and geometry: a curve can be described by an equation, and a geometry problem can be turned into algebra and solved. He did not draw today's x–y grid, but the idea is his, which is why we speak of Cartesian geometry, after Descartes.",
+          "La Géométrie shaped the mathematics that followed. Isaac Newton taught himself from it as a student at Cambridge in the 1660s. Descartes left the Netherlands in 1649 for Stockholm, at the invitation of Queen Christina of Sweden, and died there in 1650."
+        ]
+      },
+      "questions": [
+        {
+          "id": "joined",
+          "prompt": "What did Descartes' La Géométrie join together?",
+          "options": ["Music and astronomy", "Algebra and geometry", "Logic and theology", "Probability and physics"],
+          "answerIndex": 1,
+          "hint": "Curves became equations.",
+          "explanation": "It described curves by equations in coordinates, so geometry problems could be solved with algebra. This is the start of Cartesian geometry."
+        },
+        {
+          "id": "appendix",
+          "prompt": "How was La Géométrie first published in 1637?",
+          "options": ["As a letter to Fermat", "After Descartes' death", "As an appendix to his Discourse on Method", "As a lecture at Leiden University"],
+          "answerIndex": 2,
+          "hint": "It came out together with two other essays, on optics and the weather.",
+          "explanation": "It was one of three appendices to the Discourse on Method, published in Leiden in 1637. The other two were on optics (La Dioptrique) and the weather (Les Météores)."
+        },
+        {
+          "id": "point",
+          "prompt": "On a Cartesian grid, start at the origin and move 3 to the right and 4 up. Which point are you at?",
+          "options": ["(3, 4)", "(4, 3)", "(−3, 4)", "(7, 0)"],
+          "answerIndex": 0,
+          "hint": "Write the x (across) value first, then the y (up) value.",
+          "explanation": "Across 3 gives x = 3, up 4 gives y = 4, so the point is (3, 4)."
+        },
+        {
+          "id": "distance",
+          "prompt": "How far is the point (3, 4) from the origin (0, 0)?",
+          "options": ["5", "7", "12", "25"],
+          "answerIndex": 0,
+          "hint": "Draw the right-angled triangle and use Pythagoras.",
+          "explanation": "The distance is the hypotenuse of a triangle with sides 3 and 4: √(3² + 4²) = √(9 + 16) = √25 = 5."
+        },
+        {
+          "id": "on-the-line",
+          "prompt": "Which point lies on the line y = 2x + 1?",
+          "options": ["(0, 2)", "(1, 3)", "(2, 4)", "(3, 6)"],
+          "answerIndex": 1,
+          "hint": "Put each x into 2x + 1 and compare with y.",
+          "explanation": "For x = 1: 2 × 1 + 1 = 3, which matches y = 3. The others fail: x = 0 gives 1, x = 2 gives 5, x = 3 gives 7."
+        },
+        {
+          "id": "circle",
+          "prompt": "Which equation describes the circle of radius 5 centred at the origin?",
+          "options": ["x + y = 5", "y = 5x", "x² + y² = 25", "x² − y² = 25"],
+          "answerIndex": 2,
+          "hint": "Every point on the circle is 5 from the origin. Use Pythagoras.",
+          "explanation": "A point (x, y) is at distance √(x² + y²) from the origin, so the points at distance 5 satisfy x² + y² = 5² = 25. In today's notation, a curve has become an equation: Descartes' idea."
+        },
+        {
+          "id": "crossing",
+          "prompt": "The lines y = x and y = 6 − x cross at one point. Which?",
+          "options": ["(0, 6)", "(2, 4)", "(3, 3)", "(6, 0)"],
+          "answerIndex": 2,
+          "hint": "At the crossing, x = 6 − x.",
+          "explanation": "Set the two equal: x = 6 − x, so 2x = 6 and x = 3. Then y = 3. A geometry question (where do two lines meet?) solved with algebra."
+        },
+        {
+          "id": "holland",
+          "prompt": "Why did Descartes settle in the Dutch Republic in 1628?",
+          "options": ["To work in peace, away from busy Paris", "To teach at Cambridge", "To flee the plague in Rome", "To become a ship's navigator"],
+          "answerIndex": 0,
+          "hint": "His Paris home was always full of visitors.",
+          "explanation": "Tired of the bustle of Paris and of travelling, he chose Holland as a quiet place to work, and he kept his address secret from all but a few."
+        },
+        {
+          "id": "name",
+          "prompt": "Coordinates with an x axis and a y axis are named after Descartes. What are they called?",
+          "options": ["Euclidean", "Cartesian", "Napierian", "Pascalian"],
+          "answerIndex": 1,
+          "hint": "The word comes from Descartes' name.",
+          "explanation": "They are Cartesian coordinates, and the geometry of curves as equations is Cartesian geometry, both named after Descartes."
+        },
+        {
+          "id": "newton-read",
+          "prompt": "Which later mathematician taught himself from La Géométrie as a student in the 1660s?",
+          "options": ["Euclid", "Fibonacci", "Archimedes", "Isaac Newton"],
+          "answerIndex": 3,
+          "hint": "Only one of these lived after 1637.",
+          "explanation": "Isaac Newton read La Géométrie at Cambridge in the 1660s. Euclid, Archimedes and Fibonacci all lived centuries before it was written."
+        }
+      ]
+    },
+    {
+      "id": "toulouse",
+      "name": "Toulouse",
+      "lat": 43.6,
+      "lon": 1.44,
+      "card": {
+        "title": "Toulouse: Fermat, Pascal and the start of probability",
+        "date": "1654",
+        "history": [
+          "Pierre de Fermat was a lawyer: from 1631 a councillor at the parliament of Toulouse. His duties left him little time, but he was preoccupied with mathematics, which he shared mostly in letters. In the summer of 1654 Blaise Pascal wrote to him about a gambling question, and Fermat replied from Toulouse. Pascal began the correspondence, which ran to five letters.",
+          "Their main puzzle was the 'problem of points'. Two players stake money on a game of several rounds, and the game stops before either has won. How should the stakes be shared fairly? Cardano had considered it, and so had Pacioli and Tartaglia. Fermat and Pascal solved it for two players, though not for three or more, and they also discussed a dice problem: how many throws of two dice before you can expect a double six? This short exchange laid the foundations of probability theory, and the two are regarded as its joint founders.",
+          "Fermat is best remembered for number theory, above all for 'Fermat's Last Theorem'. He wrote it in the margin of a book, claiming a proof the margin was too small to contain. It is now believed his proof was wrong, though no one can be sure. Andrew Wiles proved the theorem in 1994, more than 300 years later."
+        ]
+      },
+      "questions": [
+        {
+          "id": "problem-of-points",
+          "prompt": "What question did Fermat and Pascal solve in their letters of 1654?",
+          "options": ["How to solve the cubic", "How to share the stakes of an unfinished game fairly", "How far away the Sun is", "How to build a calculating machine"],
+          "answerIndex": 1,
+          "hint": "It is called the problem of points, and it started with gambling.",
+          "explanation": "The problem of points: how to divide the stakes when a game of several rounds stops before anyone has won. Solving it laid the foundations of probability theory."
+        },
+        {
+          "id": "who-started",
+          "prompt": "Who wrote first, starting the 1654 correspondence?",
+          "options": ["Fermat", "Pascal", "Descartes", "Mersenne"],
+          "answerIndex": 1,
+          "hint": "It was the younger of the two, writing to the lawyer in Toulouse.",
+          "explanation": "Pascal wrote to Fermat to check his ideas on probability, and Fermat replied from Toulouse."
+        },
+        {
+          "id": "fermat-job",
+          "prompt": "What was Fermat's job in Toulouse?",
+          "options": ["Professor of mathematics", "Tax collector", "Priest", "Councillor at the parliament, a lawyer"],
+          "answerIndex": 3,
+          "hint": "He was a lawyer, not a professor.",
+          "explanation": "From 1631 Fermat was a councillor at the parliament of Toulouse, a lawyer and government official. Mathematics was his passion beside the job."
+        },
+        {
+          "id": "points-chance",
+          "prompt": "A game of fair rounds (each player has an even chance in each round) stops when A needs 1 more win and B needs 2. Had they played on, what was B's chance of winning?",
+          "options": ["1/2", "1/3", "1/4", "1/8"],
+          "answerIndex": 2,
+          "hint": "B must win the next round and the one after.",
+          "explanation": "B wins only by taking both of the next two rounds: 1/2 × 1/2 = 1/4. Listing the next two rounds as AA, AB, BA, BB, only BB is a win for B: 1 case in 4."
+        },
+        {
+          "id": "points-share",
+          "prompt": "A pot of 64 coins; the game of fair rounds stops when A needs 1 more win and B needs 2. Sharing the pot by each player's chance of winning, how many coins does A get?",
+          "options": ["32", "40", "48", "56"],
+          "answerIndex": 2,
+          "hint": "First find B's chance: B must win the next two rounds.",
+          "explanation": "B's chance is 1/2 × 1/2 = 1/4, so A's is 3/4. 3/4 of 64 = 48 coins for A and 16 for B."
+        },
+        {
+          "id": "three-tosses",
+          "prompt": "Toss a coin three times. How many different sequences of heads and tails can you get?",
+          "options": ["3", "6", "8", "9"],
+          "answerIndex": 2,
+          "hint": "Each toss doubles the number of possibilities.",
+          "explanation": "2 × 2 × 2 = 8: HHH, HHT, HTH, HTT, THH, THT, TTH, TTT. Listing equally likely cases like this is how chances in a game of rounds are worked out."
+        },
+        {
+          "id": "double-six",
+          "prompt": "Throw two fair dice once. What is the chance of a double six?",
+          "options": ["1/6", "1/12", "1/36", "1/2"],
+          "answerIndex": 2,
+          "hint": "How many different results can two dice show?",
+          "explanation": "Two dice give 6 × 6 = 36 equally likely results, and only one of them is 6 and 6: a chance of 1/36. The double six was one of the problems in the letters."
+        },
+        {
+          "id": "total-seven",
+          "prompt": "Throw two dice. In how many of the 36 equally likely results is the total 7?",
+          "options": ["3", "5", "6", "7"],
+          "answerIndex": 2,
+          "hint": "List them: 1 and 6, 2 and 5, …",
+          "explanation": "1+6, 2+5, 3+4, 4+3, 5+2, 6+1: 6 results out of 36, so a total of 7 has a chance of 1/6, more than any other total."
+        },
+        {
+          "id": "margin",
+          "prompt": "What did Fermat write next to his 'Last Theorem' in the margin of a book?",
+          "options": ["That Pascal had proved it", "That he had a remarkable proof the margin was too small to contain", "That it was false", "That he had checked it for every number up to 1,000"],
+          "answerIndex": 1,
+          "hint": "The margin was the problem.",
+          "explanation": "He wrote that he had 'a truly remarkable proof which this margin is too small to contain'. It is now believed his proof was wrong, though no one can be certain. Andrew Wiles proved the theorem in 1994."
+        },
+        {
+          "id": "points-three",
+          "prompt": "A game of fair rounds (each player has an even chance in each round) stops when A needs 1 more win and B needs 3. Had they played on, what was B's chance of winning?",
+          "options": ["1/3", "1/4", "1/6", "1/8"],
+          "answerIndex": 3,
+          "hint": "B must win the next three rounds in a row.",
+          "explanation": "B wins only by taking all of the next three rounds: 1/2 × 1/2 × 1/2 = 1/8. So A's chance is 7/8."
+        }
+      ]
+    },
+    {
+      "id": "cambridge",
+      "name": "Cambridge",
+      "lat": 52.21,
+      "lon": 0.12,
+      "card": {
+        "title": "Cambridge: Newton's Principia and fluxions",
+        "date": "1687",
+        "history": [
+          "Isaac Newton entered Trinity College, Cambridge, in 1661. When the plague closed the university in 1665, he went home to Lincolnshire, and there, in less than two years and still under 25, he laid the foundations of his calculus, which he called the method of fluxions. Its key insight is that integrating is the reverse of differentiating.",
+          "In 1669 he became Lucasian professor of mathematics at Cambridge. He wrote up his fluxions in 1671, but the book was not printed until 1736. In 1684 Edmond Halley asked him what orbit a body would follow under a force that weakens with the square of the distance, and then persuaded him to write out his new physics in full.",
+          "The result was the Principia (1687). It explained the orbits of the planets, the paths of comets and the tides with one law: all matter attracts all other matter with a force proportional to the product of their masses and inversely proportional to the square of the distance between them."
+        ]
+      },
+      "questions": [
+        {
+          "id": "principia",
+          "prompt": "What did Newton's Principia (1687) explain with universal gravitation?",
+          "options": ["The value of π", "The motion of the planets", "The rules of probability", "How to make logarithm tables"],
+          "answerIndex": 1,
+          "hint": "Think of what keeps the Moon and the planets on their paths.",
+          "explanation": "The Principia showed that one law of gravitation explains the orbits of the planets, as well as comets, the tides and the motion of the Moon."
+        },
+        {
+          "id": "double-distance",
+          "prompt": "Gravity follows an inverse-square law. If the distance between two bodies doubles, the pull becomes …",
+          "options": ["twice as strong", "half as strong", "a quarter as strong", "unchanged"],
+          "answerIndex": 2,
+          "hint": "Square the change in distance, then turn it upside down.",
+          "explanation": "Twice the distance gives 1/2² = 1/4 of the force."
+        },
+        {
+          "id": "triple-distance",
+          "prompt": "Under the inverse-square law, at three times the distance, what fraction of the original force is left?",
+          "options": ["1/3", "1/6", "1/9", "1/27"],
+          "answerIndex": 2,
+          "hint": "Square 3, then turn it upside down.",
+          "explanation": "3² = 9, so the force is 1/9 of what it was."
+        },
+        {
+          "id": "double-mass",
+          "prompt": "The force of gravity is proportional to the product of the two masses. If one mass doubles and the distance stays the same, the force …",
+          "options": ["doubles", "becomes four times as strong", "halves", "stays the same"],
+          "answerIndex": 0,
+          "hint": "Only one of the two masses changes.",
+          "explanation": "The product of the masses doubles (2m × M = 2 × mM), so the force doubles."
+        },
+        {
+          "id": "plague",
+          "prompt": "Where did Newton lay the foundations of his calculus, in 1665–1666?",
+          "options": ["In a lecture hall in Cambridge", "At home in Lincolnshire, while the plague had closed the university", "At the Royal Mint in London", "In Paris, working with Leibniz"],
+          "answerIndex": 1,
+          "hint": "The university was shut.",
+          "explanation": "The plague closed Cambridge in 1665, so Newton went home to Woolsthorpe in Lincolnshire. There, in less than two years, he laid the foundations of his calculus."
+        },
+        {
+          "id": "fluxions",
+          "prompt": "What did Newton call his calculus?",
+          "options": ["The great art", "The method of fluxions", "Analytic geometry", "The art of logarithms"],
+          "answerIndex": 1,
+          "hint": "A 'flux' is a flow: he pictured quantities flowing over time.",
+          "explanation": "He called it the method of fluxions. He wrote it up in 1671, but it was only printed in 1736."
+        },
+        {
+          "id": "reverse",
+          "prompt": "Newton's key insight in calculus: integration is the reverse of what?",
+          "options": ["Differentiation", "Multiplication", "Factorisation", "Taking logarithms"],
+          "answerIndex": 0,
+          "hint": "The other half of calculus.",
+          "explanation": "Integration (finding areas) is the reverse of differentiation (finding slopes and rates). This link unified problems on areas, tangents and maxima that had seemed unrelated."
+        },
+        {
+          "id": "slope",
+          "prompt": "Calculus says the slope of the curve y = x² at any point is 2x. What is the slope at x = 3?",
+          "options": ["3", "6", "9", "12"],
+          "answerIndex": 1,
+          "hint": "Put x = 3 into 2x.",
+          "explanation": "2 × 3 = 6. (9 is the height of the curve there, 3², not its slope.)"
+        },
+        {
+          "id": "halley",
+          "prompt": "Who persuaded Newton to write the Principia?",
+          "options": ["Robert Hooke", "Isaac Barrow", "Edmond Halley", "Gottfried Leibniz"],
+          "answerIndex": 2,
+          "hint": "An astronomer, now best known for a comet.",
+          "explanation": "In 1684 Edmond Halley asked Newton what orbit a body follows under an inverse-square force. Newton said an ellipse, and Halley persuaded him to write a full treatment: the Principia, 1687."
+        },
+        {
+          "id": "lucasian",
+          "prompt": "Which post did Newton hold at Cambridge from 1669?",
+          "options": ["Master of the Mint", "President of the Royal Society", "Astronomer Royal", "Lucasian professor of mathematics"],
+          "answerIndex": 3,
+          "hint": "Two of the other posts he held later, in London.",
+          "explanation": "He became Lucasian professor in 1669, when Isaac Barrow resigned the chair. He moved to London later: the Royal Mint from 1696 (Warden, then Master from 1699), and president of the Royal Society from 1703."
+        }
+      ]
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "lat": 48.86,
+      "lon": 2.35,
+      "card": {
+        "title": "Paris: Leibniz's calculus and its notation",
+        "date": "1675",
+        "history": [
+          "Gottfried Wilhelm Leibniz, a German lawyer and diplomat born in Leipzig in 1646, came to Paris in 1672 on a political mission. While he was there he studied mathematics with Christiaan Huygens, and within a few years he went from an ordinary mathematician to a creative one.",
+          "In Paris he worked out the basic features of his calculus. In a manuscript of 21 November 1675 he wrote ∫ f(x) dx for the first time, and gave the product rule. By autumn 1676 he had the rule d(xⁿ) = nxⁿ⁻¹ dx. He left Paris in 1676 to work in Hanover, and published his calculus in 1684, in the journal Acta Eruditorum. The ∫ sign first appeared in print in 1686.",
+          "Newton had found his own calculus about ten years earlier but had not published it. Newton and Leibniz found the calculus independently, but a bitter dispute over who came first followed. In 1713 a Royal Society committee found in Newton's favour; Newton wrote its report himself. Leibniz's notation won all the same: ∫ and dx are what students use today."
+        ]
+      },
+      "questions": [
+        {
+          "id": "notation",
+          "prompt": "Which calculus symbols, still used today, did Leibniz introduce?",
+          "options": ["π and e", "∫ and dx", "√ and %", "+ and −"],
+          "answerIndex": 1,
+          "hint": "One is a tall curly S; the other means a tiny change in x.",
+          "explanation": "Leibniz introduced ∫ for integrals and d, as in dx, for differentials. He first wrote ∫ f(x) dx in Paris in 1675."
+        },
+        {
+          "id": "year",
+          "prompt": "In which year did Leibniz first write ∫ f(x) dx, in a Paris manuscript?",
+          "options": ["1614", "1637", "1675", "1736"],
+          "answerIndex": 2,
+          "hint": "He was in Paris from 1672 to 1676.",
+          "explanation": "He first wrote it on 21 November 1675. (1614 is Napier's logarithms, 1637 Descartes' La Géométrie, 1736 the first printing of Newton's fluxions.)"
+        },
+        {
+          "id": "to-print",
+          "prompt": "Leibniz first wrote ∫ in 1675 and published his differential calculus in 1684. How many years passed between the two?",
+          "options": ["7", "9", "11", "19"],
+          "answerIndex": 1,
+          "hint": "Subtract 1675 from 1684.",
+          "explanation": "1684 − 1675 = 9 years."
+        },
+        {
+          "id": "independent",
+          "prompt": "How did Newton and Leibniz each come to the calculus?",
+          "options": ["Leibniz copied Newton's printed book", "Newton copied Leibniz's paper", "They found it independently", "They wrote it together in London"],
+          "answerIndex": 2,
+          "hint": "Newton's book on fluxions wasn't printed until 1736.",
+          "explanation": "They found it independently: Newton first, in 1665–1666, Leibniz in Paris in 1675. Newton did not publish his, which led to a bitter dispute over who came first."
+        },
+        {
+          "id": "power-rule",
+          "prompt": "Leibniz found the rule d(xⁿ) = nxⁿ⁻¹ dx. What is d(x³)?",
+          "options": ["x² dx", "3x dx", "3x² dx", "x³ dx"],
+          "answerIndex": 2,
+          "hint": "Bring the power down in front, then lower it by one.",
+          "explanation": "With n = 3: d(x³) = 3x³⁻¹ dx = 3x² dx."
+        },
+        {
+          "id": "product-rule",
+          "prompt": "Leibniz's product rule says d(uv) = u dv + v du. With u = x and v = x, what is d(x · x)?",
+          "options": ["x dx", "2x dx", "x² dx", "dx · dx"],
+          "answerIndex": 1,
+          "hint": "Both u and v are x, so u dv and v du are both x dx.",
+          "explanation": "d(x · x) = x dx + x dx = 2x dx. That matches the power rule: d(x²) = 2x dx."
+        },
+        {
+          "id": "area",
+          "prompt": "∫ adds up areas. What is the area under the line y = 2 from x = 0 to x = 3?",
+          "options": ["2", "3", "5", "6"],
+          "answerIndex": 3,
+          "hint": "The region is a rectangle.",
+          "explanation": "The region is a rectangle 3 wide and 2 tall, so its area is 3 × 2 = 6. In today's notation, ∫ from 0 to 3 of 2 dx = 6."
+        },
+        {
+          "id": "huygens",
+          "prompt": "Who taught Leibniz mathematics in Paris from 1672?",
+          "options": ["Blaise Pascal", "Christiaan Huygens", "René Descartes", "Isaac Newton"],
+          "answerIndex": 1,
+          "hint": "Pascal and Descartes had died before 1672, and Newton was in Cambridge.",
+          "explanation": "Christiaan Huygens. He also gave Leibniz a reading list that included Pascal and Descartes, both dead by then (1662 and 1650)."
+        },
+        {
+          "id": "committee",
+          "prompt": "A Royal Society committee, whose report appeared in 1713, ruled on who invented the calculus. Who wrote its report?",
+          "options": ["Leibniz", "Huygens", "Halley", "Newton himself"],
+          "answerIndex": 3,
+          "hint": "It was not impartial.",
+          "explanation": "It found in Newton's favour, and Newton, then president of the Royal Society, wrote the report himself. Leibniz was not asked for his side."
+        },
+        {
+          "id": "why-paris",
+          "prompt": "Why did Leibniz go to Paris in 1672?",
+          "options": ["To study at the Sorbonne", "To meet Descartes", "On a political mission for his employer", "To escape the plague"],
+          "answerIndex": 2,
+          "hint": "He was a lawyer and diplomat working for Baron von Boineburg.",
+          "explanation": "He went on a political mission for Baron von Boineburg, hoping to steer Louis XIV away from attacking German lands. While waiting, he met the mathematicians and philosophers of Paris."
+        }
+      ]
+    }
+  ]
+}
