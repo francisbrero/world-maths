@@ -17,6 +17,7 @@
 
 ## Gates
 
+- Build: done 2026-12-18T21:27Z e5af113f6345618994dde316410ca61bdf4d2bf7
 Simplify: by hand on src/App.tsx, src/App.css, src/engine/progress.ts, src/engine/progress.test.ts, src/App.test.tsx, 02-placeholder.json: removed clearProgress (redundant with the save effect) and its test; stale words 0/0
   mirror: 3 hits: git grep -n -w doneIds -- src/App.tsx
   mirror: 1 hits: git grep -n -F 'levels[0]' -- src
