@@ -1,6 +1,8 @@
 import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { frameProjection } from './frame'
+import { labelBox, type Box } from './labels'
 import { getBaseMap, MAP_HEIGHT, MAP_WIDTH, projection } from './maps'
 import { WorldMap } from './WorldMap'
 
@@ -13,8 +15,32 @@ function pinPosition(pin: HTMLElement): [number, number] {
   return [(parseFloat(pin.style.left) / 100) * MAP_WIDTH, (parseFloat(pin.style.top) / 100) * MAP_HEIGHT]
 }
 
+/** Whether two boxes share any area. */
+const intersects = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
+
+/** Gives jsdom a layout: the map is `width` px wide, every label 80x16 px and every dot 12 px. */
+function fakeLayout(width: number) {
+  vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(function (this: HTMLElement) {
+    return this.classList.contains('world-map') ? width : 0
+  })
+  vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (this: HTMLElement) {
+    return this.classList.contains('world-map__label') ? 80 : 12
+  })
+  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(16)
+}
+
+/** The label's offset from its dot, read back from its inline transform. */
+function labelOffset(pin: HTMLElement) {
+  const match = /translate\((-?[\d.e-]+)px, (-?[\d.e-]+)px\)/.exec(pin.querySelector<HTMLElement>('.world-map__label')!.style.transform)
+  expect(match).not.toBeNull()
+  return { dx: Number(match![1]), dy: Number(match![2]) }
+}
+
 describe('WorldMap', () => {
-  afterEach(cleanup)
+  afterEach(() => {
+    cleanup()
+    vi.restoreAllMocks()
+  })
 
   it('draws the modern base map with its countries', () => {
     const { container } = render(<WorldMap mapId="modern-world" geographies={[]} onSelect={() => {}} />)
@@ -66,15 +92,58 @@ describe('WorldMap', () => {
     expect(() => getBaseMap('nowhere')).toThrow('Unknown base map "nowhere"')
   })
 
-  it.each(['modern-world', 'ancient-world'])('places pins from lat/lon on %s', (mapId) => {
+  it.each(['modern-world', 'ancient-world'])('places pins from lat/lon on %s, framed on the geographies', (mapId) => {
     render(<WorldMap mapId={mapId} geographies={geographies} onSelect={() => {}} />)
-    const a = screen.getByRole('button', { name: 'A' })
-    expect(parseFloat(a.style.left)).toBeCloseTo(50)
-    expect(parseFloat(a.style.top)).toBeCloseTo(50)
-    // Round-trips to (lon 60, lat 30): catches lat and lon swapped.
-    const [lon, lat] = projection.invert!(pinPosition(screen.getByRole('button', { name: 'B' })))!
-    expect(lon).toBeCloseTo(60, 2)
-    expect(lat).toBeCloseTo(30, 2)
+    const frame = frameProjection(geographies.map((g) => [g.lon, g.lat] as const))
+    for (const { name, lat, lon } of geographies) {
+      const position = pinPosition(screen.getByRole('button', { name }))
+      // Round-trips to the pin's (lon, lat): catches lat and lon swapped.
+      const [x, y] = frame.invert!(position)!
+      expect(x).toBeCloseTo(lon, 2)
+      expect(y).toBeCloseTo(lat, 2)
+      // Framed: the pins sit inside the map, away from its edges.
+      expect(position[0]).toBeGreaterThan(MAP_WIDTH * 0.1)
+      expect(position[0]).toBeLessThan(MAP_WIDTH * 0.9)
+    }
+  })
+
+  it('places labels of close pins, in CSS pixels, where they cover no other label or dot', () => {
+    // On a 324px map the pins are about 10px apart, one above the other: two
+    // labels on the right would overlap. In map units (960 wide) they would not.
+    const width = 324
+    const scale = width / MAP_WIDTH
+    fakeLayout(width)
+    const close = [
+      { id: 'a', name: 'A', lat: 0, lon: 0 },
+      { id: 'b', name: 'B', lat: -1.4, lon: 0 },
+    ]
+    render(<WorldMap mapId="modern-world" geographies={close} onSelect={() => {}} />)
+    const pins = close.map(({ name }) => {
+      const pin = screen.getByRole('button', { name })
+      const [x, y] = pinPosition(pin)
+      return { x: x * scale, y: y * scale, w: 80, h: 16, offset: labelOffset(pin) }
+    })
+    expect(Math.abs(pins[0].y - pins[1].y)).toBeLessThan(16)
+    const [a, b] = pins.map((p) => labelBox(p, p.offset))
+    expect(intersects(a, b)).toBe(false)
+    expect(intersects(a, { x: pins[1].x - 6, y: pins[1].y - 6, w: 12, h: 12 })).toBe(false)
+    expect(intersects(b, { x: pins[0].x - 6, y: pins[0].y - 6, w: 12, h: 12 })).toBe(false)
+  })
+
+  it('hides a region name a pin covers', () => {
+    fakeLayout(324)
+    // Every region name reports a box under the pin's dot.
+    const frame = frameProjection([[0, 0]])
+    const [x, y] = frame([0, 0])!
+    Object.defineProperty(SVGElement.prototype, 'getBBox', { configurable: true, value: () => ({ x: x - 2, y: y - 2, width: 4, height: 4 }) })
+    try {
+      const { container } = render(<WorldMap mapId="ancient-world" geographies={[geographies[0]]} onSelect={() => {}} />)
+      const regions = [...container.querySelectorAll('.world-map__region')]
+      expect(regions.length).toBeGreaterThan(0)
+      for (const region of regions) expect(region.getAttribute('visibility')).toBe('hidden')
+    } finally {
+      delete (SVGElement.prototype as { getBBox?: unknown }).getBBox
+    }
   })
 
   it('marks done pins', () => {

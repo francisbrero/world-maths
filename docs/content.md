@@ -47,6 +47,20 @@ Name a level file after its order and era: `01-ancient.json` is order 1.
 Era N of [eras.md](content/eras.md) is order N, so the Ancient level is order
 1 and the later eras take orders 2 to 5.
 
+## Pins on the map
+
+The map frames each level on its own: it zooms in on the level's locations,
+with room around them, up to 8 times the whole-world view. Each pin's name goes
+beside its dot (right, left, above, below or a diagonal), wherever it covers no
+other name or dot. A region name of the base map that a pin or its name would
+cover is hidden. Nothing to set in the level file.
+
+`npm test` checks that every level's names fit without overlap on a laptop and
+a phone screen, using an estimate of each name's width. When a level fails,
+shorten a long `name` or move a pin to the city that best fits the card.
+Places a degree or two apart (Göttingen and Halle, say) still fit their names,
+but their dots touch on a phone.
+
 ## An example
 
 A shortened Ancient level: one location with one paragraph and one question.
