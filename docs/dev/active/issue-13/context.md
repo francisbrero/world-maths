@@ -21,6 +21,7 @@
 - Gate B: GATE_B_NOT_VERIFIED (no marker)
 - Story pre-flight: gap (resolved) — no stories; Story 1 added to the issue body at the user's choice, re-check RESULT pass
 - Gate 1: asked and answered (scope, base map, placeholder, stories, size)
+- Build: done 2026-12-18T21:31:47.009Z 25d230f3b61dbb5d182422baa4980bb6cb02a7dd
 - Simplify: by hand on src/content/levels/02-ancient.json, src/content/levels/levels.test.ts: nothing to change (one data file, one 16-line test block, no duplication with validate.ts, which checks types only); stale words 0/4 (all kept, see ## Decisions)
   mirror: 1 hits: git grep -n "02-ancient" -- . ':!docs/dev'
   stale: 4 hits: git grep -n "only base map" -- docs
