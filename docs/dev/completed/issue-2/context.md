@@ -15,6 +15,8 @@
 
 ## Gates
 
+- PR: https://github.com/francisbrero/world-maths/pull/18
+
 - Blockers: READY (after #1)
 - Nothing-left check: NOTHING_MERGED
 - Story pre-flight: gap (resolved) — no stories; stories added to the issue (user, 2026-12-18); re-check RESULT pass
@@ -82,7 +84,7 @@ HEAD e6a60ac201591466e1237388a1ff90ac4fbabd93 (run in session through the runner
 
 ## Worktrees
 
-- /Users/francis/world-maths/.claude/worktrees/issue-2-world-map · feat/issue-2-world-map · PR # (own, created)
+- /Users/francis/world-maths/.claude/worktrees/issue-2-world-map · feat/issue-2-world-map · PR #18 (own, created)
 
 ## Implementation Summary
 
