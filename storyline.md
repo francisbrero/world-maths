@@ -88,5 +88,5 @@ Settled on 2026-12-18. Change a row here when a decision changes.
 | 6 | Wrong answers | **V0 and V1:** the card says the answer is wrong and the player can pick again. **V2:** two tries with a hint after the first wrong one; after two wrong tries, rotate to one of the other 9 questions, never one already failed; all 10 failed restarts the card |
 | 7 | Order within a level | Locations can be done in any order |
 | 8 | Audience and difficulty | Curious adults and teens; questions answerable in under 2 minutes without a calculator |
-| 9 | First eras | Placeholder levels until the content track lands; the eras list is #12 |
+| 9 | First eras | Placeholder levels until the content track lands. Five eras, each with 3 to 6 locations, are listed in [docs/content/eras.md](docs/content/eras.md) (#12) |
 | 10 | Workflow tooling | The `hg` plugin's AISDLC (`/hg:fix-issue`), trimmed for a personal repo: no CI gate and no releases for now |
