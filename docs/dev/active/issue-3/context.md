@@ -32,6 +32,18 @@ Skipped per CLAUDE.md: change under ~200 lines (estimate ~70 prod lines). plan-g
 
 ## Code Review
 
+Round: void (target-mismatch: handoff Head: line was not a literal sha)
+
+### Round 1
+Round: 1/2
+Reviewer: external (codex hg)
+Reviewed head: ae7d5b0cff1b4953e47eb9c96d92cfb926fb3564
+MATERIAL_FINDINGS: false
+1. [major] [test] Test Evidence lists passes only, no deliberate breaks → fixed: failure injection run and recorded under ## Test Evidence (no code change)
+2. [major] [test] fixture has one question; a card showing the wrong question would pass → fixed in a9f8e72004593a69a9528d63b3ff2c5d9db97a8a (second question in the fixture; asserts Prompt B and its option are absent)
+Converged at: ae7d5b0cff1b4953e47eb9c96d92cfb926fb3564 (external; the test-only fix after it is covered by the post-PR review)
+Marker: <!-- harness-review: head=ae7d5b0cff1b4953e47eb9c96d92cfb926fb3564 reviewer=external codex=hg -->
+
 ## Post-PR Review
 
 ## In-flight Re-check
@@ -46,6 +58,12 @@ Story 1, src/engine/LocationCard.test.tsx (npx vitest run src/engine/LocationCar
 - calls onComplete once on the right pick and locks the options: two clicks → called once with 'geo-a', status "Correct!", all options disabled (15ms)
 - calls onClose from the Close button: onClose called once (6ms)
 No test over the 2s budget. Gap: none.
+Failure injection (each break applied to LocationCard.tsx, tests run, file restored; git diff empty after):
+- wrong treated as right: exit 1; failing: FAIL  src/engine/LocationCard.test.tsx > LocationCard > shows feedback on a wrong pick and allows another pick | FAIL  src/engine/LocationCard.test.tsx > LocationCard > calls onComplete once on the right pick and locks the options
+- options never locked: exit 1; failing: FAIL  src/engine/LocationCard.test.tsx > LocationCard > calls onComplete once on the right pick and locks the options
+- last question shown: exit 1; failing: FAIL  src/engine/LocationCard.test.tsx > LocationCard > shows the card and one button per option | FAIL  src/engine/LocationCard.test.tsx > LocationCard > shows feedback on a wrong pick and allows another pick | FAIL  src/engine/LocationCard.test.tsx > LocationCard > calls onComplete once on the right pick and locks the options
+- Close does nothing: exit 1; failing: FAIL  src/engine/LocationCard.test.tsx > LocationCard > calls onClose from the Close button
+After review fix a9f8e72004593a69a9528d63b3ff2c5d9db97a8a: test 1 also asserts the second question (Prompt B) is not rendered.
 
 ## Story Evidence
 
@@ -75,5 +93,7 @@ Estimate: S (~120 prod lines, 1–2 prod files: src/engine/LocationCard.tsx and 
 - docs/dev/active/issue-3/: state folder (committed, as issue-1's was)
 
 ### Review findings accepted as-is
+
+none (both round-1 findings fixed)
 
 ### Unresolved / deferred findings

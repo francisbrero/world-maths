@@ -1,7 +1,7 @@
 # Handoff → REVIEW   (from P3, 2026-12-18T20:51:03.188Z, HEAD 55ac19e732b40d4f8ce3e101ba1743d1a046c1c7 + this state commit)
 ## Target
 Worktree: /Users/francis/world-maths/.claude/worktrees/issue-3-location-card
-Head: (the commit that adds this handoff; code unchanged since 55ac19e732b40d4f8ce3e101ba1743d1a046c1c7)
+Head: ae7d5b0cff1b4953e47eb9c96d92cfb926fb3564
 Base: main
 Pending tasks: none
 ## Read first
