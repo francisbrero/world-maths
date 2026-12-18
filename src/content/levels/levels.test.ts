@@ -16,6 +16,8 @@ describe('placeholder level', () => {
     ['2', false],
     ["I don't know", false],
   ])('checkAnswer on "%s" returns %s', (option, expected) => {
-    expect(checkAnswer(question, question.options.indexOf(option))).toBe(expected)
+    const index = question.options.indexOf(option)
+    expect(index).not.toBe(-1)
+    expect(checkAnswer(question, index)).toBe(expected)
   })
 })
