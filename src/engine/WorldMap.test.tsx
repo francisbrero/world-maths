@@ -6,7 +6,7 @@ import { WorldMap } from './WorldMap'
 
 const geographies = [
   { id: 'a', name: 'A', lat: 0, lon: 0 },
-  { id: 'b', name: 'B', lat: 30, lon: 30 },
+  { id: 'b', name: 'B', lat: 30, lon: 60 },
 ]
 
 function pinPosition(pin: HTMLElement): [number, number] {
@@ -33,9 +33,9 @@ describe('WorldMap', () => {
     const a = screen.getByRole('button', { name: 'A' })
     expect(parseFloat(a.style.left)).toBeCloseTo(50)
     expect(parseFloat(a.style.top)).toBeCloseTo(50)
-    // Round-trips to (lon 30, lat 30): catches lat and lon swapped.
+    // Round-trips to (lon 60, lat 30): catches lat and lon swapped.
     const [lon, lat] = projection.invert!(pinPosition(screen.getByRole('button', { name: 'B' })))!
-    expect(lon).toBeCloseTo(30, 2)
+    expect(lon).toBeCloseTo(60, 2)
     expect(lat).toBeCloseTo(30, 2)
   })
 
