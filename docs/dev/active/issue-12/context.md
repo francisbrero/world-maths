@@ -12,6 +12,7 @@
 - Approve the plan for #12 (eras.md, five eras, assumed defaults as listed)? → Approved. decided by: user (2026-12-18)
 - Phase 1 built inline, not by a build subagent: it is content authoring, not code, and Phase 2's per-source fact check is the guard. decided by: default
 - Fact check changed plan-listed dates: Königsberg 1736 → 1735 (published 1741); Thebes c. 1550 → c. 1650 BCE; Newton's Cambridge entry dated 1687 (Principia); Zu Chongzhi c. 480 → late 5th century. Sources over the plan. decided by: default
+- Kept mirror site: storyline.md:91 — the docs/content hit is the pointer to eras.md this PR adds, not a second copy of the content
 - Requirements and size S (docs only, docs/content/eras.md; cards and questions stay in #13) confirmed? → Confirmed, size S. decided by: user (2026-12-18)
 
 ## Gates
@@ -20,6 +21,12 @@ Nothing-left check: NOTHING_MERGED
 Story pre-flight: pass — no stories at first (none); user chose add stories now; Story 1 added to the issue body, re-run printed RESULT pass
 Gate B: GATE_B_NOT_VERIFIED (no marker)
 Gate 1: asked and answered (user, 2026-12-18)
+Simplify: by hand on docs/content/eras.md, storyline.md (git diff origin/main...HEAD; markdown only, no code to dedupe): nothing to change; stale words 1/0
+  mirror: 1 hits: git grep -n -F 'docs/content' -- . ':!docs/dev'
+  stale: 0 hits: git grep -n -F 'the eras list is #12' -- . ':!docs/dev'
+  PLAN_GREPS 2 greps; mirror 1 hits; stale 0 hits
+  check: npm run check → exit 0, gate-pass: passed in 1s, recorded for tree a08cbc9984720b2a28788db86313f388aff3e775 at 26fd4b828187afef6c3377fb52941c7330aac1cd: npm run check
+  test: npm test → exit 0, Tests  1 passed (1), gate-pass: passed in 2s, recorded for tree a08cbc9984720b2a28788db86313f388aff3e775 at 26fd4b828187afef6c3377fb52941c7330aac1cd: npm test
 Tracker: none (no Jira line; GitHub issues only)
 Existing commits: none
 
