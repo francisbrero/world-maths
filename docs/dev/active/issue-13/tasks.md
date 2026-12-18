@@ -6,6 +6,6 @@ Worktree created: yes
 
 - [x] P1 Intake
 - [x] P2 Plan
-- [~] P3 Build (phase 1/3)
+- [~] P3 Build (phase 2/3)
 - [ ] P4 Review
 - [ ] P5 PR
