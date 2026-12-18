@@ -9,14 +9,16 @@ interface LocationCardProps {
   geography: Geography
   onComplete: (geographyId: string) => void
   onClose: () => void
+  /** Open the card already answered, e.g. when the player reopens a done geography. */
+  accomplished?: boolean
 }
 
 /**
  * The card for one geography: its history and its first question.
  * Answer state lives here, so the parent should key the card by geography id.
  */
-export function LocationCard({ geography, onComplete, onClose }: LocationCardProps) {
-  const [status, setStatus] = useState<Status>('idle')
+export function LocationCard({ geography, onComplete, onClose, accomplished = false }: LocationCardProps) {
+  const [status, setStatus] = useState<Status>(accomplished ? 'right' : 'idle')
   const titleId = useId()
   const { card } = geography
   const question = geography.questions[0]
@@ -31,10 +33,20 @@ export function LocationCard({ geography, onComplete, onClose }: LocationCardPro
   }
 
   return (
-    <section className="location-card" role="dialog" aria-labelledby={titleId}>
+    <section
+      className="location-card"
+      role="dialog"
+      aria-labelledby={titleId}
+      data-state={status === 'right' ? 'accomplished' : undefined}
+    >
       <button type="button" className="location-card__close" onClick={onClose}>
         Close
       </button>
+      {status === 'right' && (
+        <p className="location-card__stamp" role="img" aria-label="Accomplished">
+          ✓ Accomplished
+        </p>
+      )}
       <h2 id={titleId}>{card.title}</h2>
       <p className="location-card__date">{card.date}</p>
       {card.history.map((paragraph, i) => (
