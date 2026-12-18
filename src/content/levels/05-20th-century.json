@@ -119,7 +119,7 @@
       "questions": [
         {
           "id": "claim",
-          "prompt": "What do Gödel's incompleteness theorems say about a consistent system of axioms that is strong enough for arithmetic?",
+          "prompt": "What do Gödel's incompleteness theorems say about a consistent system of axioms that can be listed mechanically and is strong enough for arithmetic?",
           "options": ["It can prove every true statement about whole numbers", "It contains statements it can neither prove nor disprove", "It must contain a contradiction", "It cannot describe addition"],
           "answerIndex": 1,
           "hint": "'Incomplete' means something is missing.",
@@ -135,7 +135,7 @@
         },
         {
           "id": "own-consistency",
-          "prompt": "According to Gödel's second theorem, what can such a system never prove about itself?",
+          "prompt": "According to Gödel's second theorem, what can a consistent system of axioms, listed mechanically and strong enough for arithmetic, never prove about itself?",
           "options": ["That 1 + 1 = 2", "That there are infinitely many primes", "That it is consistent", "That every even number is divisible by 2"],
           "answerIndex": 2,
           "hint": "It is about whether the system ever contradicts itself.",
@@ -418,7 +418,7 @@
         },
         {
           "id": "symposium",
-          "prompt": "Where did Taniyama pose the problems that led to the conjecture?",
+          "prompt": "Where did Taniyama pose the problems that led to the Taniyama–Shimura conjecture?",
           "options": ["At a 1955 symposium in Tokyo and Nikko", "In a letter to Hilbert", "At Cambridge in 1993", "In the margin of a book"],
           "answerIndex": 0,
           "hint": "The pin marks the capital of his country.",
@@ -426,7 +426,7 @@
         },
         {
           "id": "fermat-bridge",
-          "prompt": "Why did the conjecture become famous well beyond number theory?",
+          "prompt": "Why did the Taniyama–Shimura conjecture become famous well beyond number theory?",
           "options": ["It gave a formula for every prime number", "It was the bridge used to prove Fermat's Last Theorem", "It solved the cubic equation", "It disproved Gödel's theorems"],
           "answerIndex": 1,
           "hint": "Andrew Wiles proved enough of it in 1994 to settle a problem more than 350 years old.",
@@ -466,7 +466,7 @@
         },
         {
           "id": "years-apart",
-          "prompt": "Taniyama posed his problems in 1955, and Wiles used the conjecture to settle Fermat in 1994. How many years apart is that?",
+          "prompt": "Taniyama posed his problems in 1955, and Wiles used the Taniyama–Shimura conjecture to settle Fermat in 1994. How many years apart is that?",
           "options": ["29", "37", "39", "41"],
           "answerIndex": 2,
           "hint": "1995 − 1955 = 40.",
@@ -474,11 +474,11 @@
         },
         {
           "id": "rational",
-          "prompt": "The conjecture is about curves 'over the rational numbers'. Which of these is NOT a rational number?",
+          "prompt": "The Taniyama–Shimura conjecture is about curves 'over the rational numbers'. Which of these is NOT a rational number?",
           "options": ["3/4", "−5", "√2", "0.25"],
           "answerIndex": 2,
-          "hint": "A rational number is a fraction of two whole numbers.",
-          "explanation": "3/4 is a fraction, −5 = −5/1 and 0.25 = 1/4. √2 cannot be written as a fraction of whole numbers, as the ancient Greeks proved."
+          "hint": "A rational number is a ratio of two integers, the bottom one not zero.",
+          "explanation": "3/4 is already a ratio of integers, −5 = −5/1 and 0.25 = 1/4. √2 cannot be written as a ratio of two integers, as the ancient Greeks proved."
         },
         {
           "id": "contradiction",
@@ -515,7 +515,7 @@
         },
         {
           "id": "pythagorean",
-          "prompt": "For n = 2 the equation has solutions. Which of these satisfies x² + y² = z²?",
+          "prompt": "Fermat's equation xⁿ + yⁿ = zⁿ does have solutions when n = 2. Which of these satisfies x² + y² = z²?",
           "options": ["(2, 3, 4)", "(5, 12, 13)", "(4, 5, 6)", "(6, 7, 8)"],
           "answerIndex": 1,
           "hint": "Square and add. 13² = 169.",
@@ -523,7 +523,7 @@
         },
         {
           "id": "cubes",
-          "prompt": "Try n = 3: what is 6³ + 8³, and is it a cube?",
+          "prompt": "Test Fermat's equation for n = 3: what is 6³ + 8³, and is it a cube?",
           "options": ["512, which is 8³", "729, which is 9³", "728, one short of 9³", "1,000, which is 10³"],
           "answerIndex": 2,
           "hint": "6³ = 216 and 8³ = 512.",
@@ -555,7 +555,7 @@
         },
         {
           "id": "seven-years",
-          "prompt": "For about how long did Wiles work on the problem without discussing it publicly, before the 1993 announcement?",
+          "prompt": "For about how long did Wiles work on Fermat's Last Theorem without discussing it publicly, before his 1993 announcement?",
           "options": ["7 months", "7 years", "3 years", "30 years"],
           "answerIndex": 1,
           "hint": "He started after Ribet's result in the mid-1980s.",
@@ -563,7 +563,7 @@
         },
         {
           "id": "n-eight",
-          "prompt": "Fermat himself proved there are no solutions for n = 4. Why does that settle n = 8 too?",
+          "prompt": "Fermat himself proved that xⁿ + yⁿ = zⁿ has no solutions in positive whole numbers for n = 4. Why does that settle n = 8 too?",
           "options": ["Because 8 is even", "Because 8 is a cube", "Because x⁸ = (x²)⁴, so a solution for 8 would give one for 4", "It does not settle n = 8"],
           "answerIndex": 2,
           "hint": "Write each eighth power as a fourth power.",
