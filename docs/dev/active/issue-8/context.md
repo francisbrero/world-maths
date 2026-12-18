@@ -10,6 +10,9 @@
 
 ## Gates
 
+- Build: done 2026-12-18T22:27:42.604Z 8e7a7675c95e33bc156a86a9306e0f6c0e1e5873
+  pre-PR gate: gate-pass: passed in 3s, recorded for tree 77f906b5ff4f54f9e9f3ce9d90229ef68b442b59 at 8e7a7675c95e33bc156a86a9306e0f6c0e1e5873: npm run verify
+
 - Simplify: by hand on .gitignore, README.md: nothing to change; stale words 0/0
   mirror: 4 hits: git grep -n -i vercel -- . ':!docs/dev'
   PLAN_GREPS 1 greps; mirror 4 hits; stale 0 hits
