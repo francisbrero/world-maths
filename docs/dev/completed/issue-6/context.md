@@ -41,6 +41,11 @@ MATERIAL_FINDINGS: false
   and 1 at about 1 s, on modern-world with country borders (evidence/3-level2-modern.png).
 - Saved progress on the Ancient level: "Ancient" on ancient-world with its six pins (evidence/4-level3-ancient-content.png).
 
+## PR
+
+PR: https://github.com/francisbrero/world-maths/pull/27
+CI: none in this repo; npm run verify passed on e33ed06 (73 tests)
+
 ## Docs Impact
 
 - docs/content.md: Base maps section rewritten (ids, look, data source and licence, where region names live)
