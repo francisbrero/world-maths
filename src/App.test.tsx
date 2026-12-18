@@ -9,9 +9,31 @@ const geography = level.geographies[0]
 const question = geography.questions[0]
 const right = question.options[question.answerIndex]
 const wrong = question.options.find((_, i) => i !== question.answerIndex) as string
+const second = levels[1]
+
+type User = ReturnType<typeof userEvent.setup>
+
+/** Accomplishes every location of `lvl` by picking each card's right answer. */
+async function completeLevel(user: User, lvl: (typeof levels)[number]) {
+  for (const g of lvl.geographies) {
+    const q = g.questions[0]
+    await user.click(screen.getByRole('button', { name: g.name }))
+    await user.click(screen.getByRole('button', { name: q.options[q.answerIndex] }))
+    await user.click(screen.getByRole('button', { name: 'Close' }))
+  }
+}
+
+/** Unmounts and mounts the app again, as a page reload does. */
+function reload() {
+  cleanup()
+  render(<App />)
+}
 
 describe('App', () => {
-  afterEach(cleanup)
+  afterEach(() => {
+    cleanup()
+    localStorage.clear()
+  })
 
   it('shows the game title, the level title and the first level geography as a pin', () => {
     render(<App />)
@@ -52,5 +74,50 @@ describe('App', () => {
     const card = screen.getByRole('dialog', { name: geography.card.title })
     expect(within(card).getByRole('img', { name: 'Accomplished' })).toBeTruthy()
     expect((within(card).getByRole('button', { name: right }) as HTMLButtonElement).disabled).toBe(true)
+  })
+
+  it('keeps level 2 locked until level 1 is complete, then moves on with Next level', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    expect(screen.queryByRole('heading', { name: second.title })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Next level' })).toBeNull()
+
+    await completeLevel(user, level)
+    await user.click(within(screen.getByRole('alert')).getByRole('button', { name: 'Next level' }))
+
+    expect(screen.getByRole('heading', { name: second.title })).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: level.title })).toBeNull()
+    expect(screen.getByRole('button', { name: second.geographies[0].name })).toBeTruthy()
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
+
+  it('restores the level and the done locations after a reload', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await completeLevel(user, level)
+
+    reload()
+    expect(screen.getByRole('heading', { name: level.title })).toBeTruthy()
+    expect(screen.getByRole('button', { name: `${geography.name} (done)` })).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Next level' }))
+
+    reload()
+    expect(screen.getByRole('heading', { name: second.title })).toBeTruthy()
+  })
+
+  it('Reset progress returns to level 1 with nothing done, also after a reload', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await completeLevel(user, level)
+    await user.click(screen.getByRole('button', { name: 'Next level' }))
+
+    await user.click(screen.getByRole('button', { name: 'Reset progress' }))
+    expect(screen.getByRole('heading', { name: level.title })).toBeTruthy()
+    expect(screen.getByRole('button', { name: geography.name })).toBeTruthy()
+    expect(screen.queryByRole('alert')).toBeNull()
+
+    reload()
+    expect(screen.getByRole('heading', { name: level.title })).toBeTruthy()
+    expect(screen.getByRole('button', { name: geography.name })).toBeTruthy()
   })
 })
