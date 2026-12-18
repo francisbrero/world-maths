@@ -12,6 +12,8 @@
 
 ## Gates
 
+Gate 3: not asked (background session); PR opened per the launch brief
+
 GATE_B_NOT_VERIFIED (no marker)
 Blockers: READY (after #5)
 Nothing-left check: NOTHING_MERGED
@@ -36,11 +38,21 @@ MATERIAL_FINDINGS: false
 - [major] [test] centring test expected 150, which a browser clamps to 100 → fixed in 55bdea6: centres the middle stop, expects 50
 - [major] [test] wheel test did not cover the right-hand end → fixed in 55bdea6: a positive wheel at scrollLeft == max is not cancelled; red on the right-end guard removed
 
+Round: 2/2
+Reviewer: in-model (claude-sonnet-5-5; the agent took its in-model path)
+Reviewed head: 14b0f7a46616616d625aeb5c72aa13634a9c5171
+prev: b76c62b635cb3b5de698d01b83af33925ced27f6
+MATERIAL_FINDINGS: false
+- [minor] [other] handoff.md ## Size still said 225 lines / CSS 128 → fixed: 216 / 119
+Converged at: 14b0f7a46616616d625aeb5c72aa13634a9c5171
+
 ## Post-PR Review
 
 ## In-flight Re-check
 
 ## CI Green Gate
+
+No CI in this repo (profile: none). The local pre-PR gate (npm run verify) is the gate, per CLAUDE.md.
 
 ## Verification
 

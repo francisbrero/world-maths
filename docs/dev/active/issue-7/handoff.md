@@ -1,25 +1,19 @@
-# Handoff → REVIEW   (from P3, 2026-12-18T23:02Z, HEAD 55fa7e6)
+# Handoff → PR   (from P4, 2026-12-18T23:07Z, HEAD 14b0f7a)
 ## Target
 Worktree: /Users/francis/world-maths/.claude/worktrees/agent-a10ee4c983f037b87
-Head: 55fa7e67d3acd90bce8e258bf27d0132e48fe5ef
+Head: 14b0f7a46616616d625aeb5c72aa13634a9c5171
 Base: main
 Pending tasks: none
 ## Read first
-Intent: a horizontal Timeline (src/engine/Timeline.tsx) above the map with one stop per level (title, period). Unlocked levels (complete + in progress) can be picked and switch the map via moveToLevel; locked ones are disabled. Current (on-screen) level highlighted and centred; vertical mouse wheel scrolls the strip sideways while it can move.
-/Users/francis/world-maths/.claude/worktrees/agent-a10ee4c983f037b87/docs/dev/active/issue-7/plan.md — ## Decisions (assumed defaults)
-/Users/francis/world-maths/.claude/worktrees/agent-a10ee4c983f037b87/docs/dev/active/issue-7/issue.md — the issue (Closes #7)
-Files: src/engine/Timeline.tsx, src/engine/Timeline.css, src/engine/Timeline.test.tsx, src/App.tsx, src/App.test.tsx
+/Users/francis/world-maths/.claude/worktrees/agent-a10ee4c983f037b87/docs/dev/active/issue-7/context.md — ## Decisions, ## Code Review, ## Verification, ## Test Evidence, ## Story Evidence, ## Size
+/Users/francis/world-maths/.claude/worktrees/agent-a10ee4c983f037b87/docs/dev/active/issue-7/plan.md — ## Decisions (assumed defaults for the PR body)
 ## Settled
-All of context.md ## Decisions (defaults: placement, current = on-screen level, locked look, persistence through progress.levelId)
+Defaults in context.md ## Decisions; Gate 3: open the PR (launch brief)
 ## Done and verified
-Rebased on origin/main (now with the Ancient level, order 3). gate-pass: passed in 4s, recorded for tree f9f0305d836593cbc4406017ea8c0d228b8a1a1f at 55fa7e67d3acd90bce8e258bf27d0132e48fe5ef: npm run verify
-Round 1 (codex) findings triaged in context.md ## Code Review; fixes in 0625297
+Code review converged at 14b0f7a46616616d625aeb5c72aa13634a9c5171 (r1 codex, r2 in-model); verify after rebase: gate-pass: passed in 4s, recorded for tree f9f0305d836593cbc4406017ea8c0d228b8a1a1f at 55fa7e67d3acd90bce8e258bf27d0132e48fe5ef: npm run verify (later commits docs only)
 ## Open
-Look hardest at the wheel handler (passive listener, ends of the strip) and that App's goTo cannot move to a locked level
+none
 ## Do not
-Re-raise r1 finding "selection tests duplicated at component and App level" (accepted: the issue asks for component tests; App test covers wiring)
-Flag the missing base map per level or animated travel (#6); flag Gate 1 not asked (background session)
+Wait for CI (Required CI checks: none)
 ## Size
-M — 225 prod lines, 3 prod files (CSS 128)
-## Evidence
-See /Users/francis/world-maths/.claude/worktrees/agent-a10ee4c983f037b87/docs/dev/active/issue-7/context.md ## Test Evidence, ## Story Evidence, ## Docs Impact
+M — 216 prod lines, 3 prod files (CSS 119)
