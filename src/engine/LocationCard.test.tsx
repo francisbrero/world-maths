@@ -10,7 +10,10 @@ const geography: Geography = {
   lat: 0,
   lon: 0,
   card: { title: 'Card A', date: 'Date A', history: ['Paragraph one', 'Paragraph two'] },
-  questions: [{ id: 'q-a', prompt: 'Prompt A', options: ['x', 'y', 'z', 'pass'], answerIndex: 2 }],
+  questions: [
+    { id: 'q-a', prompt: 'Prompt A', options: ['x', 'y', 'z', 'pass'], answerIndex: 2 },
+    { id: 'q-b', prompt: 'Prompt B', options: ['other'], answerIndex: 0 },
+  ],
 }
 
 const renderCard = () => {
@@ -30,6 +33,8 @@ describe('LocationCard', () => {
     expect(screen.getByText('Paragraph one')).toBeTruthy()
     expect(screen.getByText('Paragraph two')).toBeTruthy()
     expect(screen.getByText('Prompt A')).toBeTruthy()
+    expect(screen.queryByText('Prompt B')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'other' })).toBeNull()
     for (const option of ['x', 'y', 'z', 'pass']) {
       expect(screen.getByRole('button', { name: option })).toBeTruthy()
     }
