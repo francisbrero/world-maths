@@ -20,6 +20,7 @@
   test: npm test → exit 0, Tests  38 passed (38), gate-pass: passed in 3s, recorded for tree 66882e02da0342a71fba18312b5c1d3762af3a50 at d86a895d5984a38006730491409dfe6981d2aab7: npm test
 
 - Plan approval: approved (user, 2026-12-18)
+- Gate 3: open the PR (user, 2026-12-18)
 
 - Nothing-left check: NOTHING_MERGED
 - Blockers: READY (after #4)
@@ -41,6 +42,12 @@
 - Marker: <!-- harness-review: head=ef54606d18936c4cb806d04930649f8f34c3b5af reviewer=external codex=hg -->
 
 ## Post-PR Review
+
+## Verification
+
+- CHECK: pass — gate-pass: passed in 0s, recorded for tree 2f4c558bb0b3effa723df96a8e0d5f7054a77ad7 at 3d6d618f582df95041d3725f9d4c4f93b344b07d: npm run check
+- TEST: pass — Tests 38 passed (38) — gate-pass: passed in 1s, recorded for tree 2f4c558bb0b3effa723df96a8e0d5f7054a77ad7 at 3d6d618f582df95041d3725f9d4c4f93b344b07d: npm test
+- PRE_PR: pass — gate-pass: passed in 1s, recorded for tree 2f4c558bb0b3effa723df96a8e0d5f7054a77ad7 at 3d6d618f582df95041d3725f9d4c4f93b344b07d: npm run verify
 
 ## In-flight Re-check
 
@@ -64,6 +71,7 @@
 
 - Estimate: S (user-confirmed at Gate 1)
 - Measured: S — source: numstat; prod 1 line, 1 file (.gitignore); README.md doc +5; state folder not budgeted
+- P4 re-measure: S, unchanged (prod 1 line, 1 file)
 
 ## Worktrees
 
