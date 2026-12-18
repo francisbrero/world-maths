@@ -63,6 +63,14 @@ describe('LocationCard', () => {
     }
   })
 
+  it('starts accomplished with the options locked when accomplished is set', () => {
+    render(<LocationCard geography={geography} accomplished onComplete={vi.fn()} onClose={vi.fn()} />)
+    expect(screen.getByRole('img', { name: 'Accomplished' })).toBeTruthy()
+    for (const option of ['x', 'y', 'z', 'pass']) {
+      expect((screen.getByRole('button', { name: option }) as HTMLButtonElement).disabled).toBe(true)
+    }
+  })
+
   it('calls onClose from the Close button', async () => {
     const { onClose, user } = renderCard()
     await user.click(screen.getByRole('button', { name: 'Close' }))
