@@ -1,7 +1,7 @@
 # Handoff → REVIEW   (from P3, 2026-12-18T21:27Z, HEAD e5af113f6345618994dde316410ca61bdf4d2bf7)
 ## Target
 Worktree: /Users/francis/world-maths/.claude/worktrees/issue-5-two-levels-progress
-Head: e5af113f6345618994dde316410ca61bdf4d2bf7
+Head: 452566adccdb2ee7fb2b954f3894b9085c2d36a1
 Base: main
 Pending tasks: none
 ## Read first
@@ -18,6 +18,7 @@ pre-PR gate: gate-pass: passed in 3s, recorded for tree 119f87c6b297c0bf079c6b01
 ## Open
 Look hardest at: currentLevelIndex fallback when saved data is stale; App effect saving on mount (StrictMode double-run is idempotent); engine/content separation in progress.ts.
 ## Do not
+Re-raise round 1 #4 (prototype-name level ids): accepted, content-controlled ids.
 Flag the missing level picker/timeline (#7) or per-level maps (#6); flag no confirm on reset (default); flag localStorage exceptions in private mode (below the review bar: edge-case browsers).
 ## Size
 Measured M: 189 prod lines, 4 files (numstat)
