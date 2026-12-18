@@ -7,4 +7,9 @@ describe('App', () => {
     render(<App />)
     expect(screen.getByRole('heading', { name: 'World Maths' })).toBeTruthy()
   })
+
+  it('shows the first level geography as a pin', () => {
+    render(<App />)
+    expect(screen.getByRole('button', { name: 'Alexandria' })).toBeTruthy()
+  })
 })
