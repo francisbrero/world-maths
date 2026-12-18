@@ -21,6 +21,7 @@
 - Gate B: GATE_B_NOT_VERIFIED (no marker)
 - Story pre-flight: gap (resolved) — no stories; Story 1 added to the issue body at the user's choice, re-check RESULT pass
 - Gate 1: asked and answered (scope, base map, placeholder, stories, size)
+- Gate 3: open the PR (user, 2026-12-18)
 - Build: done 2026-12-18T21:31:47.009Z 25d230f3b61dbb5d182422baa4980bb6cb02a7dd
 - Simplify: by hand on src/content/levels/02-ancient.json, src/content/levels/levels.test.ts: nothing to change (one data file, one 16-line test block, no duplication with validate.ts, which checks types only); stale words 0/4 (all kept, see ## Decisions)
   mirror: 1 hits: git grep -n "02-ancient" -- . ':!docs/dev'
@@ -75,6 +76,13 @@ Marker: <!-- harness-review: head=1a76587fc8868eba886759a2f0b546f8037bb240 revie
 
 ## CI Green Gate
 
+## Verification
+
+Verify subagent (Sonnet), HEAD 867d383f0d6e7f781bb1bf60be3febc0172ec858, edited nothing (HEAD unchanged, status clean):
+- CHECK: pass — gate-pass: passed in 0s, recorded for tree bb523cb54530797adba266dbdf4a7389419ee027 at 867d383f0d6e7f781bb1bf60be3febc0172ec858: npm run check
+- TEST: pass — Tests 43 passed (43); gate-pass: passed in 1s, recorded for tree bb523cb54530797adba266dbdf4a7389419ee027 at 867d383f0d6e7f781bb1bf60be3febc0172ec858: npm test
+- PRE_PR: pass — gate-pass: passed in 1s, recorded for tree bb523cb54530797adba266dbdf4a7389419ee027 at 867d383f0d6e7f781bb1bf60be3febc0172ec858: npm run verify
+
 ## Test Evidence
 
 - Story 1 — src/content/levels/levels.test.ts::"./02-ancient.json is a valid level" (existing) and "ancient level content > <location> follows the content-track rules" ×6 (new: 2–3 paragraphs, 10 questions, unique prompts, hint, explanation, distinct options) — `npx vitest run src/content/levels --reporter=verbose` — 14 passed, all 0–1 ms. gate-pass: passed in 2s, recorded for tree 649c6fab16dcf3e2ffd9c33fc4c5835ddd0287b9 at 71c6243509bddbf1e822cab2315a9b376db676bf: npx vitest run src/content/levels --reporter=verbose
@@ -98,6 +106,7 @@ Marker: <!-- harness-review: head=1a76587fc8868eba886759a2f0b546f8037bb240 revie
 
 Estimate: L by line count (one JSON file, about 550–650 lines, all content data; no code).
 Measured (pr-size.sh main, source: numstat): prod 591 lines / 1 file (src/content/levels/02-ancient.json) → L, as estimated. Tests: 16 lines (levels.test.ts). State folder not budgeted.
+Re-measured at P4 (HEAD 867d383): prod 591 lines / 1 file → L, same bucket as estimated.
 
 ## Worktrees
 

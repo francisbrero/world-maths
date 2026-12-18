@@ -1,9 +1,12 @@
-# Gate 1: issue #13
+# Gate 3: issue #13
 
-- Blockers #11, #12 closed; nothing merged for #13 yet. Base: main.
-- Issue asks for one level file per era, one PR per era. Five eras in docs/content/eras.md (6, 5, 6, 6, 6 locations).
-- This run: Era 1 Ancient (Babylon, Thebes, Alexandria, Syracuse, Kusumapura, Jiankang) = 6 cards + 60 questions.
-- Only base map in the engine: modern-world (eras.md wants ancient-world; #6 adds it). Consult agreed: use modern-world now.
-- Placeholder level 01-placeholder.json has order 1. Consult agreed: keep it, Ancient = 02-ancient.json, order 2.
-- Issue declares no user stories.
-- Size estimate: L by line count (one JSON file, ~600 lines, content only, no code).
+ src/content/levels/02-ancient.json | 591 +++++++++++++++++++++++++++++++++++++
+ src/content/levels/levels.test.ts  |  16 +
+ 2 files changed, 607 insertions(+)
+Size: L (≈585 lines of JSON content in 1 file; test +16), as estimated.
+Verification: check, test (43), npm run verify all pass at 867d383.
+Story 1: the Vite loader shows 6 Ancient locations, 3 paragraphs and 10 questions each, with hints and explanations; the dev server serves 02-ancient.json. Gap: the UI can't open those cards yet (#4/#5/#7).
+Content checks: roster 6/6 exact; blind re-solve 60/60; MacTutor fact check, 0 wrong facts; questions on uncited claims replaced.
+Code review: 3 rounds, all on Codex (external). Rounds 1 and 2: 4 and 1 findings, all fixed. Round 3: clean.
+Docs: none stale.
+Accepted/deferred findings: none.
