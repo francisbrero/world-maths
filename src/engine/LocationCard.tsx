@@ -4,7 +4,8 @@ import { firstQuestion, nextQuestion } from './rotation'
 import type { Geography } from './types'
 import './LocationCard.css'
 
-type Status = 'idle' | 'wrong' | 'right' | 'failed'
+/** 'done': opened already accomplished; the question shown may not be the one the player answered. */
+type Status = 'idle' | 'wrong' | 'right' | 'failed' | 'done'
 
 interface LocationCardProps {
   geography: Geography
@@ -34,10 +35,11 @@ export function LocationCard({
   accomplished = false,
 }: LocationCardProps) {
   const [question, setQuestion] = useState(() => firstQuestion(geography.questions, failedIds))
-  const [status, setStatus] = useState<Status>(accomplished ? 'right' : 'idle')
+  const [status, setStatus] = useState<Status>(accomplished ? 'done' : 'idle')
   const [wrongPick, setWrongPick] = useState<number | null>(null)
   const titleId = useId()
   const { card } = geography
+  const isDone = status === 'right' || status === 'done'
 
   const moveOn = () => {
     setQuestion(nextQuestion(geography.questions, failedIds, question.id))
@@ -63,12 +65,12 @@ export function LocationCard({
       className="location-card"
       role="dialog"
       aria-labelledby={titleId}
-      data-state={status === 'right' ? 'accomplished' : undefined}
+      data-state={isDone ? 'accomplished' : undefined}
     >
       <button type="button" className="location-card__close" onClick={onClose}>
         Close
       </button>
-      {status === 'right' && (
+      {isDone && (
         <p className="location-card__stamp" role="img" aria-label="Accomplished">
           ✓ Accomplished
         </p>
@@ -86,7 +88,7 @@ export function LocationCard({
               <button
                 key={i}
                 type="button"
-                disabled={status === 'right' || status === 'failed' || i === wrongPick}
+                disabled={isDone || status === 'failed' || i === wrongPick}
                 onClick={() => pick(i)}
               >
                 {option}

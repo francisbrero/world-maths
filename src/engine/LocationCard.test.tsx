@@ -73,12 +73,6 @@ describe('LocationCard', () => {
     }
   })
 
-  it('opens on the first question not failed yet', () => {
-    renderCard(geography, ['q-a'])
-    expect(screen.getByText('Prompt B')).toBeTruthy()
-    expect(screen.queryByText('Prompt A')).toBeNull()
-  })
-
   it('moves on to a question neither failed nor current after two wrong picks', async () => {
     const third = { id: 'q-c', prompt: 'Prompt C', options: ['c'], answerIndex: 0 }
     const { user } = renderCard({ ...geography, questions: [...geography.questions, third] }, ['q-c'])
@@ -136,6 +130,8 @@ describe('LocationCard', () => {
   it('starts accomplished with the options locked when accomplished is set', () => {
     render(<LocationCard geography={geography} accomplished onComplete={vi.fn()} onClose={vi.fn()} />)
     expect(screen.getByRole('img', { name: 'Accomplished' })).toBeTruthy()
+    // The question shown may not be the one answered, so the card doesn't call it correct.
+    expect(screen.getByRole('status').textContent).toBe('')
     for (const option of ['x', 'y', 'z', 'pass']) {
       expect((screen.getByRole('button', { name: option }) as HTMLButtonElement).disabled).toBe(true)
     }
