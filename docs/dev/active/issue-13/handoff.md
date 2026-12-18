@@ -1,7 +1,7 @@
 # Handoff → REVIEW   (from P3, 2026-12-18T21:31:47.035Z, HEAD 25d230f)
 ## Target
 Worktree: /Users/francis/Documents/MadKudu/google_game/world-maths/.claude/worktrees/issue-13-content-questions
-Head: 25d230f3b61dbb5d182422baa4980bb6cb02a7dd (plus this state commit)
+Head: 25d230f3b61dbb5d182422baa4980bb6cb02a7dd
 Base: main
 Pending tasks: none
 ## Read first
