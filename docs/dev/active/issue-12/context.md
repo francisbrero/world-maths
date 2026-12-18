@@ -27,6 +27,7 @@ Simplify: by hand on docs/content/eras.md, storyline.md (git diff origin/main...
   PLAN_GREPS 2 greps; mirror 1 hits; stale 0 hits
   check: npm run check → exit 0, gate-pass: passed in 1s, recorded for tree a08cbc9984720b2a28788db86313f388aff3e775 at 26fd4b828187afef6c3377fb52941c7330aac1cd: npm run check
   test: npm test → exit 0, Tests  1 passed (1), gate-pass: passed in 2s, recorded for tree a08cbc9984720b2a28788db86313f388aff3e775 at 26fd4b828187afef6c3377fb52941c7330aac1cd: npm test
+Build: done 2026-12-18T20:52:04.810Z 4030494d2c91903b9351c219a592471d0592eb82 (pre-PR gate: gate-pass: passed in 2s, recorded for tree 37cef46002ebd99f15cc4f3460c5e27743d5c1a6 at 4030494d2c91903b9351c219a592471d0592eb82: npm run verify)
 Tracker: none (no Jira line; GitHub issues only)
 Existing commits: none
 
