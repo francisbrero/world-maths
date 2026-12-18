@@ -59,8 +59,11 @@ describe('progress', () => {
     expect(currentLevelIndex(levels, p)).toBe(0)
   })
 
-  it('currentLevelIndex returns a saved unlocked level', () => {
-    expect(currentLevelIndex(levels, progress('two', { one: ['a', 'b'] }))).toBe(1)
+  it('completing level 1 after a stale save to level 2 still stops on level 1', () => {
+    let p = progress('two', {})
+    expect(currentLevelIndex(levels, p)).toBe(0)
+    p = markDone(markDone(p, 'one', 'a'), 'one', 'b')
+    expect(currentLevelIndex(levels, p)).toBe(0)
   })
 
   it('progress survives a save and load', () => {
