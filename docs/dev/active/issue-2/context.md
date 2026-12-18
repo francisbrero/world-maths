@@ -19,6 +19,8 @@
 - Tracker: no Jira line, skipped
 - GATE_B_NOT_VERIFIED (no marker)
 - Gate 1: requirements confirmed, size S (user, 2026-12-18)
+- Build: done 2026-12-18T20:54:43.445Z 0158dd162379a595795511f13e3440ba1889b043
+  pre-PR: gate-pass: passed in 3s, recorded for tree e30d553dfbf783cb285e62bbff92653b6439ef37 at 0158dd162379a595795511f13e3440ba1889b043: npm run verify
 - Simplify: by hand on src/engine/maps.ts, WorldMap.tsx, WorldMap.css, WorldMap.test.tsx, src/App.tsx, App.css, App.test.tsx: nothing to change; stale words 0/0. The 12 mirror hits are the sites this change created (component, import in App, tests)
   mirror: 12 hits: git grep -n WorldMap -- . ':!docs/dev/active'
   PLAN_GREPS 1 greps; mirror 12 hits; stale 0 hits
