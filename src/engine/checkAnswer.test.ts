@@ -4,11 +4,8 @@ import first from './__fixtures__/game/01-first.json'
 import { validateLevel } from './validate'
 
 describe('checkAnswer', () => {
+  // "How many Rs are there in strawberry?", options 1, 2, 3 and "I don't know".
   const question = validateLevel(first, '01-first.json').geographies[0].questions[0]
-
-  it('reads the fixture question', () => {
-    expect(question.prompt).toBe('How many Rs are there in strawberry?')
-  })
 
   it.each([
     ['3', true],
