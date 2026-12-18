@@ -14,8 +14,8 @@
         "title": "Babylon: counting in sixties",
         "date": "c. 1800 BCE",
         "history": [
-          "In the Old Babylonian period, scribes in Mesopotamia pressed numbers into clay tablets with a reed stylus. Building on older Sumerian counting, they wrote in base 60 (sexagesimal) with place value: the same sign could mean 1, 60 or 3,600 depending on its position. Two wedge-shaped signs were enough, one for 1 and one for 10. There was no zero yet, so an empty place had to be read from context. We still count 60 seconds in a minute and 60 minutes in an hour.",
-          "Two tablets show how far this went. YBC 7289, a small round tablet, draws a square with its diagonals and gives √2 as 1;24,51,10 in base 60, about 1.414213, correct to about five decimal places. Plimpton 322 is a table of numbers linked to Pythagorean triples, whole-number right triangles such as 45, 60, 75 (the 3, 4, 5 triangle scaled up), more than a thousand years before Pythagoras.",
+          "In the Old Babylonian period, scribes in Mesopotamia wrote numbers on clay tablets. Building on older Sumerian counting, they wrote in base 60 (sexagesimal) with place value: the same sign could mean 1, 60 or 3,600 depending on its position. Two signs were enough, one for 1 and one for 10. There was no zero yet, so an empty place had to be read from context.",
+          "Two tablets show how far this went. YBC 7289 draws a square with its diagonals and gives √2 as 1;24,51,10 in base 60, about 1.414213, correct to about five decimal places. Plimpton 322 is a table of numbers linked to Pythagorean triples, whole-number right triangles such as 45, 60, 75 (the 3, 4, 5 triangle scaled up), more than a thousand years before Pythagoras.",
           "The scribes who wrote these tablets are anonymous. The pin marks Babylon as the centre of Old Babylonian culture, not the place where either tablet was found."
         ]
       },
@@ -45,20 +45,20 @@
           "explanation": "1 × 60 + 30 = 90."
         },
         {
-          "id": "clock",
-          "prompt": "Which everyday measure still counts in sixties, as the Babylonians did?",
-          "options": ["Minutes in an hour", "Months in a year", "Centimetres in a metre", "Days in a week"],
+          "id": "one-or-sixty",
+          "prompt": "With no zero, which pair of numbers could look exactly the same in Old Babylonian writing?",
+          "options": ["1 and 60", "1 and 10", "10 and 59", "2 and 3"],
           "answerIndex": 0,
-          "hint": "Look at a clock.",
-          "explanation": "An hour has 60 minutes and a minute has 60 seconds, a base-60 habit that goes back to Mesopotamia."
+          "hint": "Think of the sign for 1 sitting in the ones place, or in the sixties place.",
+          "explanation": "1 is one unit sign in the ones place; 60 is the same unit sign in the sixties place. With nothing to mark the empty ones place, the two look alike."
         },
         {
           "id": "tablets",
           "prompt": "What did Old Babylonian scribes write their mathematics on?",
           "options": ["Bamboo strips", "Parchment", "Clay tablets", "Papyrus"],
           "answerIndex": 2,
-          "hint": "The signs were pressed in with a reed, leaving wedge marks.",
-          "explanation": "They pressed wedge-shaped (cuneiform) signs into wet clay with a reed stylus. Baked or dried, the tablets survived for nearly 4,000 years."
+          "hint": "The material was soft when wet and hard when dry.",
+          "explanation": "They wrote on clay tablets. Tablets such as YBC 7289 and Plimpton 322 have survived to this day."
         },
         {
           "id": "two-signs",
@@ -66,7 +66,7 @@
           "options": ["2", "10", "60", "100"],
           "answerIndex": 0,
           "hint": "One sign for 1 and one for a bigger step.",
-          "explanation": "A vertical wedge meant 1 and a corner wedge meant 10. Repeating them gave every digit from 1 to 59, and place value did the rest."
+          "explanation": "One sign meant 1 and another meant 10. Repeating them gave every digit from 1 to 59, and place value did the rest."
         },
         {
           "id": "diagonal",
@@ -79,10 +79,10 @@
         {
           "id": "no-zero",
           "prompt": "Which sign did Old Babylonian numbers lack?",
-          "options": ["A sign for zero", "A sign for 1", "A sign for 59", "A sign for 10"],
-          "answerIndex": 0,
+          "options": ["A way to show place value", "A sign for zero", "A sign for 10", "A sign for 1"],
+          "answerIndex": 1,
           "hint": "An empty place had to be guessed from context.",
-          "explanation": "They had signs for 1 and 10 but none for zero, so 1 and 60 could look the same. A placeholder sign only came much later."
+          "explanation": "They had signs for 1 and 10 and a place-value system, but no zero, so an empty place had to be guessed. Later Babylonians invented a sign for an empty place."
         },
         {
           "id": "triple",
@@ -111,9 +111,9 @@
         "title": "Thebes: the Rhind Mathematical Papyrus",
         "date": "c. 1650 BCE",
         "history": [
-          "Around 1650 BCE a scribe named Ahmes (Ahmose) copied a scroll of mathematics from an older text of about 1850 BCE. It holds 87 problems with worked solutions: sharing loaves among workers, the areas of fields, the volumes of granaries and the slopes of pyramids.",
+          "Around 1650 BCE a scribe named Ahmes (Ahmose) copied a scroll of mathematics from an older text of about 1850 BCE. It holds 87 problems with worked solutions: sharing loaves among 10 men, fractions, areas, volumes and the slopes of pyramids.",
           "Egyptian scribes wrote fractions as sums of different unit fractions, such as 1/2 + 1/4 for 3/4, with 2/3 allowed as well. For the area of a circle, the papyrus takes 8/9 of the diameter and squares it. That rule is the same as using π ≈ 3.16, within 1% of the true value.",
-          "The papyrus is named after A. Henry Rhind, a Scottish collector who bought it in Luxor, ancient Thebes, in 1858. Most of it is now in the British Museum."
+          "The papyrus is named after A. Henry Rhind, a Scottish collector who bought it in Luxor, ancient Thebes, in 1858. It is now in the British Museum."
         ]
       },
       "questions": [
@@ -166,12 +166,12 @@
           "explanation": "Squaring 8/9 of the diameter works out to π ≈ 256/81 ≈ 3.16, within 1% of 3.14159."
         },
         {
-          "id": "seked",
-          "prompt": "Some problems ask for a pyramid's \"seked\". What does a seked measure?",
-          "options": ["Its age", "Its slope", "Its weight", "Its height"],
-          "answerIndex": 1,
-          "hint": "Builders needed every face to lean at the same angle.",
-          "explanation": "The seked is how far a face runs sideways for each unit it rises, a measure of slope."
+          "id": "loaves",
+          "prompt": "The papyrus's first problems share loaves of bread among a group of men. How many men?",
+          "options": ["2", "5", "10", "12"],
+          "answerIndex": 2,
+          "hint": "Dividing by this number is easy in our decimals, but the scribes needed unit fractions.",
+          "explanation": "Problems 1 to 6 show how to divide various numbers of loaves between 10 men, with the shares written as unit fractions."
         },
         {
           "id": "named-after",
@@ -191,11 +191,11 @@
         },
         {
           "id": "museum",
-          "prompt": "Where is most of the Rhind papyrus kept today?",
+          "prompt": "Where is the Rhind papyrus kept today?",
           "options": ["The Louvre, Paris", "The Egyptian Museum, Cairo", "The Vatican Library, Rome", "The British Museum, London"],
           "answerIndex": 3,
           "hint": "Rhind was Scottish; it went to a museum in Britain.",
-          "explanation": "Most of the papyrus is in the British Museum in London."
+          "explanation": "The papyrus is in the British Museum in London."
         }
       ]
     },
@@ -208,7 +208,7 @@
         "title": "Alexandria: Euclid's Elements",
         "date": "c. 300 BCE",
         "history": [
-          "Around 300 BCE Euclid taught mathematics in Alexandria, the Greek city on the coast of Egypt founded by Alexander the Great. His Elements, in 13 books, starts from a short list of definitions and axioms and proves its results from them, step by step.",
+          "Around 300 BCE Euclid taught mathematics in Alexandria, the Greek city on the coast of Egypt. His Elements, in 13 books, starts from a short list of definitions and axioms and proves its results from them, step by step.",
           "The books cover plane geometry, ratios, whole numbers and solid geometry. Book IX proves that there are infinitely many prime numbers: multiply any finite list of primes together and add 1, and the result has a prime factor that is not on the list. Book VII gives what we now call Euclid's algorithm for the greatest common divisor.",
           "The Elements was used to teach geometry for more than 2,000 years. Almost nothing is known of Euclid's life beyond his teaching in Alexandria."
         ]
@@ -263,12 +263,12 @@
           "explanation": "It begins with definitions and axioms (postulates and common notions) taken without proof, and proves its theorems from them."
         },
         {
-          "id": "triangle",
-          "prompt": "The Elements proves that the angles of any triangle add up to how much?",
-          "options": ["90°", "180°", "270°", "360°"],
-          "answerIndex": 1,
-          "hint": "Two right angles.",
-          "explanation": "Book I proves that the three angles of a triangle make two right angles: 180°."
+          "id": "which-book",
+          "prompt": "Which book of the Elements proves that there are infinitely many primes?",
+          "options": ["Book I", "Book V", "Book IX", "Book XIII"],
+          "answerIndex": 2,
+          "hint": "It is one of the books on whole numbers, after the geometry.",
+          "explanation": "Book IX proves it. Book VII, also on whole numbers, gives Euclid's algorithm."
         },
         {
           "id": "gcd",
@@ -305,8 +305,8 @@
         "title": "Syracuse: Archimedes traps π",
         "date": "c. 250 BCE",
         "history": [
-          "Archimedes lived in Syracuse, a Greek city on the island of Sicily. In his short work Measurement of a Circle he set out to pin down the ratio of a circle's circumference to its diameter, the number we now call π.",
-          "He drew regular polygons inside and outside a circle. The inner polygon's perimeter is shorter than the circle and the outer one's is longer, so the circle is trapped between them. Starting from hexagons and doubling the number of sides four times, he reached 96-sided polygons and showed that π lies between 3 10/71 and 3 1/7. The upper bound, 22/7, is still used as a quick approximation.",
+          "Archimedes (287–212 BCE) lived in Syracuse, on the island of Sicily. In his short work Measurement of a Circle he set out to pin down the ratio of a circle's circumference to its diameter, the number we now call π.",
+          "He drew regular polygons inside and outside a circle. The inner polygon's perimeter is shorter than the circle and the outer one's is longer, so the circle is trapped between them. Using polygons with 96 sides, he showed that π lies between 3 10/71 and 3 1/7. The upper bound, 3 1/7, is the fraction 22/7.",
           "Archimedes also worked on levers, floating bodies, and the areas and volumes of curved shapes. He asked for a sphere inside a cylinder to be carved on his tomb. He was killed in 212 BCE, when the Romans took Syracuse."
         ]
       },
@@ -324,16 +324,16 @@
           "prompt": "How many sides did Archimedes' largest polygons have?",
           "options": ["6", "12", "48", "96"],
           "answerIndex": 3,
-          "hint": "He doubled the sides of a hexagon until the polygons hugged the circle.",
+          "hint": "Many more than a hexagon's 6: close to a hundred.",
           "explanation": "He worked up to 96-sided polygons, one inside and one outside the circle."
         },
         {
-          "id": "doublings",
-          "prompt": "Starting from a hexagon and doubling the number of sides each step, how many doublings reach 96 sides?",
-          "options": ["3", "4", "5", "16"],
-          "answerIndex": 1,
-          "hint": "Count the steps: 6, 12, …",
-          "explanation": "6 → 12 → 24 → 48 → 96 is four doublings."
+          "id": "age",
+          "prompt": "Archimedes was born in 287 BCE and died in 212 BCE. About how old was he when he died?",
+          "options": ["55", "65", "75", "85"],
+          "answerIndex": 2,
+          "hint": "With BCE dates, subtract the smaller number from the bigger one.",
+          "explanation": "287 − 212 = 75, so he was about 75."
         },
         {
           "id": "inside",
@@ -381,7 +381,7 @@
           "options": ["Cyprus", "Crete", "Sicily", "Rhodes"],
           "answerIndex": 2,
           "hint": "The island at the toe of Italy.",
-          "explanation": "Syracuse is on the east coast of Sicily. In Archimedes' day it was a Greek city."
+          "explanation": "Syracuse is on the east coast of Sicily."
         },
         {
           "id": "tomb",
@@ -500,7 +500,7 @@
         "date": "late 5th century CE",
         "history": [
           "Zu Chongzhi (429–501) was born in Jiankang, the southern capital now called Nanjing. An astronomer and mathematician, he drew up a new calendar and, late in life, worked with his son Zu Geng, also a fine mathematician.",
-          "He proved that π lies between 3.1415926 and 3.1415927, and gave two fractions for it: an \"approximate\" value, 22/7, and a \"precise\" one, 355/113, which is correct to 6 decimal places. His bounds stayed the most precise known value of π for about 900 years.",
+          "He proved that π lies between 3.1415926 and 3.1415927, and gave two fractions for it: an \"approximate\" value, 22/7, and a \"precise\" one, 355/113, which is correct to 6 decimal places.",
           "His book, the Zhui Shu, was lost by the 12th century. His results on π survive because the official history of the Sui dynasty recorded them. The pin marks his home city."
         ]
       },
@@ -559,7 +559,7 @@
           "options": ["In a letter to Aryabhata", "On a clay tablet", "In Euclid's Elements", "In the official history of the Sui dynasty"],
           "answerIndex": 3,
           "hint": "A dynasty's official history recorded it.",
-          "explanation": "The official history of the Sui dynasty recorded his bounds after his own book was lost."
+          "explanation": "The official history of the Sui dynasty, written in the 7th century, recorded his bounds. His own book was later lost, so that record is how we know them."
         },
         {
           "id": "nanjing",
@@ -578,12 +578,12 @@
           "explanation": "His son Zu Geng worked with him."
         },
         {
-          "id": "record",
-          "prompt": "For about how long did Zu's bounds stay the most precise known value of π?",
-          "options": ["50 years", "200 years", "900 years", "2,000 years"],
-          "answerIndex": 2,
-          "hint": "Until the late Middle Ages.",
-          "explanation": "Found in the late 5th century, they were not bettered for about 900 years."
+          "id": "calendar",
+          "prompt": "Besides his work on π, what did Zu Chongzhi draw up?",
+          "options": ["A new calendar", "A set of coins", "A map of the world", "A new alphabet"],
+          "answerIndex": 0,
+          "hint": "He was an astronomer as well as a mathematician.",
+          "explanation": "As an astronomer he drew up a new calendar."
         }
       ]
     }
