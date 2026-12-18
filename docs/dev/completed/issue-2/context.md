@@ -9,6 +9,8 @@
 - No second opinions: technical choices settled without hg:decision-consult; consult stopped (user, 2026-12-18)
 - Plan review loop skipped: change under ~200 lines (CLAUDE.md, "Keep plans short")
 - Plan approval: skipped — the scope and approach (d3-geo, topojson-client, world-atlas 110m, pin buttons, onSelect) were confirmed at Gate 1, the user asked to move on; the plan adds only assumed defaults (map fills the content column; done pin green with a check and "(done)" label). Decision summary goes in the PR body
+- No code reviewer: P4 code review and P5 post-PR review skipped; the round-1 reviewer was stopped before it returned (user, 2026-12-18)
+- Gate 3 (open the PR): not asked separately — the user's Gate 1 rule is to merge once open, and they asked twice mid-run to drop the extra steps
 - Branch: feat/issue-2-world-map, base main (issue-base.sh printed main)
 
 ## Gates
@@ -33,11 +35,23 @@
 
 ## Code Review
 
+- Skipped — user (2026-12-18): "no code reviewer please". Round 1 was started on e6a60ac and stopped before any findings
+
 ## Post-PR Review
+
+- Skipped — user (2026-12-18): no code reviewer
+
+## Verification
+
+HEAD e6a60ac201591466e1237388a1ff90ac4fbabd93 (run in session through the runner; no verify subagent, for speed)
+- CHECK: pass — gate-pass: passed in 0s, recorded for tree e18bd305bdc9ec95d176244cf1b5eb83316631cd at e6a60ac201591466e1237388a1ff90ac4fbabd93: npm run check
+- PRE_PR: pass — Tests 25 passed (25), ✓ built in 82ms — gate-pass: passed in 2s, recorded for tree e18bd305bdc9ec95d176244cf1b5eb83316631cd at e6a60ac201591466e1237388a1ff90ac4fbabd93: npm run verify
 
 ## In-flight Re-check
 
 ## CI Green Gate
+
+- No CI: profile required check is `none`; the local pre-PR gate (npm run verify) is the gate (CLAUDE.md)
 
 ## Test Evidence
 
