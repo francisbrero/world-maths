@@ -17,6 +17,7 @@
 
 ## Gates
 
+- PR: https://github.com/francisbrero/world-maths/pull/20
 - Gate 3: open the PR (user, 2026-12-18)
 - Build: done 2026-12-18T21:27Z e5af113f6345618994dde316410ca61bdf4d2bf7
 Simplify: by hand on src/App.tsx, src/App.css, src/engine/progress.ts, src/engine/progress.test.ts, src/App.test.tsx, 02-placeholder.json: removed clearProgress (redundant with the save effect) and its test; stale words 0/0
@@ -52,6 +53,16 @@ MATERIAL_FINDINGS: false
 
 ## Post-PR Review
 
+### Round 1
+Round: 1/2
+Reviewer: external (codex hg)
+Reviewed head: ff07e4da512799588007452824d5d50378038964
+prev: 2f1667a0c8266f6f9c852fbb3b5b61ea4e08c683
+MATERIAL_FINDINGS: false
+- 1 [minor] context.md cited a ## Verification section that was missing → fixed: section added (state folder only, committed with the archive)
+Converged at: ff07e4da512799588007452824d5d50378038964
+Marker: <!-- harness-review: head=ff07e4da512799588007452824d5d50378038964 reviewer=external codex=hg -->
+
 ### Round 2
 Round: 2/2
 Reviewer: external (codex hg)
@@ -66,6 +77,15 @@ Marker: <!-- harness-review: head=2f1667a0c8266f6f9c852fbb3b5b61ea4e08c683 revie
 ## In-flight Re-check
 
 ## CI Green Gate
+
+- No CI in this repo. required-checks.sh 20 → "MISSING none / REQUIRED: pending none" (exit 1): the profile's only required-check row is the literal `none`. Per the repo CLAUDE.md ("No CI yet … the local pre-PR gate is the gate. Report the PR as done once it is open and verify passed"), the gate is npm run verify at 730268f (pass) plus the push hook.
+
+## Verification
+
+HEAD 730268f616daa558ac06e437a69cf211d66355c5 (verify subagent, edited nothing; tree clean)
+CHECK: pass — gate-pass: passed in 0s, recorded for tree 7c81784a478ebc39badace44ac733bad5ab60afb at 730268f616daa558ac06e437a69cf211d66355c5: npm run check
+TEST: pass — Tests  56 passed (56) — gate-pass: passed in 1s, recorded for tree 7c81784a478ebc39badace44ac733bad5ab60afb at 730268f616daa558ac06e437a69cf211d66355c5: npm test
+PRE_PR: pass — gate-pass: passed in 1s, recorded for tree 7c81784a478ebc39badace44ac733bad5ab60afb at 730268f616daa558ac06e437a69cf211d66355c5: npm run verify
 
 ## Test Evidence
 

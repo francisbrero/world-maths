@@ -1,4 +1,4 @@
-Phase: P5
+Phase: done
 Worktree: /Users/francis/world-maths/.claude/worktrees/issue-5-two-levels-progress
 Worktree created: yes
 
@@ -6,4 +6,4 @@ Worktree created: yes
 - [x] P2 Plan
 - [x] P3 Build
 - [x] P4 Review
-- [ ] P5 PR
+- [x] P5 PR
