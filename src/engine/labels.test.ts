@@ -1,17 +1,20 @@
 import { describe, expect, it } from 'vitest'
-import { coveredBy, labelBox, overlap, placeLabels, type Box, type PinLabel } from './labels'
+import { coveredBy, labelBox, placeLabels, type Box, type PinLabel } from './labels'
 
 const DOT = 12
+
+/** Whether two boxes share any area; written apart from labels.ts's own overlap, so a bug there can't hide here. */
+const intersects = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
 
 /** Every pair of labels, and every label with another pin's dot, that overlap. */
 function collisions(pins: PinLabel[], boxes: Box[]): string[] {
   const found: string[] = []
   boxes.forEach((a, i) => {
     boxes.forEach((b, j) => {
-      if (j > i && overlap(a, b) > 0) found.push(`label ${i} / label ${j}`)
+      if (j > i && intersects(a, b)) found.push(`label ${i} / label ${j}`)
     })
     pins.forEach((p, j) => {
-      if (j !== i && overlap(a, { x: p.x - DOT / 2, y: p.y - DOT / 2, w: DOT, h: DOT }) > 0) found.push(`label ${i} / dot ${j}`)
+      if (j !== i && intersects(a, { x: p.x - DOT / 2, y: p.y - DOT / 2, w: DOT, h: DOT })) found.push(`label ${i} / dot ${j}`)
     })
   })
   return found
@@ -71,7 +74,7 @@ describe('placeLabels', () => {
   it('avoids a soft box when there is another free spot', () => {
     const soft = [{ x: 110, y: 90, w: 60, h: 20 }]
     const [box] = place([{ x: 100, y: 100, w: 50, h: 14 }], 400, 200, soft)
-    expect(overlap(box, soft[0])).toBe(0)
+    expect(intersects(box, soft[0])).toBe(false)
   })
 })
 

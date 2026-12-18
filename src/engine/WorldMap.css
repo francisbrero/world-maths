@@ -157,7 +157,8 @@
   box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.4);
 }
 
-/* Phones: smaller dots and labels, so close places stay apart. */
+/* Phones: smaller dots and labels, so close places stay apart. The label and
+   dot sizes here are copied in src/content/levels/levels.test.ts: keep in step. */
 @media (max-width: 600px) {
   .world-map__pin {
     font-size: 0.75rem;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { frameProjection } from '../../engine/frame'
-import { labelBox, overlap, placeLabels } from '../../engine/labels'
+import { labelBox, placeLabels, type Box } from '../../engine/labels'
 import { getBaseMap, MAP_HEIGHT, MAP_WIDTH } from '../../engine/maps'
 import { validateLevel } from '../../engine/validate'
 import { levelFiles, levels } from './index'
@@ -41,8 +41,12 @@ describe.each(levels.map((l) => [l.id, l] as const))('%s level content', (_id, l
   })
 })
 
+/** Whether two boxes share any area; written apart from labels.ts's own overlap, so a bug there can't hide here. */
+const intersects = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
+
 // The map at a laptop (1280x800) and a phone (390x844) screen: its width in
-// pixels, the label font size and the dot size there (WorldMap.css). Label
+// pixels, the label font size and the dot size there (WorldMap.css, with an
+// 18px root font on the laptop and 16px on the phone; keep in step). Label
 // widths are estimated from the name's length, as jsdom draws no text.
 const screens = [
   { screen: 'laptop', width: 888, font: 15.3, dot: 21.6 },
@@ -64,8 +68,8 @@ describe.each(levels.map((l) => [l.id, l] as const))('%s level map', (_id, level
         if (i === j) return []
         const dotOfB = { x: b.x - dot / 2, y: b.y - dot / 2, w: dot, h: dot }
         return [
-          ...(j > i && overlap(boxes[i], boxes[j]) > 0 ? [`${a.name} label / ${b.name} label`] : []),
-          ...(overlap(boxes[i], dotOfB) > 0 ? [`${a.name} label / ${b.name} dot`] : []),
+          ...(j > i && intersects(boxes[i], boxes[j]) ? [`${a.name} label / ${b.name} label`] : []),
+          ...(intersects(boxes[i], dotOfB) ? [`${a.name} label / ${b.name} dot`] : []),
         ]
       }),
     )

@@ -7,7 +7,9 @@ const inside = ([x, y]: [number, number], margin: number) =>
 
 describe('frameProjection', () => {
   it('shows the whole world when there are no places', () => {
-    expect(frameProjection([])).toBe(projection)
+    const frame = frameProjection([])
+    expect(frame.scale()).toBe(projection.scale())
+    expect(frame.translate()).toEqual(projection.translate())
   })
 
   it('zooms in on places close together and keeps every one inside the map, clear of the edges', () => {

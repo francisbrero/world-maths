@@ -2,7 +2,7 @@ import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { frameProjection } from './frame'
-import { labelBox, overlap } from './labels'
+import { labelBox, type Box } from './labels'
 import { getBaseMap, MAP_HEIGHT, MAP_WIDTH, projection } from './maps'
 import { WorldMap } from './WorldMap'
 
@@ -14,6 +14,9 @@ const geographies = [
 function pinPosition(pin: HTMLElement): [number, number] {
   return [(parseFloat(pin.style.left) / 100) * MAP_WIDTH, (parseFloat(pin.style.top) / 100) * MAP_HEIGHT]
 }
+
+/** Whether two boxes share any area. */
+const intersects = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
 
 /** Gives jsdom a layout: the map is `width` px wide, every label 80x16 px and every dot 12 px. */
 function fakeLayout(width: number) {
@@ -104,26 +107,31 @@ describe('WorldMap', () => {
     }
   })
 
-  it('places labels of close pins where they cover no other label or dot', () => {
-    fakeLayout(960)
+  it('places labels of close pins, in CSS pixels, where they cover no other label or dot', () => {
+    // On a 324px map the pins are about 10px apart, one above the other: two
+    // labels on the right would overlap. In map units (960 wide) they would not.
+    const width = 324
+    const scale = width / MAP_WIDTH
+    fakeLayout(width)
     const close = [
       { id: 'a', name: 'A', lat: 0, lon: 0 },
-      { id: 'b', name: 'B', lat: 0, lon: 2 },
+      { id: 'b', name: 'B', lat: -1.4, lon: 0 },
     ]
     render(<WorldMap mapId="modern-world" geographies={close} onSelect={() => {}} />)
     const pins = close.map(({ name }) => {
       const pin = screen.getByRole('button', { name })
       const [x, y] = pinPosition(pin)
-      return { x, y, w: 80, h: 16, offset: labelOffset(pin) }
+      return { x: x * scale, y: y * scale, w: 80, h: 16, offset: labelOffset(pin) }
     })
+    expect(Math.abs(pins[0].y - pins[1].y)).toBeLessThan(16)
     const [a, b] = pins.map((p) => labelBox(p, p.offset))
-    expect(overlap(a, b)).toBe(0)
-    expect(overlap(a, { x: pins[1].x - 6, y: pins[1].y - 6, w: 12, h: 12 })).toBe(0)
-    expect(overlap(b, { x: pins[0].x - 6, y: pins[0].y - 6, w: 12, h: 12 })).toBe(0)
+    expect(intersects(a, b)).toBe(false)
+    expect(intersects(a, { x: pins[1].x - 6, y: pins[1].y - 6, w: 12, h: 12 })).toBe(false)
+    expect(intersects(b, { x: pins[0].x - 6, y: pins[0].y - 6, w: 12, h: 12 })).toBe(false)
   })
 
   it('hides a region name a pin covers', () => {
-    fakeLayout(960)
+    fakeLayout(324)
     // Every region name reports a box under the pin's dot.
     const frame = frameProjection([[0, 0]])
     const [x, y] = frame([0, 0])!
