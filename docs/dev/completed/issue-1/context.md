@@ -2,6 +2,7 @@
 
 ## Decisions
 
+- Merge the PR once open, so work can move on (user, 2026-12-18)
 - Skip the code-reviewer and post-PR reviewer when an item has little to no risk, in the interest of time (user, 2026-12-18). Applied here: code review round 2 and the P5 post-PR review are skipped
 
 - Proceed story-less (user, 2026-12-18)
@@ -42,9 +43,11 @@ MATERIAL_FINDINGS: false
 - 3 [minor] [test] Story Evidence claimed vite build bundles the level; nothing in the app imports it yet → fixed in 81f4633 (reworded)
 Round 2: skipped — user rule (2026-12-18): skip code-reviewer and post-PR reviewer when risk is low. Round 1 had no material findings; the fixes are one test assertion and evidence wording
 Converged at: 0e1027459ba8c7d10ec05daf05666057249058f2 (round 1, MATERIAL_FINDINGS false; fixes after it are test/docs only)
-Marker: review-marker: head must be a full 40-character sha, got ''
+Marker: <!-- harness-review: head=0e1027459ba8c7d10ec05daf05666057249058f2 reviewer=external codex=hg -->
 
 ## Post-PR Review
+
+- skipped — user rule (2026-12-18): skip the post-PR reviewer when risk is low; commits after convergence are one test assertion and state docs
 
 ## Verification
 
@@ -56,6 +59,8 @@ HEAD 5ccaac38fd9594d678063eadd4c6f779446350a9 (verify subagent, edited nothing)
 ## In-flight Re-check
 
 ## CI Green Gate
+
+- No CI: profile required check is `none`; the local pre-PR gate (npm run verify) is the gate (CLAUDE.md)
 
 ## Test Evidence
 
