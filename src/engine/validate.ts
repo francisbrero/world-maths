@@ -1,0 +1,111 @@
+import type { Card, Geography, Level, Question } from './types'
+
+type Obj = Record<string, unknown>
+
+class Checker {
+  private readonly source: string
+
+  constructor(source: string) {
+    this.source = source
+  }
+
+  fail(path: string, problem: string): never {
+    throw new Error(`${this.source}: ${path || '(root)'} ${problem}`)
+  }
+
+  object(value: unknown, path: string): Obj {
+    if (typeof value !== 'object' || value === null || Array.isArray(value)) this.fail(path, 'must be an object')
+    return value as Obj
+  }
+
+  text(value: unknown, path: string): string {
+    if (typeof value !== 'string' || value.trim() === '') this.fail(path, 'must be a non-empty string')
+    return value
+  }
+
+  string(obj: Obj, key: string, path: string): string {
+    return this.text(obj[key], join(path, key))
+  }
+
+  optionalString(obj: Obj, key: string, path: string): string | undefined {
+    return obj[key] === undefined ? undefined : this.string(obj, key, path)
+  }
+
+  number(obj: Obj, key: string, path: string, min: number, max: number, integer = false): number {
+    const value = obj[key]
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < min || value > max || (integer && !Number.isInteger(value))) {
+      this.fail(join(path, key), `must be ${integer ? 'an integer' : 'a number'} from ${min} to ${max}`)
+    }
+    return value
+  }
+
+  list<T>(obj: Obj, key: string, path: string, minLength: number, item: (value: unknown, path: string) => T): T[] {
+    const value = obj[key]
+    const at = join(path, key)
+    if (!Array.isArray(value) || value.length < minLength) this.fail(at, `must be a list of at least ${minLength}`)
+    return value.map((v, i) => item(v, `${at}[${i}]`))
+  }
+
+  uniqueIds(items: { id: string }[], path: string): void {
+    const seen = new Set<string>()
+    items.forEach((item, i) => {
+      if (seen.has(item.id)) this.fail(`${path}[${i}].id`, `duplicates id "${item.id}"`)
+      seen.add(item.id)
+    })
+  }
+}
+
+const join = (path: string, key: string) => (path ? `${path}.${key}` : key)
+
+/**
+ * Checks parsed level data against the content types.
+ * Throws an Error naming the source file and the failing field.
+ */
+export function validateLevel(data: unknown, source: string): Level {
+  const c = new Checker(source)
+  const text = (value: unknown, path: string) => c.text(value, path)
+
+  const question = (value: unknown, path: string): Question => {
+    const o = c.object(value, path)
+    const options = c.list(o, 'options', path, 2, text)
+    return {
+      id: c.string(o, 'id', path),
+      prompt: c.string(o, 'prompt', path),
+      options,
+      answerIndex: c.number(o, 'answerIndex', path, 0, options.length - 1, true),
+      hint: c.optionalString(o, 'hint', path),
+      explanation: c.optionalString(o, 'explanation', path),
+    }
+  }
+
+  const card = (value: unknown, path: string): Card => {
+    const o = c.object(value, path)
+    return { title: c.string(o, 'title', path), date: c.string(o, 'date', path), history: c.list(o, 'history', path, 1, text) }
+  }
+
+  const geography = (value: unknown, path: string): Geography => {
+    const o = c.object(value, path)
+    const questions = c.list(o, 'questions', path, 1, question)
+    c.uniqueIds(questions, join(path, 'questions'))
+    return {
+      id: c.string(o, 'id', path),
+      name: c.string(o, 'name', path),
+      lat: c.number(o, 'lat', path, -90, 90),
+      lon: c.number(o, 'lon', path, -180, 180),
+      card: card(o.card, join(path, 'card')),
+      questions,
+    }
+  }
+
+  const o = c.object(data, '')
+  const geographies = c.list(o, 'geographies', '', 1, geography)
+  c.uniqueIds(geographies, 'geographies')
+  return {
+    id: c.string(o, 'id', ''),
+    order: c.number(o, 'order', '', 0, Number.MAX_SAFE_INTEGER, true),
+    title: c.string(o, 'title', ''),
+    period: c.string(o, 'period', ''),
+    map: c.string(o, 'map', ''),
+    geographies,
+  }
+}
