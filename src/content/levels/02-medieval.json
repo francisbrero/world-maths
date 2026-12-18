@@ -16,7 +16,7 @@
         "history": [
           "In 628 the astronomer Brahmagupta wrote the Brahmasphutasiddhanta, a work in 25 chapters, at Bhillamala (modern Bhinmal, in north-west India), then the capital of lands ruled by the Gurjara dynasty. Most of it is astronomy: eclipses, the positions of the planets, the length of the year. Some chapters are pure mathematics.",
           "In them Brahmagupta treated zero as a number in its own right, the result of subtracting a number from itself, and gave rules for computing with it: adding or subtracting zero leaves a number unchanged, and multiplying by zero gives zero. He gave rules for negative numbers too, which he called debts, beside positive numbers, called fortunes. The product of two debts is a fortune; the product of a debt and a fortune is a debt.",
-          "Not every rule was right. He said that zero divided by zero is zero, which mathematicians today reject. Brahmagupta later became head of the astronomical observatory at Ujjain, then the leading centre of mathematics in India."
+          "Not every rule was right. He said that zero divided by zero is zero, which mathematicians today reject. Brahmagupta also became head of the astronomical observatory at Ujjain, then the leading centre of mathematics in India."
         ]
       },
       "questions": [
@@ -82,7 +82,7 @@
           "options": ["499", "628", "820", "1202"],
           "answerIndex": 1,
           "hint": "It was the 7th century, the 600s.",
-          "explanation": "He wrote it in 628, at Bhillamala. He was born in 598, so he was about 30."
+          "explanation": "He wrote it in 628, at Bhillamala. MacTutor gives 598 as his likely year of birth, so he was about 30."
         },
         {
           "id": "astronomy",
@@ -90,11 +90,11 @@
           "options": ["Medicine", "Music", "Architecture", "Astronomy"],
           "answerIndex": 3,
           "hint": "Its chapters cover eclipses and the positions of the planets.",
-          "explanation": "It is mainly a work of astronomy: eclipses, the planets, the risings and settings of stars. Its mathematics chapters sit among them."
+          "explanation": "It is mainly a work of astronomy: eclipses, the positions of the planets, risings and settings. Its mathematics chapters sit among them."
         },
         {
           "id": "ujjain",
-          "prompt": "Brahmagupta later headed the astronomical observatory in which city?",
+          "prompt": "Brahmagupta became head of the astronomical observatory in which city?",
           "options": ["Baghdad", "Ujjain", "Alexandria", "Pisa"],
           "answerIndex": 1,
           "hint": "It is in India, and its name starts with U.",
@@ -112,7 +112,7 @@
         "date": "c. 820",
         "history": [
           "In the early 800s Baghdad was the capital of the Abbasid caliphate. Caliph al-Mamun, who ruled from 813, founded the House of Wisdom there, where scholars translated Greek scientific works into Arabic and wrote new ones. Muhammad ibn Musa al-Khwarizmi was one of its scholars.",
-          "Around 820 al-Khwarizmi wrote a book on al-jabr wa'l-muqabala and dedicated it to al-Mamun. It sorted linear and quadratic equations into six standard forms and gave a rule, with a geometric proof, for solving each. Al-jabr ('completion') removed a subtracted term by adding it to both sides; al-muqabala ('balancing') cancelled equal amounts on the two sides. It was all written in words, with no symbols.",
+          "Around 820 al-Khwarizmi wrote a book on al-jabr wa'l-muqabala and dedicated it to al-Mamun. It sorted linear and quadratic equations into six standard forms and showed how to solve each, with both algebraic rules and geometric proofs. Al-jabr ('completion') removed a subtracted term by adding it to both sides; al-muqabala ('balancing') cancelled equal amounts on the two sides. It was all written in words, with no symbols.",
           "The book was meant to be practical, with problems on inheritance, trade and measuring land. The word 'algebra' comes from al-jabr in its title, and 'algorithm' comes from al-Khwarizmi's own name, through Algoritmi de numero Indorum, the Latin version of his book on Hindu–Arabic numerals."
         ]
       },
@@ -306,7 +306,7 @@
         "date": "c. 1400",
         "history": [
           "Around 1400 Madhava of Sangamagrama, in Kerala in south-west India, found infinite series: sums that go on forever, with terms that get smaller and smaller. He found series for the sine, the cosine and the arctangent, more than 200 years before mathematicians in Europe, such as James Gregory and Isaac Newton, found them again.",
-          "The arctangent series gives π/4 = 1 − 1/3 + 1/5 − 1/7 + …, which creeps towards its value very slowly. Madhava added correction terms to speed it up, and with another series he computed π as 3.14159265359, correct to 11 decimal places.",
+          "The arctangent series gives π/4 = 1 − 1/3 + 1/5 − 1/7 + …, which creeps towards its value very slowly. Madhava added correction terms that improve the approximation, and with another series he computed π as 3.14159265359, correct to 11 decimal places.",
           "Madhava's own writings on the series are lost. They are known through later Kerala authors such as Nilakantha and Jyesthadeva. MacTutor places Sangamagrama near Cochin (Kochi). The pin uses Irinjalakuda, about 40 km north, which tradition identifies with Sangamagrama; that identification is disputed."
         ]
       },
@@ -345,11 +345,11 @@
         },
         {
           "id": "slow",
-          "prompt": "Why did Madhava add a correction term to 1 − 1/3 + 1/5 − …?",
-          "options": ["The series grows without limit", "The series only works for whole numbers", "The series reaches π/4 very slowly", "The series gives the wrong answer"],
+          "prompt": "Why is 1 − 1/3 + 1/5 − … on its own a poor way to compute π?",
+          "options": ["It grows without limit", "It only works for whole numbers", "It reaches π/4 very slowly", "It adds up to something other than π/4"],
           "answerIndex": 2,
           "hint": "After ten terms the total is still wrong in the second decimal place.",
-          "explanation": "The terms shrink slowly, so the sum creeps towards π/4: ten terms give about 0.760 instead of 0.785. A correction added after the last term removes much of the error."
+          "explanation": "The terms shrink slowly, so the sum creeps towards π/4: ten terms give about 0.760 instead of 0.785. Madhava added correction terms to improve the approximation."
         },
         {
           "id": "correction",
@@ -369,11 +369,11 @@
         },
         {
           "id": "europe",
-          "prompt": "Mathematicians in Europe found the same series again about how long after Madhava?",
-          "options": ["20 years", "200 years", "600 years", "2,000 years"],
+          "prompt": "How long after Madhava did mathematicians in Europe find the same series again?",
+          "options": ["About 20 years", "More than 200 years", "About 600 years", "About 2,000 years"],
           "answerIndex": 1,
           "hint": "Madhava worked around 1400; Newton was active in the 1600s.",
-          "explanation": "More than 200 years: Madhava found them around 1400, and Gregory and Newton found them again in the 17th century."
+          "explanation": "More than 200 years: Madhava found them around 1400, and James Gregory and Isaac Newton found them again in the 17th century."
         },
         {
           "id": "lost",
@@ -404,7 +404,7 @@
         "history": [
           "Leonardo of Pisa, known today as Fibonacci, was born around 1170, probably in Pisa. He was educated in North Africa, at Bugia (now Béjaïa, in Algeria), where his father represented the merchants of Pisa, and he travelled widely with his father, collecting the arithmetic and algebra he met on the way.",
           "Back in Pisa around 1200, he wrote the Liber Abaci in 1202. It taught the Hindu–Arabic place-value system and its numerals, and showed how to use them for prices, profits and changing money between currencies. It made Hindu–Arabic numerals and their arithmetic widely known in Europe.",
-          "One problem in the book asks how many pairs of rabbits one pair produces in a year, if every pair has a new pair each month from its second month on. The counts give 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, …, where each number is the sum of the two before it: the Fibonacci sequence."
+          "One problem in the book asks how many pairs of rabbits one pair produces in a year, if every pair has a new pair each month from its second month on. The counts give 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, …, where each number is the sum of the two before it: the Fibonacci sequence. (The book itself starts the list at the second 1.)"
         ]
       },
       "questions": [
