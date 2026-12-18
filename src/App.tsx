@@ -3,7 +3,6 @@ import './App.css'
 import { levels } from './content/levels'
 import { LocationCard } from './engine/LocationCard'
 import {
-  clearProgress,
   currentLevelIndex,
   emptyProgress,
   isLevelComplete,
@@ -34,7 +33,6 @@ function App() {
   }
   const reset = () => {
     setOpenId(null)
-    clearProgress()
     setProgress(emptyProgress)
   }
 

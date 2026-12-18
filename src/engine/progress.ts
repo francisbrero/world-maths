@@ -64,7 +64,3 @@ export function loadProgress(storage: Storage = localStorage): Progress {
 export function saveProgress(progress: Progress, storage: Storage = localStorage): void {
   storage.setItem(STORAGE_KEY, JSON.stringify(progress))
 }
-
-export function clearProgress(storage: Storage = localStorage): void {
-  storage.removeItem(STORAGE_KEY)
-}

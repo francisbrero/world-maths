@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import {
-  clearProgress,
   currentLevelIndex,
   emptyProgress,
   isLevelUnlocked,
@@ -77,12 +76,6 @@ describe('progress', () => {
     ['a non-list of done ids', '{"levelId":"one","done":{"one":"a"}}'],
   ])('loadProgress returns empty progress for %s', (_, stored) => {
     if (stored !== null) localStorage.setItem('world-maths.progress', stored)
-    expect(loadProgress()).toEqual(emptyProgress)
-  })
-
-  it('clearProgress removes saved progress', () => {
-    saveProgress(progress('two', { one: ['a', 'b'] }))
-    clearProgress()
     expect(loadProgress()).toEqual(emptyProgress)
   })
 })
