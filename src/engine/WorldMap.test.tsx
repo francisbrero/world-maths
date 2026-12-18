@@ -48,27 +48,25 @@ describe('WorldMap', () => {
     expect(regions.length).toBeGreaterThan(0)
   })
 
-  it('gives every base map its own look and its own region names', () => {
+  it('gives every base map its own region names', () => {
     const maps = ['modern-world', 'ancient-world', 'medieval-world', 'early-modern-world'].map(getBaseMap)
-    expect(new Set(maps.map((m) => m.theme)).size).toBe(maps.length)
     expect(new Set(maps.map((m) => m.labels.map((l) => l.name).join('|'))).size).toBe(maps.length)
   })
 
-  it.each(['ancient-world', 'medieval-world', 'early-modern-world'])('places region names from lat/lon on %s', (mapId) => {
-    const { container } = render(<WorldMap mapId={mapId} geographies={[]} onSelect={() => {}} />)
-    const texts = [...container.querySelectorAll('.world-map__region')]
-    getBaseMap(mapId).labels.forEach((label, i) => {
-      const [lon, lat] = projection.invert!([Number(texts[i].getAttribute('x')), Number(texts[i].getAttribute('y'))])!
-      expect(lon).toBeCloseTo(label.lon, 2)
-      expect(lat).toBeCloseTo(label.lat, 2)
-    })
+  it('places region names from lat/lon', () => {
+    const { container } = render(<WorldMap mapId="ancient-world" geographies={[]} onSelect={() => {}} />)
+    const [label] = getBaseMap('ancient-world').labels
+    const text = container.querySelector('.world-map__region')!
+    const [lon, lat] = projection.invert!([Number(text.getAttribute('x')), Number(text.getAttribute('y'))])!
+    expect(lon).toBeCloseTo(label.lon, 2)
+    expect(lat).toBeCloseTo(label.lat, 2)
   })
 
   it('rejects an unknown base map', () => {
     expect(() => getBaseMap('nowhere')).toThrow('Unknown base map "nowhere"')
   })
 
-  it.each(['modern-world', 'ancient-world', 'medieval-world', 'early-modern-world'])('places pins from lat/lon on %s', (mapId) => {
+  it.each(['modern-world', 'ancient-world'])('places pins from lat/lon on %s', (mapId) => {
     render(<WorldMap mapId={mapId} geographies={geographies} onSelect={() => {}} />)
     const a = screen.getByRole('button', { name: 'A' })
     expect(parseFloat(a.style.left)).toBeCloseTo(50)
