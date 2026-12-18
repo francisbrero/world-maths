@@ -6,8 +6,15 @@
 - Host on the user's personal Vercel account via `vercel login` + CLI link/deploy; not the HGInsights team (user, 2026-12-18)
 - Requirements as written, size S confirmed (user, 2026-12-18)
 - Plan approved as written, plan.md frozen (user, 2026-12-18)
+- Kept mirror site: storyline.md:83, README.md, .gitignore `vercel` hits — intended (decision row stays true; README and .gitignore are this change)
 
 ## Gates
+
+- Simplify: by hand on .gitignore, README.md: nothing to change; stale words 0/0
+  mirror: 4 hits: git grep -n -i vercel -- . ':!docs/dev'
+  PLAN_GREPS 1 greps; mirror 4 hits; stale 0 hits
+  check: npm run check → exit 0, gate-pass: passed in 0s, recorded for tree 66882e02da0342a71fba18312b5c1d3762af3a50 at d86a895d5984a38006730491409dfe6981d2aab7: npm run check
+  test: npm test → exit 0, Tests  38 passed (38), gate-pass: passed in 3s, recorded for tree 66882e02da0342a71fba18312b5c1d3762af3a50 at d86a895d5984a38006730491409dfe6981d2aab7: npm test
 
 - Plan approval: approved (user, 2026-12-18)
 
