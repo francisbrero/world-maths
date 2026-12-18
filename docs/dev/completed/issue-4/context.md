@@ -16,7 +16,7 @@ Nothing-left check: NOTHING_MERGED
 Base: main (issue-base.sh); worktree reset to origin/main d4423ba (local main was behind, missing #18)
 Story pre-flight: gap (resolved) — no stories; user chose to add one; Story 1 "Play the V0 loop" added to issue #4 with all 3 criteria tagged; spec-sections.sh: RESULT pass
 Gate 1: asked (Gate B not verified); 4 answers in ## Decisions
-Tracker: GitHub; no Jira line, step 8 skipped
+Tracker: GitHub; no Jira line, step 8 and P5 §5 skipped
 GATE_B_NOT_VERIFIED (no marker)
 Build: done 2026-12-18T21:02:21.955Z cac0e9f17935b952329bfe6536e064a1ca5c186b
   full gate: gate-pass: passed in 2s, recorded for tree 6e952694bb95306772164ccdbe9fe7bd210d4d59 at cac0e9f17935b952329bfe6536e064a1ca5c186b: npm run verify
@@ -45,7 +45,11 @@ pre-PR gate: npm run verify → pass, gate-pass: passed in 2s, recorded for tree
 
 ## In-flight Re-check
 
+PR: https://github.com/francisbrero/world-maths/pull/19
+
 ## CI Green Gate
+
+required-checks.sh: MISSING none / REQUIRED: pending none — the profile's only required check is `none` (no CI yet). Per CLAUDE.md the local pre-PR gate (npm run verify, passed) is the gate; nothing to wait for. GitHub: MERGEABLE, CLEAN.
 
 ## Test Evidence
 
@@ -71,7 +75,7 @@ Estimate: S (~100-150 prod lines, App.tsx, App.css, LocationCard.tsx, LocationCa
 
 ## Worktrees
 
-- /Users/francis/world-maths/.claude/worktrees/issue-4-v0-loop · feat/issue-4-v0-loop · PR #? (own, created)
+- /Users/francis/world-maths/.claude/worktrees/issue-4-v0-loop · feat/issue-4-v0-loop · PR #19 (own, created)
 
 ## Implementation Summary
 
