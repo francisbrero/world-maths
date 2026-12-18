@@ -18,6 +18,12 @@ Story pre-flight: gap (resolved) — no stories; user chose to add one; Story 1 
 Gate 1: asked (Gate B not verified); 4 answers in ## Decisions
 Tracker: GitHub; no Jira line, step 8 skipped
 GATE_B_NOT_VERIFIED (no marker)
+Simplify: by hand on src/App.tsx, src/App.css, src/engine/LocationCard.tsx, src/engine/LocationCard.css, src/App.test.tsx, src/engine/LocationCard.test.tsx (git diff origin/main...HEAD): nothing to change; stale words 1/0 (the stale comment was removed in the phase commit)
+  mirror: 35 hits: git grep -n -w LocationCard -- . ':!docs/dev/active'
+  stale: 0 hits: git grep -n "card issue lands" -- . ':!docs/dev/active'
+  PLAN_GREPS 2 greps; mirror 35 hits; stale 0 hits
+  check: npm run check → exit 0, gate-pass: passed in 1s, recorded for tree 806855efa16005b56a6b11c9f87f60d24af095cb at 436cf4f121082d902e66b0ff4fc7511c570a7727: npm run check
+  test: npm test → exit 0, Tests  38 passed (38), gate-pass: passed in 2s, recorded for tree 806855efa16005b56a6b11c9f87f60d24af095cb at 436cf4f121082d902e66b0ff4fc7511c570a7727: npm test
 
 ## Plan Review
 
