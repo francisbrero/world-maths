@@ -17,6 +17,11 @@
 - Story pre-flight: pass — no stories (confirmed) — story-less: engine plumbing, acceptance criteria and tests are the evidence (user, 2026-12-18)
 - Gate 1: requirements confirmed as written, size S (user, 2026-12-18)
 - GATE_B_NOT_VERIFIED (no marker)
+- Simplify: by hand on src/engine/validate.ts, types.ts, checkAnswer.ts, src/content/levels/index.ts, 01-placeholder.json and both tests: validate.ts's duplicated non-empty-string check folded into Checker.text, the type annotation workaround dropped; stale words 0/0. The 10 mirror hits are the sites this change created (types, validator, checkAnswer, tests), all in Phase 1
+  mirror: 10 hits: git grep -n -E 'answerIndex|checkAnswer' -- src
+  PLAN_GREPS 1 greps; mirror 10 hits; stale 0 hits
+  check: npm run check → exit 0, gate-pass: passed in 1s, recorded for tree 2f8c63895ad174fce1501e6b71b52e8619762dce at 325ce39d03abc46fd04fbb6283b3b817b3a76cda: npm run check
+  test: npm test → exit 0, Tests  18 passed (18), gate-pass: passed in 1s, recorded for tree 2f8c63895ad174fce1501e6b71b52e8619762dce at 325ce39d03abc46fd04fbb6283b3b817b3a76cda: npm test
 
 ## Plan Review
 
