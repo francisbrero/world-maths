@@ -14,7 +14,7 @@ Stories 1–3 added (user). Size M (user). Plan approved (user). Defaults: Next 
 check: gate-pass: passed in 0s, recorded for tree c72905fedf0a77ffa481a58ce80ee11db7443005 at 6a9dafec867baadac6fb1daf1e514d6292e6be2c: npm run check
 test: gate-pass: passed in 3s, recorded for tree c72905fedf0a77ffa481a58ce80ee11db7443005 at 6a9dafec867baadac6fb1daf1e514d6292e6be2c: npm test
 pre-PR gate: gate-pass: passed in 3s, recorded for tree 119f87c6b297c0bf079c6b0144a5e04600b3d71b at e5af113f6345618994dde316410ca61bdf4d2bf7: npm run verify
-(commits after 6a9dafe touch only docs/dev/active/issue-5)
+(superseded: 525b959 and 7bb3b7e changed src after this; P4 verify re-ran on the new head)
 ## Open
 Look hardest at: currentLevelIndex fallback when saved data is stale; App effect saving on mount (StrictMode double-run is idempotent); engine/content separation in progress.ts.
 ## Do not

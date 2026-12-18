@@ -48,9 +48,19 @@ MATERIAL_FINDINGS: false
 - 2 [major] [test] storage unit tests had no recorded negative check → fixed (evidence only, no code): red on: loadProgress reading 'null' → "progress survives a save and load" failed; red on: done-list shape check removed → "loadProgress returns empty progress for a non-list of done ids" failed
 - 3 [major] [test] "currentLevelIndex returns a saved unlocked level" overlaps the App reload test → fixed in 525b95972596f7f4626d0bfacab32029469a5a4e (removed; App.test "restores the level and the done locations after a reload" guards it)
 - 4 [major] [out-of-scope] own-property lookup for level ids like "constructor" → accepted: level ids are content-controlled and none collides with an Object.prototype name; below the review bar (edge case nobody can hit in normal play)
-Marker: <!-- harness-review: head=c3266b3df58956b17bdc8cb65e8783793f8bd252 reviewer=external codex=hg -->
 
 ## Post-PR Review
+
+### Round 2
+Round: 2/2
+Reviewer: external (codex hg)
+Reviewed head: 2f1667a0c8266f6f9c852fbb3b5b61ea4e08c683
+prev: c3266b3df58956b17bdc8cb65e8783793f8bd252
+MATERIAL_FINDINGS: false
+- 1 [major] [test] handoff claimed post-verify commits were docs-only, but 525b959 changed src → fixed by re-verifying at P4 §2 (recorded under ## Verification); handoff line corrected
+- 2 [minor] literal backslashes in markDone JSDoc → fixed in 7bb3b7eb396da76d5edb2ae1cc093a6122b26881
+Converged at: 2f1667a0c8266f6f9c852fbb3b5b61ea4e08c683
+Marker: <!-- harness-review: head=2f1667a0c8266f6f9c852fbb3b5b61ea4e08c683 reviewer=external codex=hg -->
 
 ## In-flight Re-check
 
