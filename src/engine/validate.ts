@@ -3,7 +3,11 @@ import type { Card, Geography, Level, Question } from './types'
 type Obj = Record<string, unknown>
 
 class Checker {
-  constructor(private readonly source: string) {}
+  private readonly source: string
+
+  constructor(source: string) {
+    this.source = source
+  }
 
   fail(path: string, problem: string): never {
     throw new Error(`${this.source}: ${path || '(root)'} ${problem}`)
@@ -14,10 +18,13 @@ class Checker {
     return value as Obj
   }
 
-  string(obj: Obj, key: string, path: string): string {
-    const value = obj[key]
-    if (typeof value !== 'string' || value.trim() === '') this.fail(join(path, key), 'must be a non-empty string')
+  text(value: unknown, path: string): string {
+    if (typeof value !== 'string' || value.trim() === '') this.fail(path, 'must be a non-empty string')
     return value
+  }
+
+  string(obj: Obj, key: string, path: string): string {
+    return this.text(obj[key], join(path, key))
   }
 
   optionalString(obj: Obj, key: string, path: string): string | undefined {
@@ -56,10 +63,7 @@ const join = (path: string, key: string) => (path ? `${path}.${key}` : key)
  */
 export function validateLevel(data: unknown, source: string): Level {
   const c = new Checker(source)
-  const text = (value: unknown, path: string) => {
-    if (typeof value !== 'string' || value.trim() === '') c.fail(path, 'must be a non-empty string')
-    return value
-  }
+  const text = (value: unknown, path: string) => c.text(value, path)
 
   const question = (value: unknown, path: string): Question => {
     const o = c.object(value, path)
