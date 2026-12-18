@@ -30,27 +30,40 @@ exploring a world map.
   without touching engine code.
 - **It's a web app.** It runs in the browser.
 
-## First milestone: the end-to-end walking skeleton
+## Versions
 
-The most basic wireframe, and the first thing we build:
+We build in small versions. Each one is a GitHub milestone, and each works end to
+end before the next starts.
 
-1. The player sees a world map.
-2. The player clicks one geography.
-3. A card opens with the history of what happened there.
-4. The player answers the exercise on the card (two tries).
-5. The game shows whether the geography is complete.
+### V0: walking skeleton
 
-One level with one geography is enough for this milestone. It proves the whole loop
-works end to end.
+- A world map with one location.
+- Clicking it opens a card with placeholder (lorem ipsum) text and a placeholder
+  multiple-choice question: "How many Rs are there in strawberry?" with the options
+  1, 2, 3 and "I don't know".
+- Picking the right answer plays an animation that marks the card as accomplished,
+  and a banner congratulates the player.
 
-## Later milestones
+### V1: levels and the timeline
 
-These come after the walking skeleton, in this order. Each is a GitHub milestone.
+- Two levels, each with one location and the same placeholder card and question.
+- Completing a level moves the map on to the next level: the map changes with
+  the era.
+- A horizontal timeline shows the player moving through history and lets them go
+  back to levels they have completed.
 
-- **M2, playable demo (v0):** several geographies per level, completing a level
-  unlocks the next one, a full first era of content, deployed on Vercel.
-- **M3, v1:** a map of the era for each level, a pool of 10 questions per
-  geography with rotation on retry, and hints on exercises.
+### V2: two tries, hints and question rotation
+
+- Two tries per question, with a hint after the first wrong answer.
+- After two wrong tries, the card rotates to one of the location's 9 other
+  questions, never one the player has already failed.
+- If the player fails all 10 questions, the card restarts. That's acceptable.
+
+### Content track (in parallel with V2)
+
+- Fill in the eras, locations, facts and questions (10 per location, with hints).
+- Content is data files the game loads automatically, so adding content needs no
+  code change.
 
 ## How we work
 
@@ -68,12 +81,12 @@ Settled on 2026-12-18. Change a row here when a decision changes.
 | # | Question | Decision |
 |---|----------|----------|
 | 1 | Stack | Vite + React + TypeScript, static site, no backend, deployed on Vercel |
-| 2 | Where content lives | TypeScript files in the repo (`src/content/`), one per level, typed against the engine's content types so `npm run check` catches a malformed file |
-| 3 | Player progress | Saved in the browser (localStorage); no accounts |
-| 4 | What a "geography" is on the map | **v0:** a pin at a lat/long with a label (e.g. "Mesopotamia") on a modern world map. **v1:** each level shows a map of its era: ancient levels show places like Mesopotamia and Alexandria, the modern era shows modern countries. The level's content names which map it uses |
-| 5 | Exercise answer formats | Multiple choice and exact numeric answer |
-| 6 | What happens after two wrong answers | **v0:** show the answer and explanation; the geography stays incomplete; the player can retry. **v1:** each geography in each level has a pool of 10 questions, and a retry gets a different question from the pool |
-| 7 | Order within a level | Geographies can be done in any order |
-| 8 | Audience and difficulty | Curious adults and teens; exercises solvable in under 2 minutes without a calculator |
-| 9 | First era for the demo | Ancient mathematics (e.g. Babylon, Egypt, Greece, India, China) |
+| 2 | Where content lives | One JSON file per level in `src/content/levels/`, validated against the engine's types and discovered automatically, so the content track adds files without touching code |
+| 3 | Player progress | Saved in the browser (localStorage) from V1; no accounts |
+| 4 | Map | **V0:** a pin at a lat/long on a modern world map. **V1:** each level names its base map and the map changes as the player moves to the next level: ancient levels show places like Mesopotamia and Alexandria, the modern era shows modern countries |
+| 5 | Question format | Multiple choice |
+| 6 | Wrong answers | **V0 and V1:** the card says the answer is wrong and the player can pick again. **V2:** two tries with a hint after the first wrong one; after two wrong tries, rotate to one of the other 9 questions, never one already failed; all 10 failed restarts the card |
+| 7 | Order within a level | Locations can be done in any order |
+| 8 | Audience and difficulty | Curious adults and teens; questions answerable in under 2 minutes without a calculator |
+| 9 | First eras | Placeholder levels until the content track lands; the eras list is #12 |
 | 10 | Workflow tooling | The `hg` plugin's AISDLC (`/hg:fix-issue`), trimmed for a personal repo: no CI gate and no releases for now |

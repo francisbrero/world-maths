@@ -31,9 +31,9 @@ npm run verify     # check + test + build; the gate before every push
 
 - `src/engine/`: the game engine. Map, cards, exercises, answer checking,
   progression, persistence. Knows nothing about any specific era or place.
-- `src/content/`: one TypeScript file per level, typed against the engine's
-  content types. Eras, geographies, history text, questions and answers live
-  here and only here.
+- `src/content/levels/`: one JSON file per level, validated against the
+  engine's content types. Eras, locations, history text, questions, hints and
+  answers live here and only here.
 
 ## Rules for working in this repo
 
@@ -45,8 +45,9 @@ npm run verify     # check + test + build; the gate before every push
    its own git worktree. Reference the issue number in the branch name and PR.
 4. **Stay in scope.** Build what the issue asks. Put anything else you notice in a new
    issue rather than the current PR.
-5. **Walking skeleton first.** Until the end-to-end loop works (map, click, card,
-   answer, result), don't start work on extra levels, hints or question rotation.
+5. **One version at a time.** Build V0, then V1, then V2 (storyline.md, Versions).
+   Don't pull a later version's features into an earlier issue. The content track
+   can run alongside V2.
 6. **Test the loop, not the framework.** Cover answer checking, the two-tries rule
    and progression with tests. Don't test React or Vite themselves.
 7. **Check the facts.** History cards and answers must be correct. When unsure of a

@@ -13,16 +13,17 @@ not.
 1. Engine code that names a specific era, geography, person or question
    instead of reading it from the content data files. (source: storyline.md, Priorities)
 2. A change that breaks the end-to-end loop: map shown, geography clicked,
-   card opened, answer submitted, result shown. (source: storyline.md, First milestone)
-3. An exercise whose stated correct answer is wrong, or that accepts a wrong
-   answer or rejects a right one (number formatting, whitespace, case). (source: storyline.md, The concept: the exercise is the core mechanic)
+   card opened, answer submitted, result shown. (source: storyline.md, Versions)
+3. A question whose stated correct answer is wrong, or a card that accepts a
+   wrong option or rejects the right one. (source: storyline.md, The concept: the exercise is the core mechanic)
 4. A history card with a factual error: wrong date, person, place or
    attribution of a discovery. (source: storyline.md, The concept: the card teaches the history)
-5. The two-tries rule not enforced, or progress lost on page reload. (source: storyline.md, The concept)
-6. A content file that doesn't match the content schema and fails only at
-   runtime instead of in npm run check or npm test. (source: storyline.md, Priorities)
-7. Work outside the issue's scope, or later-milestone features (extra
-   levels, hints, rotation) built before the walking skeleton works. (source: AGENTS.md, Rules)
+5. The two-tries rule not enforced, a failed question shown again before the
+   card restarts, or progress lost on page reload. (source: storyline.md, Versions)
+6. A content file that doesn't match the content types and fails only at
+   runtime instead of in npm test. (source: storyline.md, Priorities)
+7. Work outside the issue's scope, or a later version's features built into
+   an earlier version's issue. (source: AGENTS.md, Rules)
 
 ## Skip
 
