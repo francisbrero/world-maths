@@ -24,7 +24,7 @@ const level = (id: string, order: number): Level => ({
 })
 const levels = [level('one', 1), level('two', 2), level('three', 3)]
 /** Level one complete, the player on level two, level three locked. */
-const onTwo: Progress = { levelId: 'two', done: { one: ['g'] }, failed: {} }
+const onTwo: Progress = { levelId: 'two', done: { one: ['g'] }, failed: {}, current: {} }
 
 const stop = (name: string) => screen.getByRole('button', { name }) as HTMLButtonElement
 

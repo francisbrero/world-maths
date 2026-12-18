@@ -88,6 +88,37 @@ describe('LocationCard', () => {
     expect(screen.queryByRole('button', { name: 'Next question' })).toBeNull()
   })
 
+  it('opens on currentId and reports the question it moves to', async () => {
+    const third = { id: 'q-c', prompt: 'Prompt C', options: ['c', 'd'], answerIndex: 0 }
+    const onQuestionChange = vi.fn()
+    const user = userEvent.setup()
+    render(
+      <LocationCard
+        geography={{ ...geography, questions: [...geography.questions, third] }}
+        failedIds={['q-a']}
+        currentId="q-c"
+        onQuestionChange={onQuestionChange}
+        onComplete={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    )
+    expect(screen.getByText('Prompt C')).toBeTruthy()
+    await user.click(button('d'))
+    await user.click(button('c'))
+    expect(onQuestionChange).not.toHaveBeenCalled()
+  })
+
+  it('reports the question it moves to after a fail', async () => {
+    const onQuestionChange = vi.fn()
+    const user = userEvent.setup()
+    render(<LocationCard geography={geography} onQuestionChange={onQuestionChange} onComplete={vi.fn()} onClose={vi.fn()} />)
+    await user.click(button('pass'))
+    await user.click(button('x'))
+    expect(onQuestionChange).not.toHaveBeenCalled()
+    await user.click(button('Next question'))
+    expect(onQuestionChange).toHaveBeenCalledExactlyOnceWith('q-b')
+  })
+
   it('starts the only question over with Try again in a pool of 1', async () => {
     const { onFail, user } = renderCard({ ...geography, questions: [geography.questions[0]] })
     await user.click(button('pass'))
@@ -128,7 +159,9 @@ describe('LocationCard', () => {
   })
 
   it('starts accomplished with the options locked when accomplished is set', () => {
-    render(<LocationCard geography={geography} accomplished onComplete={vi.fn()} onClose={vi.fn()} />)
+    render(<LocationCard geography={geography} accomplished currentId="q-b" onComplete={vi.fn()} onClose={vi.fn()} />)
+    // A done location opens on its first question, not the one saved as current.
+    expect(screen.getByText('Prompt A')).toBeTruthy()
     expect(screen.getByRole('img', { name: 'Accomplished' })).toBeTruthy()
     // The question shown may not be the one answered, so the card doesn't call it correct.
     expect(screen.getByRole('status').textContent).toBe('')

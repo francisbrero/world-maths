@@ -4,6 +4,7 @@ import { levels } from './content/levels'
 import { LocationCard } from './engine/LocationCard'
 import {
   currentLevelIndex,
+  currentAt,
   emptyProgress,
   isLevelComplete,
   loadProgress,
@@ -12,6 +13,7 @@ import {
   moveToLevel,
   recordFail,
   saveProgress,
+  setCurrent,
 } from './engine/progress'
 import { Timeline } from './engine/Timeline'
 import { WorldMap } from './engine/WorldMap'
@@ -72,6 +74,8 @@ function App() {
             accomplished={doneIds.includes(open.id)}
             onComplete={complete}
             failedIds={failedAt(progress, level.id, open.id)}
+            currentId={currentAt(progress, level.id, open.id)}
+            onQuestionChange={(questionId) => setProgress((p) => setCurrent(p, level.id, open.id, questionId))}
             onFail={(questionId) => setProgress((p) => recordFail(p, level.id, open.id, open.questions, questionId))}
             onClose={() => setOpenId(null)}
           />
