@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { getBaseMap } from '../../engine/maps'
+import { frameProjection } from '../../engine/frame'
+import { labelBox, overlap, placeLabels } from '../../engine/labels'
+import { getBaseMap, MAP_HEIGHT, MAP_WIDTH } from '../../engine/maps'
 import { validateLevel } from '../../engine/validate'
 import { levelFiles, levels } from './index'
 
@@ -36,5 +38,37 @@ describe.each(levels.map((l) => [l.id, l] as const))('%s level content', (_id, l
       expect(question.explanation, question.id).toBeTruthy()
       expect(new Set(question.options).size, question.id).toBe(question.options.length)
     }
+  })
+})
+
+// The map at a laptop (1280x800) and a phone (390x844) screen: its width in
+// pixels, the label font size and the dot size there (WorldMap.css). Label
+// widths are estimated from the name's length, as jsdom draws no text.
+const screens = [
+  { screen: 'laptop', width: 888, font: 15.3, dot: 21.6 },
+  { screen: 'phone', width: 324, font: 12, dot: 14.4 },
+]
+
+describe.each(levels.map((l) => [l.id, l] as const))('%s level map', (_id, level) => {
+  it.each(screens)('fits every label without overlap on a $screen', ({ width, font, dot }) => {
+    const frame = frameProjection(level.geographies.map((g) => [g.lon, g.lat] as const))
+    const scale = width / MAP_WIDTH
+    const pins = level.geographies.map(({ lon, lat, name }) => {
+      const [x, y] = frame([lon, lat])!
+      return { name, x: x * scale, y: y * scale, w: name.length * font * 0.6, h: font * 1.2 }
+    })
+    const offsets = placeLabels(pins, width, MAP_HEIGHT * scale, dot)
+    const boxes = pins.map((pin, i) => labelBox(pin, offsets[i]))
+    const clashes = pins.flatMap((a, i) =>
+      pins.flatMap((b, j) => {
+        if (i === j) return []
+        const dotOfB = { x: b.x - dot / 2, y: b.y - dot / 2, w: dot, h: dot }
+        return [
+          ...(j > i && overlap(boxes[i], boxes[j]) > 0 ? [`${a.name} label / ${b.name} label`] : []),
+          ...(overlap(boxes[i], dotOfB) > 0 ? [`${a.name} label / ${b.name} dot`] : []),
+        ]
+      }),
+    )
+    expect(clashes).toEqual([])
   })
 })

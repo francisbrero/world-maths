@@ -116,12 +116,12 @@
   color: #1c2733;
 }
 
+/* The button is the dot, centred on the place; its label sits beside it, where
+   WorldMap places it (on the right until then). */
 .world-map__pin {
   position: absolute;
-  transform: translate(-0.6rem, -0.6rem);
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
+  transform: translate(-50%, -50%);
+  display: block;
   padding: 0;
   border: none;
   background: none;
@@ -129,6 +129,15 @@
   font: inherit;
   font-size: 0.85rem;
   cursor: pointer;
+}
+
+.world-map__label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(0.9rem, -50%);
+  white-space: nowrap;
+  line-height: 1.2;
 }
 
 .world-map__dot {
@@ -146,6 +155,19 @@
 .world-map__pin[data-state='done'] .world-map__dot {
   background: #16a34a;
   box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.4);
+}
+
+/* Phones: smaller dots and labels, so close places stay apart. */
+@media (max-width: 600px) {
+  .world-map__pin {
+    font-size: 0.75rem;
+  }
+
+  .world-map__dot {
+    width: 0.9rem;
+    height: 0.9rem;
+    font-size: 0.6rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
