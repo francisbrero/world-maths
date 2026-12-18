@@ -1,7 +1,7 @@
 # Handoff → REVIEW   (from P3, 2026-12-18T20:52:04.832Z, HEAD see Target)
 ## Target
 Worktree: /Users/francis/Documents/MadKudu/google_game/world-maths/.claude/worktrees/issue-12-eras-locations
-Head: 1cae4e61ce7889f3e7e8324bba77652be356948e
+Head: 0bdf055366a8d125d03c17c0a9a4545b7806c9a0
 Base: main
 Pending tasks: none
 ## Read first

@@ -13,6 +13,8 @@
 - Phase 1 built inline, not by a build subagent: it is content authoring, not code, and Phase 2's per-source fact check is the guard. decided by: default
 - Fact check changed plan-listed dates: Königsberg 1736 → 1735 (published 1741); Thebes c. 1550 → c. 1650 BCE; Newton's Cambridge entry dated 1687 (Principia); Zu Chongzhi c. 480 → late 5th century. Sources over the plan. decided by: default
 - Kept mirror site: storyline.md:91 — the docs/content hit is the pointer to eras.md this PR adds, not a second copy of the content
+- Further reviews (code review round 2, post-PR review): skip them and move fast. decided by: user (2026-12-18)
+- Gate 3, open the PR, and merge it? → Open and merge ("merge the PR"). decided by: user (2026-12-18)
 - Requirements and size S (docs only, docs/content/eras.md; cards and questions stay in #13) confirmed? → Confirmed, size S. decided by: user (2026-12-18)
 
 ## Gates
@@ -45,6 +47,17 @@ MATERIAL_FINDINGS: true
 Converged: no (cap 1 reached; both findings fixed in the plan after the round, not re-reviewed)
 
 ## Code Review
+
+Round: 1/2
+Reviewer: external (codex hg)
+Reviewed head: 0bdf055366a8d125d03c17c0a9a4545b7806c9a0
+MATERIAL_FINDINGS: true
+1. [high] Fermat statement allows zero (0³+1³=1³) → fixed: "positive whole numbers"
+2. [high] Fibonacci "brought numerals to Europe" overstated → fixed: "made widely known in Europe"
+3. [high] Brahmagupta "earliest surviving rules" ignores the Nine Chapters' signed arithmetic → fixed: priority claim dropped; zero as a number with rules
+4. [major] Gödel statement omits effectively listable axioms → fixed
+5. [major] Ramanujan entry names no result → fixed from MacTutor (divergent series, Bernoulli numbers 1911 paper, continued fractions, 1913 letter)
+Converged: no (user stopped further review rounds, 2026-12-18)
 
 ## Post-PR Review
 

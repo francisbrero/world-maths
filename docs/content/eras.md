@@ -76,7 +76,7 @@ The research list for the content track (issue #12). Each era is one game level,
 ### Bhillamala (Bhinmal, India)
 
 - Coordinates: 25, 72.27
-- Breakthrough: The Brahmasphutasiddhanta: the earliest surviving written rules for arithmetic with zero and negative numbers.
+- Breakthrough: The Brahmasphutasiddhanta treated zero as a number in its own right, with rules for computing with zero and with negative numbers ("fortunes" and "debts").
 - People: Brahmagupta
 - Date: 628
 - Sources: [MacTutor: Brahmagupta](https://mathshistory.st-andrews.ac.uk/Biographies/Brahmagupta/)
@@ -110,7 +110,7 @@ The research list for the content track (issue #12). Each era is one game level,
 ### Pisa
 
 - Coordinates: 43.72, 10.4
-- Breakthrough: The Liber Abaci brought Hindu–Arabic numerals and their arithmetic to Europe; its rabbit problem gives the Fibonacci sequence.
+- Breakthrough: The Liber Abaci made Hindu–Arabic numerals and their arithmetic widely known in Europe; its rabbit problem gives the Fibonacci sequence.
 - People: Leonardo of Pisa (Fibonacci)
 - Date: 1202
 - Sources: [MacTutor: Fibonacci](https://mathshistory.st-andrews.ac.uk/Biographies/Fibonacci/)
@@ -238,7 +238,7 @@ The research list for the content track (issue #12). Each era is one game level,
 ### Madras (Chennai)
 
 - Coordinates: 13.08, 80.27
-- Breakthrough: Ramanujan, a self-taught clerk, wrote to G. H. Hardy with a long list of theorems, starting a famous collaboration.
+- Breakthrough: Self-taught, Ramanujan made his own discoveries on divergent series, Bernoulli numbers (a 1911 paper) and continued fractions; in 1913, as a clerk in Madras, he sent G. H. Hardy a long list of unproved theorems, which brought him to Cambridge.
 - People: Srinivasa Ramanujan, G. H. Hardy
 - Date: 1913
 - Sources: [MacTutor: Srinivasa Ramanujan](https://mathshistory.st-andrews.ac.uk/Biographies/Ramanujan/)
@@ -246,7 +246,7 @@ The research list for the content track (issue #12). Each era is one game level,
 ### Vienna
 
 - Coordinates: 48.21, 16.37
-- Breakthrough: Gödel's incompleteness theorems: any consistent formal system rich enough for arithmetic has true statements it cannot prove.
+- Breakthrough: Gödel's incompleteness theorems: any consistent system of axioms that can be listed mechanically and is strong enough for arithmetic contains statements it can neither prove nor disprove.
 - People: Kurt Gödel
 - Date: 1931
 - Sources: [MacTutor: Kurt Gödel](https://mathshistory.st-andrews.ac.uk/Biographies/Godel/)
@@ -279,7 +279,7 @@ The research list for the content track (issue #12). Each era is one game level,
 ### Princeton
 
 - Coordinates: 40.35, -74.66
-- Breakthrough: Wiles proved Fermat's Last Theorem (no whole-number solutions to xⁿ + yⁿ = zⁿ for n > 2), more than 350 years after Fermat claimed it.
+- Breakthrough: Wiles proved Fermat's Last Theorem (xⁿ + yⁿ = zⁿ has no solutions in positive whole numbers when n > 2), more than 350 years after Fermat claimed it.
 - People: Andrew Wiles, with Richard Taylor
 - Date: 1994
 - Sources: [MacTutor: Andrew Wiles](https://mathshistory.st-andrews.ac.uk/Biographies/Wiles/)
