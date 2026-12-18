@@ -17,6 +17,7 @@
 
 ## Gates
 
+- Gate 3: open the PR (user, 2026-12-18)
 - Build: done 2026-12-18T21:27Z e5af113f6345618994dde316410ca61bdf4d2bf7
 Simplify: by hand on src/App.tsx, src/App.css, src/engine/progress.ts, src/engine/progress.test.ts, src/App.test.tsx, 02-placeholder.json: removed clearProgress (redundant with the save effect) and its test; stale words 0/0
   mirror: 3 hits: git grep -n -w doneIds -- src/App.tsx
@@ -89,6 +90,7 @@ Marker: <!-- harness-review: head=2f1667a0c8266f6f9c852fbb3b5b61ea4e08c683 revie
 
 ## Size
 
+- P4 measured: source numstat; prod src/App.css 34, src/App.tsx 53, src/content/levels/02-placeholder.json 36, src/engine/progress.ts 69 = 192 lines, 4 files → M (estimate M)
 - Measured: source numstat; prod src/App.css 34, src/App.tsx 53, src/content/levels/02-placeholder.json 36, src/engine/progress.ts 66 = 189 lines, 4 files → M (estimate M)
 - Estimate (P1): M — about 150–220 prod lines over ~5 files (new engine progress module, App.tsx wiring, App.css, a second level JSON).
 
