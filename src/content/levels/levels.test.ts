@@ -35,7 +35,7 @@ describe('placeholder level', () => {
 
 // Content-track rules from docs/content.md that validateLevel doesn't enforce,
 // so placeholder levels with fewer questions still load.
-describe.each(levels.filter((l) => l.id !== 'placeholder').map((l) => [l.id, l] as const))('%s level content', (_id, level) => {
+describe.each(levels.filter((l) => !l.id.startsWith('placeholder')).map((l) => [l.id, l] as const))('%s level content', (_id, level) => {
   it.each(level.geographies.map((g) => [g.id, g] as const))('%s follows the content-track rules', (_geoId, geography) => {
     expect(geography.card.history.length).toBeGreaterThanOrEqual(2)
     expect(geography.card.history.length).toBeLessThanOrEqual(3)
