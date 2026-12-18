@@ -17,6 +17,12 @@ Story pre-flight: gap (resolved) — issue had no stories; user chose to add one
 Gate 1: asked (Gate B not verified); all four answers below
 GATE_B_NOT_VERIFIED (no marker)
 Tracker: GitHub; no Jira line, step 8 skipped
+Simplify: by hand on src/engine/LocationCard.tsx, LocationCard.css, LocationCard.test.tsx: removed a redundant 'status === right' guard (disabled buttons already stop picks); stale words 0/0
+  mirror: 5 hits: git grep -n -w LocationCard -- . ':!docs/dev/active'
+  PLAN_GREPS 1 greps; mirror 5 hits; stale 0 hits
+  (the 5 mirror hits are the new files themselves: no other site)
+  check: npm run check → exit 0, gate-pass: passed in 0s, recorded for tree 8a7e7123cb029bdc62db1f9f9031ad31a0606f8f at 888e74eed93389aed4347793f9499af5b4a28772: npm run check
+  test: npm test → exit 0, Tests  22 passed (22), gate-pass: passed in 1s, recorded for tree 8a7e7123cb029bdc62db1f9f9031ad31a0606f8f at 888e74eed93389aed4347793f9499af5b4a28772: npm test
 
 ## Plan Review
 
