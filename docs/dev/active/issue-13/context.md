@@ -54,8 +54,14 @@ Reviewed head: 202e3c73ab135b31b55245dcba16536c05deb616
 2. [high] jiankang/source explanation reversed the chronology → fixed in 8a8222bb7b3cc396a69a72f57b2b26369fd7edcd (Sui history written in the 7th century; book lost later).
 3. [high] claims not on the cited MacTutor pages back questions → fixed in 8a8222bb7b3cc396a69a72f57b2b26369fd7edcd: seked → Rhind problems 1–6 (loaves among 10 men, on the cited page); 900-year record → Zu's calendar; base-60 time (clock) → "1 and 60 look the same"; Book I angle sum → "which book proves infinitely many primes"; hexagon doublings → Archimedes' age (287–212 BCE, cited page). Card wording dropped: Alexander founding Alexandria, hexagons, "22/7 still used", round tablet, reed stylus, "most of" the papyrus. Claims checked on MacTutor pages by a fetch agent this round.
 4. [major] no failing run for the new test → fix: deliberate break (9 Babylon questions, Thebes hint removed, Syracuse duplicate prompt) failed 3 tests as intended ("expected 9 to be 10", "scribe: expected undefined to be truthy"); restored, 14 passed. Recorded in ## Test Evidence.
-review-marker: head must be a full 40-character sha, got ''
-[exit 2]
+
+### Round 2
+Round: 2/3
+Reviewer: external (codex hg)
+Reviewed head: b7f4872b24d0281daf152631bb663b39b2efa84f
+Round 1 fixes confirmed by the reviewer.
+1. [high] babylon/base explanation and hint still tie the clock to base 60 (not on the cited page) → fixed in d0640989f5159a8cf669636434589cf5d766537e; `git grep -n -i -E "clock|minute|seconds|hexagon|seked|900 years|Alexander the" -- src/content/levels/02-ancient.json` → src/content/levels/02-ancient.json:327:          "hint": "Many more than a hexagon's 6: close to a hundred.",.
+Marker: <!-- harness-review: head=b7f4872b24d0281daf152631bb663b39b2efa84f reviewer=external codex=hg -->
 
 ## Post-PR Review
 
