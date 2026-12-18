@@ -22,7 +22,6 @@ export function LocationCard({ geography, onComplete, onClose }: LocationCardPro
   const question = geography.questions[0]
 
   const pick = (optionIndex: number) => {
-    if (status === 'right') return
     if (checkAnswer(question, optionIndex)) {
       setStatus('right')
       onComplete(geography.id)
