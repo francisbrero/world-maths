@@ -1,0 +1,25 @@
+## Context
+
+V2 (storyline.md, Versions; decision 6): after a question is failed (two wrong tries), the card rotates to one of the other 9 questions, never one the player has already failed. If the player fails all 10, the card restarts, and that's fine.
+
+## Goal
+
+- Each location has a pool of questions (10 in real content). The card shows one at a time.
+- When a question is failed (`onFail` from #9), its id is recorded as failed for that location and the card moves to a random question that hasn't been failed.
+- Failed ids are saved with progress, so a reload never brings back a failed question.
+- When every question in the pool has been failed, the card restarts: clear its failed list and start again.
+- Works with any pool size, including 1.
+- Grow the placeholder level's question pool to 10 placeholder questions (letter counting is fine) so rotation can be tested in the browser.
+
+## Acceptance criteria
+
+- [ ] Tests: a failed question never comes back until the card restarts; failing all 10 restarts the card; failed ids survive a reload; a pool of 1 works.
+- [ ] `npm run verify` passes.
+
+## Out of scope
+
+Real questions (content track).
+
+## Dependencies
+
+Blocked by: #9

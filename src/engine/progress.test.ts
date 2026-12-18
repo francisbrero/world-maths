@@ -2,10 +2,12 @@ import { afterEach, describe, expect, it } from 'vitest'
 import {
   currentLevelIndex,
   emptyProgress,
+  failedAt,
   isLevelUnlocked,
   loadProgress,
   markDone,
   moveToLevel,
+  recordFail,
   saveProgress,
   type Progress,
 } from './progress'
@@ -28,7 +30,7 @@ const level = (id: string, order: number, places: string[]): Level => ({
   geographies: places.map(place),
 })
 const levels = [level('one', 1, ['a', 'b']), level('two', 2, ['a'])]
-const progress = (levelId: string | null, done: Record<string, string[]>): Progress => ({ levelId, done })
+const progress = (levelId: string | null, done: Record<string, string[]>): Progress => ({ levelId, done, failed: {} })
 
 describe('progress', () => {
   afterEach(() => localStorage.clear())
@@ -67,9 +69,35 @@ describe('progress', () => {
   })
 
   it('progress survives a save and load', () => {
-    const p = progress('two', { one: ['a', 'b'], two: ['a'] })
+    const p = { ...progress('two', { one: ['a', 'b'], two: ['a'] }), failed: { two: { a: ['q2', 'q5'] } } }
     saveProgress(p)
     expect(loadProgress()).toEqual(p)
+  })
+
+  it('recordFail keeps failed ids per location until every question is failed, then restarts the card', () => {
+    const questions = ['q1', 'q2', 'q3'].map((id) => ({ id, prompt: id, options: ['a', 'b'], answerIndex: 0 }))
+    let p = recordFail(emptyProgress, 'one', 'a', questions, 'q2')
+    p = recordFail(p, 'one', 'a', questions, 'q1')
+    expect(failedAt(p, 'one', 'a')).toEqual(['q2', 'q1'])
+    expect(failedAt(p, 'one', 'b')).toEqual([])
+    expect(failedAt(p, 'two', 'a')).toEqual([])
+    expect(failedAt(markDone(p, 'one', 'b'), 'one', 'a')).toEqual(['q2', 'q1'])
+
+    p = recordFail(p, 'one', 'a', questions, 'q3')
+    expect(failedAt(p, 'one', 'a')).toEqual([])
+  })
+
+  it('recordFail restarts a pool of 1 at once', () => {
+    const only = [{ id: 'q', prompt: 'p', options: ['a', 'b'], answerIndex: 0 }]
+    expect(failedAt(recordFail(emptyProgress, 'one', 'a', only, 'q'), 'one', 'a')).toEqual([])
+  })
+
+  it.each([
+    ['saved before failed questions were tracked', '{"levelId":"one","done":{"one":["a"]}}'],
+    ['an unreadable failed list', '{"levelId":"one","done":{"one":["a"]},"failed":{"one":{"a":"q1"}}}'],
+  ])('loadProgress keeps the done locations of progress %s', (_, stored) => {
+    localStorage.setItem('world-maths.progress', stored)
+    expect(loadProgress()).toEqual({ levelId: 'one', done: { one: ['a'] }, failed: {} })
   })
 
   it.each([
