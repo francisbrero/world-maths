@@ -153,6 +153,30 @@ describe('App', () => {
     expect(map()).not.toBe(first)
   })
 
+  it('the timeline goes back to a completed level and keeps locked levels locked', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const stop = (lvl: (typeof levels)[number], state = '') =>
+      screen.getByRole('button', { name: `${lvl.title}, ${lvl.period}${state}` }) as HTMLButtonElement
+    expect(stop(second, ' (locked)').disabled).toBe(true)
+    await user.click(stop(second, ' (locked)'))
+    expect(screen.getByRole('heading', { name: level.title })).toBeTruthy()
+
+    await completeLevel(user, level)
+    await user.click(screen.getByRole('button', { name: 'Next level' }))
+    expect(stop(second).getAttribute('aria-current')).toBe('step')
+
+    await user.click(stop(level, ' (done)'))
+    expect(screen.getByRole('heading', { name: level.title })).toBeTruthy()
+    expect(screen.getByRole('button', { name: `${geography.name} (done)` })).toBeTruthy()
+    expect(stop(level, ' (done)').getAttribute('aria-current')).toBe('step')
+
+    reload()
+    expect(screen.getByRole('heading', { name: level.title })).toBeTruthy()
+    await user.click(stop(second))
+    expect(screen.getByRole('heading', { name: second.title })).toBeTruthy()
+  })
+
   it('restores the level and the done locations after a reload', async () => {
     const user = userEvent.setup()
     render(<App />)

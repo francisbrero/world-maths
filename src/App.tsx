@@ -13,6 +13,7 @@ import {
   recordFail,
   saveProgress,
 } from './engine/progress'
+import { Timeline } from './engine/Timeline'
 import { WorldMap } from './engine/WorldMap'
 
 function App() {
@@ -29,10 +30,11 @@ function App() {
   const levelDone = isLevelComplete(level, progress)
 
   const complete = (id: string) => setProgress((p) => markDone(p, level.id, id))
-  const goNext = () => {
+  const goTo = (i: number) => {
     setOpenId(null)
-    setProgress((p) => moveToLevel(levels, p, index + 1))
+    setProgress((p) => moveToLevel(levels, p, i))
   }
+  const goNext = () => goTo(index + 1)
   const reset = () => {
     setOpenId(null)
     setProgress(emptyProgress)
@@ -46,6 +48,7 @@ function App() {
           Reset progress
         </button>
       </header>
+      <Timeline levels={levels} progress={progress} currentIndex={index} onSelect={goTo} />
       <h2>{level.title}</h2>
       <p className="app__period">{level.period}</p>
       {levelDone && (
