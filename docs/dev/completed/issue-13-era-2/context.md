@@ -9,6 +9,7 @@
 - No test change: levels.test.ts already runs the content-track checks on every level.
 
 ## Gates
+- PR: https://github.com/francisbrero/world-maths/pull/34
 - Branch: feat/issue-13-era-2-medieval, rebased on origin/main after #26 (PR #33) merged.
 - npm run verify: pass at b7426c5 (10 files, 106 tests, build ok).
 - Engine diff: `git diff --stat origin/main...HEAD -- src/engine` empty.
