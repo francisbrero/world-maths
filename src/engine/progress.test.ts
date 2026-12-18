@@ -124,11 +124,17 @@ describe('progress', () => {
   it.each([
     ['saved before failed questions were tracked', '{"levelId":"one","done":{"one":["a"]}}'],
     ['an unreadable failed list', '{"levelId":"one","done":{"one":["a"]},"failed":{"one":{"a":"q1"}}}'],
-    ['saved before current questions were tracked', '{"levelId":"one","done":{"one":["a"]},"failed":{}}'],
-    ['an unreadable current map', '{"levelId":"one","done":{"one":["a"]},"failed":{},"current":{"one":{"a":["q1"]}}}'],
-  ])('loadProgress keeps the done locations of progress %s', (_, stored) => {
+    ])('loadProgress keeps the done locations of progress %s', (_, stored) => {
     localStorage.setItem('world-maths.progress', stored)
     expect(loadProgress()).toEqual({ levelId: 'one', done: { one: ['a'] }, failed: {}, current: {} })
+  })
+
+  it.each([
+    ['saved before current questions were tracked', '{"levelId":"one","done":{"one":["a"]},"failed":{"one":{"a":["q1"]}}}'],
+    ['an unreadable current map', '{"levelId":"one","done":{"one":["a"]},"failed":{"one":{"a":["q1"]}},"current":{"one":{"a":["q1"]}}}'],
+  ])('loadProgress keeps the done locations and failed questions of progress %s', (_, stored) => {
+    localStorage.setItem('world-maths.progress', stored)
+    expect(loadProgress()).toEqual({ levelId: 'one', done: { one: ['a'] }, failed: { one: { a: ['q1'] } }, current: {} })
   })
 
   it.each([

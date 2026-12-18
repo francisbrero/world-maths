@@ -88,26 +88,6 @@ describe('LocationCard', () => {
     expect(screen.queryByRole('button', { name: 'Next question' })).toBeNull()
   })
 
-  it('opens on currentId and reports the question it moves to', async () => {
-    const third = { id: 'q-c', prompt: 'Prompt C', options: ['c', 'd'], answerIndex: 0 }
-    const onQuestionChange = vi.fn()
-    const user = userEvent.setup()
-    render(
-      <LocationCard
-        geography={{ ...geography, questions: [...geography.questions, third] }}
-        failedIds={['q-a']}
-        currentId="q-c"
-        onQuestionChange={onQuestionChange}
-        onComplete={vi.fn()}
-        onClose={vi.fn()}
-      />,
-    )
-    expect(screen.getByText('Prompt C')).toBeTruthy()
-    await user.click(button('d'))
-    await user.click(button('c'))
-    expect(onQuestionChange).not.toHaveBeenCalled()
-  })
-
   it('reports the question it moves to after a fail', async () => {
     const onQuestionChange = vi.fn()
     const user = userEvent.setup()

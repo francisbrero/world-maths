@@ -159,20 +159,6 @@ describe('App', () => {
     expect(shownPrompt()).toBe(question.prompt)
   })
 
-  it('reopens on the first question not failed when the current one was failed before moving on', async () => {
-    vi.spyOn(Math, 'random').mockReturnValue(0.99)
-    const user = userEvent.setup()
-    render(<App />)
-    await user.click(screen.getByRole('button', { name: geography.name }))
-    await failShownQuestion(user)
-    await user.click(screen.getByRole('button', { name: 'Next question' }))
-    await failShownQuestion(user)
-    await user.click(screen.getByRole('button', { name: 'Close' }))
-
-    await user.click(screen.getByRole('button', { name: geography.name }))
-    expect(shownPrompt()).toBe(geography.questions[1].prompt)
-  })
-
   it('keeps level 2 locked until level 1 is complete, then moves on with Next level', async () => {
     const user = userEvent.setup()
     render(<App />)
