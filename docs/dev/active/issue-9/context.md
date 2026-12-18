@@ -2,6 +2,7 @@
 
 ## Decisions
 
+- Kept mirror site: src/App.tsx (LocationCard caller) — onFail is optional and App is left alone (PR #20 rewrites it); #10 wires it, per the approved plan
 - Plan approval for #9 (plan.md with its assumed defaults) → Approve; plan frozen. decided by: user (2026-12-18)
 - #9 is V2 while V1 (#5, #6, #7) is still open; build now? → Build #9 now; the PR notes the version-order exception. decided by: user (2026-12-18)
 - The issue declared no stories; add them? → Add stories now (Story 1 added to issue #9). decided by: user (2026-12-18)
@@ -15,6 +16,11 @@ GATE_B_NOT_VERIFIED (no marker)
 Story pre-flight: gap (resolved) — the issue declared no stories; Story 1 added to issue #9 with the three criteria tied to it; spec-sections.sh: RESULT pass
 Gate 1: asked (user, 2026-12-18): build now, add stories, scope and size S confirmed
 Tracker: no Jira line, skipped
+Simplify: by hand on src/engine/LocationCard.tsx, LocationCard.css, 01-placeholder.json, LocationCard.test.tsx: wrongPicks list → single wrongPick (the second wrong pick locks everything, so a list was never needed); stale words 0/0
+  mirror: 19 hits: git grep -n -w onComplete -- src
+  PLAN_GREPS 1 greps; mirror 19 hits; stale 0 hits
+  check: npm run check → exit 0, gate-pass: passed in 0s, recorded for tree e5cc5bc9ebbbae80d3d09eef25eff95f40c804c4 at e39bcc8a086ec042c895b4f44df347c8a2014b57: npm run check
+  test: npm test → exit 0, Tests  40 passed (40), gate-pass: passed in 1s, recorded for tree e5cc5bc9ebbbae80d3d09eef25eff95f40c804c4 at e39bcc8a086ec042c895b4f44df347c8a2014b57: npm test
 Nothing-left check: NOTHING_MERGED
 Blockers: READY (after #4)
 Base: main
@@ -50,6 +56,25 @@ Deferral comment posted on #10: https://github.com/francisbrero/world-maths/issu
 ## Size
 
 Estimate: S (about 40 prod lines in LocationCard.tsx and the placeholder level JSON; component tests on top)
+Measured:
+source: numstat
+67	0	docs/dev/active/issue-9/context.md
+1	0	docs/dev/active/issue-9/deferral-10.md
+1	0	docs/dev/active/issue-9/digest.md
+-	-	docs/dev/active/issue-9/evidence/1-hint.png
+-	-	docs/dev/active/issue-9/evidence/2-no-tries-left.png
+-	-	docs/dev/active/issue-9/evidence/3-right-on-second-try.png
+9	0	docs/dev/active/issue-9/gate.md
+18	0	docs/dev/active/issue-9/handoff.md
+31	0	docs/dev/active/issue-9/issue-body.txt
+1	0	docs/dev/active/issue-9/issue.json
+39	0	docs/dev/active/issue-9/issue.md
+87	0	docs/dev/active/issue-9/plan.md
+11	0	docs/dev/active/issue-9/tasks.md
+2	1	src/content/levels/01-placeholder.json
+4	0	src/engine/LocationCard.css
+41	8	src/engine/LocationCard.test.tsx
+20	4	src/engine/LocationCard.tsx
 ## Worktrees
 
 /Users/francis/world-maths/.claude/worktrees/issue-9-two-tries-hint · feat/issue-9-two-tries-hint · (own, created)
