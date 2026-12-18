@@ -1,5 +1,8 @@
 ## Decisions
 
+- Built inline rather than through a builder subagent: ~190 prod lines with full context already loaded; one session, no concurrent builds (2026-12-18)
+- Kept mirror site: src/App.tsx doneIds (3 hits) — these are the updated sites, now derived from progress
+- Kept mirror site: src/App.test.tsx:7 `levels[0]` — the V0 tests deliberately exercise the first level
 - Plan approved, frozen; assumed defaults (1)–(5) accepted unchanged (user, 2026-12-18)
 - Add three stories to issue #5 (levels unlock in order; progress survives a reload; reset progress) (user, 2026-12-18)
 - Requirements as written and size M confirmed (user, 2026-12-18)
@@ -14,6 +17,13 @@
 
 ## Gates
 
+Simplify: by hand on src/App.tsx, src/App.css, src/engine/progress.ts, src/engine/progress.test.ts, src/App.test.tsx, 02-placeholder.json: removed clearProgress (redundant with the save effect) and its test; stale words 0/0
+  mirror: 3 hits: git grep -n -w doneIds -- src/App.tsx
+  mirror: 1 hits: git grep -n -F 'levels[0]' -- src
+  stale: 0 hits: git grep -n -F 'levels[0]' -- src/App.tsx
+  PLAN_GREPS 3 greps; mirror 4 hits; stale 0 hits
+  check: npm run check → exit 0, gate-pass: passed in 0s, recorded for tree c72905fedf0a77ffa481a58ce80ee11db7443005 at 6a9dafec867baadac6fb1daf1e514d6292e6be2c: npm run check
+  test: npm test → exit 0, Tests  56 passed (56), gate-pass: passed in 3s, recorded for tree c72905fedf0a77ffa481a58ce80ee11db7443005 at 6a9dafec867baadac6fb1daf1e514d6292e6be2c: npm test
 - Blockers: READY francisbrero/world-maths#5 after francisbrero/world-maths#4
 - Nothing-left check: NOTHING_MERGED francisbrero/world-maths#5
 - Existing commits: none
@@ -36,12 +46,28 @@
 
 ## Test Evidence
 
+- Story 1 (lock) — src/engine/progress.test.ts "level 2 is unlocked only when every location in level 1 is done: %s" (4 rows: nothing done, partly done, same ids done in level 2 only, level 1 done), "moveToLevel refuses a locked level…", "currentLevelIndex falls back… (nothing saved, unknown level, locked level)", "currentLevelIndex returns a saved unlocked level"; src/App.test.tsx "keeps level 2 locked until level 1 is complete, then moves on with Next level" — pass. red on: isLevelUnlocked → `return true` → 5 failed (incl. "level 1 partly done" row and locked-level fallback)
+- Story 2 (reload) — progress.test.ts "progress survives a save and load", "loadProgress returns empty progress for %s" (nothing stored, not JSON, wrong shape, non-list done ids); App.test.tsx "restores the level and the done locations after a reload" (unmount + render = reload) — pass. red on: save effect emptied → App reload test failed (1 failed)
+- Story 3 (reset) — App.test.tsx "Reset progress returns to level 1 with nothing done, also after a reload" — pass. red on: reset handler not resetting progress → that test failed (1 failed)
+- Reused guards: App.test.tsx V0 tests (3), levels.test.ts "./02-placeholder.json is a valid level"
+- Runner: npx vitest run src/App.test.tsx src/engine/progress.test.ts → 21 passed; slowest new test 52 ms (budget 2 s), no Slow lines
+- Full suite: npm test → 56 passed
+
 ## Story Evidence
+
+- Story 1 — npm run dev (port 5175), playwright-core driving local Google Chrome headless (scratch install, removed after): fresh localStorage, click Alexandria, pick "3", Close, then Next level — caller: the app in the browser (dev server) — observed: at start no "Next level" button and no Babylon pin; after completing, banner "Level complete! You finished Placeholder level." with "Next level"; after Next level the heading is "Placeholder level 2" with the Babylon pin and no Alexandria pin. Screenshots: evidence/1-level1-complete.png, evidence/2-level2.png
+- Story 2 — same run: reload with level 1 complete → still "Placeholder level", pin "Alexandria (done)", banner with Next level; reload on level 2 → still "Placeholder level 2"; localStorage world-maths.progress = {"levelId":"placeholder-2","done":{"placeholder":["alexandria"]}}. Screenshot: evidence/3-level2-after-reload.png
+- Story 3 — same run: Reset progress → "Placeholder level", pin "Alexandria" (not done), no banner; reload → unchanged, saved = {"levelId":null,"done":{}}. Screenshot: evidence/4-after-reset.png
 
 ## Docs Impact
 
+- storyline.md — N/A: decision 3 already says progress lives in localStorage from V1; V1 description matches (map change #6, timeline #7 still to come)
+- docs/content.md — N/A: level format unchanged; a level file is still all it takes
+- AGENTS.md, README.md — N/A: no layout or command change
+
 ## Size
 
+- Measured: source numstat; prod src/App.css 34, src/App.tsx 53, src/content/levels/02-placeholder.json 36, src/engine/progress.ts 66 = 189 lines, 4 files → M (estimate M)
 - Estimate (P1): M — about 150–220 prod lines over ~5 files (new engine progress module, App.tsx wiring, App.css, a second level JSON).
 
 ## Worktrees
@@ -51,6 +77,13 @@
 ## Implementation Summary
 
 ### What changed and why
+
+- src/engine/progress.ts — Progress {levelId, done per level}; isLevelComplete, isLevelUnlocked, currentLevelIndex, markDone, moveToLevel; loadProgress/saveProgress under key world-maths.progress (unreadable data → empty progress)
+- src/content/levels/02-placeholder.json — level 2 (placeholder-2, order 2), Babylon, same lorem card and strawberry question
+- src/App.tsx — progress state loaded from localStorage and saved in an effect; plays currentLevelIndex; "Next level" in the banner when a next level exists, "You finished every level." on the last; "Reset progress" button sets empty progress (the effect saves it)
+- src/App.css — header with reset button, Next level button in banner
+- src/App.test.tsx — localStorage cleared between tests; three story tests; src/engine/progress.test.ts — unit tests for the rule and storage
+- Simplify removed clearProgress: reset saving empty progress through the effect already clears what's stored
 
 ### Review findings accepted as-is
 
