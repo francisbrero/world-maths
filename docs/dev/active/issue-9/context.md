@@ -33,6 +33,14 @@ Plan review: skipped — CLAUDE.md "Skip the plan review loop for changes under 
 Deferral comment posted on #10: https://github.com/francisbrero/world-maths/issues/10#issuecomment-7854666074
 ## Code Review
 
+Round: void (target-mismatch: handoff Head line was not a bare sha; fixed to 722f8c408b7e543934f315c9ffd5338cfa7064b2)
+Round: 1/2
+Reviewer: external (codex hg)
+Reviewed head: 722f8c408b7e543934f315c9ffd5338cfa7064b2
+MATERIAL_FINDINGS: false
+- [major] [test] no red-on record for "allows a second try on a question without a hint" → fixed: mutant run and recorded in ## Test Evidence (evidence only, no code change)
+Converged at: 722f8c408b7e543934f315c9ffd5338cfa7064b2
+Marker: <!-- harness-review: head=722f8c408b7e543934f315c9ffd5338cfa7064b2 reviewer=external codex=hg -->
 ## Post-PR Review
 
 ## In-flight Re-check
@@ -44,7 +52,7 @@ Deferral comment posted on #10: https://github.com/francisbrero/world-maths/issu
 - Story 1 / criterion 1, right on the first try — src/engine/LocationCard.test.tsx "calls onComplete once on the right pick and locks the options" (existing) — onComplete('geo-a') once, "Correct!" — npx vitest run src/engine/LocationCard.test.tsx — pass
 - Story 1 / criterion 1, right on the second try after the hint — "completes on the second try after showing the hint" — status "Not quite, try again.", "Hint: Hint A" shown, 'pass' disabled, then 'z' → onComplete('geo-a'), onFail not called — pass (21ms); red on: hint line not rendered; red on: first wrong option not disabled
 - Story 1 / criterion 1, wrong twice calls onFail — "calls onFail after two wrong picks and locks the options" — onFail('q-a') once, onComplete not called, "No tries left.", all options disabled, hint gone — pass (17ms); red on: onFail call removed
-- Story 1 / criterion 2, no hint still allows a second try — "allows a second try on a question without a hint" — no "Hint:" text, 'z' enabled, then onComplete — pass (17ms)
+- Story 1 / criterion 2, no hint still allows a second try — "allows a second try on a question without a hint" — no "Hint:" text, 'z' enabled, then onComplete — pass (17ms); red on: hint-less first wrong pick goes straight to failed (`wrongPick === null && question.hint`) → AssertionError: expected 'No tries left.' to be 'Not quite, try again.'
 - V0 loop guard — src/App.test.tsx "plays the V0 loop" still passes with the hinted placeholder level; src/content/levels/levels.test.ts validates the JSON with the new hint — pass
 - Story 1 / criterion 3 — npm run verify — at the end of P3
 - No new test over the 2 s budget.

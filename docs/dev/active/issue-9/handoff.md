@@ -1,7 +1,7 @@
 # Handoff → REVIEW   (from P3, 2026-12-18T22:27Z, HEAD c04fde1)
 ## Target
 Worktree: /Users/francis/world-maths/.claude/worktrees/issue-9-two-tries-hint
-Head: c04fde1a311ad1c078a09dc6899e691d19653d7f (plus the docs commit recording Build: done)
+Head: 722f8c408b7e543934f315c9ffd5338cfa7064b2
 Base: main
 Pending tasks: none
 ## Read first
