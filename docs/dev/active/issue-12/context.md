@@ -101,6 +101,7 @@ No location was replaced. Coordinates: all 29 confirmed within 0.1° by the chec
 ## Size
 
 Estimate: S. Docs only (docs/content/eras.md), 0 production lines, 1 file.
+Measured (pr-size.sh main, source: numstat): 0 prod lines, 0 prod files → S. Docs: docs/content/eras.md +286, storyline.md +1/-1; state folder not budgeted.
 
 ## Worktrees
 
