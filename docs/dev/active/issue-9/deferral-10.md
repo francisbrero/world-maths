@@ -1,0 +1,1 @@
+Deferred from francisbrero/world-maths#9: what the card does after the second wrong try. #9 adds an optional `onFail(questionId)` prop to `LocationCard` and locks the options with "No tries left."; App.tsx does not wire `onFail` yet, so #10 wires it and rotates to another question.
