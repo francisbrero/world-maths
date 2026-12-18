@@ -1,12 +1,23 @@
 import { describe, expect, it } from 'vitest'
 import { checkAnswer } from '../../engine/checkAnswer'
-import { levels } from './index'
+import { validateLevel } from '../../engine/validate'
+import { levelFiles, levels } from './index'
+
+describe('level files', () => {
+  it('finds at least one level', () => {
+    expect(levels.length).toBeGreaterThan(0)
+  })
+
+  it.each(Object.keys(levelFiles))('%s is a valid level', (path) => {
+    expect(() => validateLevel(levelFiles[path], path)).not.toThrow()
+  })
+})
 
 describe('placeholder level', () => {
-  const question = levels[0].geographies[0].questions[0]
+  const placeholder = levels.find((l) => l.id === 'placeholder')
+  const question = placeholder!.geographies[0].questions[0]
 
   it('loads and passes validation', () => {
-    expect(levels).toHaveLength(1)
     expect(question.prompt).toBe('How many Rs are there in strawberry?')
   })
 
