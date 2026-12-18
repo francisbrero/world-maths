@@ -29,19 +29,28 @@ describe('WorldMap', () => {
     expect(container.querySelectorAll('.world-map__region').length).toBe(0)
   })
 
-  it('draws the ancient base map: land without borders, a graticule and its region names', () => {
-    const { container } = render(<WorldMap mapId="ancient-world" geographies={[]} onSelect={() => {}} />)
-    const ancient = getBaseMap('ancient-world')
+  it.each([
+    ['ancient-world', 'ancient', true],
+    ['medieval-world', 'medieval', false],
+    ['early-modern-world', 'early-modern', true],
+  ])('draws %s: land without borders, the %s look and its region names', (mapId, theme, graticule) => {
+    const { container } = render(<WorldMap mapId={mapId} geographies={[]} onSelect={() => {}} />)
+    const baseMap = getBaseMap(mapId)
     const root = container.querySelector<HTMLElement>('.world-map')!
-    expect(root.dataset.map).toBe('ancient-world')
-    expect(root.dataset.theme).toBe('ancient')
+    expect(root.dataset.map).toBe(mapId)
+    expect(root.dataset.theme).toBe(theme)
     const shapes = container.querySelectorAll('.world-map__shape')
-    expect(shapes.length).toBe(ancient.shapes.features.length)
+    expect(shapes.length).toBe(baseMap.shapes.features.length)
     expect(shapes.length).toBeLessThan(getBaseMap('modern-world').shapes.features.length)
-    expect(container.querySelector('.world-map__graticule')).toBeTruthy()
+    expect(container.querySelector('.world-map__graticule') !== null).toBe(graticule)
     const regions = [...container.querySelectorAll('.world-map__region')].map((t) => t.textContent)
-    expect(regions).toEqual(ancient.labels.map((l) => l.name))
+    expect(regions).toEqual(baseMap.labels.map((l) => l.name))
     expect(regions.length).toBeGreaterThan(0)
+  })
+
+  it('gives every base map its own region names', () => {
+    const maps = ['modern-world', 'ancient-world', 'medieval-world', 'early-modern-world'].map(getBaseMap)
+    expect(new Set(maps.map((m) => m.labels.map((l) => l.name).join('|'))).size).toBe(maps.length)
   })
 
   it('places region names from lat/lon', () => {

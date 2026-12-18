@@ -1,0 +1,49 @@
+{
+  "labels": [
+    {
+      "name": "Al-Andalus",
+      "lat": 39,
+      "lon": -13
+    },
+    {
+      "name": "Holy Roman Empire",
+      "lat": 51,
+      "lon": 11
+    },
+    {
+      "name": "Byzantium",
+      "lat": 34.8,
+      "lon": 23.3
+    },
+    {
+      "name": "Abbasid Caliphate",
+      "lat": 23,
+      "lon": 36
+    },
+    {
+      "name": "Khwarizm",
+      "lat": 43.2,
+      "lon": 63
+    },
+    {
+      "name": "Mongol Empire",
+      "lat": 48,
+      "lon": 104
+    },
+    {
+      "name": "Kerala",
+      "lat": 10.3,
+      "lon": 60
+    },
+    {
+      "name": "Song China",
+      "lat": 31,
+      "lon": 113
+    },
+    {
+      "name": "Mali Empire",
+      "lat": 14,
+      "lon": -6
+    }
+  ]
+}
