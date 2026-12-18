@@ -26,7 +26,7 @@
           "options": ["A number divided by itself", "A number subtracted from itself", "The largest debt", "A number multiplied by ten"],
           "answerIndex": 1,
           "hint": "Take 7 away from 7. What is left?",
-          "explanation": "He defined zero as what is left when you subtract a number from itself: 7 − 7 = 0. A number divided by itself gives 1, not 0."
+          "explanation": "He defined zero as what is left when you subtract a number from itself: 7 − 7 = 0. Dividing 7 by itself gives 1, not 0."
         },
         {
           "id": "fortunes-debts",
@@ -305,7 +305,7 @@
         "title": "Sangamagrama: infinite series for π",
         "date": "c. 1400",
         "history": [
-          "Around 1400 Madhava of Sangamagrama, in Kerala in south-west India, found infinite series: sums that go on forever, with terms that get smaller and smaller. He found series for the sine, the cosine and the arctangent, more than 200 years before mathematicians in Europe, such as James Gregory and Isaac Newton, found them again.",
+          "Around 1400 Madhava of Sangamagrama, in Kerala in south-west India, found infinite series: sums that go on forever, one term after another. He found series for the sine, the cosine and the arctangent, more than 200 years before mathematicians in Europe, such as James Gregory and Isaac Newton, found them again.",
           "The arctangent series gives π/4 = 1 − 1/3 + 1/5 − 1/7 + …, which creeps towards its value very slowly. Madhava added correction terms that improve the approximation, and with another series he computed π as 3.14159265359, correct to 11 decimal places.",
           "Madhava's own writings on the series are lost. They are known through later Kerala authors such as Nilakantha and Jyesthadeva. MacTutor places Sangamagrama near Cochin (Kochi). The pin uses Irinjalakuda, about 40 km north, which tradition identifies with Sangamagrama; that identification is disputed."
         ]
@@ -316,8 +316,8 @@
           "prompt": "What did Madhava find for the sine, cosine and arctangent?",
           "options": ["Tables of logarithms", "Infinite series", "Ruler-and-compass constructions", "Base-60 fractions"],
           "answerIndex": 1,
-          "hint": "Sums that go on forever, each term smaller than the last.",
-          "explanation": "He found infinite series for the sine, cosine and arctangent: sums of endlessly many, ever smaller terms."
+          "hint": "Sums that never end.",
+          "explanation": "He found infinite series for the sine, cosine and arctangent: sums with endlessly many terms."
         },
         {
           "id": "next-term",
@@ -353,11 +353,11 @@
         },
         {
           "id": "correction",
-          "prompt": "After the first n terms of 1 − 1/3 + 1/5 − …, Madhava's simplest correction term is 1/(4n). What is it after 5 terms?",
+          "prompt": "After the first n terms of 1 − 1/3 + 1/5 − …, the size of Madhava's simplest correction term is 1/(4n). What is its size after 5 terms?",
           "options": ["1/5", "1/9", "1/20", "1/45"],
           "answerIndex": 2,
           "hint": "Put n = 5 into 1/(4n).",
-          "explanation": "1/(4 × 5) = 1/20."
+          "explanation": "1/(4 × 5) = 1/20. After 5 terms the sum ends on + 1/9 and is about 0.835, too big, so the 1/20 is subtracted: 0.835 − 0.050 = 0.785, very close to π/4."
         },
         {
           "id": "factorial",
@@ -365,7 +365,7 @@
           "options": ["3", "6", "9", "27"],
           "answerIndex": 1,
           "hint": "3! = 3 × 2 × 1.",
-          "explanation": "3! = 3 × 2 × 1 = 6, so the second term is θ³/6."
+          "explanation": "3! = 3 × 2 × 1 = 6, so θ³/3! is θ³/6."
         },
         {
           "id": "europe",
