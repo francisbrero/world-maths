@@ -1,0 +1,65 @@
+# Issue #8 context
+
+## Decisions
+
+- Add two stories to the issue from its acceptance criteria (user, 2026-12-18)
+- Host on the user's personal Vercel account via `vercel login` + CLI link/deploy; not the HGInsights team (user, 2026-12-18)
+- Requirements as written, size S confirmed (user, 2026-12-18)
+- Plan approved as written, plan.md frozen (user, 2026-12-18)
+
+## Gates
+
+- Plan approval: approved (user, 2026-12-18)
+
+- Nothing-left check: NOTHING_MERGED
+- Blockers: READY (after #4)
+- Story pre-flight: pass — no stories (resolved) — user chose to add stories; Story 1 (play from production URL) and Story 2 (PR preview URL) added to the issue body; spec-sections RESULT pass
+- GATE_B_NOT_VERIFIED (no marker)
+- Gate 1: asked and answered (see Decisions)
+- Vercel access: CLI token invalid; Vercel MCP sees only team `hginsights` (HGInsights), no world-maths project there
+
+## Plan Review
+
+- Skipped: change under ~200 lines (repo CLAUDE.md: skip the plan review loop). plan-greps: PLAN_GREPS 1 greps; mirror 1 hits; stale 0 hits
+
+## Code Review
+
+## Post-PR Review
+
+## In-flight Re-check
+
+## CI Green Gate
+
+## Test Evidence
+
+- No new tests: deploy config (.gitignore) and a README line only. Reused guards: the existing V0 loop tests in src/engine/*.test.tsx, run by `npm test`.
+
+## Story Evidence
+
+- Story 1 — `vercel deploy --prod --yes` from the clean tree at origin/main d43687a → deployment dpl_95AHYNp5YLs9xaNYNrrC1MV5igYn READY, aliased https://world-maths-three.vercel.app — caller: the production URL in a browser — observed: `curl` HTML 200 with <title>World Maths</title>, /assets/index-CqXlkcJv.js 200 (354809 B); headless Chrome (CDP script /tmp/hg-issue8-scripts/cdp-play.mjs) on the production URL: pins ["Alexandria"]; clicked the pin → card dialog with history and question; picked "2" → "Not quite, try again."; picked "3" → "Correct!", stamp "✓ ACCOMPLISHED"; closed → pin "Alexandria (done)", banner "Level complete! You finished Placeholder level." Screenshots /tmp/hg-issue8-evidence/prod-{home,card,answered,after-close}.png. Reload resets progress: expected, persistence is V1 (storyline.md decision 3).
+- Story 2 — pending: shown in P5 on this PR's Vercel preview deployment (Git integration connected: `vercel git connect` → "Connected").
+
+## Docs Impact
+
+- README.md — updated (production URL, deploy behaviour)
+- storyline.md — N/A: decision 1 already says "deployed on Vercel"
+
+## Size
+
+- Estimate: S (user-confirmed at Gate 1)
+
+## Worktrees
+
+- /Users/francis/Documents/MadKudu/google_game/world-maths/.claude/worktrees/issue-8-vercel-deploy · chore/issue-8-vercel-deploy · PR # (own, created)
+
+## Implementation Summary
+
+### What changed and why
+
+- Vercel (no repo file): project francisbreros-projects/world-maths (prj_JyijLL7ESDUh9FhF11mLaaxYdBnO) created by `vercel link`, Vite preset detected (output dist); Git connected to francisbrero/world-maths; first production deploy from origin/main.
+- .gitignore — `.vercel` added by `vercel link` (local link folder, holds project/org ids) — a246acf
+- README.md — production URL and deploy behaviour — 147cccb
+
+### Review findings accepted as-is
+
+### Unresolved / deferred findings
