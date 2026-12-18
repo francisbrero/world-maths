@@ -2,6 +2,8 @@
 
 ## Decisions
 
+- Skip all further reviews (plan, code, post-PR) and move fast; open the PR without Gate 3 (user, 2026-12-18)
+
 - Plan approved, frozen (user, 2026-12-18). Assumed defaults: parent keys the card by geography id; no Escape key or focus trap
 
 - Add a user story to issue #3 now (user, 2026-12-18)
@@ -17,6 +19,7 @@ Story pre-flight: gap (resolved) — issue had no stories; user chose to add one
 Gate 1: asked (Gate B not verified); all four answers below
 GATE_B_NOT_VERIFIED (no marker)
 Tracker: GitHub; no Jira line, step 8 skipped
+Gate 3: skipped — user asked to skip reviews and move fast; open the PR (user, 2026-12-18)
 Simplify: by hand on src/engine/LocationCard.tsx, LocationCard.css, LocationCard.test.tsx: removed a redundant 'status === right' guard (disabled buttons already stop picks); stale words 0/0
   mirror: 5 hits: git grep -n -w LocationCard -- . ':!docs/dev/active'
   PLAN_GREPS 1 greps; mirror 5 hits; stale 0 hits
@@ -74,7 +77,16 @@ Story 1 — npx vitest run src/engine/LocationCard.test.tsx — caller: Location
 storyline.md — N/A: no decision changes
 AGENTS.md, README.md — N/A: no doc describes engine components
 
+## Verification
+
+HEAD ae6d7cc619a687df3e14fd62cd1835ec26af0e4e (verify subagent, edited nothing)
+CHECK: pass — gate-pass: passed in 0s, recorded for tree ca8bc10031c985c8fa1ab0a5eca4956fc151b6e8 at ae6d7cc619a687df3e14fd62cd1835ec26af0e4e: npm run check
+TEST: pass — Tests 22 passed (22) — gate-pass: passed in 1s, recorded for tree ca8bc10031c985c8fa1ab0a5eca4956fc151b6e8 at ae6d7cc619a687df3e14fd62cd1835ec26af0e4e: npm test
+PRE_PR: pass — built in 79ms — gate-pass: passed in 2s, not recorded (the working tree was not clean, or changed during the run): npm run verify
+
 ## Size
+
+P4 re-measure: S — 86 prod lines, 2 prod files (code unchanged since P3; review fix touched tests only)
 
 Measured (pr-size.sh main, source: numstat): S — 86 prod lines (LocationCard.tsx 61, LocationCard.css 25), 2 prod files; tests 66 lines and the state folder listed beside
 Estimate: S (~120 prod lines, 1–2 prod files: src/engine/LocationCard.tsx and its CSS; tests listed beside)
