@@ -12,6 +12,7 @@
 
 ## Gates
 
+PR: https://github.com/francisbrero/world-maths/pull/28
 Gate 3: not asked (background session); PR opened per the launch brief
 
 GATE_B_NOT_VERIFIED (no marker)
@@ -89,7 +90,7 @@ source: numstat
 
 ## Worktrees
 
-/Users/francis/world-maths/.claude/worktrees/agent-a10ee4c983f037b87 · feat/issue-7-history-timeline · (own, accepted)
+/Users/francis/world-maths/.claude/worktrees/agent-a10ee4c983f037b87 · feat/issue-7-history-timeline · PR #28 (own, accepted; created by the launching session, not removed by this run)
 
 ## Implementation Summary
 
