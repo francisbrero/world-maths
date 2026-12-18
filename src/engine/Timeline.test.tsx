@@ -75,9 +75,9 @@ describe('Timeline', () => {
       <Timeline levels={levels} progress={onTwo} currentIndex={0} onSelect={() => {}} />,
     )
     const list = container.querySelector('ol') as HTMLOListElement
-    rerender(<Timeline levels={levels} progress={onTwo} currentIndex={2} onSelect={() => {}} />)
-    // Stop 3 starts at 200 and is 100 wide; centred in a 200-wide view: 200 - (200 - 100) / 2.
-    expect(list.scrollLeft).toBe(150)
+    rerender(<Timeline levels={levels} progress={onTwo} currentIndex={1} onSelect={() => {}} />)
+    // Stop 2 starts at 100 and is 100 wide; centred in a 200-wide view: 100 - (200 - 100) / 2.
+    expect(list.scrollLeft).toBe(50)
   })
 
   it('turns a vertical mouse wheel into a sideways scroll while the timeline can move', () => {
@@ -93,5 +93,9 @@ describe('Timeline', () => {
     list.scrollLeft = 0
     expect(fireEvent.wheel(list, { deltaY: -40 })).toBe(true)
     expect(list.scrollLeft).toBe(0)
+    // Already at the end (300 - 200): the same.
+    list.scrollLeft = 100
+    expect(fireEvent.wheel(list, { deltaY: 40 })).toBe(true)
+    expect(list.scrollLeft).toBe(100)
   })
 })

@@ -10,14 +10,11 @@
   list-style: none;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scroll-behavior: smooth;
-  scroll-snap-type: x proximity;
 }
 
 .timeline__stop {
   position: relative;
   flex: 0 0 10rem;
-  scroll-snap-align: center;
 }
 
 /* The line that joins the stops, through the middle of each dot. */
@@ -119,10 +116,4 @@
 
 .timeline__locked {
   font-style: italic;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .timeline__list {
-    scroll-behavior: auto;
-  }
 }
