@@ -7,8 +7,10 @@ import {
   emptyProgress,
   isLevelComplete,
   loadProgress,
+  failedAt,
   markDone,
   moveToLevel,
+  recordFail,
   saveProgress,
 } from './engine/progress'
 import { WorldMap } from './engine/WorldMap'
@@ -66,6 +68,8 @@ function App() {
             geography={open}
             accomplished={doneIds.includes(open.id)}
             onComplete={complete}
+            failedIds={failedAt(progress, level.id, open.id)}
+            onFail={(questionId) => setProgress((p) => recordFail(p, level.id, open.id, open.questions, questionId))}
             onClose={() => setOpenId(null)}
           />
         </div>

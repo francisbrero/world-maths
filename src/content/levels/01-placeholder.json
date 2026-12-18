@@ -30,6 +30,114 @@
           ],
           "answerIndex": 2,
           "hint": "Spell it out slowly: s-t-r-a-w-b-e-r-r-y."
+        },
+        {
+          "id": "mississippi-ss",
+          "prompt": "How many Ss are there in Mississippi?",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "answerIndex": 2,
+          "hint": "Spell it out slowly: m-i-s-s-i-s-s-i-p-p-i."
+        },
+        {
+          "id": "banana-as",
+          "prompt": "How many As are there in banana?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answerIndex": 2,
+          "hint": "Spell it out slowly: b-a-n-a-n-a."
+        },
+        {
+          "id": "excellence-es",
+          "prompt": "How many Es are there in excellence?",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "answerIndex": 2,
+          "hint": "Spell it out slowly: e-x-c-e-l-l-e-n-c-e."
+        },
+        {
+          "id": "parallel-ls",
+          "prompt": "How many Ls are there in parallel?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answerIndex": 2,
+          "hint": "Spell it out slowly: p-a-r-a-l-l-e-l."
+        },
+        {
+          "id": "hippopotamus-ps",
+          "prompt": "How many Ps are there in hippopotamus?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answerIndex": 2,
+          "hint": "Spell it out slowly: h-i-p-p-o-p-o-t-a-m-u-s."
+        },
+        {
+          "id": "chocolate-os",
+          "prompt": "How many Os are there in chocolate?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answerIndex": 1,
+          "hint": "Spell it out slowly: c-h-o-c-o-l-a-t-e."
+        },
+        {
+          "id": "attention-ts",
+          "prompt": "How many Ts are there in attention?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answerIndex": 2,
+          "hint": "Spell it out slowly: a-t-t-e-n-t-i-o-n."
+        },
+        {
+          "id": "mammal-ms",
+          "prompt": "How many Ms are there in mammal?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answerIndex": 2,
+          "hint": "Spell it out slowly: m-a-m-m-a-l."
+        },
+        {
+          "id": "accessible-cs",
+          "prompt": "How many Cs are there in accessible?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answerIndex": 1,
+          "hint": "Spell it out slowly: a-c-c-e-s-s-i-b-l-e."
         }
       ]
     }

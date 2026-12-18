@@ -23,6 +23,21 @@ async function completeLevel(user: User, lvl: (typeof levels)[number]) {
   }
 }
 
+/** Fails the question on the open card with two wrong picks and returns its id. */
+async function failShownQuestion(user: User): Promise<string> {
+  const card = screen.getByRole('dialog', { name: geography.card.title })
+  const shown = geography.questions.filter((q) => within(card).queryByText(q.prompt))
+  expect(shown).toHaveLength(1)
+  const [q] = shown
+  const wrongs = q.options.filter((_, i) => i !== q.answerIndex)
+  await user.click(within(card).getByRole('button', { name: wrongs[0] }))
+  await user.click(within(card).getByRole('button', { name: wrongs[1] }))
+  expect(within(card).getByRole('status').textContent).toBe('No tries left.')
+  return q.id
+}
+
+const savedFailed = () => JSON.parse(localStorage.getItem('world-maths.progress') ?? '{}').failed[level.id][geography.id]
+
 /** Unmounts and mounts the app again, as a page reload does. */
 function reload() {
   cleanup()
@@ -74,6 +89,38 @@ describe('App', () => {
     const card = screen.getByRole('dialog', { name: geography.card.title })
     expect(within(card).getByRole('img', { name: 'Accomplished' })).toBeTruthy()
     expect((within(card).getByRole('button', { name: right }) as HTMLButtonElement).disabled).toBe(true)
+  })
+
+  it('never shows a failed question again until all of them are failed, then restarts the card', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: geography.name }))
+    expect(geography.questions).toHaveLength(10)
+
+    const failed: string[] = []
+    for (const _ of geography.questions) {
+      const id = await failShownQuestion(user)
+      expect(failed).not.toContain(id)
+      failed.push(id)
+      await user.click(screen.getByRole('button', { name: 'Next question' }))
+    }
+    expect(savedFailed()).toEqual([])
+    expect(screen.getByRole('status').textContent).toBe('')
+    expect(screen.queryByText(geography.questions.find((q) => q.id === failed[9])!.prompt)).toBeNull()
+  })
+
+  it('keeps failed questions out after a reload', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: geography.name }))
+    const id = await failShownQuestion(user)
+    expect(id).toBe(question.id)
+
+    reload()
+    await user.click(screen.getByRole('button', { name: geography.name }))
+    expect(savedFailed()).toEqual([question.id])
+    expect(screen.queryByText(question.prompt)).toBeNull()
+    expect(screen.getByText(geography.questions[1].prompt)).toBeTruthy()
   })
 
   it('keeps level 2 locked until level 1 is complete, then moves on with Next level', async () => {

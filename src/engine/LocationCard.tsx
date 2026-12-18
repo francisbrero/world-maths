@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { checkAnswer } from './checkAnswer'
+import { firstQuestion, nextQuestion } from './rotation'
 import type { Geography } from './types'
 import './LocationCard.css'
 
@@ -10,23 +11,39 @@ interface LocationCardProps {
   onComplete: (geographyId: string) => void
   /** Called once when the player has used both tries on a question without the right answer. */
   onFail?: (questionId: string) => void
+  /** Ids of the questions failed here since the card last restarted. The card never shows them. */
+  failedIds?: string[]
   onClose: () => void
   /** Open the card already answered, e.g. when the player reopens a done geography. */
   accomplished?: boolean
 }
 
 /**
- * The card for one geography: its history and its first question.
+ * The card for one geography: its history and one question from its pool.
  * The player gets two tries: after the first wrong pick the card shows the hint and
- * disables that option; after the second, the options lock and `onFail` is called.
+ * disables that option; after the second, the options lock, `onFail` is called and a
+ * button moves on to a random question not in `failedIds` (the parent records the fail).
  * Answer state lives here, so the parent should key the card by geography id.
  */
-export function LocationCard({ geography, onComplete, onFail, onClose, accomplished = false }: LocationCardProps) {
+export function LocationCard({
+  geography,
+  onComplete,
+  onFail,
+  onClose,
+  failedIds = [],
+  accomplished = false,
+}: LocationCardProps) {
+  const [question, setQuestion] = useState(() => firstQuestion(geography.questions, failedIds))
   const [status, setStatus] = useState<Status>(accomplished ? 'right' : 'idle')
   const [wrongPick, setWrongPick] = useState<number | null>(null)
   const titleId = useId()
   const { card } = geography
-  const question = geography.questions[0]
+
+  const moveOn = () => {
+    setQuestion(nextQuestion(geography.questions, failedIds, question.id))
+    setWrongPick(null)
+    setStatus('idle')
+  }
 
   const pick = (optionIndex: number) => {
     if (checkAnswer(question, optionIndex)) {
@@ -82,6 +99,11 @@ export function LocationCard({ geography, onComplete, onFail, onClose, accomplis
             {status === 'right' && 'Correct!'}
           </p>
           {status === 'wrong' && question.hint && <p className="location-card__hint">Hint: {question.hint}</p>}
+          {status === 'failed' && (
+            <button type="button" className="location-card__next" onClick={moveOn}>
+              {geography.questions.length > 1 ? 'Next question' : 'Try again'}
+            </button>
+          )}
         </div>
       )}
     </section>

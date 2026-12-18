@@ -16,11 +16,13 @@ const geography: Geography = {
   ],
 }
 
-const renderCard = (geo: Geography = geography) => {
+const renderCard = (geo: Geography = geography, failedIds: string[] = []) => {
   const onComplete = vi.fn()
   const onFail = vi.fn()
   const onClose = vi.fn()
-  render(<LocationCard geography={geo} onComplete={onComplete} onFail={onFail} onClose={onClose} />)
+  render(
+    <LocationCard geography={geo} failedIds={failedIds} onComplete={onComplete} onFail={onFail} onClose={onClose} />,
+  )
   return { onComplete, onFail, onClose, user: userEvent.setup() }
 }
 
@@ -68,6 +70,41 @@ describe('LocationCard', () => {
     expect(screen.queryByText('Hint: Hint A')).toBeNull()
     for (const option of ['x', 'y', 'z', 'pass']) {
       expect(button(option).disabled).toBe(true)
+    }
+  })
+
+  it('opens on the first question not failed yet', () => {
+    renderCard(geography, ['q-a'])
+    expect(screen.getByText('Prompt B')).toBeTruthy()
+    expect(screen.queryByText('Prompt A')).toBeNull()
+  })
+
+  it('moves on to a question neither failed nor current after two wrong picks', async () => {
+    const third = { id: 'q-c', prompt: 'Prompt C', options: ['c'], answerIndex: 0 }
+    const { user } = renderCard({ ...geography, questions: [...geography.questions, third] }, ['q-c'])
+    await user.click(button('pass'))
+    await user.click(button('x'))
+    expect(screen.queryByRole('button', { name: 'Next question' })).toBeTruthy()
+
+    await user.click(button('Next question'))
+    expect(screen.getByText('Prompt B')).toBeTruthy()
+    expect(screen.queryByText('Prompt A')).toBeNull()
+    expect(screen.getByRole('status').textContent).toBe('')
+    expect(button('other').disabled).toBe(false)
+    expect(screen.queryByRole('button', { name: 'Next question' })).toBeNull()
+  })
+
+  it('starts the only question over with Try again in a pool of 1', async () => {
+    const { onFail, user } = renderCard({ ...geography, questions: [geography.questions[0]] })
+    await user.click(button('pass'))
+    await user.click(button('x'))
+    expect(onFail).toHaveBeenCalledWith('q-a')
+
+    await user.click(button('Try again'))
+    expect(screen.getByText('Prompt A')).toBeTruthy()
+    expect(screen.getByRole('status').textContent).toBe('')
+    for (const option of ['x', 'y', 'z', 'pass']) {
+      expect(button(option).disabled).toBe(false)
     }
   })
 
