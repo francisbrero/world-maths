@@ -2,6 +2,7 @@
 
 ## Decisions
 
+- Merge PR #15 directly once open (user, 2026-12-18)
 - Skip all further reviews (plan, code, post-PR) and move fast; open the PR without Gate 3 (user, 2026-12-18)
 
 - Plan approved, frozen (user, 2026-12-18). Assumed defaults: parent keys the card by geography id; no Escape key or focus trap
@@ -53,6 +54,13 @@ Marker: <!-- harness-review: head=ae7d5b0cff1b4953e47eb9c96d92cfb926fb3564 revie
 
 ## CI Green Gate
 
+PR: https://github.com/francisbrero/world-maths/pull/15
+Required checks: none (no CI); local pre-PR gate passed on push
+
+## Post-PR Review (record)
+
+skipped — user asked to skip all further reviews (2026-12-18)
+
 ## Test Evidence
 
 Story 1, src/engine/LocationCard.test.tsx (npx vitest run src/engine/LocationCard.test.tsx --reporter=verbose → 4 passed):
@@ -93,7 +101,7 @@ Estimate: S (~120 prod lines, 1–2 prod files: src/engine/LocationCard.tsx and 
 
 ## Worktrees
 
-/Users/francis/world-maths/.claude/worktrees/issue-3-location-card · feat/issue-3-location-card · PR # (own, created)
+/Users/francis/world-maths/.claude/worktrees/issue-3-location-card · feat/issue-3-location-card · PR #15 (own, created)
 
 ## Implementation Summary
 
