@@ -1,0 +1,36 @@
+{
+  "id": "placeholder",
+  "order": 1,
+  "title": "Placeholder level",
+  "period": "Lorem ipsum",
+  "map": "modern-world",
+  "geographies": [
+    {
+      "id": "alexandria",
+      "name": "Alexandria",
+      "lat": 31.2001,
+      "lon": 29.9187,
+      "card": {
+        "title": "Lorem ipsum",
+        "date": "Dolor sit amet",
+        "history": [
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+          "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        ]
+      },
+      "questions": [
+        {
+          "id": "strawberry-rs",
+          "prompt": "How many Rs are there in strawberry?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "I don't know"
+          ],
+          "answerIndex": 2
+        }
+      ]
+    }
+  ]
+}
