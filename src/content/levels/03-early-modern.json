@@ -14,9 +14,9 @@
         "title": "Bologna: the cubic formula and complex numbers",
         "date": "Early 16th century; 1572",
         "history": [
-          "Scipione del Ferro lectured in arithmetic and geometry at the University of Bologna from 1496 until his death in 1526. There, in the early 16th century, he became the first person to find a formula for solving a cubic equation, one with an x³ term. He never published it: he shared it with a few friends and students and wrote it in a notebook, and none of his writings survive.",
-          "His student Antonio Maria Fior knew the method and met Niccolò Tartaglia in a contest in 1535, but Tartaglia found the method again for himself. Gerolamo Cardano learned it from Tartaglia under a promise of secrecy. When Cardano saw del Ferro's notebook in Bologna in 1543, he felt free to publish the method, crediting del Ferro, in his Ars Magna (1545).",
-          "Rafael Bombelli was born in Bologna in 1526, the year del Ferro died, but he wrote his Algebra while working as an engineer draining marshes in the Val di Chiana and on visits to Rome; its first three books came out in 1572. He was the first to write down rules for adding, subtracting and multiplying square roots of negative numbers, what we now call complex numbers, and he showed that with them the cubic formula gives correct real answers even when such roots appear along the way."
+          "Scipione del Ferro lectured in arithmetic and geometry at the University of Bologna from 1496 until his death in 1526. There, in the early 16th century, he became the first person to find a formula for solving a cubic equation, one with an x³ term: the case 'cubes and unknowns equal to a number', x³ + mx = n in today's notation (he may have solved the other main case too). He never published it. He shared it with a few friends and students and wrote it in a notebook, and none of his writings survive.",
+          "His student Antonio Maria Fior knew the method and met Niccolò Tartaglia in a contest in 1535, but Tartaglia found the method again for himself. Gerolamo Cardano learned it from Tartaglia under a promise of secrecy. When Cardano saw del Ferro's notebook in Bologna in 1543, he felt free to publish the method in his Ars Magna (1545), writing that del Ferro had found it 'almost thirty years ago'.",
+          "Rafael Bombelli was born in Bologna in 1526, the year del Ferro died, but he wrote his Algebra elsewhere: he began it while his marsh-draining work in the Val di Chiana was paused, and revised it after visits to Rome. Its first three books came out in 1572. It sets out the rules for signed numbers, such as minus times minus makes plus, and Bombelli was the first to write down rules for adding, subtracting and multiplying square roots of negative numbers, what we now call complex numbers. He showed that with them the cubic formula gives correct real answers even when such roots appear along the way."
         ]
       },
       "questions": [
@@ -26,7 +26,7 @@
           "options": ["Logarithms", "A formula for solving cubic equations", "The law of gravity", "The value of π to 10 places"],
           "answerIndex": 1,
           "hint": "A cubic equation has an x³ term in it.",
-          "explanation": "Del Ferro was the first to find a formula for solving a cubic equation, in the early 16th century. The quadratic case had been known since Babylonian times; the cubic had resisted everyone until him."
+          "explanation": "Del Ferro was the first to find a formula for solving a cubic equation, in the early 16th century, for the case x³ + mx = n. The quadratic formula had been known in some form since Babylonian times; the cubic was one of the great open problems."
         },
         {
           "id": "solve-cubic",
@@ -66,7 +66,7 @@
           "options": ["At the University of Bologna", "In prison in Milan", "While working in the Val di Chiana and Rome", "At the court of the King of France"],
           "answerIndex": 2,
           "hint": "He was an engineer who drained marshes.",
-          "explanation": "He began it around 1557 while a marsh-draining project in the Val di Chiana was paused, and revised it after finding a manuscript of Diophantus in Rome. The first three books came out in 1572."
+          "explanation": "He began it while a marsh-draining project in the Val di Chiana was suspended (work stopped in 1555; he was writing by 1557), and revised it after seeing a manuscript of Diophantus in Rome. The first three books came out in 1572."
         },
         {
           "id": "minus-times-minus",
@@ -112,14 +112,14 @@
         "date": "1614",
         "history": [
           "John Napier was born in 1550 at Merchiston Castle in Edinburgh, into a family of Scottish landowners. Mathematics was only a hobby for him. He ran the family estates, and he thought his most important work was a book on the Revelation of St John (1593).",
-          "In 1614 he published Mirifici Logarithmorum Canonis Descriptio (A Description of the Wonderful Table of Logarithms). Its preface says nothing troubles calculators more than multiplying, dividing and taking roots of large numbers, and logarithms replace those with additions and subtractions. Napier's logarithms were not quite ours: they were built around the number 10⁷, and the logarithm of 1 was not 0.",
-          "Henry Briggs read the book and travelled from London to Edinburgh in 1615 to meet Napier. They agreed that new tables should use base 10 with log 1 = 0, and Briggs went on to make them. Napier also invented 'Napier's bones', numbered rods for multiplying, described in a book of 1617, the year he died. Laplace later said that logarithms, by shortening the labour, had doubled the life of the astronomer."
+          "In 1614 he published Mirifici Logarithmorum Canonis Descriptio (A Description of the Wonderful Table of Logarithms). Its preface says nothing troubles calculators more than multiplying, dividing and taking roots of large numbers, and logarithms replace those mostly with addition and subtraction. Napier's logarithms were not quite ours: they were built around the number 10⁷, and the logarithm of 1 was not 0.",
+          "Henry Briggs read the book and travelled from London to Edinburgh in 1615 to meet Napier. They agreed that new tables should use base 10 with log 1 = 0, and Briggs went on to make them. Napier also invented 'Napier's bones', numbered ivory rods for multiplying, described in a book of 1617, the year he died. Laplace later said that logarithms, by shortening the labour, had doubled the life of the astronomer."
         ]
       },
       "questions": [
         {
           "id": "invention",
-          "prompt": "What did John Napier publish in Edinburgh in 1614?",
+          "prompt": "What did John Napier publish in 1614?",
           "options": ["Complex numbers", "Coordinates for curves", "Logarithms", "The rules of probability"],
           "answerIndex": 2,
           "hint": "His table made long multiplications far less tedious.",
@@ -209,7 +209,7 @@
         "date": "1637",
         "history": [
           "René Descartes, born in France in 1596, settled in the Dutch Republic in 1628 to work in peace, away from the bustle of Paris. He stayed about twenty years, keeping his address secret from all but a few, such as his friend Marin Mersenne.",
-          "In 1637 his Discourse on Method was published in Leiden with three appendices: one on optics, one on the weather, and La Géométrie. La Géométrie was by far the most important. It joined algebra and geometry: a curve can be described by an equation in coordinates, and a geometry problem can be turned into algebra and solved. This is why we speak of Cartesian geometry and Cartesian coordinates, after Descartes.",
+          "In 1637 his Discourse on Method was published in Leiden with three appendices: one on optics, one on the weather, and La Géométrie. La Géométrie was by far the most important. It joined algebra and geometry: a curve can be described by an equation, and a geometry problem can be turned into algebra and solved. He did not draw today's x–y grid, but the idea is his, which is why we speak of Cartesian geometry, after Descartes.",
           "La Géométrie shaped the mathematics that followed. Isaac Newton taught himself from it as a student at Cambridge in the 1660s. Descartes left the Netherlands in 1649 for Stockholm, at the invitation of Queen Christina of Sweden, and died there in 1650."
         ]
       },
@@ -260,7 +260,7 @@
           "options": ["x + y = 5", "y = 5x", "x² + y² = 25", "x² − y² = 25"],
           "answerIndex": 2,
           "hint": "Every point on the circle is 5 from the origin. Use Pythagoras.",
-          "explanation": "A point (x, y) is at distance √(x² + y²) from the origin, so the points at distance 5 satisfy x² + y² = 5² = 25. A curve has become an equation: Descartes' idea."
+          "explanation": "A point (x, y) is at distance √(x² + y²) from the origin, so the points at distance 5 satisfy x² + y² = 5² = 25. In today's notation, a curve has become an equation: Descartes' idea."
         },
         {
           "id": "crossing",
@@ -284,7 +284,7 @@
           "options": ["Euclidean", "Cartesian", "Napierian", "Pascalian"],
           "answerIndex": 1,
           "hint": "The word comes from Descartes' name.",
-          "explanation": "They are Cartesian coordinates, and the geometry built on them is Cartesian geometry, both named after Descartes."
+          "explanation": "They are Cartesian coordinates, and the geometry of curves as equations is Cartesian geometry, both named after Descartes."
         },
         {
           "id": "newton-read",
@@ -305,8 +305,8 @@
         "title": "Toulouse: Fermat, Pascal and the start of probability",
         "date": "1654",
         "history": [
-          "Pierre de Fermat was a lawyer: from 1631 a councillor at the parliament of Toulouse. He did his mathematics in his spare time, and mostly shared it in letters. In the summer of 1654 Blaise Pascal wrote to him about a gambling question, and Fermat replied from Toulouse. Pascal began the correspondence, which ran to five letters.",
-          "Their main puzzle was the 'problem of points'. Two players stake money on a game of several rounds, and the game stops before either has won. How should the stakes be shared fairly? Cardano, Pacioli and Tartaglia had already considered it. Fermat and Pascal solved it for two players by counting the ways the game could have finished, and they also discussed a dice problem: how many throws of two dice before you can expect a double six? This short exchange laid the foundations of probability theory, and the two are regarded as its joint founders.",
+          "Pierre de Fermat was a lawyer: from 1631 a councillor at the parliament of Toulouse. His duties left him little time, but he was preoccupied with mathematics, which he shared mostly in letters. In the summer of 1654 Blaise Pascal wrote to him about a gambling question, and Fermat replied from Toulouse. Pascal began the correspondence, which ran to five letters.",
+          "Their main puzzle was the 'problem of points'. Two players stake money on a game of several rounds, and the game stops before either has won. How should the stakes be shared fairly? Cardano had considered it, and so had Pacioli and Tartaglia. Fermat and Pascal solved it for two players, though not for three or more, and they also discussed a dice problem: how many throws of two dice before you can expect a double six? This short exchange laid the foundations of probability theory, and the two are regarded as its joint founders.",
           "Fermat is best remembered for number theory, above all for 'Fermat's Last Theorem'. He wrote it in the margin of a book, claiming a proof the margin was too small to contain. It is now believed his proof was wrong, though no one can be sure. Andrew Wiles proved the theorem in 1994, more than 300 years later."
         ]
       },
@@ -314,26 +314,26 @@
         {
           "id": "problem-of-points",
           "prompt": "What question did Fermat and Pascal solve in their letters of 1654?",
-          "options": ["How to solve the cubic", "How far away the Sun is", "How to share the stakes of an unfinished game fairly", "How to build a calculating machine"],
-          "answerIndex": 2,
+          "options": ["How to solve the cubic", "How to share the stakes of an unfinished game fairly", "How far away the Sun is", "How to build a calculating machine"],
+          "answerIndex": 1,
           "hint": "It is called the problem of points, and it started with gambling.",
           "explanation": "The problem of points: how to divide the stakes when a game of several rounds stops before anyone has won. Solving it laid the foundations of probability theory."
         },
         {
           "id": "who-started",
-          "prompt": "Who began the 1654 correspondence?",
+          "prompt": "Who wrote first, starting the 1654 correspondence?",
           "options": ["Fermat", "Pascal", "Descartes", "Mersenne"],
           "answerIndex": 1,
           "hint": "It was the younger of the two, writing to the lawyer in Toulouse.",
-          "explanation": "Pascal wrote to Fermat to check his ideas on probability, and Fermat replied from Toulouse. Descartes and Mersenne took no part."
+          "explanation": "Pascal wrote to Fermat to check his ideas on probability, and Fermat replied from Toulouse."
         },
         {
           "id": "fermat-job",
           "prompt": "What was Fermat's job in Toulouse?",
-          "options": ["Professor of mathematics", "Tax collector", "Councillor at the parliament, a lawyer", "Priest"],
-          "answerIndex": 2,
-          "hint": "Mathematics was what he did in his spare time.",
-          "explanation": "From 1631 Fermat was a councillor at the parliament of Toulouse, a lawyer and government official. Mathematics was his spare-time passion."
+          "options": ["Professor of mathematics", "Tax collector", "Priest", "Councillor at the parliament, a lawyer"],
+          "answerIndex": 3,
+          "hint": "He was a lawyer, not a professor.",
+          "explanation": "From 1631 Fermat was a councillor at the parliament of Toulouse, a lawyer and government official. Mathematics was his passion beside the job."
         },
         {
           "id": "points-chance",
@@ -357,7 +357,7 @@
           "options": ["3", "6", "8", "9"],
           "answerIndex": 2,
           "hint": "Each toss doubles the number of possibilities.",
-          "explanation": "2 × 2 × 2 = 8: HHH, HHT, HTH, HTT, THH, THT, TTH, TTT. Counting cases like this is how Fermat solved the problem of points."
+          "explanation": "2 × 2 × 2 = 8: HHH, HHT, HTH, HTT, THH, THT, TTH, TTT. Listing equally likely cases like this is how chances in a game of rounds are worked out."
         },
         {
           "id": "double-six",
@@ -378,18 +378,18 @@
         {
           "id": "margin",
           "prompt": "What did Fermat write next to his 'Last Theorem' in the margin of a book?",
-          "options": ["That he had a remarkable proof the margin was too small to contain", "That Pascal had proved it", "That it was false", "That he had checked it for every number up to 1,000"],
-          "answerIndex": 0,
+          "options": ["That Pascal had proved it", "That he had a remarkable proof the margin was too small to contain", "That it was false", "That he had checked it for every number up to 1,000"],
+          "answerIndex": 1,
           "hint": "The margin was the problem.",
           "explanation": "He wrote that he had 'a truly remarkable proof which this margin is too small to contain'. It is now believed his proof was wrong, though no one can be certain. Andrew Wiles proved the theorem in 1994."
         },
         {
-          "id": "last-theorem",
-          "prompt": "Fermat's Last Theorem says xⁿ + yⁿ = zⁿ has no solutions in positive whole numbers when n is greater than 2. For which n are there solutions?",
-          "options": ["n = 2", "n = 3", "n = 4", "n = 5"],
-          "answerIndex": 0,
-          "hint": "Think of Pythagoras: 3, 4, 5.",
-          "explanation": "For n = 2 there are many, such as 3² + 4² = 9 + 16 = 25 = 5². For n = 3, 4, 5 and every larger n there are none: that is the theorem."
+          "id": "points-three",
+          "prompt": "A game of fair rounds (each player has an even chance in each round) stops when A needs 1 more win and B needs 3. Had they played on, what was B's chance of winning?",
+          "options": ["1/3", "1/4", "1/6", "1/8"],
+          "answerIndex": 3,
+          "hint": "B must win the next three rounds in a row.",
+          "explanation": "B wins only by taking all of the next three rounds: 1/2 × 1/2 × 1/2 = 1/8. So A's chance is 7/8."
         }
       ]
     },
@@ -402,7 +402,7 @@
         "title": "Cambridge: Newton's Principia and fluxions",
         "date": "1687",
         "history": [
-          "Isaac Newton entered Trinity College, Cambridge, in 1661. When the plague closed the university in 1665, he went home to Woolsthorpe in Lincolnshire, and there, in less than two years and still under 25, he laid the foundations of his calculus, which he called the method of fluxions. Its key insight is that integrating is the reverse of differentiating.",
+          "Isaac Newton entered Trinity College, Cambridge, in 1661. When the plague closed the university in 1665, he went home to Lincolnshire, and there, in less than two years and still under 25, he laid the foundations of his calculus, which he called the method of fluxions. Its key insight is that integrating is the reverse of differentiating.",
           "In 1669 he became Lucasian professor of mathematics at Cambridge. He wrote up his fluxions in 1671, but the book was not printed until 1736. In 1684 Edmond Halley asked him what orbit a body would follow under a force that weakens with the square of the distance, and then persuaded him to write out his new physics in full.",
           "The result was the Principia (1687). It explained the orbits of the planets, the paths of comets and the tides with one law: all matter attracts all other matter with a force proportional to the product of their masses and inversely proportional to the square of the distance between them."
         ]
@@ -486,7 +486,7 @@
           "options": ["Master of the Mint", "President of the Royal Society", "Astronomer Royal", "Lucasian professor of mathematics"],
           "answerIndex": 3,
           "hint": "Two of the other posts he held later, in London.",
-          "explanation": "He became Lucasian professor in 1669, when Isaac Barrow resigned the chair. He moved to London later: the Mint from 1696, president of the Royal Society from 1703."
+          "explanation": "He became Lucasian professor in 1669, when Isaac Barrow resigned the chair. He moved to London later: the Royal Mint from 1696 (Warden, then Master from 1699), and president of the Royal Society from 1703."
         }
       ]
     },
@@ -559,7 +559,7 @@
           "options": ["2", "3", "5", "6"],
           "answerIndex": 3,
           "hint": "The region is a rectangle.",
-          "explanation": "The region is a rectangle 3 wide and 2 tall, so its area is 3 × 2 = 6. In Leibniz's notation, ∫ from 0 to 3 of 2 dx = 6."
+          "explanation": "The region is a rectangle 3 wide and 2 tall, so its area is 3 × 2 = 6. In today's notation, ∫ from 0 to 3 of 2 dx = 6."
         },
         {
           "id": "huygens",
