@@ -17,6 +17,8 @@ Story pre-flight: gap (resolved) — the issue declared no stories; Story 1 adde
 Gate 1: asked (user, 2026-12-18): build now, add stories, scope and size S confirmed
 Tracker: no Jira line, skipped
 Gate 3: Open the PR (user, 2026-12-18)
+PR: https://github.com/francisbrero/world-maths/pull/22
+Supporting comment: https://github.com/francisbrero/world-maths/pull/22#issuecomment-7855235809
 Build: done 2026-12-18T22:27Z c04fde1a311ad1c078a09dc6899e691d19653d7f
 Pre-PR gate: gate-pass: passed in 2s, recorded for tree d0e32f758aef0f3d31c60a193afa9b7db3c931d3 at c04fde1a311ad1c078a09dc6899e691d19653d7f: npm run verify
 Simplify: by hand on src/engine/LocationCard.tsx, LocationCard.css, 01-placeholder.json, LocationCard.test.tsx: wrongPicks list → single wrongPick (the second wrong pick locks everything, so a list was never needed); stale words 0/0
@@ -44,10 +46,21 @@ Converged at: 722f8c408b7e543934f315c9ffd5338cfa7064b2
 Marker: <!-- harness-review: head=722f8c408b7e543934f315c9ffd5338cfa7064b2 reviewer=external codex=hg -->
 ## Post-PR Review
 
+Round: 1/2 (Sonnet hop returned fallback-needed (no-anchor): Codex had no code to anchor on, as the commits since prev are docs only; respawned on Opus)
+Reviewer: in-model (claude-opus-5-5, no-anchor)
+Reviewed head: a29263c639e7c3aa113c17b768613a037703c691
+prev: 722f8c408b7e543934f315c9ffd5338cfa7064b2
+MATERIAL_FINDINGS: false
+- [minor] [below-bar] hint line sits outside role="status", so screen readers don't announce it → accepted: below the review bar (accessibility polish is outside "a broken play loop, wrong maths, wrong history")
+Converged at: a29263c639e7c3aa113c17b768613a037703c691 (in-model; the code itself was reviewed by Codex at 722f8c408b7e543934f315c9ffd5338cfa7064b2)
+Marker: <!-- harness-review: head=a29263c639e7c3aa113c17b768613a037703c691 reviewer=in-model reason=claude-opus-5-5, no-anchor -->
 ## In-flight Re-check
 
 ## CI Green Gate
 
+Round: 1/3 — required-checks.sh --wait 22 → "MISSING none / REQUIRED: pending none" (exit 1) after the 9-minute wait. The profile's only required-check row is the literal `none` (no CI), which the script reads as a check name. Optional checks: Vercel pass, Vercel Preview Comments pass.
+Gate satisfied per CLAUDE.md "No CI yet … the local pre-PR gate (npm run verify) is the gate. Report the PR as done once it is open and verify passed": verify passed on f5ed4de (tree d0a4309); later commits are docs only.
+Mergeable: MERGEABLE / CLEAN
 ## Verification
 
 Verify subagent on f5ed4de8962250fc8e030bec26516d7eb8ae7620 (edited nothing: HEAD unchanged, tree clean)
@@ -96,7 +109,7 @@ source: numstat
 
 ## Worktrees
 
-/Users/francis/world-maths/.claude/worktrees/issue-9-two-tries-hint · feat/issue-9-two-tries-hint · (own, created)
+/Users/francis/world-maths/.claude/worktrees/issue-9-two-tries-hint · feat/issue-9-two-tries-hint · PR #22 (own, created)
 
 ## Implementation Summary
 
