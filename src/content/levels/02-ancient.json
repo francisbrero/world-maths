@@ -25,8 +25,8 @@
           "prompt": "What base did Babylonian scribes count in?",
           "options": ["10", "12", "20", "60"],
           "answerIndex": 3,
-          "hint": "The same base still shows up on every clock.",
-          "explanation": "They used base 60 (sexagesimal), building on older Sumerian counting. That is why an hour has 60 minutes and a minute 60 seconds."
+          "hint": "In this base, each place is worth 60 times the place to its right.",
+          "explanation": "They used base 60 (sexagesimal), building on older Sumerian counting."
         },
         {
           "id": "place-value",
