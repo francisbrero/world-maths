@@ -18,6 +18,9 @@ Story pre-flight: gap (resolved) — no stories; user chose to add one; Story 1 
 Gate 1: asked (Gate B not verified); 4 answers in ## Decisions
 Tracker: GitHub; no Jira line, step 8 skipped
 GATE_B_NOT_VERIFIED (no marker)
+Build: done 2026-12-18T21:02:21.955Z cac0e9f17935b952329bfe6536e064a1ca5c186b
+  full gate: gate-pass: passed in 2s, recorded for tree 6e952694bb95306772164ccdbe9fe7bd210d4d59 at cac0e9f17935b952329bfe6536e064a1ca5c186b: npm run verify
+Gate 3: skipped — user asked to move fast as on #3 (skip reviews, open the PR) (user, 2026-12-18)
 Simplify: by hand on src/App.tsx, src/App.css, src/engine/LocationCard.tsx, src/engine/LocationCard.css, src/App.test.tsx, src/engine/LocationCard.test.tsx (git diff origin/main...HEAD): nothing to change; stale words 1/0 (the stale comment was removed in the phase commit)
   mirror: 35 hits: git grep -n -w LocationCard -- . ':!docs/dev/active'
   stale: 0 hits: git grep -n "card issue lands" -- . ':!docs/dev/active'
@@ -30,6 +33,13 @@ Simplify: by hand on src/App.tsx, src/App.css, src/engine/LocationCard.tsx, src/
 Skipped: user asked to skip reviewers unless something is critical; plan under 200 lines (CLAUDE.md). The external reviewer never saw this plan.
 
 ## Code Review
+
+Skipped: user asked to skip reviewers unless something is critical (same as #3); no reviewer ran on this diff.
+
+## Verification
+
+pre-PR gate: npm run verify → pass, gate-pass: passed in 2s, recorded for tree 6e952694bb95306772164ccdbe9fe7bd210d4d59 at cac0e9f17935b952329bfe6536e064a1ca5c186b: npm run verify
+(check and test passed on the tree before the simplify-record commit; verify subagent not spawned: the recorded full-gate pass is on HEAD's tree)
 
 ## Post-PR Review
 
@@ -56,6 +66,7 @@ Skipped: user asked to skip reviewers unless something is critical; plan under 2
 
 ## Size
 
+Measured: source numstat; prod src/App.tsx 31, src/App.css 41, src/engine/LocationCard.tsx 18, src/engine/LocationCard.css 41 = 131 lines, 4 files → S (estimate S)
 Estimate: S (~100-150 prod lines, App.tsx, App.css, LocationCard.tsx, LocationCard.css)
 
 ## Worktrees

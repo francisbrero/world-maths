@@ -1,20 +1,18 @@
-# Handoff → PLAN   (from P1, 2026-12-18, HEAD d4423ba11ded3a4de9ef056a19037f7ec8eba0b1)
+# Handoff → PR   (from P4, 2026-12-18, HEAD cac0e9f17935b952329bfe6536e064a1ca5c186b)
 ## Target
 Worktree: /Users/francis/world-maths/.claude/worktrees/issue-4-v0-loop
-Head: d4423ba11ded3a4de9ef056a19037f7ec8eba0b1
+Head: cac0e9f17935b952329bfe6536e064a1ca5c186b
 Base: main
 Pending tasks: none
 ## Read first
-/Users/francis/world-maths/.claude/worktrees/issue-4-v0-loop/docs/dev/active/issue-4/issue.md — the issue with Story 1 and criteria
-/Users/francis/world-maths/.claude/worktrees/issue-4-v0-loop/docs/dev/active/issue-4/digest.md — none (no code map)
-/Users/francis/world-maths/.claude/worktrees/issue-4-v0-loop/docs/dev/active/issue-4/context.md ## Decisions — gate answers
+/Users/francis/world-maths/.claude/worktrees/issue-4-v0-loop/docs/dev/active/issue-4/context.md ## Decisions, ## Gates, ## Test Evidence, ## Story Evidence, ## Docs Impact, ## Verification, ## Size
 ## Settled
-Skip reviewers unless something is critical; banner on level complete; reopened done card stays accomplished (accomplished prop on LocationCard, done ids in App state, no persistence); size S
+Reviews and Gate 3 skipped at the user's request (as on #3); banner on level complete; reopened done card stays accomplished
 ## Done and verified
-Worktree created on feat/issue-4-v0-loop from origin/main d4423ba; npm install ran
+Build cac0e9f17935b952329bfe6536e064a1ca5c186b; gate-pass: passed in 2s, recorded for tree 6e952694bb95306772164ccdbe9fe7bd210d4d59 at cac0e9f17935b952329bfe6536e064a1ca5c186b: npm run verify
 ## Open
-none
+none (no reviewer saw this diff)
 ## Do not
-re-ask Gate 1; add persistence (#5) or levels (V1)
+re-run verify on an unchanged tree
 ## Size
-S (estimate)
+S — 131 prod lines, 4 files
