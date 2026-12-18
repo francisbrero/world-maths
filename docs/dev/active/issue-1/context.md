@@ -19,6 +19,7 @@
 - Story pre-flight: pass — no stories (confirmed) — story-less: engine plumbing, acceptance criteria and tests are the evidence (user, 2026-12-18)
 - Gate 1: requirements confirmed as written, size S (user, 2026-12-18)
 - GATE_B_NOT_VERIFIED (no marker)
+- Gate 3: open the PR (user, 2026-12-18)
 - Build: done 2026-12-18T20:39Z 371a11089e26f137b75616fcda8c052f00af0b2c
 - Simplify: by hand on src/engine/validate.ts, types.ts, checkAnswer.ts, src/content/levels/index.ts, 01-placeholder.json and both tests: validate.ts's duplicated non-empty-string check folded into Checker.text, the type annotation workaround dropped; stale words 0/0. The 10 mirror hits are the sites this change created (types, validator, checkAnswer, tests), all in Phase 1
   mirror: 10 hits: git grep -n -E 'answerIndex|checkAnswer' -- src
@@ -45,6 +46,13 @@ Marker: review-marker: head must be a full 40-character sha, got ''
 
 ## Post-PR Review
 
+## Verification
+
+HEAD 5ccaac38fd9594d678063eadd4c6f779446350a9 (verify subagent, edited nothing)
+- CHECK: pass — gate-pass: passed in 1s, recorded for tree 94ccf80b016adafdc01c6391b642039a84f2031d at 5ccaac38fd9594d678063eadd4c6f779446350a9: npm run check
+- TEST: pass — Tests  18 passed (18) — gate-pass: passed in 1s, recorded for tree 94ccf80b016adafdc01c6391b642039a84f2031d at 5ccaac38fd9594d678063eadd4c6f779446350a9: npm test
+- PRE_PR: pass — ✓ built in 72ms — gate-pass: passed in 2s, recorded for tree 94ccf80b016adafdc01c6391b642039a84f2031d at 5ccaac38fd9594d678063eadd4c6f779446350a9: npm run verify
+
 ## In-flight Re-check
 
 ## CI Green Gate
@@ -69,6 +77,7 @@ Marker: review-marker: head must be a full 40-character sha, got ''
 
 ## Size
 
+- Measured (P4): source numstat; prod 202 lines, 5 files → M, unchanged since P3 (tests 67 lines, not budgeted)
 - Measured (P3): source numstat; prod 202 lines, 5 files → M (validate.ts 111, types.ts 43, 01-placeholder.json 36, checkAnswer.ts 6, index.ts 6); continue at M (user)
 - Estimate (P1): S — types (~40 lines), validation (~80), checkAnswer (~5), one JSON level, a content index; tests not budgeted
 
