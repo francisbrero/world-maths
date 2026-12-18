@@ -3,7 +3,7 @@
 ## Gates
 
 Blockers: READY (Blocked by: none)
-Base: main
+Base: main (rebased on origin/main at d1e6462, after #32, #33, #34, #35)
 Tracker: no Jira line, skipped
 Plan review: skipped (CLAUDE.md, under about 200 lines)
 
@@ -37,13 +37,13 @@ Early modern (c. 1450 to 1700), all inside the era per Wikipedia:
 - WorldMap draws medieval-world and early-modern-world (theme, land without borders, graticule or not, region names equal to the map data) — src/engine/WorldMap.test.tsx — pass; red on: medieval theme set to ancient; red on: early-modern graticule off
 - Every base map has its own region names — pass; red on: early-modern labels set to the ancient ones
 - Every level names a known base map — src/content/levels/levels.test.ts (unchanged) — pass
-- npm run verify after rebasing on origin/main (57dc8eb, #32 and #33) and the review fixes: pass (102 tests, build)
+- npm run verify after rebasing on origin/main (d1e6462) and the review fixes: pass (10 files, 117 tests, build)
 
 ## Story Evidence
 
-- npm run dev with a temporary level file (not committed) holding the eras.md pins of era 2, then of era 3, Chrome headless via playwright-core at 1280x800:
-  evidence/1-medieval-world.png, evidence/2-early-modern-world.png.
-- Overlap check in the browser (getBoundingClientRect of region names, pin names, and pin dots grown by 4px for their glow) at 1280 wide: no region name overlaps another or a pin. At 390 wide (phone) the fixed-size pins cover several names; same as ancient-world, and part of the crowded-pins issue (#29).
+- After rebasing on the era 2 and era 3 levels (#34, #35), 02-medieval.json now names medieval-world and 03-early-modern.json early-modern-world, as eras.md assigns.
+- npm run dev, Chrome headless via playwright-core at 1280x800, saved progress opening each level: the Medieval level on medieval-world (evidence/1-medieval-world.png), the Renaissance and early modern level on early-modern-world (evidence/2-early-modern-world.png); the map root reports data-map and data-theme medieval / early-modern.
+- Overlap check in the browser, with each level's own pin names (getBoundingClientRect of region names, pin names, and pin dots grown by 4px for their glow) at 1280 wide: no region name overlaps another or a pin. At 390 wide (phone) the fixed-size pins cover several names; same as ancient-world, and part of the crowded-pins issue (#29).
 
 ## Code Review
 
@@ -62,3 +62,8 @@ MATERIAL_FINDINGS: true
 
 - docs/content.md: Base maps table lists the two new maps; region names section covers all three historical maps.
 - storyline.md: N/A, decision 4 already covers per-level base maps.
+
+## PR
+
+PR: (set on open)
+CI: none in this repo; npm run verify is the gate
