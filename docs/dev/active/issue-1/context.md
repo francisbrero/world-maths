@@ -2,6 +2,8 @@
 
 ## Decisions
 
+- Skip the code-reviewer and post-PR reviewer when an item has little to no risk, in the interest of time (user, 2026-12-18). Applied here: code review round 2 and the P5 post-PR review are skipped
+
 - Proceed story-less (user, 2026-12-18)
 - Requirements as written, size S; files: src/engine/types.ts, src/engine/validate.ts (hand-written, no new dependency), src/engine/checkAnswer.ts, src/content/levels/01-placeholder.json, src/content/levels/index.ts (imports and validates the one file; discovery is #11) (user, 2026-12-18)
 - Plan review loop skipped: change under ~200 lines (CLAUDE.md, "Keep plans short")
@@ -30,6 +32,17 @@
 
 ## Code Review
 
+Round: 1/2
+Reviewer: external (codex hg)
+Reviewed head: 0e1027459ba8c7d10ec05daf05666057249058f2
+MATERIAL_FINDINGS: false
+- 1 [major] [test] levels.test.ts indexOf -1 makes wrong-option rows pass for the wrong reason → fixed in 81f4633 (asserts the option exists). red on: "I don't know" removed from the level → row fails on `expected -1 not to be -1`
+- 2 [major] [test] no mutation recorded for "loads and passes validation" → fixed in 81f4633 (Test Evidence). red on: answerIndex 7 in 01-placeholder.json → levels.test.ts fails at import with "01-placeholder.json: geographies[0].questions[0].answerIndex must be an integer from 0 to 3"
+- 3 [minor] [test] Story Evidence claimed vite build bundles the level; nothing in the app imports it yet → fixed in 81f4633 (reworded)
+Round 2: skipped — user rule (2026-12-18): skip code-reviewer and post-PR reviewer when risk is low. Round 1 had no material findings; the fixes are one test assertion and evidence wording
+Converged at: 0e1027459ba8c7d10ec05daf05666057249058f2 (round 1, MATERIAL_FINDINGS false; fixes after it are test/docs only)
+Marker: review-marker: head must be a full 40-character sha, got ''
+
 ## Post-PR Review
 
 ## In-flight Re-check
@@ -38,15 +51,15 @@
 
 ## Test Evidence
 
-- Criterion "placeholder level loads and passes validation" — src/content/levels/levels.test.ts > "loads and passes validation" — asserts levels has 1 level and the strawberry prompt — `npx vitest run src/engine src/content` → pass
+- Criterion "placeholder level loads and passes validation" — src/content/levels/levels.test.ts > "loads and passes validation" — asserts levels has 1 level and the strawberry prompt — `npx vitest run src/engine src/content` → pass. red on: answerIndex 7 in 01-placeholder.json → fails at import with the validator message naming the file and field
 - Criterion "validation rejects a malformed level with a useful message" — src/engine/validate.test.ts > "rejects %s, naming the file and field" (11 rows: root, missing title, order, empty geographies, lat range, history item, empty questions, one option, answerIndex range, hint type, duplicate id) — each asserts the exact "a.json: <path> <problem>" message → pass. red on: answerIndex max widened to 99 → "rejects answerIndex out of range" failed
-- Criterion "checkAnswer accepts 3, rejects 1, 2, I don't know" — levels.test.ts > "checkAnswer on %s returns %s" (4 rows) → pass. red on: `===` changed to `>=` → "I don't know" row failed
+- Criterion "checkAnswer accepts 3, rejects 1, 2, I don't know" — levels.test.ts > "checkAnswer on %s returns %s" (4 rows), each first asserts the option exists in the level → pass. red on: "I don't know" removed from the level → that row fails (index -1); red on: `===` changed to `>=` → "I don't know" row failed
 - Durations: every new test under 5 ms; none over the 2 s budget
 
 ## Story Evidence
 
 - Story-less (user, Gate 1). Criterion "No file in src/engine/ names a specific place or question" — `git grep -n -i -E 'strawberry|alexandria|placeholder|modern-world|lorem' -- src/engine` — caller: repo search — observed: no matches (exit 1)
-- Real-system run: `npm run verify` (tsc, oxlint, vitest, vite build) bundles the JSON level through src/content/levels/index.ts; no UI exists yet (rendering is out of scope)
+- Real-system run: none possible yet. Nothing in the app imports src/content/levels/index.ts until rendering lands, so `vite build` does not bundle the level; the vitest run loads and validates the real JSON file through the content index. `npm run verify` passes
 
 ## Docs Impact
 
