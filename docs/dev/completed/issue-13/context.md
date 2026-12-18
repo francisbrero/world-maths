@@ -15,6 +15,8 @@
 
 ## Gates
 
+- PR: https://github.com/francisbrero/world-maths/pull/21
+- Tracker: no Jira line on the issue; GitHub only (repo CLAUDE.md: no Jira).
 - Blockers: READY francisbrero/world-maths#13 after #11, #12
 - Nothing-left check: NOTHING_MERGED
 - Base: main
@@ -72,9 +74,13 @@ Marker: <!-- harness-review: head=1a76587fc8868eba886759a2f0b546f8037bb240 revie
 
 ## Post-PR Review
 
+skipped — the PR head e005468a45159c9b81240e9050cc28a28c378227 has the same code and content as the last reviewed commit 1a76587fc8868eba886759a2f0b546f8037bb240: `git diff --stat 1a76587fc8868eba886759a2f0b546f8037bb240 HEAD -- . ':!docs/dev'` is empty, and the only commits since are state-folder records. The convergence round was external (codex hg). The marker from /hg:create-pr stays.
+
 ## In-flight Re-check
 
 ## CI Green Gate
+
+No CI is configured. The profile's Required CI checks row is `none`, so `required-checks.sh 21` prints "MISSING none / REQUIRED: pending none" (exit 1): it reads the `none` row as a check name. Per the repo's CLAUDE.md ("No CI yet … Report the PR as done once it is open and verify passed"), the gate is the local `npm run verify`, which passed at 867d383 (see ## Verification). The PR is MERGEABLE / CLEAN.
 
 ## Verification
 
