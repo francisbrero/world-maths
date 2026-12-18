@@ -37,7 +37,7 @@ Early modern (c. 1450 to 1700), all inside the era per Wikipedia:
 - WorldMap draws medieval-world and early-modern-world (theme, land without borders, graticule or not, region names equal to the map data) — src/engine/WorldMap.test.tsx — pass; red on: medieval theme set to ancient; red on: early-modern graticule off
 - Every base map has its own region names — pass; red on: early-modern labels set to the ancient ones
 - Every level names a known base map — src/content/levels/levels.test.ts (unchanged) — pass
-- npm run verify after rebasing on origin/main (d1e6462) and the review fixes: pass (10 files, 117 tests, build)
+- npm run verify after rebasing on origin/main (d1e6462) and the review fixes: pass (117 tests, build); after rebasing on #36 as well: pass (125 tests, build)
 
 ## Story Evidence
 
@@ -65,5 +65,5 @@ MATERIAL_FINDINGS: true
 
 ## PR
 
-PR: (set on open)
+PR: https://github.com/francisbrero/world-maths/pull/38
 CI: none in this repo; npm run verify is the gate

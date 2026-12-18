@@ -48,15 +48,15 @@ Dates, and the names MacTutor doesn't give, were checked on Wikipedia, because B
   - Each historical map is drawn with its theme, land shapes, graticule or none, and its region names. Fails when the medieval theme is set to `ancient`, and when the early modern graticule is turned off.
   - Every base map has its own region names. Fails when `early-modern-world` reuses the ancient names.
   - `levels.test.ts` already fails when a level names an unknown map.
-- **`npm run verify`: pass** (10 files, 117 tests, build), after rebasing on `origin/main` at d1e6462 (#32 to #35).
+- **`npm run verify`: pass** (125 tests, build), after rebasing on `origin/main` with #32 to #36.
 
 Medieval level on `medieval-world`:
 
-![medieval](https://github.com/francisbrero/world-maths/blob/71b5f09ef1c3664d6fd548dc7056b92b915994f2/docs/dev/active/issue-30/evidence/1-medieval-world.png?raw=true)
+![medieval](https://github.com/francisbrero/world-maths/blob/788c59c43d7e32eee7cb58e811223785f3aa618b/docs/dev/active/issue-30/evidence/1-medieval-world.png?raw=true)
 
 Renaissance and early modern level on `early-modern-world`:
 
-![early modern](https://github.com/francisbrero/world-maths/blob/71b5f09ef1c3664d6fd548dc7056b92b915994f2/docs/dev/active/issue-30/evidence/2-early-modern-world.png?raw=true)
+![early modern](https://github.com/francisbrero/world-maths/blob/788c59c43d7e32eee7cb58e811223785f3aa618b/docs/dev/active/issue-30/evidence/2-early-modern-world.png?raw=true)
 
 Size: S. About 170 production lines in 7 files: 51 of CSS, 93 of region-name JSON, 22 in `maps.ts`, 2 in the level files and 8 in docs. Plus 17 test lines.
 
