@@ -11,17 +11,20 @@ const geography: Geography = {
   lon: 0,
   card: { title: 'Card A', date: 'Date A', history: ['Paragraph one', 'Paragraph two'] },
   questions: [
-    { id: 'q-a', prompt: 'Prompt A', options: ['x', 'y', 'z', 'pass'], answerIndex: 2 },
+    { id: 'q-a', prompt: 'Prompt A', options: ['x', 'y', 'z', 'pass'], answerIndex: 2, hint: 'Hint A' },
     { id: 'q-b', prompt: 'Prompt B', options: ['other'], answerIndex: 0 },
   ],
 }
 
-const renderCard = () => {
+const renderCard = (geo: Geography = geography) => {
   const onComplete = vi.fn()
+  const onFail = vi.fn()
   const onClose = vi.fn()
-  render(<LocationCard geography={geography} onComplete={onComplete} onClose={onClose} />)
-  return { onComplete, onClose, user: userEvent.setup() }
+  render(<LocationCard geography={geo} onComplete={onComplete} onFail={onFail} onClose={onClose} />)
+  return { onComplete, onFail, onClose, user: userEvent.setup() }
 }
+
+const button = (name: string) => screen.getByRole('button', { name }) as HTMLButtonElement
 
 afterEach(cleanup)
 
@@ -40,13 +43,43 @@ describe('LocationCard', () => {
     }
   })
 
-  it('shows feedback on a wrong pick and allows another pick', async () => {
-    const { onComplete, user } = renderCard()
-    await user.click(screen.getByRole('button', { name: 'pass' }))
+  it('completes on the second try after showing the hint', async () => {
+    const { onComplete, onFail, user } = renderCard()
+    expect(screen.queryByText('Hint: Hint A')).toBeNull()
+    await user.click(button('pass'))
     expect(screen.getByRole('status').textContent).toBe('Not quite, try again.')
+    expect(screen.getByText('Hint: Hint A')).toBeTruthy()
+    expect(button('pass').disabled).toBe(true)
     expect(onComplete).not.toHaveBeenCalled()
 
-    await user.click(screen.getByRole('button', { name: 'z' }))
+    await user.click(button('z'))
+    expect(onComplete).toHaveBeenCalledWith('geo-a')
+    expect(onFail).not.toHaveBeenCalled()
+  })
+
+  it('calls onFail after two wrong picks and locks the options', async () => {
+    const { onComplete, onFail, user } = renderCard()
+    await user.click(button('pass'))
+    await user.click(button('x'))
+    expect(onFail).toHaveBeenCalledTimes(1)
+    expect(onFail).toHaveBeenCalledWith('q-a')
+    expect(onComplete).not.toHaveBeenCalled()
+    expect(screen.getByRole('status').textContent).toBe('No tries left.')
+    expect(screen.queryByText('Hint: Hint A')).toBeNull()
+    for (const option of ['x', 'y', 'z', 'pass']) {
+      expect(button(option).disabled).toBe(true)
+    }
+  })
+
+  it('allows a second try on a question without a hint', async () => {
+    const [first, ...rest] = geography.questions
+    const { onComplete, user } = renderCard({ ...geography, questions: [{ ...first, hint: undefined }, ...rest] })
+    await user.click(button('pass'))
+    expect(screen.getByRole('status').textContent).toBe('Not quite, try again.')
+    expect(screen.queryByText(/^Hint:/)).toBeNull()
+    expect(button('z').disabled).toBe(false)
+
+    await user.click(button('z'))
     expect(onComplete).toHaveBeenCalledWith('geo-a')
   })
 
