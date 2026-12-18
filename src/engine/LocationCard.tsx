@@ -14,6 +14,10 @@ interface LocationCardProps {
   onFail?: (questionId: string) => void
   /** Ids of the questions failed here since the card last restarted. The card never shows them. */
   failedIds?: string[]
+  /** The question the card was on when last closed. Shown again unless failed since or the card is accomplished. */
+  currentId?: string
+  /** Called with the id of the question the card moves to after a fail, so the parent can save it. */
+  onQuestionChange?: (questionId: string) => void
   onClose: () => void
   /** Open the card already answered, e.g. when the player reopens a done geography. */
   accomplished?: boolean
@@ -32,9 +36,13 @@ export function LocationCard({
   onFail,
   onClose,
   failedIds = [],
+  currentId,
+  onQuestionChange,
   accomplished = false,
 }: LocationCardProps) {
-  const [question, setQuestion] = useState(() => firstQuestion(geography.questions, failedIds))
+  const [question, setQuestion] = useState(() =>
+    firstQuestion(geography.questions, failedIds, accomplished ? undefined : currentId),
+  )
   const [status, setStatus] = useState<Status>(accomplished ? 'done' : 'idle')
   const [wrongPick, setWrongPick] = useState<number | null>(null)
   const titleId = useId()
@@ -42,7 +50,9 @@ export function LocationCard({
   const isDone = status === 'right' || status === 'done'
 
   const moveOn = () => {
-    setQuestion(nextQuestion(geography.questions, failedIds, question.id))
+    const next = nextQuestion(geography.questions, failedIds, question.id)
+    setQuestion(next)
+    onQuestionChange?.(next.id)
     setWrongPick(null)
     setStatus('idle')
   }

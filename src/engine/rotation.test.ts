@@ -13,6 +13,13 @@ describe('rotation', () => {
     expect(firstQuestion(pool, ids(pool)).id).toBe('q1')
   })
 
+  it('opens on the current question unless it is failed or not in the pool', () => {
+    expect(firstQuestion(pool, ['q1'], 'q3').id).toBe('q3')
+    expect(firstQuestion(pool, ['q1', 'q3'], 'q3').id).toBe('q2')
+    expect(firstQuestion(pool, ['q1'], 'gone').id).toBe('q2')
+    expect(firstQuestion(pool, [], undefined).id).toBe('q1')
+  })
+
   it.each([0, 0.5, 0.99])('never moves to a failed question or the current one (random %s)', (r) => {
     const next = nextQuestion(pool, ['q1', 'q3'], 'q1', () => r)
     expect(next.id).not.toBe('q1')

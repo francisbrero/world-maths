@@ -1,6 +1,6 @@
 import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { levels } from './content/levels'
 
@@ -36,7 +36,16 @@ async function failShownQuestion(user: User): Promise<string> {
   return q.id
 }
 
-const savedFailed = () => JSON.parse(localStorage.getItem('world-maths.progress') ?? '{}').failed[level.id][geography.id]
+const saved = () => JSON.parse(localStorage.getItem('world-maths.progress') ?? '{}')
+const savedFailed = () => saved().failed[level.id][geography.id]
+
+/** The prompt of the question on the open card. */
+function shownPrompt(): string {
+  const card = screen.getByRole('dialog', { name: geography.card.title })
+  const shown = geography.questions.filter((q) => within(card).queryByText(q.prompt))
+  expect(shown).toHaveLength(1)
+  return shown[0].prompt
+}
 
 /** Unmounts and mounts the app again, as a page reload does. */
 function reload() {
@@ -48,6 +57,7 @@ describe('App', () => {
   afterEach(() => {
     cleanup()
     localStorage.clear()
+    vi.restoreAllMocks()
   })
 
   it('shows the game title, the level title and the first level geography as a pin', () => {
@@ -121,6 +131,32 @@ describe('App', () => {
     expect(savedFailed()).toEqual([question.id])
     expect(screen.queryByText(question.prompt)).toBeNull()
     expect(screen.getByText(geography.questions[1].prompt)).toBeTruthy()
+  })
+
+  it('reopens a card on the question it moved to, also after a reload, until Reset progress', async () => {
+    // Rotation picks the last question left, so the card doesn't land on the file-order fallback.
+    vi.spyOn(Math, 'random').mockReturnValue(0.99)
+    const last = geography.questions[geography.questions.length - 1]
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: geography.name }))
+    expect(await failShownQuestion(user)).toBe(question.id)
+    await user.click(screen.getByRole('button', { name: 'Next question' }))
+    expect(shownPrompt()).toBe(last.prompt)
+
+    await user.click(screen.getByRole('button', { name: 'Close' }))
+    await user.click(screen.getByRole('button', { name: geography.name }))
+    expect(shownPrompt()).toBe(last.prompt)
+
+    reload()
+    expect(saved().current[level.id][geography.id]).toBe(last.id)
+    await user.click(screen.getByRole('button', { name: geography.name }))
+    expect(shownPrompt()).toBe(last.prompt)
+
+    await user.click(screen.getByRole('button', { name: 'Close' }))
+    await user.click(screen.getByRole('button', { name: 'Reset progress' }))
+    await user.click(screen.getByRole('button', { name: geography.name }))
+    expect(shownPrompt()).toBe(question.prompt)
   })
 
   it('keeps level 2 locked until level 1 is complete, then moves on with Next level', async () => {

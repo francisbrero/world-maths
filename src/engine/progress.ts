@@ -6,14 +6,17 @@ import type { Level, Question } from './types'
  * level the player is on. Completed levels are derived, never stored.
  * `failed[levelId][geographyId]` lists the questions failed there (two wrong tries)
  * since that card last restarted; the card never shows them again until then.
+ * `current[levelId][geographyId]` is the question the card moved to after the last fail,
+ * so a reopened card shows it again. Absent when the card hasn't moved on since its last fail.
  */
 export interface Progress {
   levelId: string | null
   done: Record<string, string[]>
   failed: Record<string, Record<string, string[]>>
+  current: Record<string, Record<string, string>>
 }
 
-export const emptyProgress: Progress = { levelId: null, done: {}, failed: {} }
+export const emptyProgress: Progress = { levelId: null, done: {}, failed: {}, current: {} }
 
 const STORAGE_KEY = 'world-maths.progress'
 
@@ -48,9 +51,23 @@ export function failedAt(progress: Progress, levelId: string, geographyId: strin
   return progress.failed[levelId]?.[geographyId] ?? []
 }
 
+/** The id of the question the card at a geography last moved to, if any. */
+export function currentAt(progress: Progress, levelId: string, geographyId: string): string | undefined {
+  return progress.current[levelId]?.[geographyId]
+}
+
+/** Saves `questionId` as the question shown at a geography, or clears it when `questionId` is undefined. */
+export function setCurrent(progress: Progress, levelId: string, geographyId: string, questionId?: string): Progress {
+  const level = { ...progress.current[levelId] }
+  if (questionId === undefined) delete level[geographyId]
+  else level[geographyId] = questionId
+  return { ...progress, current: { ...progress.current, [levelId]: level } }
+}
+
 /**
  * Records `questionId` as failed at a geography whose pool is `questions`. When that
  * leaves every question in the pool failed, the card restarts: its failed list is cleared.
+ * The geography's current question is cleared too, until the card moves on.
  */
 export function recordFail(
   progress: Progress,
@@ -63,7 +80,7 @@ export function recordFail(
   const ids = before.includes(questionId) ? before : [...before, questionId]
   const restart = questions.every((q) => ids.includes(q.id))
   const level = { ...progress.failed[levelId], [geographyId]: restart ? [] : ids }
-  return { ...progress, failed: { ...progress.failed, [levelId]: level } }
+  return setCurrent({ ...progress, failed: { ...progress.failed, [levelId]: level } }, levelId, geographyId)
 }
 
 /** Moves the player to `levels[index]`, or leaves progress unchanged when that level is locked. */
@@ -82,16 +99,25 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 const isFailedMap = (value: unknown): value is Progress['failed'] =>
   isRecord(value) && Object.values(value).every((level) => isRecord(level) && Object.values(level).every(isStringList))
 
+const isCurrentMap = (value: unknown): value is Progress['current'] =>
+  isRecord(value) &&
+  Object.values(value).every((level) => isRecord(level) && Object.values(level).every((id) => typeof id === 'string'))
+
 /** Saved progress, or empty progress when nothing is saved or the saved value is unreadable. */
 export function loadProgress(storage: Storage = localStorage): Progress {
   try {
     const data: unknown = JSON.parse(storage.getItem(STORAGE_KEY) ?? 'null')
     if (typeof data !== 'object' || data === null) return emptyProgress
-    const { levelId, done, failed } = data as Record<string, unknown>
+    const { levelId, done, failed, current } = data as Record<string, unknown>
     if (levelId !== null && typeof levelId !== 'string') return emptyProgress
     if (!isRecord(done) || !Object.values(done).every(isStringList)) return emptyProgress
-    // A save from before failed questions were tracked, or an unreadable list, keeps its done locations.
-    return { levelId, done: done as Record<string, string[]>, failed: isFailedMap(failed) ? failed : {} }
+    // A save from before failed or current questions were tracked, or an unreadable map, keeps its done locations.
+    return {
+      levelId,
+      done: done as Record<string, string[]>,
+      failed: isFailedMap(failed) ? failed : {},
+      current: isCurrentMap(current) ? current : {},
+    }
   } catch {
     return emptyProgress
   }

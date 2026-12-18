@@ -84,9 +84,9 @@ These apply to real content. The checker doesn't enforce the first two yet, so
 placeholder levels with fewer questions still load.
 
 - **10 questions per location.** After two wrong tries the card rotates to one
-  of the other 9 at random, never one already failed (storyline.md, V2). A card
-  opens on the first question the player hasn't failed, so put the best opener
-  first.
+  of the other 9 at random, never one already failed (storyline.md, V2). A
+  reopened card shows the question the player moved to; otherwise a card opens
+  on the first question the player hasn't failed, so put the best opener first.
 - **A hint on every question.**
 - **Stable question ids.** Rename the text freely; keep the id.
 - **Answerable in under 2 minutes without a calculator** (storyline.md, decision 8).

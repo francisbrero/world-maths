@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import {
+  currentAt,
   currentLevelIndex,
   emptyProgress,
   failedAt,
@@ -9,6 +10,7 @@ import {
   moveToLevel,
   recordFail,
   saveProgress,
+  setCurrent,
   type Progress,
 } from './progress'
 import type { Geography, Level } from './types'
@@ -30,7 +32,12 @@ const level = (id: string, order: number, places: string[]): Level => ({
   geographies: places.map(place),
 })
 const levels = [level('one', 1, ['a', 'b']), level('two', 2, ['a'])]
-const progress = (levelId: string | null, done: Record<string, string[]>): Progress => ({ levelId, done, failed: {} })
+const progress = (levelId: string | null, done: Record<string, string[]>): Progress => ({
+  levelId,
+  done,
+  failed: {},
+  current: {},
+})
 
 describe('progress', () => {
   afterEach(() => localStorage.clear())
@@ -69,7 +76,11 @@ describe('progress', () => {
   })
 
   it('progress survives a save and load', () => {
-    const p = { ...progress('two', { one: ['a', 'b'], two: ['a'] }), failed: { two: { a: ['q2', 'q5'] } } }
+    const p = {
+      ...progress('two', { one: ['a', 'b'], two: ['a'] }),
+      failed: { two: { a: ['q2', 'q5'] } },
+      current: { two: { a: 'q7' } },
+    }
     saveProgress(p)
     expect(loadProgress()).toEqual(p)
   })
@@ -87,6 +98,24 @@ describe('progress', () => {
     expect(failedAt(p, 'one', 'a')).toEqual([])
   })
 
+  it('setCurrent saves the current question per location and clears it', () => {
+    let p = setCurrent(emptyProgress, 'one', 'a', 'q7')
+    p = setCurrent(p, 'one', 'b', 'q3')
+    expect(currentAt(p, 'one', 'a')).toBe('q7')
+    expect(currentAt(p, 'one', 'b')).toBe('q3')
+    expect(currentAt(p, 'two', 'a')).toBeUndefined()
+    expect(currentAt(setCurrent(p, 'one', 'a', 'q2'), 'one', 'a')).toBe('q2')
+    expect(currentAt(setCurrent(p, 'one', 'a'), 'one', 'a')).toBeUndefined()
+    expect(currentAt(setCurrent(p, 'one', 'a'), 'one', 'b')).toBe('q3')
+  })
+
+  it('recordFail clears the current question of that location only', () => {
+    const questions = ['q1', 'q2'].map((id) => ({ id, prompt: id, options: ['a', 'b'], answerIndex: 0 }))
+    const p = recordFail(setCurrent(setCurrent(emptyProgress, 'one', 'a', 'q2'), 'one', 'b', 'q1'), 'one', 'a', questions, 'q2')
+    expect(currentAt(p, 'one', 'a')).toBeUndefined()
+    expect(currentAt(p, 'one', 'b')).toBe('q1')
+  })
+
   it('recordFail restarts a pool of 1 at once', () => {
     const only = [{ id: 'q', prompt: 'p', options: ['a', 'b'], answerIndex: 0 }]
     expect(failedAt(recordFail(emptyProgress, 'one', 'a', only, 'q'), 'one', 'a')).toEqual([])
@@ -95,9 +124,17 @@ describe('progress', () => {
   it.each([
     ['saved before failed questions were tracked', '{"levelId":"one","done":{"one":["a"]}}'],
     ['an unreadable failed list', '{"levelId":"one","done":{"one":["a"]},"failed":{"one":{"a":"q1"}}}'],
-  ])('loadProgress keeps the done locations of progress %s', (_, stored) => {
+    ])('loadProgress keeps the done locations of progress %s', (_, stored) => {
     localStorage.setItem('world-maths.progress', stored)
-    expect(loadProgress()).toEqual({ levelId: 'one', done: { one: ['a'] }, failed: {} })
+    expect(loadProgress()).toEqual({ levelId: 'one', done: { one: ['a'] }, failed: {}, current: {} })
+  })
+
+  it.each([
+    ['saved before current questions were tracked', '{"levelId":"one","done":{"one":["a"]},"failed":{"one":{"a":["q1"]}}}'],
+    ['an unreadable current map', '{"levelId":"one","done":{"one":["a"]},"failed":{"one":{"a":["q1"]}},"current":{"one":{"a":["q1"]}}}'],
+  ])('loadProgress keeps the done locations and failed questions of progress %s', (_, stored) => {
+    localStorage.setItem('world-maths.progress', stored)
+    expect(loadProgress()).toEqual({ levelId: 'one', done: { one: ['a'] }, failed: { one: { a: ['q1'] } }, current: {} })
   })
 
   it.each([
