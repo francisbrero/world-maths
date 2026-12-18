@@ -57,6 +57,8 @@ No CI in this repo (profile: none). The local pre-PR gate (npm run verify) is th
 
 ## Verification
 
+Rebased on origin/main after #25 (question rotation) and #27 (map per level) merged: App.test.tsx conflict resolved by keeping both the map-per-level test and the timeline test; App.tsx merged cleanly (Timeline + goTo, WorldMap key={level.id}, failedIds/onFail rotation all kept); Timeline.test.tsx fixture given `failed: {}` for the new required Progress field. npm run verify: pass (95 tests).
+
 After rebase on origin/main (55fa7e6): gate-pass: passed in 4s, recorded for tree f9f0305d836593cbc4406017ea8c0d228b8a1a1f at 55fa7e67d3acd90bce8e258bf27d0132e48fe5ef: npm run verify
 
 ## Test Evidence
