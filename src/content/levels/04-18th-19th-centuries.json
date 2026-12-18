@@ -1,0 +1,591 @@
+{
+  "id": "18th-19th-centuries",
+  "order": 4,
+  "title": "18th and 19th centuries",
+  "period": "1700 to 1900",
+  "map": "modern-world",
+  "geographies": [
+    {
+      "id": "konigsberg",
+      "name": "Königsberg (Kaliningrad)",
+      "lat": 54.71,
+      "lon": 20.51,
+      "card": {
+        "title": "Königsberg: Euler's seven bridges",
+        "date": "1735 (published 1741)",
+        "history": [
+          "Königsberg, now Kaliningrad, stood on both banks of the River Pregel and on two islands in it, and seven bridges joined its four areas of land. The puzzle was simple to state: could you walk through the city and cross each of the seven bridges exactly once?",
+          "In 1735 Leonhard Euler showed that no such walk exists. He ignored distances and the shape of the streets and looked only at how many bridges touch each area of land. A walk that passes through an area enters by one bridge and leaves by another, so it uses that area's bridges in pairs; only the start and the finish can have an odd number. In Königsberg all four areas had an odd number of bridges (5, 3, 3 and 3), so the walk is impossible. His paper, \"The solution of a problem relating to the geometry of position\", was published in 1741 and is often cited as the earliest paper in graph theory.",
+          "Euler worked in St Petersburg, at the Academy of Sciences, not in Königsberg; the pin marks the bridges the problem is about. Born in Basel in 1707, he became one of the most productive mathematicians who ever lived, and much of today's notation is his, such as f(x) for a function, e, i and Σ for a sum."
+        ]
+      },
+      "questions": [
+        {
+          "id": "bridges",
+          "prompt": "How many bridges were there in the Königsberg puzzle Euler solved?",
+          "options": ["5", "6", "7", "8"],
+          "answerIndex": 2,
+          "hint": "The same number as the days of the week.",
+          "explanation": "Seven bridges joined the four areas of land of Königsberg, on both banks of the River Pregel and on two islands in it."
+        },
+        {
+          "id": "answer",
+          "prompt": "What did Euler prove about a walk that crosses each Königsberg bridge exactly once?",
+          "options": ["It works if you start on an island", "It is impossible", "It works only if you end where you started", "Nobody could tell until computers"],
+          "answerIndex": 1,
+          "hint": "Euler showed the puzzle has no solution, wherever you start.",
+          "explanation": "Euler proved no such walk exists, whatever the starting point. Counting the bridges at each area of land is enough to show it, with no need to try every route."
+        },
+        {
+          "id": "in-and-out",
+          "prompt": "A walk crosses each bridge at most once. It passes through an area of land without starting or finishing there, and each time it arrives by one bridge it leaves by a different one. So the number of that area's bridges it uses must be…",
+          "options": ["odd", "even", "exactly 3", "a prime number"],
+          "answerIndex": 1,
+          "hint": "Every visit uses one bridge in and one bridge out.",
+          "explanation": "Each visit uses two bridges, one in and one out, so the bridges used there come in pairs: 2, 4, 6… An even number."
+        },
+        {
+          "id": "odd-limit",
+          "prompt": "A walk crossing every bridge of a city exactly once must start somewhere and finish somewhere. At most how many areas of land can have an odd number of bridges for such a walk to be possible?",
+          "options": ["0", "1", "2", "4"],
+          "answerIndex": 2,
+          "hint": "Only the start and the finish can leave a bridge without a partner.",
+          "explanation": "Each time the walk passes through an area it uses two bridges, one in and one out, so an area with an odd number of bridges must be where the walk starts or where it ends. A walk has one start and one finish, so at most 2 areas can have an odd number of bridges. (Exactly 1 can never happen: the bridge counts always add up to an even number.)"
+        },
+        {
+          "id": "odd-count",
+          "prompt": "The four areas of Königsberg touched 5, 3, 3 and 3 bridges. How many of them have an odd number of bridges?",
+          "options": ["0", "2", "3", "4"],
+          "answerIndex": 3,
+          "hint": "Check each number: 5, 3, 3, 3. Which ones are odd?",
+          "explanation": "5, 3, 3 and 3 are all odd, so all 4 areas have an odd number of bridges. A walk has only one start and one finish, so it cannot account for four odd areas: the walk is impossible."
+        },
+        {
+          "id": "bridge-ends",
+          "prompt": "Add up the bridges at each area of Königsberg: 5 + 3 + 3 + 3. Why is the total twice the number of bridges?",
+          "options": ["Each bridge has two ends, so it is counted at two areas", "Every bridge was crossed twice", "The island was counted twice", "It is a coincidence"],
+          "answerIndex": 0,
+          "hint": "Work out the total and compare it with the number of bridges.",
+          "explanation": "5 + 3 + 3 + 3 = 14 = 2 × 7. Each bridge joins two areas, so it is counted once at each end. The total of these counts is always even, which is why odd areas always come in pairs."
+        },
+        {
+          "id": "river",
+          "prompt": "Königsberg's seven bridges crossed which river?",
+          "options": ["The Rhine", "The Neva", "The Pregel", "The Danube"],
+          "answerIndex": 2,
+          "hint": "The river of Königsberg itself, not the one of St Petersburg where Euler worked.",
+          "explanation": "The bridges crossed the River Pregel, which runs through Königsberg (Kaliningrad) towards the Baltic Sea. The Neva runs through St Petersburg, where Euler worked."
+        },
+        {
+          "id": "where-euler",
+          "prompt": "Where was Euler working when he solved the problem in 1735?",
+          "options": ["Königsberg", "Berlin", "Basel", "St Petersburg"],
+          "answerIndex": 3,
+          "hint": "He was at a Russian academy, not in the city with the bridges.",
+          "explanation": "Euler was at the St Petersburg Academy of Sciences. He moved to Berlin only in 1741, and Basel was his birthplace. The pin marks Königsberg because that is where the bridges were."
+        },
+        {
+          "id": "field",
+          "prompt": "Euler's bridges paper is often cited as the earliest paper in which branch of mathematics?",
+          "options": ["Graph theory", "Probability", "Calculus", "Trigonometry"],
+          "answerIndex": 0,
+          "hint": "The branch about dots (here, areas of land) joined by lines (here, bridges).",
+          "explanation": "Turning areas of land into points and bridges into lines between them is the idea behind graph theory, the study of networks."
+        },
+        {
+          "id": "published",
+          "prompt": "Euler solved the problem in 1735 and his paper was published in 1741. How many years later was that?",
+          "options": ["4", "6", "16", "41"],
+          "answerIndex": 1,
+          "hint": "Subtract 1735 from 1741.",
+          "explanation": "1741 − 1735 = 6 years."
+        }
+      ]
+    },
+    {
+      "id": "gottingen",
+      "name": "Göttingen",
+      "lat": 51.54,
+      "lon": 9.93,
+      "card": {
+        "title": "Göttingen: Gauss builds the 17-gon",
+        "date": "1796",
+        "history": [
+          "A regular polygon has all its sides equal and all its angles equal. Greek geometers knew how to draw some of them, such as the equilateral triangle, the square and the regular pentagon, using only a compass and a straightedge (a ruler with no marks). For two thousand years the list hardly grew.",
+          "Carl Friedrich Gauss, born in Brunswick in 1777, showed his talent early: as a schoolboy he added up the numbers from 1 to 100 almost at once. He went to study at Göttingen University in 1795. On 30 March 1796, while a student there, he began his mathematical diary with a way to build a regular polygon with 17 sides by ruler and compass. It was the most important advance in this field since the Greeks. About a week later his diary records his first proof of the law of quadratic reciprocity, a theorem about prime numbers.",
+          "Gauss left Göttingen in 1798 without a diploma and published the construction in his Disquisitiones Arithmeticae (1801). In 1807 he came back to Göttingen as director of its observatory, and he died there in 1855."
+        ]
+      },
+      "questions": [
+        {
+          "id": "sides",
+          "prompt": "How many sides has the regular polygon Gauss showed how to build with ruler and compass in 1796?",
+          "options": ["15", "16", "17", "18"],
+          "answerIndex": 2,
+          "hint": "It is a prime number.",
+          "explanation": "Gauss built the regular 17-gon (heptadecagon), the first new regular polygon of this kind since the Greeks. Of the four options, only 17 is prime."
+        },
+        {
+          "id": "tools",
+          "prompt": "Which tools does a ruler-and-compass construction allow?",
+          "options": ["A ruler with centimetre marks and a protractor", "A compass and a protractor", "Any tools, as long as the drawing is exact", "A straightedge with no marks and a compass"],
+          "answerIndex": 3,
+          "hint": "The \"ruler\" may only draw straight lines; it cannot measure.",
+          "explanation": "Only two tools: a straightedge, to draw the line through two points, and a compass, to draw a circle. No measuring of lengths or angles."
+        },
+        {
+          "id": "year",
+          "prompt": "In which year did Gauss open his mathematical diary with the 17-gon?",
+          "options": ["1777", "1796", "1801", "1855"],
+          "answerIndex": 1,
+          "hint": "He was a student at Göttingen University, which he entered in 1795.",
+          "explanation": "30 March 1796. 1777 is the year he was born, 1801 the year he published the construction in the Disquisitiones Arithmeticae, and 1855 the year he died."
+        },
+        {
+          "id": "power-of-two",
+          "prompt": "17 is one more than a power of 2. Which one?",
+          "options": ["2³ = 8", "2⁴ = 16", "2⁵ = 32", "2⁶ = 64"],
+          "answerIndex": 1,
+          "hint": "Double 1 until you reach 16: 2, 4, 8, 16. How many doublings?",
+          "explanation": "2 × 2 × 2 × 2 = 16 = 2⁴, and 16 + 1 = 17. Primes of the form 2^(2^k) + 1, such as 3, 5, 17 and 257, are called Fermat primes, and Gauss's method builds a regular polygon with any such number of sides."
+        },
+        {
+          "id": "greek",
+          "prompt": "Which of these regular polygons could Greek geometers already build with ruler and compass?",
+          "options": ["The 7-gon", "The 9-gon", "The 17-gon", "The pentagon"],
+          "answerIndex": 3,
+          "hint": "Think of Euclid's Elements, written about 2,000 years before Gauss.",
+          "explanation": "Euclid's Elements shows how to build the regular pentagon. The 17-gon was Gauss's new result, and the 7-gon and 9-gon cannot be built with ruler and compass at all."
+        },
+        {
+          "id": "student",
+          "prompt": "What was Gauss doing when he found the 17-gon construction?",
+          "options": ["Studying at Göttingen University", "Teaching at a school in Brunswick", "Directing the Göttingen observatory", "Working as a professor in Berlin"],
+          "answerIndex": 0,
+          "hint": "He had entered the university in 1795.",
+          "explanation": "He was a student at Göttingen University (1795 to 1798). He became director of the Göttingen observatory only in 1807."
+        },
+        {
+          "id": "sum-100",
+          "prompt": "As a schoolboy Gauss added 1 + 2 + 3 + … + 100 at once by pairing 1 with 100, 2 with 99, and so on. What is the total?",
+          "options": ["5,000", "5,050", "5,100", "10,100"],
+          "answerIndex": 1,
+          "hint": "Each pair adds up to 101. How many pairs are there?",
+          "explanation": "1 + 100 = 101, 2 + 99 = 101, … up to 50 + 51 = 101. That is 50 pairs of 101, and 50 × 101 = 5,050."
+        },
+        {
+          "id": "book",
+          "prompt": "In which book did Gauss publish the 17-gon construction?",
+          "options": ["Principia", "Elements", "Disquisitiones Arithmeticae", "La Géométrie"],
+          "answerIndex": 2,
+          "hint": "His own book of 1801, mostly about the theory of numbers.",
+          "explanation": "It is in the last section of the Disquisitiones Arithmeticae (1801). Principia is Newton's, the Elements is Euclid's and La Géométrie is Descartes'."
+        },
+        {
+          "id": "week-later",
+          "prompt": "What does Gauss's diary record about a week after the 17-gon?",
+          "options": ["The discovery of the planet Neptune", "His appointment at the Göttingen observatory", "The construction of a regular 7-gon", "His first proof of the law of quadratic reciprocity"],
+          "answerIndex": 3,
+          "hint": "Another result in number theory, about prime numbers.",
+          "explanation": "About a week after 30 March 1796 he obtained his first proof of the law of quadratic reciprocity. He joined the observatory only in 1807, and a regular 7-gon cannot be built with ruler and compass."
+        },
+        {
+          "id": "observatory",
+          "prompt": "Gauss came back to Göttingen in 1807. In what role?",
+          "options": ["Director of the observatory", "Mayor of the city", "A student again", "Rector of a school"],
+          "answerIndex": 0,
+          "hint": "He also worked on astronomy, predicting where to find the dwarf planet Ceres.",
+          "explanation": "In 1807 he left Brunswick to become director of the Göttingen observatory, and he stayed in Göttingen until his death in 1855."
+        }
+      ]
+    },
+    {
+      "id": "kazan",
+      "name": "Kazan",
+      "lat": 55.79,
+      "lon": 49.12,
+      "card": {
+        "title": "Kazan: Lobachevsky's new geometry",
+        "date": "1829",
+        "history": [
+          "Euclid built his geometry on five postulates. The fifth, the parallel postulate, can be stated like this: given a line and a point not on it, exactly one line through the point is parallel to the given line. Ever since Euclid, mathematicians had tried to prove it from the other four. Nikolai Lobachevsky, at Kazan University, stopped trying. He studied a geometry in which the fifth postulate does not necessarily hold, and saw Euclid's geometry as a special case of it.",
+          "He published it in 1829 in the Kazan Messenger: the first account of non-Euclidean geometry to appear in print. In this geometry, now called hyperbolic, more than one line through the point never meets the given line, and the angles of a triangle add up to less than 180°. When the paper was submitted to the St Petersburg Academy of Sciences, Ostrogradski rejected it.",
+          "Lobachevsky came to Kazan as a boy, entered its university in 1807, and was its rector from 1827 for 19 years. János Bolyai found the same geometry independently. Lobachevsky's work was not recognised in his lifetime; it was accepted only after his death in 1856."
+        ]
+      },
+      "questions": [
+        {
+          "id": "postulate",
+          "prompt": "Which of Euclid's postulates does Lobachevsky's geometry do without?",
+          "options": ["That a straight line can be drawn between any two points", "That all right angles are equal", "That a circle can be drawn with any centre and radius", "The parallel postulate (the fifth)"],
+          "answerIndex": 3,
+          "hint": "Mathematicians had tried for centuries to prove this one from the others.",
+          "explanation": "Lobachevsky kept the first four postulates and dropped the fifth, the parallel postulate. The other three options are among Euclid's first four."
+        },
+        {
+          "id": "parallels",
+          "prompt": "In Lobachevsky's geometry, through a point not on a line, how many lines never meet that line?",
+          "options": ["None", "Exactly one", "More than one", "It depends on the point"],
+          "answerIndex": 2,
+          "hint": "Euclid says exactly one. Lobachevsky's geometry still has such lines; it has too many of them.",
+          "explanation": "In hyperbolic geometry more than one line (in fact infinitely many) through the point never meets the given line. Exactly one is Euclid's case, and \"none\" describes a different geometry, like that of great circles on a sphere."
+        },
+        {
+          "id": "angle-sum",
+          "prompt": "In Euclid's geometry the angles of a triangle add up to 180°. In Lobachevsky's geometry they add up to…",
+          "options": ["less than 180°", "exactly 180°", "more than 180°", "exactly 360°"],
+          "answerIndex": 0,
+          "hint": "Picture a triangle drawn on a saddle: its sides curve inwards.",
+          "explanation": "In hyperbolic geometry every triangle's angles add up to less than 180°. More than 180° happens on a sphere instead."
+        },
+        {
+          "id": "year",
+          "prompt": "When did Lobachevsky publish his geometry in the Kazan Messenger?",
+          "options": ["1729", "1789", "1829", "1889"],
+          "answerIndex": 2,
+          "hint": "Late in the 1820s.",
+          "explanation": "He published it in 1829, the first account of non-Euclidean geometry in print."
+        },
+        {
+          "id": "first-in-print",
+          "prompt": "What was new about Lobachevsky's 1829 publication?",
+          "options": ["It was the first account of non-Euclidean geometry in print", "It proved the fifth postulate from the other four", "It was the first book printed in Russia", "It won the St Petersburg Academy's prize"],
+          "answerIndex": 0,
+          "hint": "He did not prove the fifth postulate: he dropped it.",
+          "explanation": "It was the first account of non-Euclidean geometry to appear in print. Far from proving the fifth postulate, Lobachevsky dropped it."
+        },
+        {
+          "id": "rector",
+          "prompt": "Lobachevsky became rector of Kazan University in 1827 and held the post for 19 years. In which year did he leave it?",
+          "options": ["1838", "1846", "1856", "1866"],
+          "answerIndex": 1,
+          "hint": "Add 19 to 1827.",
+          "explanation": "1827 + 19 = 1846. He retired that year; he died ten years later, in 1856."
+        },
+        {
+          "id": "bolyai",
+          "prompt": "Who found the same geometry independently of Lobachevsky?",
+          "options": ["Isaac Newton", "János Bolyai", "Leonhard Euler", "Évariste Galois"],
+          "answerIndex": 1,
+          "hint": "A Hungarian mathematician of the same generation.",
+          "explanation": "János Bolyai found hyperbolic geometry independently. Newton and Euler lived earlier, and Galois worked on equations, not geometry."
+        },
+        {
+          "id": "ostrogradski",
+          "prompt": "What happened when Lobachevsky's paper on his new geometry was submitted to the St Petersburg Academy of Sciences?",
+          "options": ["It won a gold medal", "It was translated into French at once", "The Tsar banned it", "Ostrogradski rejected it"],
+          "answerIndex": 3,
+          "hint": "The new idea was not welcomed at first.",
+          "explanation": "Ostrogradski rejected it. Lobachevsky's geometry was not recognised in his lifetime."
+        },
+        {
+          "id": "special-case",
+          "prompt": "How did Lobachevsky see Euclid's geometry?",
+          "options": ["As a special case of his more general geometry", "As simply wrong", "As useful only for astronomy", "As having nothing to do with his own"],
+          "answerIndex": 0,
+          "hint": "Add the fifth postulate back into his geometry, and what do you get?",
+          "explanation": "Lobachevsky treated Euclidean geometry as a special case of a more general geometry in which the fifth postulate does not necessarily hold: assume the postulate, and Euclid's geometry is what you get."
+        },
+        {
+          "id": "recognition",
+          "prompt": "When did Lobachevsky's geometry win acceptance?",
+          "options": ["As soon as it was published", "When the St Petersburg Academy printed it in 1829", "Only after his death", "Never"],
+          "answerIndex": 2,
+          "hint": "He died without knowing how famous it would become.",
+          "explanation": "His work was not recognised in his lifetime. It was accepted in the decades after his death in 1856, as others such as Beltrami, Klein and Poincaré took it up."
+        }
+      ]
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "lat": 48.86,
+      "lon": 2.35,
+      "card": {
+        "title": "Paris: Galois and the solving of equations",
+        "date": "1830–1832",
+        "history": [
+          "Every quadratic equation can be solved by a formula that uses only +, −, ×, ÷ and roots: it is solved \"by radicals\". Renaissance mathematicians found such formulas for equations of degree 3 and 4. Évariste Galois, born near Paris in 1811, found a method to decide when a polynomial equation can be solved by radicals. His method looks at the ways the equation's roots can be swapped among themselves, and in doing so he laid the foundations of group theory.",
+          "His life in Paris was short and stormy. He failed the entrance examination of the École Polytechnique twice, in 1828 and 1829, and in December 1830 was expelled from the École Normale for a letter attacking its director. A paper he submitted to the Academy of Sciences in 1830 was sent to Fourier for the Grand Prize and was lost when Fourier died; in 1831 Poisson rejected another as \"neither sufficiently clear nor sufficiently developed\". A fervent republican, he was twice held in Sainte-Pélagie prison in 1831.",
+          "On 30 May 1832 he fought a duel, and he died the next day, aged 20. The night before, he wrote in the margin of a manuscript: \"There is something to complete in this demonstration. I do not have the time.\" The legend that he wrote down all his mathematics that night is exaggerated. Liouville published his papers in his Journal in 1846, and the theory they outline is now called Galois theory."
+        ]
+      },
+      "questions": [
+        {
+          "id": "radicals",
+          "prompt": "What question did Galois answer about polynomial equations?",
+          "options": ["Whether they have any solutions at all", "How to draw their graphs", "When they can be solved by radicals (+, −, ×, ÷ and roots)", "How to solve them with a calculating machine"],
+          "answerIndex": 2,
+          "hint": "Think of the quadratic formula, which uses only arithmetic and a square root.",
+          "explanation": "Galois found a method to decide when an equation can be solved by radicals, that is, by a formula using only +, −, ×, ÷ and roots, like the quadratic formula."
+        },
+        {
+          "id": "field",
+          "prompt": "Galois's work laid the foundations of which branch of mathematics?",
+          "options": ["Group theory", "Probability", "Graph theory", "Calculus"],
+          "answerIndex": 0,
+          "hint": "The branch that studies symmetries, like the ways of swapping an equation's roots.",
+          "explanation": "Galois is famous for developing early group theory. Calculus and probability are 17th-century, and graph theory goes back to Euler's bridges."
+        },
+        {
+          "id": "square-roots",
+          "prompt": "Solving x² = 2 by radicals gives which two solutions?",
+          "options": ["1 and 2", "2 and −2", "4 and −4", "√2 and −√2"],
+          "answerIndex": 3,
+          "hint": "Which numbers multiplied by themselves give 2?",
+          "explanation": "√2 × √2 = 2 and (−√2) × (−√2) = 2. Writing a solution with a root sign like this is what \"by radicals\" means."
+        },
+        {
+          "id": "swaps",
+          "prompt": "Galois studied how an equation's roots can be rearranged. In how many different orders can three roots a, b and c be arranged?",
+          "options": ["3", "6", "8", "9"],
+          "answerIndex": 1,
+          "hint": "3 choices for the first place, then 2 for the second, then 1 for the last.",
+          "explanation": "3 × 2 × 1 = 6: abc, acb, bac, bca, cab, cba. Rearrangements like these, and how they combine, are what Galois's groups describe."
+        },
+        {
+          "id": "age",
+          "prompt": "Galois was born on 25 October 1811 and died on 31 May 1832. How old was he?",
+          "options": ["18", "20", "21", "23"],
+          "answerIndex": 1,
+          "hint": "He turned 20 in October 1831. Did he reach his next birthday?",
+          "explanation": "1831 − 1811 = 20, so he turned 20 on 25 October 1831. He died on 31 May 1832, before his 21st birthday, so he was 20."
+        },
+        {
+          "id": "death",
+          "prompt": "How did Galois die?",
+          "options": ["In the cholera epidemic of 1832", "In prison", "In a street riot", "He was wounded in a duel"],
+          "answerIndex": 3,
+          "hint": "He fought someone on 30 May 1832.",
+          "explanation": "He was wounded in a duel on 30 May 1832 and died in hospital the next day. Cholera did reach Paris in 1832, but it was not what killed him."
+        },
+        {
+          "id": "margin",
+          "prompt": "What did Galois write in a margin the night before the duel?",
+          "options": ["\"I see it, but I don't believe it!\"", "\"Eureka!\"", "\"There is something to complete in this demonstration. I do not have the time.\"", "\"I have found a truly marvellous proof.\""],
+          "answerIndex": 2,
+          "hint": "He knew the duel was the next morning.",
+          "explanation": "He wrote: \"There is something to complete in this demonstration. I do not have the time.\" The story that he wrote all his mathematics that night is exaggerated. \"I see it, but I don't believe it!\" is Cantor's."
+        },
+        {
+          "id": "liouville",
+          "prompt": "Who published Galois's papers in 1846?",
+          "options": ["Cauchy", "Fourier", "Liouville", "Gauss"],
+          "answerIndex": 2,
+          "hint": "He published them in his own mathematics journal.",
+          "explanation": "Joseph Liouville published them in his Journal in 1846. Fourier had died in 1830, and Galois's papers were sent to Gauss, but no comment from him is known."
+        },
+        {
+          "id": "years-later",
+          "prompt": "Galois died in 1832 and his papers were published in 1846. How many years passed?",
+          "options": ["12", "14", "16", "18"],
+          "answerIndex": 1,
+          "hint": "Subtract 1832 from 1846.",
+          "explanation": "1846 − 1832 = 14 years."
+        },
+        {
+          "id": "polytechnique",
+          "prompt": "What happened when Galois took the entrance examination of the École Polytechnique?",
+          "options": ["He failed it twice", "He came first", "He passed but chose another school", "He was not allowed to sit it"],
+          "answerIndex": 0,
+          "hint": "He tried in 1828 and again in 1829.",
+          "explanation": "He failed in 1828 and again in 1829, a few weeks after his father's death, and went to the École Normale instead."
+        }
+      ]
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "lat": 51.51,
+      "lon": -0.13,
+      "card": {
+        "title": "London: Ada Lovelace's Notes",
+        "date": "1843",
+        "history": [
+          "Ada Byron, daughter of the poet Lord Byron, met Charles Babbage at a party on 5 June 1833 and two weeks later saw his Difference Engine, a calculating machine, on display in his London studio. Babbage then designed a much more ambitious machine, the Analytical Engine. It never got beyond detailed drawings, but it was to be controlled by punched cards, like those Jacquard had devised for weaving patterns in cloth.",
+          "In October 1842 Menabrea, whom Babbage had met in Turin, published an article in French on the Analytical Engine. Ada Lovelace, as she was by then, translated it into English and, at Babbage's suggestion, added her own Notes, about three times as long as the article. Published in 1843 under the initials A.A.L., the Notes described how the machine could be programmed, including a step-by-step method for it to compute the Bernoulli numbers, often called the first computer program. Babbage later wrote that he had offered to work out the Bernoulli example himself, and that she sent it back after finding a grave mistake in it.",
+          "Lovelace also saw that the engine might act on things other than numbers: if the rules of musical harmony could be written in its notation, it \"might compose elaborate and scientific pieces of music\". She died in 1852, aged 36."
+        ]
+      },
+      "questions": [
+        {
+          "id": "machine",
+          "prompt": "Ada Lovelace's Notes describe which machine?",
+          "options": ["The Difference Engine", "The Analytical Engine", "The Jacquard loom", "Pascal's calculator"],
+          "answerIndex": 1,
+          "hint": "Babbage's second, more ambitious design, which was never built.",
+          "explanation": "The Notes are about Babbage's Analytical Engine. She had seen the earlier Difference Engine in 1833; the Jacquard loom inspired the punched cards."
+        },
+        {
+          "id": "bernoulli",
+          "prompt": "Which numbers did the step-by-step method in the Notes compute?",
+          "options": ["The prime numbers", "The Fibonacci numbers", "The digits of π", "The Bernoulli numbers"],
+          "answerIndex": 3,
+          "hint": "They are named after a Swiss family of mathematicians.",
+          "explanation": "The Notes set out how the engine could compute the Bernoulli numbers, a sequence that appears in formulas for sums of powers. This is often called the first computer program."
+        },
+        {
+          "id": "punched-cards",
+          "prompt": "How was the Analytical Engine to be told what to do?",
+          "options": ["With a keyboard", "By turning a dial for each step", "With punched cards, as on a Jacquard loom", "By a clerk reading out instructions"],
+          "answerIndex": 2,
+          "hint": "Lovelace wrote that it \"weaves algebraical patterns just as the Jacquard loom weaves flowers and leaves\".",
+          "explanation": "It was to be controlled by punched cards, the idea Jacquard had devised to control the patterns woven on a loom."
+        },
+        {
+          "id": "length",
+          "prompt": "Lovelace's Notes were about three times as long as Menabrea's article. If the article filled 20 pages, about how many pages would the Notes fill?",
+          "options": ["23", "40", "60", "300"],
+          "answerIndex": 2,
+          "hint": "\"Three times as long\" means multiply by 3.",
+          "explanation": "3 × 20 = 60 pages. Her additions were far longer than the article she translated."
+        },
+        {
+          "id": "father",
+          "prompt": "Who was Ada Lovelace's father?",
+          "options": ["Charles Babbage", "Augustus De Morgan", "William Wordsworth", "Lord Byron"],
+          "answerIndex": 3,
+          "hint": "A famous poet, whom she never saw again after she was a baby.",
+          "explanation": "Her father was the poet Lord Byron, who left England in 1816. Babbage was her collaborator and De Morgan later taught her mathematics."
+        },
+        {
+          "id": "initials",
+          "prompt": "How was the author named when the Notes were published in 1843?",
+          "options": ["By the initials A.A.L.", "As Charles Babbage", "As Lady Byron", "As Menabrea"],
+          "answerIndex": 0,
+          "hint": "Augusta Ada Lovelace.",
+          "explanation": "They appeared in Taylor's Scientific Memoirs in 1843 with the author given only as A.A.L., for Augusta Ada Lovelace. Her friends knew who it was."
+        },
+        {
+          "id": "met",
+          "prompt": "When did Ada Byron meet Charles Babbage?",
+          "options": ["1823", "1833", "1843", "1853"],
+          "answerIndex": 1,
+          "hint": "Ten years before the Notes were published.",
+          "explanation": "They met at a party on 5 June 1833, ten years before the Notes appeared in 1843. By 1853 she had died."
+        },
+        {
+          "id": "music",
+          "prompt": "What did Lovelace suggest the engine might do beyond arithmetic?",
+          "options": ["Compose elaborate pieces of music", "Weave cloth by itself", "Forecast the weather", "Translate languages"],
+          "answerIndex": 0,
+          "hint": "She was thinking of the rules of harmony.",
+          "explanation": "She wrote that if the relations of pitched sounds could be expressed in the engine's notation, it \"might compose elaborate and scientific pieces of music of any degree of complexity or extent\"."
+        },
+        {
+          "id": "age",
+          "prompt": "Ada Lovelace was born on 10 December 1815 and died on 27 November 1852. How old was she?",
+          "options": ["35", "36", "37", "38"],
+          "answerIndex": 1,
+          "hint": "1852 − 1815 = 37, but did she reach her birthday in 1852?",
+          "explanation": "She would have turned 37 on 10 December 1852. She died on 27 November, two weeks before, so she was 36."
+        },
+        {
+          "id": "mistake",
+          "prompt": "Babbage wrote that he worked out the Bernoulli example for the Notes. What did Lovelace do with it?",
+          "options": ["Copied it without a change", "Left it out of the Notes", "Found a grave mistake in it and sent it back", "Ran it on the engine"],
+          "answerIndex": 2,
+          "hint": "She checked his working carefully.",
+          "explanation": "Babbage wrote that she sent it back for an amendment, \"having detected a grave mistake which I had made in the process\". The engine was never built, so nothing ran on it."
+        }
+      ]
+    },
+    {
+      "id": "halle",
+      "name": "Halle",
+      "lat": 51.48,
+      "lon": 11.97,
+      "card": {
+        "title": "Halle: Cantor's bigger infinities",
+        "date": "1874",
+        "history": [
+          "Georg Cantor, born in St Petersburg in 1845, joined the University of Halle in 1869 and worked there for the rest of his career. He compared infinite sets by pairing off their members one to one: two sets have the same size if their members can be matched up with none left over. A set that can be matched with the counting numbers 1, 2, 3, … is countable: its members can be listed one by one.",
+          "In 1873 he showed that the rational numbers, and even the algebraic numbers, can be listed this way. By December 1873 he had proved that the real numbers cannot, and he published it in 1874: some infinities are bigger than others. Since the algebraic numbers are countable and the real numbers are not, in a certain sense almost all numbers are transcendental, although only a few decades earlier Liouville had shown that transcendental numbers exist at all.",
+          "In 1877 Cantor found that a line segment has as many points as a square, and wrote to Dedekind: \"I see it, but I don't believe it!\" His ideas, which founded set theory, met strong opposition, notably from Kronecker. Hilbert later called his work \"the finest product of mathematical genius\"."
+        ]
+      },
+      "questions": [
+        {
+          "id": "result",
+          "prompt": "What did Cantor prove in his 1874 paper?",
+          "options": ["The whole numbers cannot be listed one by one", "All infinite sets are the same size", "The real numbers cannot be listed one by one", "There are only finitely many prime numbers"],
+          "answerIndex": 2,
+          "hint": "Some infinities are bigger than others.",
+          "explanation": "He proved the real numbers are not countable: any list of them misses some. So there is more than one size of infinity. The whole numbers are the very example of a list, and Euclid had shown the primes never end."
+        },
+        {
+          "id": "same-size",
+          "prompt": "How did Cantor decide that two sets are the same size?",
+          "options": ["They have the same largest member", "They are both infinite", "One of them is inside the other", "Their members can be paired off one to one with none left over"],
+          "answerIndex": 3,
+          "hint": "Think of matching chairs and people without counting either.",
+          "explanation": "Two sets have the same size when their members can be paired one to one with nothing left over. This works even for infinite sets, where counting to the end is impossible."
+        },
+        {
+          "id": "evens",
+          "prompt": "By Cantor's pairing idea, are there as many even numbers (2, 4, 6, …) as counting numbers (1, 2, 3, …)?",
+          "options": ["No, half as many", "No, twice as many", "Yes: pair each n with 2n", "The question makes no sense"],
+          "answerIndex": 2,
+          "hint": "Try pairing 1 with 2, 2 with 4, 3 with 6…",
+          "explanation": "Pairing n with 2n matches every counting number with exactly one even number and leaves none out on either side. So, in Cantor's sense, the two sets are the same size, though one is part of the other."
+        },
+        {
+          "id": "pair-100",
+          "prompt": "Cantor-style pairing matches each counting number n with the even number 2n. Which counting number is paired with 100?",
+          "options": ["50", "98", "100", "200"],
+          "answerIndex": 0,
+          "hint": "Which number doubled gives 100?",
+          "explanation": "2 × 50 = 100, so 50 is paired with 100."
+        },
+        {
+          "id": "rationals",
+          "prompt": "Which of these sets did Cantor show CAN be listed one by one?",
+          "options": ["The real numbers", "The rational numbers (fractions)", "All the points on a line", "All the points in a square"],
+          "answerIndex": 1,
+          "hint": "He did this in 1873, a year before his main result.",
+          "explanation": "In 1873 he showed the rational numbers are countable. The real numbers, and so the points of a line or a square, cannot be listed."
+        },
+        {
+          "id": "transcendental",
+          "prompt": "Every real number is either algebraic or transcendental. The algebraic numbers can be listed one by one, but the real numbers cannot. What follows?",
+          "options": ["There are no transcendental numbers", "There are only finitely many transcendental numbers", "The transcendental numbers cannot be listed either", "There are exactly as many transcendental numbers as algebraic ones"],
+          "answerIndex": 2,
+          "hint": "If both kinds could be listed, you could merge the two lists into one list of all real numbers.",
+          "explanation": "If the transcendental numbers could be listed, you could alternate between the two lists (first algebraic, first transcendental, second algebraic…) and list every real number, which Cantor proved impossible. So in a sense almost all numbers are transcendental."
+        },
+        {
+          "id": "i-see-it",
+          "prompt": "In 1877 Cantor found that a line segment has as many points as a square. What did he write to Dedekind?",
+          "options": ["\"Eureka!\"", "\"I see it, but I don't believe it!\"", "\"I do not have the time.\"", "\"Which is absurd.\""],
+          "answerIndex": 1,
+          "hint": "He was surprised by his own discovery.",
+          "explanation": "He wrote: \"I see it, but I don't believe it!\" \"I do not have the time\" is from the margin note Galois wrote before his duel."
+        },
+        {
+          "id": "opponent",
+          "prompt": "Which mathematician strongly opposed Cantor's work?",
+          "options": ["Dedekind", "Hilbert", "Heine", "Kronecker"],
+          "answerIndex": 3,
+          "hint": "He treated Cantor's 1877 paper with suspicion at Crelle's Journal.",
+          "explanation": "Kronecker opposed Cantor's ideas, and Cantor never sent another paper to Crelle's Journal. Dedekind was his friend and correspondent, Heine his colleague at Halle, and Hilbert praised his work."
+        },
+        {
+          "id": "field",
+          "prompt": "Cantor is considered the founder of which branch of mathematics?",
+          "options": ["Set theory", "Graph theory", "Group theory", "Probability"],
+          "answerIndex": 0,
+          "hint": "His work is about collections of things and their sizes.",
+          "explanation": "Cantor founded set theory, the study of collections and their sizes, including infinite ones. Graph theory goes back to Euler and group theory to Galois."
+        },
+        {
+          "id": "birthplace",
+          "prompt": "Where was Cantor born?",
+          "options": ["Halle", "Berlin", "Vienna", "St Petersburg"],
+          "answerIndex": 3,
+          "hint": "A Russian city, where Euler had also worked.",
+          "explanation": "He was born in St Petersburg in 1845, moved to Germany with his family in 1856, and spent his career at Halle, where he died in 1918."
+        }
+      ]
+    }
+  ]
+}
