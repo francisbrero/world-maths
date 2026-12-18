@@ -46,6 +46,17 @@ Both applied after the round (plan now de6b19ae33f7). No round 3: the two fixes 
 
 ## Code Review
 
+### Round 1
+Round: 1/3 (the first spawn was void: REVIEWER none, target-mismatch on the brief's Head line, fixed in 202e3c7)
+Reviewer: external (codex hg)
+Reviewed head: 202e3c73ab135b31b55245dcba16536c05deb616
+1. [high] babylon/no-zero: "A sign for 59" also defensible → fixed in 8a8222bb7b3cc396a69a72f57b2b26369fd7edcd (distractor now "A way to show place value").
+2. [high] jiankang/source explanation reversed the chronology → fixed in 8a8222bb7b3cc396a69a72f57b2b26369fd7edcd (Sui history written in the 7th century; book lost later).
+3. [high] claims not on the cited MacTutor pages back questions → fixed in 8a8222bb7b3cc396a69a72f57b2b26369fd7edcd: seked → Rhind problems 1–6 (loaves among 10 men, on the cited page); 900-year record → Zu's calendar; base-60 time (clock) → "1 and 60 look the same"; Book I angle sum → "which book proves infinitely many primes"; hexagon doublings → Archimedes' age (287–212 BCE, cited page). Card wording dropped: Alexander founding Alexandria, hexagons, "22/7 still used", round tablet, reed stylus, "most of" the papyrus. Claims checked on MacTutor pages by a fetch agent this round.
+4. [major] no failing run for the new test → fix: deliberate break (9 Babylon questions, Thebes hint removed, Syracuse duplicate prompt) failed 3 tests as intended ("expected 9 to be 10", "scribe: expected undefined to be truthy"); restored, 14 passed. Recorded in ## Test Evidence.
+review-marker: head must be a full 40-character sha, got ''
+[exit 2]
+
 ## Post-PR Review
 
 ## In-flight Re-check
@@ -55,12 +66,13 @@ Both applied after the round (plan now de6b19ae33f7). No round 3: the two fixes 
 ## Test Evidence
 
 - Story 1 — src/content/levels/levels.test.ts::"./02-ancient.json is a valid level" (existing) and "ancient level content > <location> follows the content-track rules" ×6 (new: 2–3 paragraphs, 10 questions, unique prompts, hint, explanation, distinct options) — `npx vitest run src/content/levels --reporter=verbose` — 14 passed, all 0–1 ms. gate-pass: passed in 2s, recorded for tree 649c6fab16dcf3e2ffd9c33fc4c5835ddd0287b9 at 71c6243509bddbf1e822cab2315a9b376db676bf: npx vitest run src/content/levels --reporter=verbose
+- Failure injection (code review round 1): broke 02-ancient.json (Babylon 9 questions, Thebes scribe hint removed, Syracuse duplicate prompt) → `npx vitest run src/content/levels` exit 1, "Tests 3 failed | 11 passed (14)" (thebes: "scribe: expected undefined to be truthy"; syracuse: "expected 9 to be 10"); restored → 14 passed.
 
 ## Story Evidence
 
 - Story 1 — Vite `createServer` + `ssrLoadModule('/src/content/levels/index.ts')` (the module App.tsx imports), then `npm run dev` and `curl http://localhost:5173/src/content/levels/index.ts` — caller: the app's level module served by the dev server — observed: levels order=1 placeholder, order=2 ancient (map modern-world, 6 geographies); each of Babylon, Thebes, Alexandria, Syracuse, Kusumapura (Pataliputra), Jiankang (Nanjing) has its card title and date, paragraphs=3, questions=10, hints=10, explanations=10; the served index.ts imports ./02-ancient.json. Gap: App.tsx shows levels[0] and doesn't open cards yet (#4, #5, #7), so the Ancient cards can't be clicked in the UI today.
 - Answers — blind re-solve by an independent agent (Sonnet, answer keys hidden): 60/60 picks match the keyed answers, and none had a second correct option. Minor notes, kept: Thebes/problems (MacTutor and eras.md say 87; some sources count 84 numbered problems), Thebes/older-text (1650 BCE is MacTutor's and eras.md's date; some modern sources say c. 1550 BCE), Syracuse/gap (fraction subtraction, about 1–2 minutes).
-- Facts — independent agent vs the 9 cited MacTutor pages: 0 wrong facts; 22 imprecise or uncited. Fixed in a1 commit "tighten Ancient wording": Plimpton 322's smallest triple is 45, 60, 75 (not 3, 4, 5 itself); 2/3 "allowed" rather than "special sign"; Euclid "proves its results"; Goldbach "above 2"; Kusumapura "thought to be at or near Pataliputra, site uncertain"; rule gives "approximately" the circumference; letters (consonants + vowels) not syllables; sine table of half-chords; Zu Geng "also a fine mathematician"; 22/7 "approximate" vs 355/113 "precise"; bounds hint "differ only in the 7th decimal". Kept as true but not on the cited page (listed in the PR): YBC 7289 round shape, wedge signs, seked and granaries (Rhind problems 56–60), "most" in the British Museum (fragments in Brooklyn), Alexander founding Alexandria, Book I angle sum, Archimedes starting from hexagons, 22/7 still in use, Zu's record for about 900 years (until al-Kashi, 1424).
+- Facts — independent agent vs the 9 cited MacTutor pages: 0 wrong facts; 22 imprecise or uncited. Fixed in a1 commit "tighten Ancient wording": Plimpton 322's smallest triple is 45, 60, 75 (not 3, 4, 5 itself); 2/3 "allowed" rather than "special sign"; Euclid "proves its results"; Goldbach "above 2"; Kusumapura "thought to be at or near Pataliputra, site uncertain"; rule gives "approximately" the circumference; letters (consonants + vowels) not syllables; sine table of half-chords; Zu Geng "also a fine mathematician"; 22/7 "approximate" vs 355/113 "precise"; bounds hint "differ only in the 7th decimal". After code review round 1, questions resting on claims absent from the cited MacTutor pages were replaced (see ## Code Review). Still not quoted on a cited page but kept: the product-plus-one and GCD arithmetic, the parallel postulate and sine 30° (mathematics a player works out, not history claims).
 - Engine — `git diff --stat origin/main...HEAD -- src/engine` printed nothing.
 - Roster — eras.md Era 1 vs level: 6/6 names in order, lat/lon exact (Babylon 32.54,44.42; Thebes 25.7,32.64; Alexandria 31.2,29.92; Syracuse 37.08,15.29; Kusumapura 25.59,85.14; Jiankang 32.06,118.8).
 

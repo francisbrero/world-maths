@@ -19,6 +19,7 @@ Blind re-solve 60/60; MacTutor fact check 0 wrong, 22 imprecise (wording fixed o
 ## Open
 Look hardest at facts and answer keys (REVIEW.md failures 3, 4).
 ## Do not
+Re-raise round 1 findings (all fixed, see context.md ## Code Review).
 Flag the modern-world map, the kept placeholder, or numeric options left in ascending order (deliberate).
 ## Size
 L: 591 prod lines (JSON content), 1 file
