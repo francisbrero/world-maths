@@ -8,7 +8,7 @@
 - Story 1 added to the issue body (user chose "add stories now", 2026-12-18)
 - Kept mirror site: docs/content.md:105 — the example error names 02-ancient.json, which now matches the real file; nothing to change.
 - Kept stale word: docs/content.md:96 — "only base map today is modern-world" is still true; this PR adds no map.
-- Kept stale word: docs/dev/active/issue-13/context.md:58 — state-folder record quoting the line above.
+- Kept stale word: docs/dev/active/issue-13/context.md (2 lines: Docs Impact and these Kept lines) — state-folder records quoting docs/content.md:96.
 - Kept stale word: docs/dev/active/issue-13/plan.md:26 — the plan's own grep line.
 - Plan approved, frozen at de6b19ae33f7 (user, 2026-12-18)
 - Requirements and size L confirmed (user, 2026-12-18)
