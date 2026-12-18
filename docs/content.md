@@ -109,17 +109,20 @@ A level's `map` names one of these (storyline.md, decision 4):
 | Id | What it shows |
 |---|---|
 | `ancient-world` | A parchment map of the land with no modern borders, a graticule and region names of the era (Egypt, Mesopotamia, Persia…). |
+| `medieval-world` | Vellum land in brown ink with no borders or graticule, and region names of c. 500 to 1450 in red (Abbasid Caliphate, Song China, Kerala…). |
+| `early-modern-world` | An engraved sea chart: pale blue sea, cream land, a graticule and region names of c. 1450 to 1700 (Ottoman Empire, Mughal Empire, Ming China…). |
 | `modern-world` | Today's countries and borders. |
 
-Both are drawn from [Natural Earth](https://www.naturalearthdata.com/) 1:110m
+All four are drawn from [Natural Earth](https://www.naturalearthdata.com/) 1:110m
 data (public domain), shipped by the `world-atlas` package (ISC licence). The
-region names on `ancient-world` live in `src/content/maps/ancient-world.json`
-as `{ "name", "lat", "lon" }` entries, placed like pins. Pins land in the same
+region names of the three historical maps live in `src/content/maps/<id>.json`
+as `{ "name", "lat", "lon" }` entries, placed like pins. They mark the region
+roughly, nudged so that no two names, and no name and a pin from
+[eras.md](content/eras.md), overlap on a laptop screen. Pins land in the same
 place on every base map, so a level needs only its geographies' lat/long.
 
 `npm test` fails when a level names a base map that doesn't exist. Adding a
-new base map (`medieval-world`, `early-modern-world` from
-[eras.md](content/eras.md)) is engine work in `src/engine/maps.ts`.
+new base map is engine work in `src/engine/maps.ts`.
 
 ## Checking a file
 

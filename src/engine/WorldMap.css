@@ -65,6 +65,57 @@
   text-transform: uppercase;
 }
 
+/* The medieval theme: vellum land drawn in brown ink, region names in red
+   like a manuscript's rubrics, no graticule. */
+.world-map[data-theme='medieval'] .world-map__sphere {
+  fill: #c8d3c4;
+  stroke: #5a3e1b;
+  stroke-width: 1.5;
+}
+
+.world-map[data-theme='medieval'] .world-map__shape {
+  fill: #ead6a6;
+  stroke: #5a3e1b;
+  stroke-width: 0.9;
+}
+
+.world-map[data-theme='medieval'] .world-map__region {
+  fill: #9b2c1f;
+  fill-opacity: 0.85;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.world-map[data-theme='medieval'] .world-map__pin {
+  color: #2b1d0e;
+}
+
+/* The early modern theme: an engraved sea chart, pale blue sea, cream land
+   and dark ink, with a graticule. */
+.world-map[data-theme='early-modern'] .world-map__sphere {
+  fill: #cfe0e8;
+  stroke: #2f3e4e;
+}
+
+.world-map[data-theme='early-modern'] .world-map__shape {
+  fill: #f7f0dc;
+  stroke: #2f3e4e;
+  stroke-width: 0.6;
+}
+
+.world-map[data-theme='early-modern'] .world-map__graticule {
+  stroke: #2f3e4e;
+  stroke-opacity: 0.25;
+}
+
+.world-map[data-theme='early-modern'] .world-map__region {
+  fill: #2f3e4e;
+}
+
+.world-map[data-theme='early-modern'] .world-map__pin {
+  color: #1c2733;
+}
+
 .world-map__pin {
   position: absolute;
   transform: translate(-0.6rem, -0.6rem);

@@ -29,35 +29,46 @@ describe('WorldMap', () => {
     expect(container.querySelectorAll('.world-map__region').length).toBe(0)
   })
 
-  it('draws the ancient base map: land without borders, a graticule and its region names', () => {
-    const { container } = render(<WorldMap mapId="ancient-world" geographies={[]} onSelect={() => {}} />)
-    const ancient = getBaseMap('ancient-world')
+  it.each([
+    ['ancient-world', 'ancient', true],
+    ['medieval-world', 'medieval', false],
+    ['early-modern-world', 'early-modern', true],
+  ])('draws %s: land without borders, the %s look and its region names', (mapId, theme, graticule) => {
+    const { container } = render(<WorldMap mapId={mapId} geographies={[]} onSelect={() => {}} />)
+    const baseMap = getBaseMap(mapId)
     const root = container.querySelector<HTMLElement>('.world-map')!
-    expect(root.dataset.map).toBe('ancient-world')
-    expect(root.dataset.theme).toBe('ancient')
+    expect(root.dataset.map).toBe(mapId)
+    expect(root.dataset.theme).toBe(theme)
     const shapes = container.querySelectorAll('.world-map__shape')
-    expect(shapes.length).toBe(ancient.shapes.features.length)
+    expect(shapes.length).toBe(baseMap.shapes.features.length)
     expect(shapes.length).toBeLessThan(getBaseMap('modern-world').shapes.features.length)
-    expect(container.querySelector('.world-map__graticule')).toBeTruthy()
+    expect(container.querySelector('.world-map__graticule') !== null).toBe(graticule)
     const regions = [...container.querySelectorAll('.world-map__region')].map((t) => t.textContent)
-    expect(regions).toEqual(ancient.labels.map((l) => l.name))
+    expect(regions).toEqual(baseMap.labels.map((l) => l.name))
     expect(regions.length).toBeGreaterThan(0)
   })
 
-  it('places region names from lat/lon', () => {
-    const { container } = render(<WorldMap mapId="ancient-world" geographies={[]} onSelect={() => {}} />)
-    const [label] = getBaseMap('ancient-world').labels
-    const text = container.querySelector('.world-map__region')!
-    const [lon, lat] = projection.invert!([Number(text.getAttribute('x')), Number(text.getAttribute('y'))])!
-    expect(lon).toBeCloseTo(label.lon, 2)
-    expect(lat).toBeCloseTo(label.lat, 2)
+  it('gives every base map its own look and its own region names', () => {
+    const maps = ['modern-world', 'ancient-world', 'medieval-world', 'early-modern-world'].map(getBaseMap)
+    expect(new Set(maps.map((m) => m.theme)).size).toBe(maps.length)
+    expect(new Set(maps.map((m) => m.labels.map((l) => l.name).join('|'))).size).toBe(maps.length)
+  })
+
+  it.each(['ancient-world', 'medieval-world', 'early-modern-world'])('places region names from lat/lon on %s', (mapId) => {
+    const { container } = render(<WorldMap mapId={mapId} geographies={[]} onSelect={() => {}} />)
+    const texts = [...container.querySelectorAll('.world-map__region')]
+    getBaseMap(mapId).labels.forEach((label, i) => {
+      const [lon, lat] = projection.invert!([Number(texts[i].getAttribute('x')), Number(texts[i].getAttribute('y'))])!
+      expect(lon).toBeCloseTo(label.lon, 2)
+      expect(lat).toBeCloseTo(label.lat, 2)
+    })
   })
 
   it('rejects an unknown base map', () => {
     expect(() => getBaseMap('nowhere')).toThrow('Unknown base map "nowhere"')
   })
 
-  it.each(['modern-world', 'ancient-world'])('places pins from lat/lon on %s', (mapId) => {
+  it.each(['modern-world', 'ancient-world', 'medieval-world', 'early-modern-world'])('places pins from lat/lon on %s', (mapId) => {
     render(<WorldMap mapId={mapId} geographies={geographies} onSelect={() => {}} />)
     const a = screen.getByRole('button', { name: 'A' })
     expect(parseFloat(a.style.left)).toBeCloseTo(50)
