@@ -1,9 +1,16 @@
 import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
-import { levels } from './content/levels'
+import { loadLevels } from './engine/loadLevels'
+import type { Level } from './engine/types'
 
+// The app plays fixture levels, so these tests don't depend on real content.
+// A test can swap `content.levels` before rendering.
+const content = vi.hoisted(() => ({ levels: [] as Level[] }))
+vi.mock('./content/levels', () => content)
+
+const levels = loadLevels(import.meta.glob('./engine/__fixtures__/game/*.json', { eager: true, import: 'default' }))
 const level = levels[0]
 const geography = level.geographies[0]
 const question = geography.questions[0]
@@ -54,6 +61,10 @@ function reload() {
 }
 
 describe('App', () => {
+  beforeEach(() => {
+    content.levels = levels
+  })
+
   afterEach(() => {
     cleanup()
     localStorage.clear()
@@ -241,5 +252,42 @@ describe('App', () => {
     reload()
     expect(screen.getByRole('heading', { name: level.title })).toBeTruthy()
     expect(screen.getByRole('button', { name: geography.name })).toBeTruthy()
+  })
+
+  it('with a single level: completing it finishes the game, with no Next level and one timeline stop', async () => {
+    content.levels = [level]
+    const user = userEvent.setup()
+    render(<App />)
+    const timeline = screen.getByRole('navigation', { name: 'Timeline' })
+    expect(within(timeline).getAllByRole('button')).toHaveLength(1)
+
+    await completeLevel(user, level)
+    expect(screen.getByRole('alert').textContent).toContain('You finished every level.')
+    expect(screen.queryByRole('button', { name: 'Next level' })).toBeNull()
+    expect(within(timeline).getByRole('button', { name: `${level.title}, ${level.period} (done)` })).toBeTruthy()
+  })
+
+  it('opens on the first real level when the save names levels and locations that no longer exist', async () => {
+    const actual = await vi.importActual<typeof import('./content/levels')>('./content/levels')
+    const [first] = actual.levels
+    content.levels = actual.levels
+    // A save from the removed placeholder levels: level 1 done, the player on level 2.
+    localStorage.setItem(
+      'world-maths.progress',
+      JSON.stringify({
+        levelId: 'placeholder-2',
+        done: { placeholder: ['alexandria'], 'placeholder-2': ['babylon'] },
+        failed: { placeholder: { alexandria: ['strawberry-rs'] } },
+      }),
+    )
+    const user = userEvent.setup()
+    render(<App />)
+
+    expect(screen.getByRole('heading', { name: first.title })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: / \(done\)$/ })).toBeNull()
+    expect(screen.queryByRole('alert')).toBeNull()
+    const g = first.geographies[0]
+    await user.click(screen.getByRole('button', { name: g.name }))
+    expect(within(screen.getByRole('dialog', { name: g.card.title })).getByText(g.questions[0].prompt)).toBeTruthy()
   })
 })
