@@ -1,0 +1,591 @@
+{
+  "id": "ancient",
+  "order": 2,
+  "title": "Ancient",
+  "period": "c. 3000 BCE to 500 CE",
+  "map": "modern-world",
+  "geographies": [
+    {
+      "id": "babylon",
+      "name": "Babylon",
+      "lat": 32.54,
+      "lon": 44.42,
+      "card": {
+        "title": "Babylon: counting in sixties",
+        "date": "c. 1800 BCE",
+        "history": [
+          "In the Old Babylonian period, scribes in Mesopotamia wrote numbers on clay tablets. Building on older Sumerian counting, they wrote in base 60 (sexagesimal) with place value: the same sign could mean 1, 60 or 3,600 depending on its position. Two signs were enough, one for 1 and one for 10. There was no zero yet, so an empty place had to be read from context.",
+          "Two tablets show how far this went. YBC 7289 draws a square with its diagonals and gives √2 as 1;24,51,10 in base 60, about 1.414213, correct to about five decimal places. Plimpton 322 is a table of numbers linked to Pythagorean triples, whole-number right triangles such as 45, 60, 75 (the 3, 4, 5 triangle scaled up), more than a thousand years before Pythagoras.",
+          "The scribes who wrote these tablets are anonymous. The pin marks Babylon as the centre of Old Babylonian culture, not the place where either tablet was found."
+        ]
+      },
+      "questions": [
+        {
+          "id": "base",
+          "prompt": "What base did Babylonian scribes count in?",
+          "options": ["10", "12", "20", "60"],
+          "answerIndex": 3,
+          "hint": "In this base, each place is worth 60 times the place to its right.",
+          "explanation": "They used base 60 (sexagesimal), building on older Sumerian counting."
+        },
+        {
+          "id": "place-value",
+          "prompt": "In base 60, what does a 1 in the second place from the right stand for?",
+          "options": ["10", "60", "100", "3,600"],
+          "answerIndex": 1,
+          "hint": "In base 10 the second place counts tens. What does it count in base 60?",
+          "explanation": "Each place is worth 60 times the place to its right: ones, then sixties, then 3,600s. So a 1 in the second place means 60."
+        },
+        {
+          "id": "one-thirty",
+          "prompt": "A Babylonian number has 1 in the sixties place and 30 in the ones place. What is it in our numbers?",
+          "options": ["31", "90", "130", "160"],
+          "answerIndex": 1,
+          "hint": "Multiply the sixties digit by 60, then add the ones.",
+          "explanation": "1 × 60 + 30 = 90."
+        },
+        {
+          "id": "one-or-sixty",
+          "prompt": "With no zero, which pair of numbers could look exactly the same in Old Babylonian writing?",
+          "options": ["1 and 60", "1 and 10", "10 and 59", "2 and 3"],
+          "answerIndex": 0,
+          "hint": "Think of the sign for 1 sitting in the ones place, or in the sixties place.",
+          "explanation": "1 is one unit sign in the ones place; 60 is the same unit sign in the sixties place. With nothing to mark the empty ones place, the two look alike."
+        },
+        {
+          "id": "tablets",
+          "prompt": "What did Old Babylonian scribes write their mathematics on?",
+          "options": ["Bamboo strips", "Parchment", "Clay tablets", "Papyrus"],
+          "answerIndex": 2,
+          "hint": "The material was soft when wet and hard when dry.",
+          "explanation": "They wrote on clay tablets. Tablets such as YBC 7289 and Plimpton 322 have survived to this day."
+        },
+        {
+          "id": "two-signs",
+          "prompt": "How many different wedge signs did scribes need to write any whole number?",
+          "options": ["2", "10", "60", "100"],
+          "answerIndex": 0,
+          "hint": "One sign for 1 and one for a bigger step.",
+          "explanation": "One sign meant 1 and another meant 10. Repeating them gave every digit from 1 to 59, and place value did the rest."
+        },
+        {
+          "id": "diagonal",
+          "prompt": "YBC 7289 shows a square with its diagonal. If each side is 1, how long is the diagonal?",
+          "options": ["1", "√2", "2", "√3"],
+          "answerIndex": 1,
+          "hint": "Use Pythagoras: the diagonal splits the square into two right triangles with sides 1 and 1.",
+          "explanation": "diagonal² = 1² + 1² = 2, so the diagonal is √2. The tablet gives it as 1;24,51,10 in base 60, about 1.414213."
+        },
+        {
+          "id": "no-zero",
+          "prompt": "Which sign did Old Babylonian numbers lack?",
+          "options": ["A way to show place value", "A sign for zero", "A sign for 10", "A sign for 1"],
+          "answerIndex": 1,
+          "hint": "An empty place had to be guessed from context.",
+          "explanation": "They had signs for 1 and 10 and a place-value system, but no zero, so an empty place had to be guessed. Later Babylonians invented a sign for an empty place."
+        },
+        {
+          "id": "triple",
+          "prompt": "Plimpton 322 lists numbers linked to Pythagorean triples. Which of these is a Pythagorean triple?",
+          "options": ["2, 3, 4", "3, 4, 5", "4, 5, 6", "5, 6, 7"],
+          "answerIndex": 1,
+          "hint": "A Pythagorean triple has a² + b² = c².",
+          "explanation": "3² + 4² = 9 + 16 = 25 = 5². The others fail: 4 + 9 = 13, not 16."
+        },
+        {
+          "id": "divisors",
+          "prompt": "Base 60 makes fractions easy because 60 divides evenly by many numbers. Which of these does NOT divide 60 evenly?",
+          "options": ["3", "4", "5", "7"],
+          "answerIndex": 3,
+          "hint": "60 = 2 × 2 × 3 × 5.",
+          "explanation": "60 ÷ 3 = 20, 60 ÷ 4 = 15, 60 ÷ 5 = 12, but 60 ÷ 7 leaves a remainder of 4."
+        }
+      ]
+    },
+    {
+      "id": "thebes",
+      "name": "Thebes",
+      "lat": 25.7,
+      "lon": 32.64,
+      "card": {
+        "title": "Thebes: the Rhind Mathematical Papyrus",
+        "date": "c. 1650 BCE",
+        "history": [
+          "Around 1650 BCE a scribe named Ahmes (Ahmose) copied a scroll of mathematics from an older text of about 1850 BCE. It holds 87 problems with worked solutions: sharing loaves among 10 men, fractions, areas, volumes and the slopes of pyramids.",
+          "Egyptian scribes wrote fractions as sums of different unit fractions, such as 1/2 + 1/4 for 3/4, with 2/3 allowed as well. For the area of a circle, the papyrus takes 8/9 of the diameter and squares it. That rule is the same as using π ≈ 3.16, within 1% of the true value.",
+          "The papyrus is named after A. Henry Rhind, a Scottish collector who bought it in Luxor, ancient Thebes, in 1858. It is now in the British Museum."
+        ]
+      },
+      "questions": [
+        {
+          "id": "scribe",
+          "prompt": "Who copied the Rhind Mathematical Papyrus?",
+          "options": ["Imhotep", "Euclid", "Henry Rhind", "Ahmes"],
+          "answerIndex": 3,
+          "hint": "He was an Egyptian scribe; Rhind bought the scroll more than 3,000 years later.",
+          "explanation": "The scribe Ahmes (Ahmose) copied it around 1650 BCE. Henry Rhind only bought it, in 1858."
+        },
+        {
+          "id": "problems",
+          "prompt": "About how many worked problems does the papyrus contain?",
+          "options": ["12", "87", "300", "1,000"],
+          "answerIndex": 1,
+          "hint": "Fewer than a hundred.",
+          "explanation": "It holds 87 problems with solutions, on fractions, areas, volumes and pyramid slopes."
+        },
+        {
+          "id": "unit-fraction",
+          "prompt": "Egyptians built fractions from unit fractions. Which of these is a unit fraction?",
+          "options": ["2/3", "3/4", "1/5", "5/8"],
+          "answerIndex": 2,
+          "hint": "A unit fraction has 1 on top.",
+          "explanation": "A unit fraction is 1 divided by a whole number, like 1/5. 2/3 was allowed too, but it is not a unit fraction."
+        },
+        {
+          "id": "three-quarters",
+          "prompt": "How would an Egyptian scribe write 3/4 as a sum of different unit fractions?",
+          "options": ["1/2 + 1/4", "1/3 + 1/3", "1/2 + 1/3", "1/4 + 1/5"],
+          "answerIndex": 0,
+          "hint": "Different unit fractions only, and they must add up to 3/4.",
+          "explanation": "1/2 + 1/4 = 2/4 + 1/4 = 3/4. 1/3 + 1/3 repeats a fraction, and 1/2 + 1/3 = 5/6."
+        },
+        {
+          "id": "circle-area",
+          "prompt": "The papyrus finds a circle's area by taking 8/9 of the diameter and squaring it. What area does it give for a circle 9 units across?",
+          "options": ["54", "64", "72", "81"],
+          "answerIndex": 1,
+          "hint": "8/9 of 9 is 8.",
+          "explanation": "8/9 × 9 = 8, and 8 × 8 = 64. The true area is π × 4.5² ≈ 63.6, so the rule is very close."
+        },
+        {
+          "id": "pi-value",
+          "prompt": "The papyrus's circle rule amounts to which value of π?",
+          "options": ["3", "3.14", "3.16", "3.5"],
+          "answerIndex": 2,
+          "hint": "The rule is slightly too big.",
+          "explanation": "Squaring 8/9 of the diameter works out to π ≈ 256/81 ≈ 3.16, within 1% of 3.14159."
+        },
+        {
+          "id": "loaves",
+          "prompt": "The papyrus's first problems share loaves of bread among a group of men. How many men?",
+          "options": ["2", "5", "10", "12"],
+          "answerIndex": 2,
+          "hint": "Dividing by this number is easy in our decimals, but the scribes needed unit fractions.",
+          "explanation": "Problems 1 to 6 show how to divide various numbers of loaves between 10 men, with the shares written as unit fractions."
+        },
+        {
+          "id": "named-after",
+          "prompt": "Who is the Rhind papyrus named after?",
+          "options": ["The river where it was found", "The Scottish collector who bought it in 1858", "The pharaoh of the time", "The scribe who copied it"],
+          "answerIndex": 1,
+          "hint": "The name is Scottish, not Egyptian.",
+          "explanation": "A. Henry Rhind, a Scottish collector, bought it in Luxor (ancient Thebes) in 1858."
+        },
+        {
+          "id": "older-text",
+          "prompt": "Ahmes copied the papyrus around 1650 BCE from a text of about 1850 BCE. About how much older was the original?",
+          "options": ["The same age", "20 years", "2,000 years", "200 years"],
+          "answerIndex": 3,
+          "hint": "Subtract the dates: with BCE, the bigger number is earlier.",
+          "explanation": "1850 − 1650 = 200, so the original was about 200 years older."
+        },
+        {
+          "id": "museum",
+          "prompt": "Where is the Rhind papyrus kept today?",
+          "options": ["The Louvre, Paris", "The Egyptian Museum, Cairo", "The Vatican Library, Rome", "The British Museum, London"],
+          "answerIndex": 3,
+          "hint": "Rhind was Scottish; it went to a museum in Britain.",
+          "explanation": "The papyrus is in the British Museum in London."
+        }
+      ]
+    },
+    {
+      "id": "alexandria",
+      "name": "Alexandria",
+      "lat": 31.2,
+      "lon": 29.92,
+      "card": {
+        "title": "Alexandria: Euclid's Elements",
+        "date": "c. 300 BCE",
+        "history": [
+          "Around 300 BCE Euclid taught mathematics in Alexandria, the Greek city on the coast of Egypt. His Elements, in 13 books, starts from a short list of definitions and axioms and proves its results from them, step by step.",
+          "The books cover plane geometry, ratios, whole numbers and solid geometry. Book IX proves that there are infinitely many prime numbers: multiply any finite list of primes together and add 1, and the result has a prime factor that is not on the list. Book VII gives what we now call Euclid's algorithm for the greatest common divisor.",
+          "The Elements was used to teach geometry for more than 2,000 years. Almost nothing is known of Euclid's life beyond his teaching in Alexandria."
+        ]
+      },
+      "questions": [
+        {
+          "id": "books",
+          "prompt": "How many books make up Euclid's Elements?",
+          "options": ["5", "10", "13", "100"],
+          "answerIndex": 2,
+          "hint": "A little more than ten.",
+          "explanation": "The Elements has 13 books, from plane geometry to solid geometry."
+        },
+        {
+          "id": "primes",
+          "prompt": "What did Euclid prove about prime numbers?",
+          "options": ["There are exactly 100 of them", "They stop after one million", "There are infinitely many", "Every even number above 2 is the sum of two of them"],
+          "answerIndex": 2,
+          "hint": "However many primes you list, there is always another.",
+          "explanation": "Book IX shows that any finite list of primes misses one, so there are infinitely many. The last option is Goldbach's conjecture, still unproved."
+        },
+        {
+          "id": "which-prime",
+          "prompt": "Which of these numbers is prime?",
+          "options": ["9", "13", "15", "21"],
+          "answerIndex": 1,
+          "hint": "A prime has no divisors except 1 and itself.",
+          "explanation": "9 = 3 × 3, 15 = 3 × 5, 21 = 3 × 7, but 13 has no divisors other than 1 and 13."
+        },
+        {
+          "id": "product-plus-one",
+          "prompt": "Euclid's idea: multiply the primes 2, 3 and 5, then add 1. What do you get?",
+          "options": ["11", "30", "31", "35"],
+          "answerIndex": 2,
+          "hint": "Multiply first, then add 1.",
+          "explanation": "2 × 3 × 5 = 30, and 30 + 1 = 31."
+        },
+        {
+          "id": "remainder",
+          "prompt": "Divide 2 × 3 × 5 + 1 by 2, by 3 or by 5. What remainder do you always get?",
+          "options": ["2", "1", "It depends", "0"],
+          "answerIndex": 1,
+          "hint": "2 × 3 × 5 divides exactly by each of them.",
+          "explanation": "2 × 3 × 5 is a multiple of 2, 3 and 5, so adding 1 leaves remainder 1 each time. That is why the new number has a prime factor not on the list."
+        },
+        {
+          "id": "axioms",
+          "prompt": "What does the Elements start from?",
+          "options": ["A few definitions and axioms", "Tables of numbers", "Measurements of real fields", "Experiments with rope"],
+          "answerIndex": 0,
+          "hint": "Euclid proves things; he doesn't measure them.",
+          "explanation": "It begins with definitions and axioms (postulates and common notions) taken without proof, and proves its theorems from them."
+        },
+        {
+          "id": "which-book",
+          "prompt": "Which book of the Elements proves that there are infinitely many primes?",
+          "options": ["Book I", "Book V", "Book IX", "Book XIII"],
+          "answerIndex": 2,
+          "hint": "It is one of the books on whole numbers, after the geometry.",
+          "explanation": "Book IX proves it. Book VII, also on whole numbers, gives Euclid's algorithm."
+        },
+        {
+          "id": "gcd",
+          "prompt": "Euclid's algorithm finds the greatest common divisor. What is the greatest common divisor of 12 and 18?",
+          "options": ["2", "3", "6", "36"],
+          "answerIndex": 2,
+          "hint": "Find the biggest number that divides both.",
+          "explanation": "18 − 12 = 6, and 6 divides 12, so the GCD is 6. 36 is a common multiple, not a divisor."
+        },
+        {
+          "id": "parallel",
+          "prompt": "Euclid's fifth postulate is equivalent to this: through a point not on a line, how many lines parallel to it can be drawn?",
+          "options": ["Exactly two", "None", "Exactly one", "Infinitely many"],
+          "answerIndex": 2,
+          "hint": "This is the parallel postulate.",
+          "explanation": "In Euclid's geometry there is exactly one parallel. Geometries that drop this postulate came in the 19th century."
+        },
+        {
+          "id": "life",
+          "prompt": "How much is known about Euclid's life?",
+          "options": ["Only that he was a king", "A detailed biography survives", "Almost nothing beyond his teaching in Alexandria", "Only that he lived in Rome"],
+          "answerIndex": 2,
+          "hint": "His book is famous; the man is a mystery.",
+          "explanation": "Almost nothing is known of Euclid's life beyond his teaching in Alexandria around 300 BCE."
+        }
+      ]
+    },
+    {
+      "id": "syracuse",
+      "name": "Syracuse",
+      "lat": 37.08,
+      "lon": 15.29,
+      "card": {
+        "title": "Syracuse: Archimedes traps π",
+        "date": "c. 250 BCE",
+        "history": [
+          "Archimedes (287–212 BCE) lived in Syracuse, on the island of Sicily. In his short work Measurement of a Circle he set out to pin down the ratio of a circle's circumference to its diameter, the number we now call π.",
+          "He drew regular polygons inside and outside a circle. The inner polygon's perimeter is shorter than the circle and the outer one's is longer, so the circle is trapped between them. Using polygons with 96 sides, he showed that π lies between 3 10/71 and 3 1/7. The upper bound, 3 1/7, is the fraction 22/7.",
+          "Archimedes also worked on levers, floating bodies, and the areas and volumes of curved shapes. He asked for a sphere inside a cylinder to be carved on his tomb. He was killed in 212 BCE, when the Romans took Syracuse."
+        ]
+      },
+      "questions": [
+        {
+          "id": "upper-fraction",
+          "prompt": "Archimedes' upper bound for π was 3 1/7. Which fraction is that?",
+          "options": ["10/7", "21/7", "22/7", "31/7"],
+          "answerIndex": 2,
+          "hint": "3 is 21 sevenths.",
+          "explanation": "3 1/7 = 21/7 + 1/7 = 22/7."
+        },
+        {
+          "id": "sides",
+          "prompt": "How many sides did Archimedes' largest polygons have?",
+          "options": ["6", "12", "48", "96"],
+          "answerIndex": 3,
+          "hint": "Many more than a hexagon's 6: close to a hundred.",
+          "explanation": "He worked up to 96-sided polygons, one inside and one outside the circle."
+        },
+        {
+          "id": "age",
+          "prompt": "Archimedes was born in 287 BCE and died in 212 BCE. About how old was he when he died?",
+          "options": ["55", "65", "75", "85"],
+          "answerIndex": 2,
+          "hint": "With BCE dates, subtract the smaller number from the bigger one.",
+          "explanation": "287 − 212 = 75, so he was about 75."
+        },
+        {
+          "id": "inside",
+          "prompt": "A regular polygon drawn inside a circle has a perimeter that is…",
+          "options": ["longer than the circle", "sometimes longer, sometimes shorter", "shorter than the circle", "equal to the circle"],
+          "answerIndex": 2,
+          "hint": "Each side is a straight cut across a curved arc.",
+          "explanation": "A straight side is the shortest path between its ends, so each side is shorter than its arc. The inner polygon gives a lower bound for π, the outer one an upper bound."
+        },
+        {
+          "id": "decimal",
+          "prompt": "Which decimal is closest to 22/7?",
+          "options": ["3.04", "3.14", "3.24", "3.41"],
+          "answerIndex": 1,
+          "hint": "7 × 3 = 21, and 1/7 is about 0.14.",
+          "explanation": "22/7 = 3 + 1/7 ≈ 3.143, closest to 3.14."
+        },
+        {
+          "id": "bigger-smaller",
+          "prompt": "Is π bigger or smaller than 22/7?",
+          "options": ["Smaller", "Nobody knows", "Exactly equal", "Bigger"],
+          "answerIndex": 0,
+          "hint": "22/7 was Archimedes' upper bound.",
+          "explanation": "π ≈ 3.14159 and 22/7 ≈ 3.14286, so π is a little smaller. That is why 22/7 is the upper bound."
+        },
+        {
+          "id": "in-range",
+          "prompt": "Archimedes showed π is between 3 10/71 (about 3.1408) and 3 1/7 (about 3.1429). Which value lies in that range?",
+          "options": ["3.1", "3.1416", "3.15", "3.2"],
+          "answerIndex": 1,
+          "hint": "It must be more than 3.1408 and less than 3.1429.",
+          "explanation": "3.1416 is between 3.1408 and 3.1429. 3.1 is too small; 3.15 and 3.2 are too big."
+        },
+        {
+          "id": "gap",
+          "prompt": "How far apart are Archimedes' bounds, 3 10/71 and 3 1/7?",
+          "options": ["1/7", "1/71", "1/497", "10/71"],
+          "answerIndex": 2,
+          "hint": "Write both fractions over 7 × 71 = 497.",
+          "explanation": "1/7 = 71/497 and 10/71 = 70/497, so the gap is 1/497, about 0.002."
+        },
+        {
+          "id": "sicily",
+          "prompt": "Syracuse, Archimedes' home city, is on which island?",
+          "options": ["Cyprus", "Crete", "Sicily", "Rhodes"],
+          "answerIndex": 2,
+          "hint": "The island at the toe of Italy.",
+          "explanation": "Syracuse is on the east coast of Sicily."
+        },
+        {
+          "id": "tomb",
+          "prompt": "What did Archimedes ask to have carved on his tomb?",
+          "options": ["The number 22/7", "A 96-sided polygon", "A sphere inside a cylinder", "A lever"],
+          "answerIndex": 2,
+          "hint": "It showed the result he was proudest of, about volumes.",
+          "explanation": "He asked for a sphere inside a cylinder, recalling his proof that the sphere has two thirds of the cylinder's volume."
+        }
+      ]
+    },
+    {
+      "id": "kusumapura",
+      "name": "Kusumapura (Pataliputra)",
+      "lat": 25.59,
+      "lon": 85.14,
+      "card": {
+        "title": "Kusumapura: the Aryabhatiya",
+        "date": "499 CE",
+        "history": [
+          "In 499 CE, aged 23, Aryabhata finished the Aryabhatiya, a short book in verse on mathematics and astronomy. He worked at Kusumapura, thought to be at or near Pataliputra, modern Patna; its exact site is uncertain.",
+          "He wrote numbers with letters of the alphabet, consonants for values and vowels for higher places, which packed long numbers into short verses. The book gives a table of sines and a rule for π: add 4 to 100, multiply by 8 and add 62,000; that is approximately the circumference of a circle 20,000 across. So π ≈ 62,832 ÷ 20,000 = 3.1416, correct to four decimal places.",
+          "Aryabhata also taught that the daily turning of the sky comes from the Earth spinning on its axis."
+        ]
+      },
+      "questions": [
+        {
+          "id": "rule",
+          "prompt": "Aryabhata's rule: \"Add 4 to 100, multiply by 8, then add 62,000.\" What do you get?",
+          "options": ["62,104", "62,800", "62,832", "63,200"],
+          "answerIndex": 2,
+          "hint": "Work it in order: 104 first.",
+          "explanation": "100 + 4 = 104, 104 × 8 = 832, and 832 + 62,000 = 62,832."
+        },
+        {
+          "id": "pi",
+          "prompt": "That rule gives approximately the circumference of a circle 20,000 across. What value of π does it give?",
+          "options": ["3.0", "3.1416", "3.1428", "3.16"],
+          "answerIndex": 1,
+          "hint": "π is the circumference divided by the diameter.",
+          "explanation": "62,832 ÷ 20,000 = 3.1416, correct to four decimal places."
+        },
+        {
+          "id": "year",
+          "prompt": "When did Aryabhata write the Aryabhatiya?",
+          "options": ["499 BCE", "99 CE", "499 CE", "1499 CE"],
+          "answerIndex": 2,
+          "hint": "About a thousand years before printing came to Europe.",
+          "explanation": "He finished it in 499 CE."
+        },
+        {
+          "id": "age",
+          "prompt": "How old was Aryabhata when he wrote the Aryabhatiya?",
+          "options": ["23", "40", "65", "90"],
+          "answerIndex": 0,
+          "hint": "He was a young man.",
+          "explanation": "Born in 476, he was 23 when he wrote it in 499."
+        },
+        {
+          "id": "notation",
+          "prompt": "How did Aryabhata write numbers in his verses?",
+          "options": ["With pictures of objects", "With letters of the alphabet", "With knots in string", "With Roman numerals"],
+          "answerIndex": 1,
+          "hint": "The numbers had to fit the rhythm of the verse.",
+          "explanation": "He gave the consonants of the alphabet number values and used vowels for higher places, so long numbers fit into short verses."
+        },
+        {
+          "id": "sine-30",
+          "prompt": "The Aryabhatiya has a table of sines (half-chords). Today, in a right triangle, sine = opposite ÷ hypotenuse. What is the sine of 30°?",
+          "options": ["1/3", "1/2", "√2/2", "1"],
+          "answerIndex": 1,
+          "hint": "A 30° angle is half the corner of an equilateral triangle.",
+          "explanation": "Cut an equilateral triangle of side 2 in half: the side opposite 30° is 1 and the hypotenuse is 2, so sine 30° = 1/2."
+        },
+        {
+          "id": "patna",
+          "prompt": "Kusumapura is thought to be at or near Pataliputra. What is that city called today?",
+          "options": ["Kolkata", "Patna", "Mumbai", "Delhi"],
+          "answerIndex": 1,
+          "hint": "It is on the Ganges, in Bihar.",
+          "explanation": "Pataliputra is modern Patna, in Bihar. Kusumapura's exact site is uncertain."
+        },
+        {
+          "id": "earth",
+          "prompt": "What did Aryabhata say causes the daily turning of the sky?",
+          "options": ["The Moon pulling the sky", "The Earth spinning on its axis", "The stars moving on their own", "The Sun circling the Earth"],
+          "answerIndex": 1,
+          "hint": "Something we stand on is moving.",
+          "explanation": "He taught that the sky appears to turn each day because the Earth spins on its axis."
+        },
+        {
+          "id": "closest",
+          "prompt": "Which of these is closest to π = 3.14159…?",
+          "options": ["3", "3.16", "22/7", "3.1416"],
+          "answerIndex": 3,
+          "hint": "22/7 is about 3.1429.",
+          "explanation": "3.1416 is off by less than 0.0001; 22/7 ≈ 3.1429 is off by about 0.0013; 3.16 and 3 are further."
+        },
+        {
+          "id": "verse",
+          "prompt": "In what form is the Aryabhatiya written?",
+          "options": ["As a table of numbers only", "As drawings only", "As a long letter", "In verse"],
+          "answerIndex": 3,
+          "hint": "That is why he needed a compact way to write numbers.",
+          "explanation": "It is a short book in verse, and his alphabetic notation let him pack numbers into its lines."
+        }
+      ]
+    },
+    {
+      "id": "jiankang",
+      "name": "Jiankang (Nanjing)",
+      "lat": 32.06,
+      "lon": 118.8,
+      "card": {
+        "title": "Jiankang: Zu Chongzhi's 355/113",
+        "date": "late 5th century CE",
+        "history": [
+          "Zu Chongzhi (429–501) was born in Jiankang, the southern capital now called Nanjing. An astronomer and mathematician, he drew up a new calendar and, late in life, worked with his son Zu Geng, also a fine mathematician.",
+          "He proved that π lies between 3.1415926 and 3.1415927, and gave two fractions for it: an \"approximate\" value, 22/7, and a \"precise\" one, 355/113, which is correct to 6 decimal places.",
+          "His book, the Zhui Shu, was lost by the 12th century. His results on π survive because the official history of the Sui dynasty recorded them. The pin marks his home city."
+        ]
+      },
+      "questions": [
+        {
+          "id": "bounds",
+          "prompt": "Between which two numbers did Zu Chongzhi prove π lies?",
+          "options": ["3.1415926 and 3.1415927", "3.1416 and 3.1417", "3 and 3.2", "3.14 and 3.15"],
+          "answerIndex": 0,
+          "hint": "His two bounds differ only in the 7th decimal place.",
+          "explanation": "He proved 3.1415926 < π < 3.1415927. π = 3.14159265…, so 3.1416 and 3.1417 are both too big."
+        },
+        {
+          "id": "decimals",
+          "prompt": "355/113 = 3.1415929… How many decimal places of π (3.1415926…) does it get right?",
+          "options": ["2", "4", "6", "10"],
+          "answerIndex": 2,
+          "hint": "Compare the digits one by one.",
+          "explanation": "3.141592 9 against 3.141592 6: the first 6 decimal places match."
+        },
+        {
+          "id": "memory",
+          "prompt": "A memory trick for Zu's fraction: write 113355, then split it in half and put the second half on top. What fraction do you get?",
+          "options": ["113/355", "355/113", "335/113", "311/355"],
+          "answerIndex": 1,
+          "hint": "The odd numbers 1, 3, 5, each written twice.",
+          "explanation": "113355 splits into 113 and 355; with 355 on top that is 355/113."
+        },
+        {
+          "id": "whole-part",
+          "prompt": "355/113 = 3 + ?/113. What is the missing number?",
+          "options": ["13", "16", "26", "52"],
+          "answerIndex": 1,
+          "hint": "First work out 3 × 113.",
+          "explanation": "3 × 113 = 339, and 355 − 339 = 16, so 355/113 = 3 + 16/113."
+        },
+        {
+          "id": "rough",
+          "prompt": "Zu also gave a rougher \"approximate\" fraction, the same as Archimedes' upper bound. Which?",
+          "options": ["22/7", "25/8", "256/81", "333/106"],
+          "answerIndex": 0,
+          "hint": "Archimedes found it with 96-sided polygons.",
+          "explanation": "22/7 ≈ 3.1429 was Zu's \"approximate\" value, the same as Archimedes' upper bound."
+        },
+        {
+          "id": "book",
+          "prompt": "What happened to Zu Chongzhi's book, the Zhui Shu?",
+          "options": ["It was printed in 1900", "It was lost by the 12th century", "It became a school textbook in Europe", "It is kept in his tomb"],
+          "answerIndex": 1,
+          "hint": "We know his results only second-hand.",
+          "explanation": "The Zhui Shu was lost by the 12th century; his results on π survive in the official history of the Sui dynasty."
+        },
+        {
+          "id": "source",
+          "prompt": "Where did Zu's bounds on π survive?",
+          "options": ["In a letter to Aryabhata", "On a clay tablet", "In Euclid's Elements", "In the official history of the Sui dynasty"],
+          "answerIndex": 3,
+          "hint": "A dynasty's official history recorded it.",
+          "explanation": "The official history of the Sui dynasty, written in the 7th century, recorded his bounds. His own book was later lost, so that record is how we know them."
+        },
+        {
+          "id": "nanjing",
+          "prompt": "Jiankang, Zu Chongzhi's home city, is now called…",
+          "options": ["Shanghai", "Nanjing", "Xi'an", "Beijing"],
+          "answerIndex": 1,
+          "hint": "Its name means \"southern capital\".",
+          "explanation": "Jiankang is modern Nanjing, on the Yangtze River."
+        },
+        {
+          "id": "son",
+          "prompt": "Who worked with Zu Chongzhi on his mathematics?",
+          "options": ["The emperor's astronomers in Rome", "Archimedes", "His son Zu Geng", "Aryabhata"],
+          "answerIndex": 2,
+          "hint": "Keep it in the family.",
+          "explanation": "His son Zu Geng worked with him."
+        },
+        {
+          "id": "calendar",
+          "prompt": "Besides his work on π, what did Zu Chongzhi draw up?",
+          "options": ["A new calendar", "A set of coins", "A map of the world", "A new alphabet"],
+          "answerIndex": 0,
+          "hint": "He was an astronomer as well as a mathematician.",
+          "explanation": "As an astronomer he drew up a new calendar."
+        }
+      ]
+    }
+  ]
+}
