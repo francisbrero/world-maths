@@ -1,27 +1,64 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import { levels } from './content/levels'
 import { LocationCard } from './engine/LocationCard'
+import {
+  clearProgress,
+  currentLevelIndex,
+  emptyProgress,
+  isLevelComplete,
+  loadProgress,
+  markDone,
+  moveToLevel,
+  saveProgress,
+} from './engine/progress'
 import { WorldMap } from './engine/WorldMap'
 
 function App() {
-  const level = levels[0]
+  const [progress, setProgress] = useState(loadProgress)
   const [openId, setOpenId] = useState<string | null>(null)
-  const [doneIds, setDoneIds] = useState<string[]>([])
 
+  useEffect(() => saveProgress(progress), [progress])
+
+  const index = currentLevelIndex(levels, progress)
+  const level = levels[index]
+  const next = levels[index + 1]
+  const doneIds = progress.done[level.id] ?? []
   const open = level.geographies.find((g) => g.id === openId)
-  const levelDone = level.geographies.every((g) => doneIds.includes(g.id))
-  const complete = (id: string) => setDoneIds((ids) => (ids.includes(id) ? ids : [...ids, id]))
+  const levelDone = isLevelComplete(level, progress)
+
+  const complete = (id: string) => setProgress((p) => markDone(p, level.id, id))
+  const goNext = () => {
+    setOpenId(null)
+    setProgress((p) => moveToLevel(levels, p, index + 1))
+  }
+  const reset = () => {
+    setOpenId(null)
+    clearProgress()
+    setProgress(emptyProgress)
+  }
 
   return (
     <main className="app">
-      <h1>World Maths</h1>
+      <header className="app__header">
+        <h1>World Maths</h1>
+        <button type="button" className="app__reset" onClick={reset}>
+          Reset progress
+        </button>
+      </header>
       <h2>{level.title}</h2>
       <p className="app__period">{level.period}</p>
       {levelDone && (
-        <p className="app__banner" role="alert">
-          Level complete! You finished {level.title}.
-        </p>
+        <div className="app__banner" role="alert">
+          <p>
+            Level complete! You finished {level.title}.{!next && ' You finished every level.'}
+          </p>
+          {next && (
+            <button type="button" className="app__next" onClick={goNext}>
+              Next level
+            </button>
+          )}
+        </div>
       )}
       <WorldMap mapId={level.map} geographies={level.geographies} doneIds={doneIds} onSelect={setOpenId} />
       {open && (

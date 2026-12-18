@@ -7,6 +7,28 @@
   text-align: center;
 }
 
+.app__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.app__reset,
+.app__next {
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.app__reset {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+}
+
 .app__period {
   margin-bottom: 1rem;
 }
@@ -19,6 +41,18 @@
   color: #fff;
   font-weight: 600;
   animation: app-banner-in 500ms ease-out both;
+}
+
+.app__banner p {
+  margin: 0;
+}
+
+.app__next {
+  margin-top: 0.5rem;
+  border: none;
+  background: #fff;
+  color: #166534;
+  font-weight: 600;
 }
 
 @keyframes app-banner-in {
