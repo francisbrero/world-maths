@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react'
+import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { getBaseMap, MAP_HEIGHT, MAP_WIDTH, projection } from './maps'
 import { WorldMap } from './WorldMap'
 
@@ -14,6 +14,8 @@ function pinPosition(pin: HTMLElement): [number, number] {
 }
 
 describe('WorldMap', () => {
+  afterEach(cleanup)
+
   it('draws the base map', () => {
     const { container } = render(<WorldMap mapId="modern-world" geographies={[]} onSelect={() => {}} />)
     expect(container.querySelector('svg')?.getAttribute('viewBox')).toBe('0 0 960 500')
