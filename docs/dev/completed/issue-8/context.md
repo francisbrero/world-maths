@@ -11,6 +11,7 @@
 ## Gates
 
 - PR: https://github.com/francisbrero/world-maths/pull/23
+- Tracker: GitHub only (no Jira line); nothing to sync
 
 - Build: done 2026-12-18T22:27:42.604Z 8e7a7675c95e33bc156a86a9306e0f6c0e1e5873
   pre-PR gate: gate-pass: passed in 3s, recorded for tree 77f906b5ff4f54f9e9f3ce9d90229ef68b442b59 at 8e7a7675c95e33bc156a86a9306e0f6c0e1e5873: npm run verify
@@ -45,6 +46,10 @@
 
 ## Post-PR Review
 
+- Round: 1/2 — Reviewer: external (codex hg) — Reviewed head: ec28d1817de01de00577caebc301ce49bef62b47 — prev: ef54606d18936c4cb806d04930649f8f34c3b5af — MATERIAL_FINDINGS: false, findings: none
+- Converged at: ec28d1817de01de00577caebc301ce49bef62b47
+- Marker: <!-- harness-review: head=ec28d1817de01de00577caebc301ce49bef62b47 reviewer=external codex=hg -->
+
 ## Verification
 
 - CHECK: pass — gate-pass: passed in 0s, recorded for tree 2f4c558bb0b3effa723df96a8e0d5f7054a77ad7 at 3d6d618f582df95041d3725f9d4c4f93b344b07d: npm run check
@@ -54,6 +59,8 @@
 ## In-flight Re-check
 
 ## CI Green Gate
+
+- required-checks.sh --wait 23 → "MISSING none / REQUIRED: pending none" (exit 1); optional: Vercel pass, Vercel Preview Comments pass. The profile's only required check is the placeholder `none` (no CI); per repo CLAUDE.md the local pre-PR gate (npm run verify, passed and re-run by the push hook) is the gate. Mergeable: CLEAN.
 
 ## Test Evidence
 

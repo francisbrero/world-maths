@@ -1,6 +1,6 @@
 ## Summary
 
-Closes #8. **Partial until the preview check below lands for this slice:** the demo is live at **https://world-maths-three.vercel.app**. A Vercel project `world-maths` in the personal scope (`francisbreros-projects`) is connected to this repo: pushes to `main` deploy production and each PR gets a preview deployment. Vite's defaults (`npm run build`, output `dist/`) were detected with no `vercel.json`.
+Closes #8. **Complete for this slice:** the demo is live at **https://world-maths-three.vercel.app**. A Vercel project `world-maths` in the personal scope (`francisbreros-projects`) is connected to this repo: pushes to `main` deploy production and each PR gets a preview deployment. Vite's defaults (`npm run build`, output `dist/`) were detected with no `vercel.json`.
 
 - `README.md`: the production URL and one line on how deploys work.
 - `.gitignore`: `.vercel`, the local link folder `vercel link` writes.
@@ -21,7 +21,7 @@ Size: S (1 prod line in 1 file; README +5).
 ## Evidence
 
 - **Story 1, live on production** -> pass -> `curl` returns the page (200, `<title>World Maths</title>`) and its JS bundle (200). In headless Chrome on https://world-maths-three.vercel.app: click Alexandria, pick 2 ("Not quite, try again."), pick 3 ("Correct!", ✓ ACCOMPLISHED), Close (pin marked done, "Level complete! You finished Placeholder level.").
-- **Story 2, preview on this PR** -> pending: checking the Vercel deployment on this PR now.
+- **Story 2, preview on this PR** -> pass -> Vercel's bot commented a [Preview](https://world-maths-git-chore-issue-8-ver-e261f3-francisbreros-projects.vercel.app) link on this PR and the commit status reads "Vercel: success" (deployment Ready). It asks for a Vercel login (unauthenticated requests get a 302), which is the deployment-protection default above.
 - **`npm run verify`** -> pass (check, 38 tests, build) on 3d6d618; the push hook ran it again on the pushed tree.
 - No new tests: deploy config and a README line only. No CI yet.
 
@@ -34,3 +34,4 @@ Size: S (1 prod line in 1 file; README +5).
 Revert the merge commit to drop the README line. To take the demo offline, delete or pause the `world-maths` project in the Vercel dashboard (francisbreros-projects); disconnecting its Git repo stops new deploys.
 
 <!-- harness-review: head=ef54606d18936c4cb806d04930649f8f34c3b5af reviewer=external codex=hg -->
+
