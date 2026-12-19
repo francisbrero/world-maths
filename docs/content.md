@@ -54,9 +54,12 @@ Era N of [eras.md](content/eras.md) is order N, so the Ancient level is order
 ## Pins on the map
 
 The map frames each level on its own: it zooms in on the level's locations,
-with room around them, up to 8 times the whole-world view. Each pin's name goes
-beside its dot (right, left, above, below or a diagonal), wherever it covers no
-other name or dot. Nothing to set in the level file.
+with room around them, up to 8 times the whole-world view. Pins too close for
+their dots to stay apart on the screen (Göttingen and Halle on a phone, say) are
+nudged apart just enough, along the line between them; each still covers its
+true place. Each pin's name goes beside its dot (right, left, above, below or a
+diagonal), wherever it covers no other name or dot. Nothing to set in the level
+file.
 
 The base map's region names follow the same frame. A name that the edge of the
 map would cut is moved inside it; a name whose place is off the map, that would
@@ -64,13 +67,13 @@ overlap a name listed before it in the map file, or that a pin or its name
 would cover or crowd, is hidden. So a level shows only the names around its
 locations.
 
-`npm test` checks that every level's names fit without overlap on a laptop and
-a phone screen, using an estimate of each name's width. When a level fails,
-shorten a long `name` or move a pin to the city that best fits the card.
-Places a degree or two apart (Göttingen and Halle, say) still fit their names,
-but their dots touch on a phone. It also checks that every level shows at
-least two whole region names on a laptop; when one doesn't, add names near its
-locations to its base map.
+`npm test` checks every level on a laptop and a phone screen: no two dots
+touch, even with one highlighted, every name sits clearly nearer its own dot
+than any other, and no name overlaps another name or dot. It estimates each
+name's width from its length. When a level fails, shorten a long `name` or move
+a pin to the city that best fits the card. It also checks that every level
+shows at least two whole region names on a laptop; when one doesn't, add names
+near its locations to its base map.
 
 ## An example
 
