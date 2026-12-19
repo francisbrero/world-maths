@@ -17,7 +17,8 @@
           "In 628 the astronomer Brahmagupta wrote the Brahmasphutasiddhanta, a work in 25 chapters, at Bhillamala (modern Bhinmal, in north-west India), then the capital of lands ruled by the Gurjara dynasty. Most of it is astronomy: eclipses, the positions of the planets, the length of the year. Some chapters are pure mathematics.",
           "In them Brahmagupta treated zero as a number in its own right, the result of subtracting a number from itself, and gave rules for computing with it: adding or subtracting zero leaves a number unchanged, and multiplying by zero gives zero. He gave rules for negative numbers too, which he called debts, beside positive numbers, called fortunes. The product of two debts is a fortune; the product of a debt and a fortune is a debt.",
           "Not every rule was right. He said that zero divided by zero is zero, which mathematicians today reject. Brahmagupta also became head of the astronomical observatory at Ujjain, then the leading centre of mathematics in India."
-        ]
+        ],
+        "keyFact": "In 628 Brahmagupta treated zero as a number in its own right, the result of subtracting a number from itself."
       },
       "questions": [
         {
@@ -114,7 +115,8 @@
           "In the early 800s Baghdad was the capital of the Abbasid caliphate. Caliph al-Mamun, who ruled from 813, founded the House of Wisdom there, where scholars translated Greek scientific works into Arabic and wrote new ones. Muhammad ibn Musa al-Khwarizmi was one of its scholars.",
           "Around 820 al-Khwarizmi wrote a book on al-jabr wa'l-muqabala and dedicated it to al-Mamun. It sorted linear and quadratic equations into six standard forms and showed how to solve each, with both algebraic rules and geometric proofs. Al-jabr ('completion') removed a subtracted term by adding it to both sides; al-muqabala ('balancing') cancelled equal amounts on the two sides. It was all written in words, with no symbols.",
           "The book was meant to be practical, with problems on inheritance, trade and measuring land. The word 'algebra' comes from al-jabr in its title, and 'algorithm' comes from al-Khwarizmi's own name, through Algoritmi de numero Indorum, the Latin version of his book on Hindu–Arabic numerals."
-        ]
+        ],
+        "keyFact": "The word 'algebra' comes from al-jabr in the title of al-Khwarizmi's book, and 'algorithm' comes from his own name."
       },
       "questions": [
         {
@@ -211,7 +213,8 @@
           "Nasir al-Din al-Tusi was born in Tus, in Khorasan (now Iran), in 1201. After the Mongol ruler Hulegu, a grandson of Genghis Khan, took the fortress of Alamut in 1256, al-Tusi became his scientific adviser. Hulegu made Maragheh, in north-west Iran, his capital, and agreed to al-Tusi's plan for an observatory there. Construction began in 1259, and al-Tusi directed it.",
           "Around 1260 al-Tusi wrote his Treatise on the Quadrilateral. Until then trigonometry had been a tool for astronomy. Al-Tusi treated it as a subject of its own, a branch of pure mathematics, and set out plane and spherical trigonometry as one system. The treatise includes the sine rule for plane triangles: a / sin A = b / sin B = c / sin C.",
           "The observatory was working by 1262. With its instruments and its large library, it drew scholars to Maragheh, and its observations went into al-Tusi's astronomical tables, the Zij-i ilkhani."
-        ]
+        ],
+        "keyFact": "Around 1260 al-Tusi made trigonometry a subject of its own, not just a tool for astronomy."
       },
       "questions": [
         {
@@ -308,7 +311,8 @@
           "Around 1400 Madhava of Sangamagrama, in Kerala in south-west India, found infinite series: sums that go on forever, one term after another. He found series for the sine, the cosine and the arctangent, more than 200 years before mathematicians in Europe, such as James Gregory and Isaac Newton, found them again.",
           "The arctangent series gives π/4 = 1 − 1/3 + 1/5 − 1/7 + …, which creeps towards its value very slowly. Madhava added correction terms that improve the approximation, and with another series he computed π as 3.14159265359, correct to 11 decimal places.",
           "Madhava's own writings on the series are lost. They are known through later Kerala authors such as Nilakantha and Jyesthadeva. MacTutor places Sangamagrama near Cochin (Kochi). The pin uses Irinjalakuda, about 40 km north, which tradition identifies with Sangamagrama; that identification is disputed."
-        ]
+        ],
+        "keyFact": "Around 1400 Madhava found infinite series for sine, cosine and arctangent, more than 200 years before Gregory and Newton found them in Europe."
       },
       "questions": [
         {
@@ -405,7 +409,8 @@
           "Leonardo of Pisa, known today as Fibonacci, was born around 1170, probably in Pisa. He was educated in North Africa, at Bugia (now Béjaïa, in Algeria), where his father represented the merchants of Pisa, and he travelled widely with his father, collecting the arithmetic and algebra he met on the way.",
           "Back in Pisa around 1200, he wrote the Liber Abaci in 1202. It taught the Hindu–Arabic place-value system and its numerals, and showed how to use them for prices, profits and changing money between currencies. It made Hindu–Arabic numerals and their arithmetic widely known in Europe.",
           "One problem in the book asks how many pairs of rabbits one pair produces in a year, if every pair has a new pair each month from its second month on. The counts give 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, …, where each number is the sum of the two before it: the Fibonacci sequence. (The book itself starts the list at the second 1.)"
-        ]
+        ],
+        "keyFact": "Fibonacci's puzzle about breeding rabbits gives a sequence in which each number is the sum of the two before it: 1, 1, 2, 3, 5, 8, 13, …"
       },
       "questions": [
         {

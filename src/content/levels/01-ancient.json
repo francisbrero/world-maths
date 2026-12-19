@@ -17,7 +17,8 @@
           "In the Old Babylonian period, scribes in Mesopotamia wrote numbers on clay tablets. Building on older Sumerian counting, they wrote in base 60 (sexagesimal) with place value: the same sign could mean 1, 60 or 3,600 depending on its position. Two signs were enough, one for 1 and one for 10. There was no zero yet, so an empty place had to be read from context.",
           "Two tablets show how far this went. YBC 7289 draws a square with its diagonals and gives √2 as 1;24,51,10 in base 60, about 1.414213, correct to about five decimal places. Plimpton 322 is a table of numbers linked to Pythagorean triples, whole-number right triangles such as 45, 60, 75 (the 3, 4, 5 triangle scaled up), more than a thousand years before Pythagoras.",
           "The scribes who wrote these tablets are anonymous. The pin marks Babylon as the centre of Old Babylonian culture, not the place where either tablet was found."
-        ]
+        ],
+        "keyFact": "A Babylonian tablet, YBC 7289, gives √2 in base 60 correct to about five decimal places."
       },
       "questions": [
         {
@@ -114,7 +115,8 @@
           "Around 1650 BCE a scribe named Ahmes (Ahmose) copied a scroll of mathematics from an older text of about 1850 BCE. It holds 87 problems with worked solutions: sharing loaves among 10 men, fractions, areas, volumes and the slopes of pyramids.",
           "Egyptian scribes wrote fractions as sums of different unit fractions, such as 1/2 + 1/4 for 3/4, with 2/3 allowed as well. For the area of a circle, the papyrus takes 8/9 of the diameter and squares it. That rule is the same as using π ≈ 3.16, within 1% of the true value.",
           "The papyrus is named after A. Henry Rhind, a Scottish collector who bought it in Luxor, ancient Thebes, in 1858. It is now in the British Museum."
-        ]
+        ],
+        "keyFact": "The Rhind Papyrus finds a circle's area by squaring 8/9 of its diameter, which is like using π ≈ 3.16."
       },
       "questions": [
         {
@@ -211,7 +213,8 @@
           "Around 300 BCE Euclid taught mathematics in Alexandria, the Greek city on the coast of Egypt. His Elements, in 13 books, starts from a short list of definitions and axioms and proves its results from them, step by step.",
           "The books cover plane geometry, ratios, whole numbers and solid geometry. Book IX proves that there are infinitely many prime numbers: multiply any finite list of primes together and add 1, and the result has a prime factor that is not on the list. Book VII gives what we now call Euclid's algorithm for the greatest common divisor.",
           "The Elements was used to teach geometry for more than 2,000 years. Almost nothing is known of Euclid's life beyond his teaching in Alexandria."
-        ]
+        ],
+        "keyFact": "Euclid proved there are infinitely many primes: multiply any finite list of primes, add 1, and the result has a prime factor not on the list."
       },
       "questions": [
         {
@@ -308,7 +311,8 @@
           "Archimedes (287–212 BCE) lived in Syracuse, on the island of Sicily. In his short work Measurement of a Circle he set out to pin down the ratio of a circle's circumference to its diameter, the number we now call π.",
           "He drew regular polygons inside and outside a circle. The inner polygon's perimeter is shorter than the circle and the outer one's is longer, so the circle is trapped between them. Using polygons with 96 sides, he showed that π lies between 3 10/71 and 3 1/7. The upper bound, 3 1/7, is the fraction 22/7.",
           "Archimedes also worked on levers, floating bodies, and the areas and volumes of curved shapes. He asked for a sphere inside a cylinder to be carved on his tomb. He was killed in 212 BCE, when the Romans took Syracuse."
-        ]
+        ],
+        "keyFact": "Archimedes trapped π between 3 10/71 and 3 1/7 using 96-sided polygons."
       },
       "questions": [
         {
@@ -405,7 +409,8 @@
           "In 499 CE, aged 23, Aryabhata finished the Aryabhatiya, a short book in verse on mathematics and astronomy. He worked at Kusumapura, thought to be at or near Pataliputra, modern Patna; its exact site is uncertain.",
           "He wrote numbers with letters of the alphabet, consonants for values and vowels for higher places, which packed long numbers into short verses. The book gives a table of sines and a rule for π: add 4 to 100, multiply by 8 and add 62,000; that is approximately the circumference of a circle 20,000 across. So π ≈ 62,832 ÷ 20,000 = 3.1416, correct to four decimal places.",
           "Aryabhata also taught that the daily turning of the sky comes from the Earth spinning on its axis."
-        ]
+        ],
+        "keyFact": "In 499 CE, aged 23, Aryabhata gave π as 62,832 ÷ 20,000 = 3.1416, correct to four decimal places."
       },
       "questions": [
         {
@@ -502,7 +507,8 @@
           "Zu Chongzhi (429–501) was born in Jiankang, the southern capital now called Nanjing. An astronomer and mathematician, he drew up a new calendar and, late in life, worked with his son Zu Geng, also a fine mathematician.",
           "He proved that π lies between 3.1415926 and 3.1415927, and gave two fractions for it: an \"approximate\" value, 22/7, and a \"precise\" one, 355/113, which is correct to 6 decimal places.",
           "His book, the Zhui Shu, was lost by the 12th century. His results on π survive because the official history of the Sui dynasty recorded them. The pin marks his home city."
-        ]
+        ],
+        "keyFact": "Zu Chongzhi gave π as 355/113, correct to 6 decimal places, and proved it lies between 3.1415926 and 3.1415927."
       },
       "questions": [
         {
