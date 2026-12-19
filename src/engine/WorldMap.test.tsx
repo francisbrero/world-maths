@@ -42,7 +42,7 @@ describe('WorldMap', () => {
     vi.restoreAllMocks()
   })
 
-  it('draws the modern base map with its countries', () => {
+  it('draws the modern base map with its countries and their names', () => {
     const { container } = render(<WorldMap mapId="modern-world" geographies={[]} onSelect={() => {}} />)
     expect(container.querySelector('svg')?.getAttribute('viewBox')).toBe('0 0 960 500')
     const root = container.querySelector<HTMLElement>('.world-map')!
@@ -52,7 +52,9 @@ describe('WorldMap', () => {
     expect(countries.length).toBe(getBaseMap('modern-world').shapes.features.length)
     expect(countries.length).toBeGreaterThan(100)
     expect(container.querySelector('.world-map__graticule')).toBeNull()
-    expect(container.querySelectorAll('.world-map__region').length).toBe(0)
+    const regions = [...container.querySelectorAll('.world-map__region')].map((t) => t.textContent)
+    expect(regions).toEqual(getBaseMap('modern-world').labels.map((l) => l.name))
+    expect(regions.length).toBeGreaterThan(0)
   })
 
   it.each([
@@ -141,6 +143,47 @@ describe('WorldMap', () => {
       const regions = [...container.querySelectorAll('.world-map__region')]
       expect(regions.length).toBeGreaterThan(0)
       for (const region of regions) expect(region.getAttribute('visibility')).toBe('hidden')
+    } finally {
+      delete (SVGElement.prototype as { getBBox?: unknown }).getBBox
+    }
+  })
+
+  it('moves a region name cut by the edge inside the map, and hides one whose place is off it', () => {
+    fakeLayout(888)
+    // Framed on one place in Italy: the medieval map's names are mostly far off it.
+    const place = { id: 'p', name: 'P', lat: 43.7, lon: 10.4 }
+    const frame = frameProjection([[place.lon, place.lat]])
+    const labels = getBaseMap('medieval-world').labels
+    // Every name is 300 by 120 map units, centred on its place.
+    Object.defineProperty(SVGElement.prototype, 'getBBox', {
+      configurable: true,
+      value(this: SVGTextElement) {
+        return { x: Number(this.getAttribute('x')) - 150, y: Number(this.getAttribute('y')) - 60, width: 300, height: 120 }
+      },
+    })
+    try {
+      const { container } = render(<WorldMap mapId="medieval-world" geographies={[place]} onSelect={() => {}} />)
+      const texts = [...container.querySelectorAll<SVGTextElement>('.world-map__region')]
+      const onMap = labels.map(({ lon, lat }) => {
+        const [x, y] = frame([lon, lat])!
+        return x >= 0 && x <= MAP_WIDTH && y >= 0 && y <= MAP_HEIGHT
+      })
+      expect(onMap).toContain(true)
+      expect(onMap).toContain(false)
+      texts.forEach((text, i) => {
+        if (!onMap[i]) return expect(text.getAttribute('visibility'), labels[i].name).toBe('hidden')
+        if (text.getAttribute('visibility') === 'hidden') return
+        const [x, y] = [Number(text.getAttribute('x')), Number(text.getAttribute('y'))]
+        expect(x - 150, labels[i].name).toBeGreaterThanOrEqual(0)
+        expect(x + 150, labels[i].name).toBeLessThanOrEqual(MAP_WIDTH)
+        expect(y - 60, labels[i].name).toBeGreaterThanOrEqual(0)
+        expect(y + 60, labels[i].name).toBeLessThanOrEqual(MAP_HEIGHT)
+      })
+      // Names cut by a side edge and by the top or bottom edge where they were placed now show, moved inside.
+      const shown = texts.filter((text) => text.getAttribute('visibility') !== 'hidden')
+      const placedAt = (text: SVGTextElement) => frame([labels[texts.indexOf(text)].lon, labels[texts.indexOf(text)].lat])!
+      expect(shown.some((text) => Number(text.getAttribute('x')) !== placedAt(text)[0])).toBe(true)
+      expect(shown.some((text) => Number(text.getAttribute('y')) !== placedAt(text)[1])).toBe(true)
     } finally {
       delete (SVGElement.prototype as { getBBox?: unknown }).getBBox
     }

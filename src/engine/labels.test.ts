@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { coveredBy, labelBox, placeLabels, type Box, type PinLabel } from './labels'
+import { coveredBy, fitRegions, labelBox, layoutMap, placeLabels, type Box, type PinLabel, type Region } from './labels'
 
 const DOT = 12
 
@@ -86,5 +86,69 @@ describe('coveredBy', () => {
     const underDot = { x: 98, y: 98, w: 4, h: 4 }
     const clear = { x: 300, y: 20, w: 40, h: 10 }
     expect(coveredBy([underLabel, underDot, clear], pins, offsets, DOT)).toEqual([true, true, false])
+  })
+})
+
+/** A region name 60 wide and 12 tall, centred on (x, y) like a text with textAnchor middle. */
+const region = (x: number, y: number, w = 60): Region => ({ x, y, box: { x: x - w / 2, y: y - 10, w, h: 12 } })
+
+/** Where each region name ends up, or null when hidden. */
+const fitted = (regions: Region[], shifts: ReturnType<typeof fitRegions>) =>
+  regions.map(({ box }, i) => {
+    const shift = shifts[i]
+    return shift && { ...box, x: box.x + shift.dx, y: box.y + shift.dy }
+  })
+
+describe('fitRegions', () => {
+  it('leaves a name that sits inside the map where it is', () => {
+    expect(fitRegions([region(200, 100)], 400, 200, 4)).toEqual([{ dx: 0, dy: 0 }])
+  })
+
+  it.each([
+    ['right', region(390, 100)],
+    ['left', region(5, 100)],
+    ['top', region(200, 3)],
+    ['bottom', region(200, 199)],
+  ])('moves a name cut by the %s edge inside it, by the pad', (_edge, name) => {
+    const [box] = fitted([name], fitRegions([name], 400, 200, 4))
+    expect(box).not.toBeNull()
+    expect(box!.x).toBeGreaterThanOrEqual(4)
+    expect(box!.x + box!.w).toBeLessThanOrEqual(396)
+    expect(box!.y).toBeGreaterThanOrEqual(4)
+    expect(box!.y + box!.h).toBeLessThanOrEqual(196)
+  })
+
+  it('hides a name whose place is off the map, even when part of it would show', () => {
+    expect(fitRegions([region(410, 100), region(200, -2), region(-1, 50)], 400, 200, 4)).toEqual([null, null, null])
+  })
+
+  it('hides a name too wide for the map', () => {
+    expect(fitRegions([region(200, 100, 395)], 400, 200, 4)).toEqual([null])
+  })
+
+  it('hides a name that would overlap one listed before it, once moved inside', () => {
+    // The second name is cut by the right edge; moved in, it lands on the first.
+    const shifts = fitRegions([region(360, 100), region(395, 104)], 400, 200, 4)
+    expect(shifts[0]).toEqual({ dx: 0, dy: 0 })
+    expect(shifts[1]).toBeNull()
+  })
+})
+
+describe('layoutMap', () => {
+  it('hides a region name a pin or its label comes close to, and keeps the others', () => {
+    // Map units at 2 CSS px each. A pin's dot sits 4 units under "near".
+    const near = region(100, 50)
+    const far = region(300, 150)
+    const pins = [{ x: 200, y: 112, w: 40, h: 14 }]
+    const { regions } = layoutMap(pins, [near, far], 400, 200, 2, DOT)
+    expect(regions).toEqual([null, { dx: 0, dy: 0 }])
+  })
+
+  it('keeps region names the same CSS pixels from the edge whatever the scale', () => {
+    // 6 CSS px of room: 6 map units at 1 px per unit, 12 at half a pixel.
+    const [atOne] = layoutMap([], [region(395, 100)], 400, 200, 1, DOT).regions
+    const [atHalf] = layoutMap([], [region(395, 100)], 400, 200, 0.5, DOT).regions
+    expect(395 + 30 + atOne!.dx).toBe(394)
+    expect(395 + 30 + atHalf!.dx).toBe(388)
   })
 })

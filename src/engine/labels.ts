@@ -27,6 +27,10 @@ export interface Offset {
 const GAP = 4
 /** Space kept between two labels. */
 const LABEL_PAD = 2
+/** Room kept between a region name and the edge of the map, in CSS pixels: clear of the frame's rounded corners. */
+const REGION_PAD = 6
+/** Room a region name needs around it, clear of every dot and pin name, in map units (it scales with the name). */
+const REGION_CLEAR = 6
 /** Weight of covering a label, a dot or the map edge, per pixel, against covering a soft box. */
 const HARD = 1000
 /** Cost of a label that sits nearer another pin's dot than its own, so it reads as that pin's. */
@@ -61,6 +65,33 @@ const grow = (b: Box, by: number): Box => ({ x: b.x - by, y: b.y - by, w: b.w + 
 
 /** The box a label covers when placed at an offset from its pin. */
 export const labelBox = (pin: PinLabel, { dx, dy }: Offset): Box => ({ x: pin.x + dx, y: pin.y + dy, w: pin.w, h: pin.h })
+
+/** A name printed on the map: its box when drawn at its anchor point (x, y). */
+export interface Region {
+  box: Box
+  x: number
+  y: number
+}
+
+/**
+ * Where each region name goes on a `width` by `height` map: the least shift
+ * that keeps its box `pad` inside every edge, or null to hide it when its
+ * anchor is off the map, it is too big to fit, or it would overlap a name
+ * listed before it. So no name is ever cut by the edge of the map.
+ */
+export function fitRegions(regions: readonly Region[], width: number, height: number, pad: number): (Offset | null)[] {
+  const shown: Box[] = []
+  return regions.map(({ box, x, y }) => {
+    if (x < 0 || x > width || y < 0 || y > height) return null
+    if (box.w > width - 2 * pad || box.h > height - 2 * pad) return null
+    const dx = Math.min(Math.max(box.x, pad), width - pad - box.w) - box.x
+    const dy = Math.min(Math.max(box.y, pad), height - pad - box.h) - box.y
+    const fitted = { ...box, x: box.x + dx, y: box.y + dy }
+    if (shown.some((other) => overlap(grow(fitted, LABEL_PAD), other) > 0)) return null
+    shown.push(fitted)
+    return { dx, dy }
+  })
+}
 
 /** For each box, whether a pin's dot (diameter `dot`) or its placed label covers it. */
 export function coveredBy(boxes: readonly Box[], pins: readonly PinLabel[], offsets: readonly Offset[], dot: number): boolean[] {
@@ -128,4 +159,37 @@ export function placeLabels(pins: readonly PinLabel[], width: number, height: nu
     }
   }
   return best.map((c, i) => spots[i][c])
+}
+
+/**
+ * Lays out a map drawn `scale` CSS pixels per map unit, `width` by `height`
+ * map units: places each pin's label (pins in CSS pixels) beside its dot of
+ * diameter `dot`, and each region name (in map units) inside the edges; a
+ * region name too close to a dot or a pin's label is hidden.
+ */
+export function layoutMap(
+  pins: readonly PinLabel[],
+  regions: readonly Region[],
+  width: number,
+  height: number,
+  scale: number,
+  dot: number,
+): { offsets: Offset[]; regions: (Offset | null)[] } {
+  const shifts = fitRegions(regions, width, height, REGION_PAD / scale)
+  const shown = regions.flatMap(({ box }, i) => {
+    const shift = shifts[i]
+    return shift ? [{ i, box: { x: (box.x + shift.dx) * scale, y: (box.y + shift.dy) * scale, w: box.w * scale, h: box.h * scale } }] : []
+  })
+  const boxes = shown.map(({ box }) => box)
+  const offsets = placeLabels(pins, width * scale, height * scale, dot, boxes)
+  const covered = coveredBy(
+    boxes.map((box) => grow(box, REGION_CLEAR * scale)),
+    pins,
+    offsets,
+    dot,
+  )
+  shown.forEach(({ i }, k) => {
+    if (covered[k]) shifts[i] = null
+  })
+  return { offsets, regions: shifts }
 }

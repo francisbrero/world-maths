@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { frameProjection } from '../../engine/frame'
-import { labelBox, placeLabels, type Box } from '../../engine/labels'
+import { labelBox, layoutMap, placeLabels, type Box } from '../../engine/labels'
 import { getBaseMap, MAP_HEIGHT, MAP_WIDTH } from '../../engine/maps'
 import { validateLevel } from '../../engine/validate'
 import { levelFiles, levels } from './index'
@@ -74,5 +74,36 @@ describe.each(levels.map((l) => [l.id, l] as const))('%s level map', (_id, level
       }),
     )
     expect(clashes).toEqual([])
+  })
+})
+
+// Region names are 10 map units tall (WorldMap.css); their widths are
+// estimated from the name's length, like the pin names above.
+describe.each(levels.map((l) => [l.id, l] as const))('%s level region names', (_id, level) => {
+  it.each(screens)('are whole on a $screen, and at least two show on a laptop', ({ screen, width, font, dot }) => {
+    const frame = frameProjection(level.geographies.map((g) => [g.lon, g.lat] as const))
+    const scale = width / MAP_WIDTH
+    const pins = level.geographies.map(({ lon, lat, name }) => {
+      const [x, y] = frame([lon, lat])!
+      return { x: x * scale, y: y * scale, w: name.length * font * 0.6, h: font * 1.2 }
+    })
+    const names = getBaseMap(level.map).labels
+    const regions = names.map(({ name, lon, lat }) => {
+      const [x, y] = frame([lon, lat])!
+      const w = name.length * 8
+      return { x, y, box: { x: x - w / 2, y: y - 10, w, h: 12 } }
+    })
+    const placed = layoutMap(pins, regions, MAP_WIDTH, MAP_HEIGHT, scale, dot).regions
+    const shown = regions.flatMap(({ box }, i) => {
+      const shift = placed[i]
+      return shift ? [{ name: names[i].name, x: box.x + shift.dx, y: box.y + shift.dy, w: box.w, h: box.h }] : []
+    })
+    for (const box of shown) {
+      expect(box.x, box.name).toBeGreaterThanOrEqual(0)
+      expect(box.x + box.w, box.name).toBeLessThanOrEqual(MAP_WIDTH)
+      expect(box.y, box.name).toBeGreaterThanOrEqual(0)
+      expect(box.y + box.h, box.name).toBeLessThanOrEqual(MAP_HEIGHT)
+    }
+    if (screen === 'laptop') expect(shown.length).toBeGreaterThanOrEqual(2)
   })
 })
