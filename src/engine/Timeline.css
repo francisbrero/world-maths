@@ -21,7 +21,7 @@
 
 .timeline__stop {
   position: relative;
-  flex: 0 0 9rem;
+  flex: 0 0 168px;
 }
 
 /* The track that joins the stops, through the middle of each marker. */
@@ -137,6 +137,7 @@
 .timeline__period {
   font-size: var(--text-sm);
   line-height: 1.3;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 

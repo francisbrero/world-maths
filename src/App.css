@@ -3,8 +3,14 @@
   max-width: 960px;
   box-sizing: border-box;
   margin: 0 auto;
-  padding: 2rem;
+  padding: var(--space-3) var(--space-6) var(--space-6);
   text-align: center;
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: var(--space-2) var(--space-4) var(--space-5);
+  }
 }
 
 .app__banner {
