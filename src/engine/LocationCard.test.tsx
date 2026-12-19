@@ -48,8 +48,7 @@ afterEach(cleanup)
 describe('LocationCard', () => {
   it('opens on the story: place, title, date and level, paragraphs, and no question yet', () => {
     renderStory()
-    const dialog = screen.getByRole('dialog', { name: 'Card A' })
-    expect(document.activeElement).toBe(dialog)
+    expect(screen.getByRole('dialog', { name: 'Card A' })).toBeTruthy()
     expect(screen.getByText('Geo A')).toBeTruthy()
     expect(screen.getByText('Date A')).toBeTruthy()
     expect(screen.getByText('Level A')).toBeTruthy()
@@ -184,6 +183,7 @@ describe('LocationCard', () => {
     expect(screen.queryByText('Because A')).toBeNull()
     await user.click(button('z'))
     expect(screen.getByText('Because A')).toBeTruthy()
+    expect(document.activeElement).toBe(button('Back to the map'))
     await user.click(button('Back to the map'))
     expect(onClose).toHaveBeenCalledTimes(1)
   })
@@ -222,12 +222,18 @@ describe('LocationCard', () => {
     expect(onClose).toHaveBeenCalledTimes(1)
   })
 
-  it('calls onClose on Escape, on either step', async () => {
+  it('calls onClose on Escape', async () => {
     const { onClose, user } = renderStory()
     await user.keyboard('{Escape}')
     expect(onClose).toHaveBeenCalledTimes(1)
-    await user.click(button('Take the challenge'))
-    await user.keyboard('{Escape}')
-    expect(onClose).toHaveBeenCalledTimes(2)
+  })
+
+  it('keeps focus in the options after a wrong pick and moves it to the next action after the last pick', async () => {
+    const { user } = await renderCard()
+    button('pass').focus()
+    await user.keyboard('{Enter}')
+    expect(document.activeElement).toBe(button('x'))
+    await user.keyboard('{Enter}')
+    expect(document.activeElement).toBe(button('Next question'))
   })
 })

@@ -177,9 +177,11 @@
 }
 
 /* Short options sit two to a row when the panel is wide enough: a phone, or a narrow panel, stacks them. */
-@container location-card (min-width: 400px) {
-  .location-card__options[data-layout='grid'] {
-    grid-template-columns: 1fr 1fr;
+@media (min-width: 720px) {
+  @container location-card (min-width: 400px) {
+    .location-card__options[data-layout='grid'] {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 }
 

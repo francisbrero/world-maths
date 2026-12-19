@@ -64,6 +64,8 @@ export function LocationCard({
   const panelRef = useRef<HTMLElement>(null)
   const bodyRef = useRef<HTMLDivElement>(null)
   const feedbackRef = useRef<HTMLDivElement>(null)
+  const optionsRef = useRef<HTMLDivElement>(null)
+  const footerRef = useRef<HTMLDivElement>(null)
   const { card } = geography
   const isDone = status === 'right' || status === 'done'
 
@@ -93,9 +95,16 @@ export function LocationCard({
     if (stepMoved) bodyRef.current?.focus()
   }, [step, stepMoved])
 
-  // After a pick, bring the feedback (and the hint or explanation) into view: on a phone it can sit below the fold.
+  // After a pick the picked tile is disabled, so focus would fall to the page: move it to the next
+  // thing to do (another option, or Next question / Back to the map). Then bring the feedback (and the
+  // hint or explanation) into view: on a phone it can sit below the fold.
   useEffect(() => {
     if (status === 'idle' || status === 'done') return
+    const next =
+      status === 'wrong'
+        ? optionsRef.current?.querySelector<HTMLButtonElement>('button:not(:disabled)')
+        : footerRef.current?.querySelector<HTMLButtonElement>('button')
+    next?.focus({ preventScroll: true })
     const smooth = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     feedbackRef.current?.scrollIntoView?.({ block: 'nearest', behavior: smooth ? 'smooth' : 'auto' })
   }, [status])
@@ -215,7 +224,7 @@ export function LocationCard({
               <p id={promptId} className="location-card__prompt">
                 {question.prompt}
               </p>
-              <div className="location-card__options" role="group" aria-labelledby={promptId} data-layout={short ? 'grid' : 'list'}>
+              <div ref={optionsRef} className="location-card__options" role="group" aria-labelledby={promptId} data-layout={short ? 'grid' : 'list'}>
                 {question.options.map((option, i) => {
                   const state = optionState(i)
                   return (
@@ -251,7 +260,11 @@ export function LocationCard({
             </div>
           )}
         </div>
-        {footer && <div className="location-card__footer">{footer}</div>}
+        {footer && (
+          <div ref={footerRef} className="location-card__footer">
+            {footer}
+          </div>
+        )}
       </section>
     </>
   )
