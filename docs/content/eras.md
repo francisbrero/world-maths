@@ -7,7 +7,7 @@ The research list for the content track (issue #12). Each era is one game level,
 - **Base map**: the map the level shows (storyline.md decision 4). One of `ancient-world`, `medieval-world`, `early-modern-world`, `modern-world`.
 - **Coordinates**: latitude, longitude in decimal degrees (north and east positive), to 2 places, at the city or site where the work was done.
 - **Date**: approximate; "c." marks an estimate.
-- **Sources**: MacTutor History of Mathematics (University of St Andrews) first, then a museum or encyclopedia page.
+- **Sources**: MacTutor History of Mathematics (University of St Andrews) first, then a museum or encyclopedia page. A source with a note in brackets backs the named claims made in the cards and questions, beyond the breakthrough itself.
 - **Note**: only where the attribution, the place or the date needs a caveat. Keep the caveat when writing the card.
 
 ## Era 1: Ancient
@@ -184,8 +184,8 @@ The research list for the content track (issue #12). Each era is one game level,
 - Breakthrough: Euler showed the Königsberg bridge problem has no solution: no walk crosses each of the city's seven bridges exactly once. The paper is often cited as the earliest in graph theory.
 - People: Leonhard Euler
 - Date: 1735 (published 1741)
-- Sources: [MacTutor: Leonhard Euler](https://mathshistory.st-andrews.ac.uk/Biographies/Euler/); [Euler Archive: Solutio problematis ad geometriam situs pertinentis](https://scholarlycommons.pacific.edu/euler-works/53/)
-- Note: Euler worked in St Petersburg; the pin marks the bridges the problem is about.
+- Sources: [MacTutor: Leonhard Euler](https://mathshistory.st-andrews.ac.uk/Biographies/Euler/); [Euler Archive: Solutio problematis ad geometriam situs pertinentis](https://scholarlycommons.pacific.edu/euler-works/53/); [MacTutor: A history of Topology](https://mathshistory.st-andrews.ac.uk/HistTopics/Topology_in_mathematics/) (Euler's rule: a graph has a path along each edge exactly once if exactly two vertices have odd degree); [Wikipedia: Seven Bridges of Königsberg](https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg) (two islands, Kneiphof and Lomse; four land areas, one touched by 5 bridges and three by 3; at most two land areas can be the ends of a walk)
+- Note: Euler worked in St Petersburg; the pin marks the bridges the problem is about. MacTutor's topology page dates the paper 1736, the date of the journal volume; the Euler Archive gives 1735 (written) and 1741 (published), which the card uses.
 
 ### Göttingen
 
@@ -193,7 +193,7 @@ The research list for the content track (issue #12). Each era is one game level,
 - Breakthrough: Gauss showed a regular 17-sided polygon can be built with ruler and compass, the most important advance in this field since the Greeks.
 - People: Carl Friedrich Gauss
 - Date: 1796
-- Sources: [MacTutor: Carl Friedrich Gauss](https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/); [MacTutor: 30 March](https://mathshistory.st-andrews.ac.uk/OfTheDay/oftheday-03-30/)
+- Sources: [MacTutor: Carl Friedrich Gauss](https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/); [MacTutor: 30 March](https://mathshistory.st-andrews.ac.uk/OfTheDay/oftheday-03-30/); [Wikipedia: Constructible polygon](https://en.wikipedia.org/wiki/Constructible_polygon) (Fermat primes, 2^(2^k) + 1: 3, 5, 17, 257, 65537; a regular n-gon can be built exactly when n is a power of 2 times distinct Fermat primes, Wantzel proving the "only when" in 1837; so the 7-gon and 9-gon cannot be built)
 - Note: He began his mathematical diary with this result on 30 March 1796, while a student at Göttingen (1795–1798).
 
 ### Kazan
@@ -202,7 +202,7 @@ The research list for the content track (issue #12). Each era is one game level,
 - Breakthrough: Lobachevsky published a geometry in which Euclid's parallel postulate does not hold: the first account of non-Euclidean (hyperbolic) geometry in print.
 - People: Nikolai Lobachevsky
 - Date: 1829
-- Sources: [MacTutor: Nikolai Lobachevsky](https://mathshistory.st-andrews.ac.uk/Biographies/Lobachevsky/)
+- Sources: [MacTutor: Nikolai Lobachevsky](https://mathshistory.st-andrews.ac.uk/Biographies/Lobachevsky/); [MacTutor: Non-Euclidean geometry](https://mathshistory.st-andrews.ac.uk/HistTopics/Non-Euclidean_geometry/) (Lobachevsky's form of the postulate: two lines through a point are parallel to a given line; his 1829 paper in the Kazan Messenger); [Wikipedia: Hyperbolic geometry](https://en.wikipedia.org/wiki/Hyperbolic_geometry) (infinitely many lines through the point never meet the given line; a triangle's angles add up to less than 180°)
 - Note: János Bolyai found the same geometry independently.
 
 ### Paris
@@ -228,7 +228,8 @@ The research list for the content track (issue #12). Each era is one game level,
 - Breakthrough: Cantor proved the real numbers cannot be listed one by one: some infinities are bigger than others.
 - People: Georg Cantor
 - Date: 1874
-- Sources: [MacTutor: Georg Cantor](https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/)
+- Sources: [MacTutor: Georg Cantor](https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/); [MacTutor: Joseph Liouville](https://mathshistory.st-andrews.ac.uk/Biographies/Liouville/) (transcendental numbers exist: 1844, with further results in 1851)
+- Note: Liouville's result is dated 1844 or 1851 depending on the source, so the card says "a few decades earlier" than 1874.
 
 ## Era 5: 20th century
 
@@ -241,7 +242,7 @@ The research list for the content track (issue #12). Each era is one game level,
 - Breakthrough: Self-taught, Ramanujan made his own discoveries on divergent series, Bernoulli numbers (a 1911 paper) and continued fractions; in 1913, as a clerk in Madras, he sent G. H. Hardy a long list of unproved theorems, which brought him to Cambridge.
 - People: Srinivasa Ramanujan, G. H. Hardy
 - Date: 1913
-- Sources: [MacTutor: Srinivasa Ramanujan](https://mathshistory.st-andrews.ac.uk/Biographies/Ramanujan/)
+- Sources: [MacTutor: Srinivasa Ramanujan](https://mathshistory.st-andrews.ac.uk/Biographies/Ramanujan/) (he used MacMahon's tables of p(n) to conjecture its properties); [Wikipedia: Ramanujan's congruences](https://en.wikipedia.org/wiki/Ramanujan%27s_congruences) (p(5k + 4) is a multiple of 5, proved in his 1919 paper on p(n))
 
 ### Vienna
 
@@ -249,7 +250,7 @@ The research list for the content track (issue #12). Each era is one game level,
 - Breakthrough: Gödel's incompleteness theorems: any consistent system of axioms that can be listed mechanically and is strong enough for arithmetic contains statements it can neither prove nor disprove.
 - People: Kurt Gödel
 - Date: 1931
-- Sources: [MacTutor: Kurt Gödel](https://mathshistory.st-andrews.ac.uk/Biographies/Godel/)
+- Sources: [MacTutor: Kurt Gödel](https://mathshistory.st-andrews.ac.uk/Biographies/Godel/); [Wikipedia: Gödel numbering](https://en.wikipedia.org/wiki/G%C3%B6del_numbering) (Gödel coded a list of numbers as the product of the first primes raised to those numbers; unique prime factorisation reads the list back)
 
 ### Moscow
 
@@ -257,7 +258,7 @@ The research list for the content track (issue #12). Each era is one game level,
 - Breakthrough: Kolmogorov's Foundations of the Theory of Probability set probability on axioms, the basis used today.
 - People: Andrey Kolmogorov
 - Date: 1933
-- Sources: [MacTutor: Andrey Kolmogorov](https://mathshistory.st-andrews.ac.uk/Biographies/Kolmogorov/)
+- Sources: [MacTutor: Andrey Kolmogorov](https://mathshistory.st-andrews.ac.uk/Biographies/Kolmogorov/); [Wikipedia: Probability axioms](https://en.wikipedia.org/wiki/Probability_axioms) (Kolmogorov's 1933 axioms: every probability is 0 or more, the certain event has probability 1, and the probabilities of events that cannot happen together add up)
 
 ### Cambridge
 
@@ -265,16 +266,17 @@ The research list for the content track (issue #12). Each era is one game level,
 - Breakthrough: Turing's "On Computable Numbers" defined the Turing machine and proved some problems can never be decided by any algorithm.
 - People: Alan Turing
 - Date: 1936 (in print 1936–37)
-- Sources: [MacTutor: Alan Turing](https://mathshistory.st-andrews.ac.uk/Biographies/Turing/)
+- Sources: [MacTutor: Alan Turing](https://mathshistory.st-andrews.ac.uk/Biographies/Turing/); [Wikipedia: Halting problem](https://en.wikipedia.org/wiki/Halting_problem) (Turing's 1936 paper proved related problems undecidable but never used the word "halting"; the halting problem and its name date from the 1950s, with Martin Davis)
+- Note: A question may retell Turing's result as the halting problem, but must not say Turing posed it in that form.
 
 ### Tokyo
 
 - Coordinates: 35.68, 139.69
-- Breakthrough: Taniyama posed the problems that became the conjecture that every elliptic curve over the rational numbers is modular; Shimura later refined it. It was the bridge used to prove Fermat's Last Theorem.
+- Breakthrough: Taniyama posed the problems that became the conjecture that every elliptic curve over the rational numbers is modular; later work by Shimura, and by André Weil, made it precise. It was the bridge used to prove Fermat's Last Theorem.
 - People: Yutaka Taniyama, Goro Shimura
-- Date: 1955 (Shimura's refinement followed)
-- Sources: [MacTutor: Yutaka Taniyama](https://mathshistory.st-andrews.ac.uk/Biographies/Taniyama/); [MacTutor: Goro Shimura](https://mathshistory.st-andrews.ac.uk/Biographies/Shimura/)
-- Note: Taniyama posed the problems at a 1955 symposium in Tokyo and Nikko.
+- Date: 1955 (made precise later by Shimura and Weil)
+- Sources: [MacTutor: Yutaka Taniyama](https://mathshistory.st-andrews.ac.uk/Biographies/Taniyama/); [MacTutor: Goro Shimura](https://mathshistory.st-andrews.ac.uk/Biographies/Shimura/); [MacTutor: Fermat's last theorem](https://mathshistory.st-andrews.ac.uk/HistTopics/Fermat%27s_last_theorem/) ("Further work by Weil and Shimura produced a conjecture"); [Wikipedia: Modularity theorem](https://en.wikipedia.org/wiki/Modularity_theorem) (Taniyama's 1955 version was preliminary and slightly incorrect; Shimura worked with him on its rigour until 1957; Weil took it up in 1967)
+- Note: Taniyama posed the problems at a 1955 symposium in Tokyo and Nikko. Don't credit Shimura alone with the precise form: MacTutor names Weil and Shimura.
 
 ### Princeton
 
@@ -282,5 +284,5 @@ The research list for the content track (issue #12). Each era is one game level,
 - Breakthrough: Wiles proved Fermat's Last Theorem (xⁿ + yⁿ = zⁿ has no solutions in positive whole numbers when n > 2), more than 350 years after Fermat claimed it.
 - People: Andrew Wiles, with Richard Taylor
 - Date: 1994
-- Sources: [MacTutor: Andrew Wiles](https://mathshistory.st-andrews.ac.uk/Biographies/Wiles/)
-- Note: Announced in Cambridge in 1993; a gap was found and closed with Taylor in 1994; published 1995.
+- Sources: [MacTutor: Andrew Wiles](https://mathshistory.st-andrews.ac.uk/Biographies/Wiles/) (in 1998, being over forty, he could not receive a Fields Medal, so the IMU gave him a silver plaque); [MacTutor: Fermat's last theorem](https://mathshistory.st-andrews.ac.uk/HistTopics/Fermat%27s_last_theorem/) (the marginal note was written around 1630; Fermat's one surviving proof, that the area of a right triangle cannot be a square, easily gives the case n = 4); [Wikipedia: Fermat's Last Theorem](https://en.wikipedia.org/wiki/Fermat%27s_Last_Theorem) (the note dated around 1637; the proof by infinite descent); [IMU: Fields Medal](https://www.mathunion.org/imu-awards/fields-medal) (a candidate's 40th birthday must not fall before 1 January of the year of the Congress)
+- Note: Announced in Cambridge in 1993; a gap was found and closed with Taylor in 1994; published 1995. Fermat's marginal note is undated: MacTutor puts it around 1630, most other sources around 1637, so the cards say "the 17th century" or "the 1630s".
