@@ -41,6 +41,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: var(--space-6) var(--space-6) var(--space-7);
+  container: location-card / inline-size;
 }
 
 .location-card__close {
@@ -146,7 +147,6 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-style: italic;
   line-height: 1.4;
 }
 
@@ -176,7 +176,8 @@
   gap: var(--space-3);
 }
 
-@media (min-width: 720px) {
+/* Short options sit two to a row when the panel is wide enough: a phone, or a narrow panel, stacks them. */
+@container location-card (min-width: 400px) {
   .location-card__options[data-layout='grid'] {
     grid-template-columns: 1fr 1fr;
   }

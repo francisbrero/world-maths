@@ -9,8 +9,8 @@ import './LocationCard.css'
 type Status = 'idle' | 'wrong' | 'right' | 'failed' | 'done'
 type Step = 'story' | 'challenge'
 
-/** Options this long or shorter sit two to a row on wide screens; longer ones get a row each. */
-const SHORT_OPTION = 28
+/** Options this long or shorter sit two to a row in a wide panel; longer ones get a row each. */
+const SHORT_OPTION = 16
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
 interface LocationCardProps {
