@@ -12,6 +12,8 @@
 - Princeton says "more than 350 years", as the card does, which holds for both dates of Fermat's note (c. 1630 and c. 1637). decided by: eras.md note
 - No test that every card has a key fact: docs/content.md keeps the field optional. decided by: default
 
+PR: https://github.com/francisbrero/world-maths/pull/55
+
 ## Gates
 
 Gate 1: not asked (background session); requirements taken as written, size S
