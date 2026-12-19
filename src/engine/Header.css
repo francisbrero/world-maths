@@ -38,27 +38,12 @@
   position: relative;
 }
 
-.header__menu-button {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  background: none;
+.button.header__menu-button {
   color: var(--color-ink);
-  cursor: pointer;
 }
 
-.header__menu-button svg {
-  fill: currentColor;
-}
-
-.header__menu-button:hover,
-.header__menu-button[aria-expanded='true'] {
-  border-color: var(--color-line);
-  background: var(--color-surface);
+.button.header__menu-button[aria-expanded='true'] {
+  background: var(--color-accent-soft);
 }
 
 .header__menu {
@@ -75,24 +60,13 @@
   box-shadow: var(--shadow-panel);
 }
 
-.header__menu-item {
-  display: block;
+.button.header__menu-item {
+  justify-content: flex-start;
   width: 100%;
   min-width: 12rem;
-  padding: var(--space-2) var(--space-3);
-  border: none;
-  border-radius: var(--radius-sm);
-  background: none;
+  padding: 0 var(--space-3);
   color: var(--color-ink);
-  font: inherit;
-  font-family: var(--font-body);
-  font-size: var(--text-base);
-  text-align: left;
-  cursor: pointer;
-}
-
-.header__menu-item:hover {
-  background: var(--color-accent-soft);
+  font-weight: 500;
 }
 
 .header__confirm {
@@ -123,32 +97,14 @@
   gap: var(--space-2);
 }
 
-.header__action {
-  min-height: 36px;
-  padding: var(--space-1) var(--space-4);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
-  color: var(--color-ink);
-  font: inherit;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.header__action:hover {
-  border-color: var(--color-ink-muted);
-}
-
-.header__action--danger {
+.button.header__danger {
   border-color: var(--color-danger);
   background: var(--color-danger);
-  color: var(--color-surface);
 }
 
-.header__action--danger:hover {
+.button.header__danger:hover:not(:disabled) {
   border-color: var(--color-danger);
-  filter: brightness(0.92);
+  background: color-mix(in srgb, var(--color-danger) 85%, var(--color-ink));
 }
 
 .level-heading {

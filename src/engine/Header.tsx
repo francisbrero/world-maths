@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { placesText } from './places'
+import { Button, IconButton } from './ui'
 import './Header.css'
 
 export interface HeaderProps {
@@ -19,10 +20,10 @@ export function Header({ done, total, onReset }: HeaderProps) {
   const [menu, setMenu] = useState<'closed' | 'open' | 'confirm'>('closed')
   const id = useId()
   const wrapRef = useRef<HTMLDivElement>(null)
-  const toggleRef = useRef<HTMLButtonElement>(null)
-  const cancelRef = useRef<HTMLButtonElement>(null)
+  // The shared Button takes no ref, so find the buttons to focus inside the menu's wrapper.
+  const focusIn = (selector: string) => wrapRef.current?.querySelector<HTMLElement>(selector)?.focus()
 
-  // Close on Escape (back to the menu button) or on a press outside the menu.
+  // Close on Escape (back to the menu button), or on a press or focus outside the menu.
   useEffect(() => {
     if (menu === 'closed') return
     const onPointerDown = (event: Event) => {
@@ -31,24 +32,30 @@ export function Header({ done, total, onReset }: HeaderProps) {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
       setMenu('closed')
-      toggleRef.current?.focus()
+      focusIn('.header__menu-button')
+    }
+    // Tabbing out of the menu closes it too.
+    const onFocusIn = (event: FocusEvent) => {
+      if (!wrapRef.current?.contains(event.target as Node)) setMenu('closed')
     }
     document.addEventListener('pointerdown', onPointerDown)
     document.addEventListener('keydown', onKeyDown)
+    document.addEventListener('focusin', onFocusIn)
     return () => {
       document.removeEventListener('pointerdown', onPointerDown)
       document.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('focusin', onFocusIn)
     }
   }, [menu])
 
   // The safe choice has focus when the confirmation appears.
   useEffect(() => {
-    if (menu === 'confirm') cancelRef.current?.focus()
+    if (menu === 'confirm') focusIn('.header__cancel')
   }, [menu])
 
   const close = () => {
     setMenu('closed')
-    toggleRef.current?.focus()
+    focusIn('.header__menu-button')
   }
 
   return (
@@ -57,27 +64,25 @@ export function Header({ done, total, onReset }: HeaderProps) {
       <div className="header__end">
         <p className="header__progress">{placesText(done, total)}</p>
         <div ref={wrapRef} className="header__menu-wrap">
-          <button
-            ref={toggleRef}
-            type="button"
+          <IconButton
+            label="Menu"
             className="header__menu-button"
-            aria-label="Menu"
             aria-expanded={menu !== 'closed'}
             aria-controls={menu === 'closed' ? undefined : `${id}-menu`}
             onClick={() => setMenu((m) => (m === 'closed' ? 'open' : 'closed'))}
           >
-            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="currentColor">
               <circle cx="4" cy="10" r="1.75" />
               <circle cx="10" cy="10" r="1.75" />
               <circle cx="16" cy="10" r="1.75" />
             </svg>
-          </button>
+          </IconButton>
           {menu !== 'closed' && (
             <div id={`${id}-menu`} className="header__menu">
               {menu === 'open' ? (
-                <button type="button" className="header__menu-item" onClick={() => setMenu('confirm')}>
+                <Button variant="ghost" className="header__menu-item" onClick={() => setMenu('confirm')}>
                   Reset progress
-                </button>
+                </Button>
               ) : (
                 <div
                   className="header__confirm"
@@ -92,19 +97,19 @@ export function Header({ done, total, onReset }: HeaderProps) {
                     Every place you completed, in every level, will be cleared.
                   </p>
                   <div className="header__confirm-actions">
-                    <button ref={cancelRef} type="button" className="header__action" onClick={close}>
+                    <Button variant="secondary" size="sm" className="header__cancel" onClick={close}>
                       Cancel
-                    </button>
-                    <button
-                      type="button"
-                      className="header__action header__action--danger"
+                    </Button>
+                    <Button
+                      size="sm"
+                      className="header__danger"
                       onClick={() => {
                         close()
                         onReset()
                       }}
                     >
                       Reset
-                    </button>
+                    </Button>
                   </div>
                 </div>
               )}

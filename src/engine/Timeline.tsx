@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { isLevelComplete, isLevelUnlocked, type Progress } from './progress'
 import type { Level } from './types'
+import { IconButton } from './ui'
 import './Timeline.css'
 
 export interface TimelineProps {
@@ -124,28 +125,30 @@ export function Timeline({ levels, progress, currentIndex, onSelect }: TimelineP
       </ol>
       {edges.before && (
         <div className="timeline__edge timeline__edge--before">
-          <button
-            type="button"
+          <IconButton
+            label="Earlier levels"
+            variant="secondary"
+            size="sm"
             className="timeline__arrow"
-            aria-label="Earlier levels"
             tabIndex={-1}
             onClick={() => scrollByStop(-1)}
           >
             <ChevronIcon direction="before" />
-          </button>
+          </IconButton>
         </div>
       )}
       {edges.after && (
         <div className="timeline__edge timeline__edge--after">
-          <button
-            type="button"
+          <IconButton
+            label="Later levels"
+            variant="secondary"
+            size="sm"
             className="timeline__arrow"
-            aria-label="Later levels"
             tabIndex={-1}
             onClick={() => scrollByStop(1)}
           >
             <ChevronIcon direction="after" />
-          </button>
+          </IconButton>
         </div>
       )}
     </nav>
@@ -171,7 +174,7 @@ function LockIcon() {
 
 function ChevronIcon({ direction }: { direction: 'before' | 'after' }) {
   return (
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+    <svg viewBox="0 0 16 16">
       <path
         d={direction === 'before' ? 'M10 3.5 5.5 8l4.5 4.5' : 'M6 3.5 10.5 8 6 12.5'}
         fill="none"

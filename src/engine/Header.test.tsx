@@ -58,10 +58,15 @@ describe('Header', () => {
     expect(screen.queryByRole('alertdialog')).toBeNull()
   })
 
-  it('closes the menu on Escape or a click outside, without resetting', async () => {
+  it('closes the menu on Escape, a click outside or a tab out of it, without resetting', async () => {
     const onReset = vi.fn()
     const user = userEvent.setup()
-    render(<Header done={0} total={6} onReset={onReset} />)
+    render(
+      <>
+        <Header done={0} total={6} onReset={onReset} />
+        <button type="button">After</button>
+      </>,
+    )
 
     await user.click(menuButton())
     await user.click(screen.getByRole('button', { name: 'Reset progress' }))
@@ -72,6 +77,13 @@ describe('Header', () => {
     await user.click(menuButton())
     await user.click(screen.getByRole('heading', { name: 'World Maths' }))
     expect(screen.queryByRole('button', { name: 'Reset progress' })).toBeNull()
+
+    await user.click(menuButton())
+    await user.click(screen.getByRole('button', { name: 'Reset progress' }))
+    await user.tab()
+    await user.tab()
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'After' }))
+    expect(screen.queryByRole('alertdialog')).toBeNull()
     expect(onReset).not.toHaveBeenCalled()
   })
 })

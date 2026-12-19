@@ -173,16 +173,9 @@
   background: linear-gradient(to left, var(--color-paper) 35%, transparent);
 }
 
-.timeline__arrow {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid var(--color-line);
+/* Two classes, so the round shape beats the shared button's corners. */
+.button.timeline__arrow {
   border-radius: 50%;
-  background: var(--color-surface);
   color: var(--color-ink);
-  cursor: pointer;
   pointer-events: auto;
 }

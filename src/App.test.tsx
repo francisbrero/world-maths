@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { loadLevels } from './engine/loadLevels'
+import { placesText } from './engine/places'
 import type { Level } from './engine/types'
 
 // The app plays fixture levels, so these tests don't depend on real content.
@@ -90,11 +91,11 @@ describe('App', () => {
     render(<App />)
     const total = level.geographies.length
     const bar = () => screen.getByRole('progressbar', { name: 'Level progress' })
-    expect(screen.getByText(`0 of ${total} ${total === 1 ? 'place' : 'places'}`)).toBeTruthy()
+    expect(screen.getByText(placesText(0, total))).toBeTruthy()
     expect(bar().getAttribute('aria-valuenow')).toBe('0')
 
     await completeLevel(user, level)
-    expect(screen.getByText(`${total} of ${total} ${total === 1 ? 'place' : 'places'}`)).toBeTruthy()
+    expect(screen.getByText(placesText(total, total))).toBeTruthy()
     expect(bar().getAttribute('aria-valuenow')).toBe(String(total))
 
     await user.click(screen.getByRole('button', { name: 'Next level' }))
