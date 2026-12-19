@@ -158,6 +158,18 @@ describe('layoutMap', () => {
     expect(regions).toEqual([null, { dx: 0, dy: 0 }])
   })
 
+  it('keeps region names the same CSS pixels clear of pins whatever the scale', () => {
+    // A name drawn at a fixed CSS size: 12 CSS px tall at 1 px per map unit, 24 at 2.
+    // A dot 3 CSS px under it hides it; 6 CSS px under it leaves it.
+    for (const scale of [1, 2]) {
+      const name = region(100, 50)
+      const bottom = (50 + 2) * scale
+      const pinAt = (gap: number) => [{ x: 100 * scale, y: bottom + gap + DOT / 2, w: 0, h: 0 }]
+      expect(layoutMap(pinAt(3), [name], 400, 200, scale, DOT).regions, `${scale} px per unit`).toEqual([null])
+      expect(layoutMap(pinAt(6), [name], 400, 200, scale, DOT).regions, `${scale} px per unit`).toEqual([{ dx: 0, dy: 0 }])
+    }
+  })
+
   it('keeps region names the same CSS pixels from the edge whatever the scale', () => {
     // 6 CSS px of room: 6 map units at 1 px per unit, 12 at half a pixel.
     const [atOne] = layoutMap([], [region(395, 100)], 400, 200, 1, DOT).regions

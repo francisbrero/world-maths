@@ -102,7 +102,9 @@
   fill: var(--map-region);
   fill-opacity: 0.75;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 10px;
+  /* The same CSS size at any map width: --map-unit, map units per CSS pixel,
+     is set by WorldMap once it knows the map's width. */
+  font-size: calc(var(--map-region-size) * var(--map-unit, 1));
   font-style: italic;
   letter-spacing: 0.06em;
   text-transform: uppercase;

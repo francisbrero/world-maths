@@ -54,6 +54,11 @@ export function WorldMap({ mapId, geographies, doneIds = [], openId = null, onSe
       const width = root.clientWidth
       if (!width) return
       const scale = width / MAP_WIDTH
+      // Region names keep one CSS size at any map width: the SVG draws them
+      // `scale` times their font size, so they are set 1 / scale times as big
+      // (--map-unit in WorldMap.css). `size` is that font size in map units.
+      root.style.setProperty('--map-unit', String(1 / scale))
+      const size = parseFloat(getComputedStyle(root).getPropertyValue('--map-region-size')) / scale
       const buttons = [...root.querySelectorAll<HTMLElement>('.world-map__pin')]
       const dot = buttons[0]?.offsetWidth ?? 0
       const spots = spreadPins(
@@ -67,17 +72,25 @@ export function WorldMap({ mapId, geographies, doneIds = [], openId = null, onSe
         return { ...spots[i], w: label?.offsetWidth ?? 0, h: label?.offsetHeight ?? 0 }
       })
       // Region names in map units, as drawn at their place: getBBox includes
-      // any shift already applied, so it is taken off again.
+      // any shift already applied, so it is taken off again. The browser may
+      // not have applied the new font size yet, so each box is scaled from the
+      // size it was drawn at to `size`, about its place.
       const texts = [...root.querySelectorAll<SVGTextElement>('.world-map__region')]
       const measured = texts.every((text) => typeof text.getBBox === 'function')
       const regions = measured
         ? texts.map((text, i) => {
             const [x, y] = anchors[i]
             const box = text.getBBox()
+            const k = size / parseFloat(getComputedStyle(text).fontSize) || 1
             return {
               x,
               y,
-              box: { x: box.x - Number(text.getAttribute('x')) + x, y: box.y - Number(text.getAttribute('y')) + y, w: box.width, h: box.height },
+              box: {
+                x: (box.x - Number(text.getAttribute('x'))) * k + x,
+                y: (box.y - Number(text.getAttribute('y'))) * k + y,
+                w: box.width * k,
+                h: box.height * k,
+              },
             }
           })
         : []

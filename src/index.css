@@ -61,6 +61,8 @@
   --map-early-modern-sea: #cfe0e8;
   --map-early-modern-land: #f7f0dc;
   --map-early-modern-ink: #2f3e4e;
+  /* Region names on the base maps, the same size on a phone and a laptop. */
+  --map-region-size: 10px;
 
   color-scheme: light;
 }
