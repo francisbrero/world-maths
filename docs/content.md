@@ -65,7 +65,9 @@ The base map's region names follow the same frame. A name that the edge of the
 map would cut is moved inside it; a name whose place is off the map, that would
 overlap a name listed before it in the map file, or that a pin or its name
 would cover or crowd, is hidden. So a level shows only the names around its
-locations.
+locations. Region names are drawn at one size, 10 CSS px (`--map-region-size`
+in `src/index.css`), on a phone as on a laptop, so they stay readable; a phone
+shows fewer of them, only those with room clear of the pins.
 
 `npm test` checks every level on a laptop and a phone screen: no two dots
 touch, even with one highlighted, every name sits clearly nearer its own dot
@@ -73,7 +75,9 @@ than any other, and no name overlaps another name or dot. It estimates each
 name's width from its length. When a level fails, shorten a long `name` or move
 a pin to the city that best fits the card. It also checks that every level
 shows at least two whole region names on a laptop; when one doesn't, add names
-near its locations to its base map.
+near its locations to its base map. A name placed by hand beside a pin is
+listed in `mustShow` in `levels.test.ts`, so the test fails if a pin or its
+name hides it on a laptop.
 
 ## An example
 
@@ -145,7 +149,8 @@ All four are drawn from [Natural Earth](https://www.naturalearthdata.com/) 1:110
 data (public domain), shipped by the `world-atlas` package (ISC licence). The
 region names of each base map live in `src/content/maps/<id>.json` as
 `{ "name", "lat", "lon" }` entries, placed like pins. They mark the region
-roughly, away from the pins of [eras.md](content/eras.md). List the
+roughly, on its land and away from the pins of [eras.md](content/eras.md);
+`npm test` fails when a name's place is in the sea. List the
 names that matter most first: when two would overlap at a level's zoom, the
 later one is hidden. Pins land in the same place on every base map, so a level
 needs only its geographies' lat/long.

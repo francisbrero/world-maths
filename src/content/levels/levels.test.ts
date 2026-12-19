@@ -1,3 +1,4 @@
+import { geoContains } from 'd3-geo'
 import { describe, expect, it } from 'vitest'
 import { frameProjection } from '../../engine/frame'
 import { labelBox, layoutMap, placeLabels, type Box } from '../../engine/labels'
@@ -122,8 +123,17 @@ describe.each(levels.map((l) => [l.id, l] as const))('%s level map', (_id, level
   })
 })
 
-// Region names are 10 map units tall (WorldMap.css); their widths are
-// estimated from the name's length, like the pin names above.
+// Region names are drawn 10 CSS px at any map width (--map-region-size in
+// index.css; keep in step), so in map units they grow as the map narrows.
+// Their widths are estimated from the name's length, like the pin names above.
+const REGION_FONT = 10
+
+// Names a level's laptop map must show: the ones placed by hand next to its
+// pins, which a pin or a pin's name would otherwise hide.
+const mustShow: Record<string, string[]> = {
+  medieval: ['Al-Andalus', 'Byzantium', 'Gurjara', 'Kerala'],
+}
+
 describe.each(levels.map((l) => [l.id, l] as const))('%s level region names', (_id, level) => {
   it.each(screens)('are whole on a $screen, and at least two show on a laptop', ({ screen, width, font, dot }) => {
     const frame = frameProjection(level.geographies.map((g) => [g.lon, g.lat] as const))
@@ -140,10 +150,11 @@ describe.each(levels.map((l) => [l.id, l] as const))('%s level region names', (_
     )
     const pins = level.geographies.map(({ name }, i) => ({ ...spots[i], w: name.length * font * 0.6, h: font * 1.2 }))
     const names = getBaseMap(level.map).labels
+    const size = REGION_FONT / scale
     const regions = names.map(({ name, lon, lat }) => {
       const [x, y] = frame([lon, lat])!
-      const w = name.length * 8
-      return { x, y, box: { x: x - w / 2, y: y - 10, w, h: 12 } }
+      const w = name.length * size * 0.8
+      return { x, y, box: { x: x - w / 2, y: y - size, w, h: size * 1.2 } }
     })
     const placed = layoutMap(pins, regions, MAP_WIDTH, MAP_HEIGHT, scale, pinSize(dot)).regions
     const shown = regions.flatMap(({ box }, i) => {
@@ -156,6 +167,17 @@ describe.each(levels.map((l) => [l.id, l] as const))('%s level region names', (_
       expect(box.y, box.name).toBeGreaterThanOrEqual(0)
       expect(box.y + box.h, box.name).toBeLessThanOrEqual(MAP_HEIGHT)
     }
-    if (screen === 'laptop') expect(shown.length).toBeGreaterThanOrEqual(2)
+    if (screen === 'laptop') {
+      expect(shown.length).toBeGreaterThanOrEqual(2)
+      expect(shown.map((box) => box.name)).toEqual(expect.arrayContaining(mustShow[level.id] ?? []))
+    }
+  })
+})
+
+// A region name marks its region's land: its place is never in the sea.
+describe.each([...new Set(levels.map((l) => l.map))])('%s region names', (mapId) => {
+  const land = getBaseMap('ancient-world').shapes
+  it.each(getBaseMap(mapId).labels.map((label) => [label.name, label] as const))('%s sits on land', (_name, { lon, lat }) => {
+    expect(geoContains(land, [lon, lat])).toBe(true)
   })
 })

@@ -29,8 +29,8 @@ const GAP = 4
 const LABEL_PAD = 2
 /** Room kept between a region name and the edge of the map, in CSS pixels: clear of the frame's rounded corners. */
 const REGION_PAD = 6
-/** Room a region name needs around it, clear of every dot and pin name, in map units (it scales with the name). */
-const REGION_CLEAR = 6
+/** Room a region name needs around it, clear of every dot and pin name, in CSS pixels (names are drawn at a fixed CSS size). */
+const REGION_CLEAR = 4
 /** Weight of covering a label, a dot or the map edge, per pixel, against covering a soft box. */
 const HARD = 1000
 /** Cost of a label that sits nearer another pin's dot than its own, so it reads as that pin's. */
@@ -194,7 +194,7 @@ export function layoutMap(
   const boxes = shown.map(({ box }) => box)
   const offsets = placeLabels(pins, width * scale, height * scale, dot, boxes)
   const covered = coveredBy(
-    boxes.map((box) => grow(box, REGION_CLEAR * scale)),
+    boxes.map((box) => grow(box, REGION_CLEAR)),
     pins,
     offsets,
     dot,

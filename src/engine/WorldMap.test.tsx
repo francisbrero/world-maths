@@ -194,11 +194,11 @@ describe('WorldMap', () => {
     const place = { id: 'p', name: 'P', lat: 43.7, lon: 10.4 }
     const frame = frameProjection([[place.lon, place.lat]])
     const labels = getBaseMap('medieval-world').labels
-    // Every name is 300 by 120 map units, centred on its place.
+    // Every name is 300 by 200 map units, centred on its place.
     Object.defineProperty(SVGElement.prototype, 'getBBox', {
       configurable: true,
       value(this: SVGTextElement) {
-        return { x: Number(this.getAttribute('x')) - 150, y: Number(this.getAttribute('y')) - 60, width: 300, height: 120 }
+        return { x: Number(this.getAttribute('x')) - 150, y: Number(this.getAttribute('y')) - 100, width: 300, height: 200 }
       },
     })
     try {
@@ -216,14 +216,46 @@ describe('WorldMap', () => {
         const [x, y] = [Number(text.getAttribute('x')), Number(text.getAttribute('y'))]
         expect(x - 150, labels[i].name).toBeGreaterThanOrEqual(0)
         expect(x + 150, labels[i].name).toBeLessThanOrEqual(MAP_WIDTH)
-        expect(y - 60, labels[i].name).toBeGreaterThanOrEqual(0)
-        expect(y + 60, labels[i].name).toBeLessThanOrEqual(MAP_HEIGHT)
+        expect(y - 100, labels[i].name).toBeGreaterThanOrEqual(0)
+        expect(y + 100, labels[i].name).toBeLessThanOrEqual(MAP_HEIGHT)
       })
       // Names cut by a side edge and by the top or bottom edge where they were placed now show, moved inside.
       const shown = texts.filter((text) => text.getAttribute('visibility') !== 'hidden')
       const placedAt = (text: SVGTextElement) => frame([labels[texts.indexOf(text)].lon, labels[texts.indexOf(text)].lat])!
       expect(shown.some((text) => Number(text.getAttribute('x')) !== placedAt(text)[0])).toBe(true)
       expect(shown.some((text) => Number(text.getAttribute('y')) !== placedAt(text)[1])).toBe(true)
+    } finally {
+      delete (SVGElement.prototype as { getBBox?: unknown }).getBBox
+    }
+  })
+
+  it.each([
+    ['not yet applied', '10px', true],
+    ['already applied', `${10 / (324 / MAP_WIDTH)}px`, false],
+  ])('lays out region names at one CSS size on any map, the new size %s', (_case, drawnAt, allHidden) => {
+    // On a 324px map, 10 CSS px names are 10 / scale map units: about 3 times
+    // the size they are drawn at when the browser hasn't applied that size yet.
+    fakeLayout(324)
+    const real = window.getComputedStyle.bind(window)
+    vi.spyOn(window, 'getComputedStyle').mockImplementation((element) => {
+      if (element.classList.contains('world-map__region')) return { fontSize: drawnAt } as CSSStyleDeclaration
+      if (element.classList.contains('world-map')) return { getPropertyValue: (name: string) => (name === '--map-region-size' ? '10px' : '') } as CSSStyleDeclaration
+      return real(element)
+    })
+    // Every name is drawn 400 map units wide, centred on its place: it fits the
+    // 960-unit map as drawn, but not at 3 times that.
+    Object.defineProperty(SVGElement.prototype, 'getBBox', {
+      configurable: true,
+      value(this: SVGTextElement) {
+        return { x: Number(this.getAttribute('x')) - 200, y: Number(this.getAttribute('y')) - 10, width: 400, height: 12 }
+      },
+    })
+    try {
+      const { container } = render(<WorldMap mapId="modern-world" geographies={[]} onSelect={() => {}} />)
+      const root = container.querySelector<HTMLElement>('.world-map')!
+      expect(Number(root.style.getPropertyValue('--map-unit'))).toBeCloseTo(MAP_WIDTH / 324)
+      const hidden = [...container.querySelectorAll('.world-map__region')].map((text) => text.getAttribute('visibility') === 'hidden')
+      expect(hidden.every(Boolean)).toBe(allHidden)
     } finally {
       delete (SVGElement.prototype as { getBBox?: unknown }).getBBox
     }
