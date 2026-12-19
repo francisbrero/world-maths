@@ -34,12 +34,11 @@
   }
 }
 
-.app__overlay {
-  position: fixed;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  background: var(--color-scrim);
-  overflow-y: auto;
+/* With a location card open on a wide screen, the page moves left so the map stays
+   visible and usable beside the panel (LocationCard.css sets its width). */
+@media (min-width: 720px) {
+  .app[data-card-open] {
+    width: auto;
+    margin-right: var(--location-card-width);
+  }
 }
