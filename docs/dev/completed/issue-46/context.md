@@ -45,6 +45,7 @@ No CI in this repo (profile: none). The local pre-PR gate (npm run verify) is th
 
 ## Test Evidence
 
+- Rebased again on origin/main 1fea58d (#48 map look and level-complete panel, #53): clean, npm run verify pass, 192 tests; screenshots re-shot.
 - npm run verify at 11f5cdf after rebasing on origin/main 7d5ab70 (#45 and #47 merged): pass, 186 tests.
 - Mutations, each seen failing: focus not restored on close (App focus test fails); Escape listener removed (LocationCard Escape test and App focus test fail); card opens on the challenge (14 LocationCard tests fail); keyFact length check removed (validate "key fact too long" fails); focus not moved after a pick (2 LocationCard tests fail).
 
