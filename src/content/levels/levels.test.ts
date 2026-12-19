@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { frameProjection } from '../../engine/frame'
 import { labelBox, layoutMap, placeLabels, type Box } from '../../engine/labels'
 import { getBaseMap, MAP_HEIGHT, MAP_WIDTH } from '../../engine/maps'
+import { pinSize, pinSpacing, spreadPins } from '../../engine/spread'
 import { validateLevel } from '../../engine/validate'
 import { levelFiles, levels } from './index'
 
@@ -45,23 +46,67 @@ describe.each(levels.map((l) => [l.id, l] as const))('%s level content', (_id, l
 const intersects = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
 
 // The map at a laptop (1280x800) and a phone (390x844) screen: its width in
-// pixels, the label font size and the dot size there (WorldMap.css: --text-sm
-// labels and 20px dots, 12px labels and 14px dots under 600px; keep in step). Label
-// widths are estimated from the name's length, as jsdom draws no text.
+// pixels, the label font size, the dot size and the ring round it there
+// (WorldMap.css: --text-sm labels and 20px dots, 12px labels and 14px dots
+// under 600px, a 3.5px ring; hovered, focused or open: scaled 1.15 with a
+// 4.5px ring; keep in step). Label widths are estimated from the name's length,
+// as jsdom draws no text. Pins are nudged apart first, as WorldMap does.
 const screens = [
-  { screen: 'laptop', width: 888, font: 14, dot: 20 },
-  { screen: 'phone', width: 324, font: 12, dot: 14 },
+  { screen: 'laptop', width: 896, font: 14, dot: 20 },
+  { screen: 'phone', width: 358, font: 12, dot: 14 },
 ]
+const RING = 3.5
+const HIGHLIGHT = { scale: 1.15, ring: 4.5 }
 
 describe.each(levels.map((l) => [l.id, l] as const))('%s level map', (_id, level) => {
-  it.each(screens)('fits every label without overlap on a $screen', ({ width, font, dot }) => {
+  const layout = ({ width, font, dot }: (typeof screens)[number]) => {
     const frame = frameProjection(level.geographies.map((g) => [g.lon, g.lat] as const))
     const scale = width / MAP_WIDTH
-    const pins = level.geographies.map(({ lon, lat, name }) => {
+    const height = MAP_HEIGHT * scale
+    const truth = level.geographies.map(({ lon, lat }) => {
       const [x, y] = frame([lon, lat])!
-      return { name, x: x * scale, y: y * scale, w: name.length * font * 0.6, h: font * 1.2 }
+      return { x: x * scale, y: y * scale }
     })
-    const offsets = placeLabels(pins, width, MAP_HEIGHT * scale, dot)
+    const spots = spreadPins(truth, pinSpacing(dot), width, height)
+    const pins = level.geographies.map(({ name }, i) => ({ name, ...spots[i], w: name.length * font * 0.6, h: font * 1.2 }))
+    return { truth, pins, offsets: placeLabels(pins, width, height, pinSize(dot)) }
+  }
+
+  it.each(screens)('keeps every two dots apart on a $screen, even with one highlighted', (screen) => {
+    const { pins } = layout(screen)
+    const rest = screen.dot / 2 + RING
+    const lit = (screen.dot / 2 + HIGHLIGHT.ring) * HIGHLIGHT.scale
+    const touching = pins.flatMap((a, i) =>
+      pins.slice(i + 1).flatMap((b) => {
+        const d = Math.hypot(a.x - b.x, a.y - b.y)
+        return d < 2 * rest + 2 || d <= rest + lit ? [`${a.name} / ${b.name}`] : []
+      }),
+    )
+    expect(touching).toEqual([])
+  })
+
+  it.each(screens)('keeps every nudged pin over its true spot on a $screen', (screen) => {
+    const { truth, pins } = layout(screen)
+    const rest = screen.dot / 2 + RING
+    const adrift = pins.flatMap((p, i) => (Math.hypot(p.x - truth[i].x, p.y - truth[i].y) >= rest ? [p.name] : []))
+    expect(adrift).toEqual([])
+  })
+
+  it.each(screens)('puts every label clearly nearer its own dot than any other on a $screen', (screen) => {
+    const { pins, offsets } = layout(screen)
+    const gap = (b: Box, x: number, y: number) => Math.hypot(Math.max(b.x - x, 0, x - b.x - b.w), Math.max(b.y - y, 0, y - b.y - b.h))
+    const misread = pins.flatMap((a, i) => {
+      const box = labelBox(a, offsets[i])
+      const own = gap(box, a.x, a.y)
+      return pins.flatMap((b, j) => (j !== i && gap(box, b.x, b.y) < own + 0.5 ? [`${a.name} label / ${b.name} dot`] : []))
+    })
+    expect(misread).toEqual([])
+  })
+
+  it.each(screens)('fits every label without overlap on a $screen', (screen) => {
+    // A dot's ring counts: a label touching it reads as that pin's.
+    const dot = screen.dot + 2 * RING
+    const { pins, offsets } = layout(screen)
     const boxes = pins.map((pin, i) => labelBox(pin, offsets[i]))
     const clashes = pins.flatMap((a, i) =>
       pins.flatMap((b, j) => {
@@ -83,17 +128,24 @@ describe.each(levels.map((l) => [l.id, l] as const))('%s level region names', (_
   it.each(screens)('are whole on a $screen, and at least two show on a laptop', ({ screen, width, font, dot }) => {
     const frame = frameProjection(level.geographies.map((g) => [g.lon, g.lat] as const))
     const scale = width / MAP_WIDTH
-    const pins = level.geographies.map(({ lon, lat, name }) => {
-      const [x, y] = frame([lon, lat])!
-      return { x: x * scale, y: y * scale, w: name.length * font * 0.6, h: font * 1.2 }
-    })
+    // Pins nudged apart, as WorldMap does.
+    const spots = spreadPins(
+      level.geographies.map(({ lon, lat }) => {
+        const [x, y] = frame([lon, lat])!
+        return { x: x * scale, y: y * scale }
+      }),
+      pinSpacing(dot),
+      width,
+      MAP_HEIGHT * scale,
+    )
+    const pins = level.geographies.map(({ name }, i) => ({ ...spots[i], w: name.length * font * 0.6, h: font * 1.2 }))
     const names = getBaseMap(level.map).labels
     const regions = names.map(({ name, lon, lat }) => {
       const [x, y] = frame([lon, lat])!
       const w = name.length * 8
       return { x, y, box: { x: x - w / 2, y: y - 10, w, h: 12 } }
     })
-    const placed = layoutMap(pins, regions, MAP_WIDTH, MAP_HEIGHT, scale, dot).regions
+    const placed = layoutMap(pins, regions, MAP_WIDTH, MAP_HEIGHT, scale, pinSize(dot)).regions
     const shown = regions.flatMap(({ box }, i) => {
       const shift = placed[i]
       return shift ? [{ name: names[i].name, x: box.x + shift.dx, y: box.y + shift.dy, w: box.w, h: box.h }] : []

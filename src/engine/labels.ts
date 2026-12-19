@@ -35,10 +35,17 @@ const REGION_CLEAR = 6
 const HARD = 1000
 /** Cost of a label that sits nearer another pin's dot than its own, so it reads as that pin's. */
 const MISLEADING = 400
+/** How much nearer its own dot than any other a label must be, so a near tie counts as misleading too. */
+const CLEAR = 2
 
-/** Candidate spots around a dot of radius r, in order of preference: right, left, above, below, then the diagonals. */
+/**
+ * Candidate spots around a dot of radius r, in order of preference: right,
+ * left, above, below, the diagonals, then above and below with the label
+ * flush with the dot's left or right edge.
+ */
 function candidates({ w, h }: PinLabel, r: number): Offset[] {
   const d = r * Math.SQRT1_2
+  const edge = r - GAP
   return [
     { dx: r, dy: -h / 2 },
     { dx: -r - w, dy: -h / 2 },
@@ -48,6 +55,10 @@ function candidates({ w, h }: PinLabel, r: number): Offset[] {
     { dx: d, dy: d },
     { dx: -d - w, dy: -d - h },
     { dx: -d - w, dy: d },
+    { dx: -edge, dy: -r - h },
+    { dx: -edge, dy: r },
+    { dx: edge - w, dy: -r - h },
+    { dx: edge - w, dy: r },
   ]
 }
 
@@ -120,7 +131,7 @@ export function placeLabels(pins: readonly PinLabel[], width: number, height: nu
     pins.forEach((pin, j) => {
       if (j === i) return
       hard += overlap(grow(box, LABEL_PAD), labelBox(pin, spots[j][choice[j]])) + overlap(box, dots[j])
-      if (distance(box, pin.x, pin.y) < own) misleading++
+      if (distance(box, pin.x, pin.y) < own + CLEAR) misleading++
     })
     const covered = soft.reduce((sum, b) => sum + overlap(box, b), 0)
     return HARD * hard + MISLEADING * misleading + covered + c
@@ -131,7 +142,7 @@ export function placeLabels(pins: readonly PinLabel[], width: number, height: nu
   // cheapest result: one start can get stuck where another doesn't.
   let best: number[] = []
   let bestTotal = Infinity
-  for (let start = 0; start < 8; start++) {
+  for (let start = 0; start < spots[0]?.length; start++) {
     choice = pins.map(() => start)
     for (let pass = 0; pass < 20; pass++) {
       let moved = false

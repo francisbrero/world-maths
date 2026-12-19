@@ -3,6 +3,7 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { frameProjection } from './frame'
 import { layoutMap, type Offset } from './labels'
 import { getBaseMap, graticule, MAP_HEIGHT, MAP_WIDTH } from './maps'
+import { pinSize, pinSpacing, spreadPins } from './spread'
 import type { Geography } from './types'
 import './WorldMap.css'
 
@@ -19,7 +20,8 @@ export interface WorldMapProps {
 
 /**
  * A world map as SVG, drawn from the named base map and framed on the
- * geographies, with one pin button per geography. Each pin's label is placed
+ * geographies, with one pin button per geography. Pins too close for their
+ * dots to stay apart are nudged apart, just enough. Each pin's label is placed
  * beside its dot where it covers no other label or dot. A region name is
  * moved inside the frame when it would be cut by its edge, and hidden when
  * its place is off the map, it would overlap an earlier name, or it lies under
@@ -34,8 +36,14 @@ export function WorldMap({ mapId, geographies, doneIds = [], openId = null, onSe
   const anchors = useMemo(() => baseMap.labels.map(({ lon, lat }) => projection([lon, lat]) ?? [0, 0]), [baseMap, projection])
 
   const rootRef = useRef<HTMLDivElement>(null)
-  // Each region name's shift from its place, or null when it is hidden.
-  const [placed, setPlaced] = useState<{ offsets: Offset[]; regions: (Offset | null)[] }>({ offsets: [], regions: [] })
+  // spots: where each pin's dot is drawn, in map units; its true spot unless
+  // nudged apart. regions: each region name's shift from its place, or null
+  // when it is hidden.
+  const [placed, setPlaced] = useState<{ spots: [number, number][]; offsets: Offset[]; regions: (Offset | null)[] }>({
+    spots: [],
+    offsets: [],
+    regions: [],
+  })
 
   // Label sizes and the map's width are only known once drawn, and change
   // with the screen: measure, then place the labels in CSS pixels.
@@ -47,9 +55,16 @@ export function WorldMap({ mapId, geographies, doneIds = [], openId = null, onSe
       if (!width) return
       const scale = width / MAP_WIDTH
       const buttons = [...root.querySelectorAll<HTMLElement>('.world-map__pin')]
+      const dot = buttons[0]?.offsetWidth ?? 0
+      const spots = spreadPins(
+        pins.map(([x, y]) => ({ x: x * scale, y: y * scale })),
+        pinSpacing(dot),
+        width,
+        MAP_HEIGHT * scale,
+      )
       const labels = buttons.map((button, i) => {
         const label = button.querySelector<HTMLElement>('.world-map__label')
-        return { x: pins[i][0] * scale, y: pins[i][1] * scale, w: label?.offsetWidth ?? 0, h: label?.offsetHeight ?? 0 }
+        return { ...spots[i], w: label?.offsetWidth ?? 0, h: label?.offsetHeight ?? 0 }
       })
       // Region names in map units, as drawn at their place: getBBox includes
       // any shift already applied, so it is taken off again.
@@ -66,8 +81,11 @@ export function WorldMap({ mapId, geographies, doneIds = [], openId = null, onSe
             }
           })
         : []
-      const dot = buttons[0]?.offsetWidth ?? 0
-      setPlaced(layoutMap(labels, regions, MAP_WIDTH, MAP_HEIGHT, scale, dot))
+      // Labels and region names keep clear of the ring drawn round a dot too.
+      setPlaced({
+        spots: spots.map(({ x, y }) => [x / scale, y / scale]),
+        ...layoutMap(labels, regions, MAP_WIDTH, MAP_HEIGHT, scale, pinSize(dot)),
+      })
     }
     place()
     if (typeof ResizeObserver === 'undefined') return
@@ -102,7 +120,7 @@ export function WorldMap({ mapId, geographies, doneIds = [], openId = null, onSe
         })}
       </svg>
       {geographies.map(({ id, name }, i) => {
-        const [x, y] = pins[i]
+        const [x, y] = placed.spots[i] ?? pins[i]
         const done = doneIds.includes(id)
         const offset = placed.offsets[i]
         return (

@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { frameProjection } from './frame'
 import { labelBox, type Box } from './labels'
 import { getBaseMap, MAP_HEIGHT, MAP_WIDTH, projection } from './maps'
+import { pinSize, pinSpacing } from './spread'
 import { WorldMap } from './WorldMap'
 
 const geographies = [
@@ -110,14 +111,15 @@ describe('WorldMap', () => {
   })
 
   it('places labels of close pins, in CSS pixels, where they cover no other label or dot', () => {
-    // On a 324px map the pins are about 10px apart, one above the other: two
-    // labels on the right would overlap. In map units (960 wide) they would not.
+    // On a 324px map the pins are side by side and, even nudged apart, nearer
+    // than a label's width: A's label on the right would cover B's dot. In map
+    // units (960 wide) it would not.
     const width = 324
     const scale = width / MAP_WIDTH
     fakeLayout(width)
     const close = [
       { id: 'a', name: 'A', lat: 0, lon: 0 },
-      { id: 'b', name: 'B', lat: -1.4, lon: 0 },
+      { id: 'b', name: 'B', lat: 0, lon: 1.4 },
     ]
     render(<WorldMap mapId="modern-world" geographies={close} onSelect={() => {}} />)
     const pins = close.map(({ name }) => {
@@ -125,11 +127,49 @@ describe('WorldMap', () => {
       const [x, y] = pinPosition(pin)
       return { x: x * scale, y: y * scale, w: 80, h: 16, offset: labelOffset(pin) }
     })
-    expect(Math.abs(pins[0].y - pins[1].y)).toBeLessThan(16)
+    expect(Math.abs(pins[0].x - pins[1].x)).toBeLessThan(80)
     const [a, b] = pins.map((p) => labelBox(p, p.offset))
     expect(intersects(a, b)).toBe(false)
-    expect(intersects(a, { x: pins[1].x - 6, y: pins[1].y - 6, w: 12, h: 12 })).toBe(false)
-    expect(intersects(b, { x: pins[0].x - 6, y: pins[0].y - 6, w: 12, h: 12 })).toBe(false)
+    // Clear of the other pin's ring too, not just its dot, and of its own.
+    const size = pinSize(12)
+    const gap = (box: Box, x: number, y: number) => Math.hypot(Math.max(box.x - x, 0, x - box.x - box.w), Math.max(box.y - y, 0, y - box.y - box.h))
+    expect(gap(a, pins[0].x, pins[0].y)).toBeGreaterThan(size / 2 + 2)
+    expect(gap(b, pins[1].x, pins[1].y)).toBeGreaterThan(size / 2 + 2)
+    expect(intersects(a, { x: pins[1].x - size / 2, y: pins[1].y - size / 2, w: size, h: size })).toBe(false)
+    expect(intersects(b, { x: pins[0].x - size / 2, y: pins[0].y - size / 2, w: size, h: size })).toBe(false)
+  })
+
+  it('nudges pins too close for their dots apart, just enough', () => {
+    // About 9px apart on a 324px map: their 12px dots would overlap.
+    const width = 324
+    const scale = width / MAP_WIDTH
+    fakeLayout(width)
+    const close = [
+      { id: 'a', name: 'A', lat: 0, lon: 0 },
+      { id: 'b', name: 'B', lat: 0, lon: 1.2 },
+      { id: 'c', name: 'C', lat: 30, lon: 40 },
+    ]
+    render(<WorldMap mapId="modern-world" geographies={close} onSelect={() => {}} />)
+    const frame = frameProjection(close.map((g) => [g.lon, g.lat] as const))
+    const truth = close.map(({ lon, lat }) => frame([lon, lat])!)
+    const [a, b, c] = close.map(({ name }) => pinPosition(screen.getByRole('button', { name })))
+    expect(Math.hypot(truth[0][0] - truth[1][0], truth[0][1] - truth[1][1]) * scale).toBeLessThan(12)
+    expect(Math.hypot(a[0] - b[0], a[1] - b[1]) * scale).toBeGreaterThanOrEqual(pinSpacing(12))
+    // Each label sits beside its own dot as drawn, clear of the other pin's ring.
+    const size = pinSize(12)
+    const [la, lb] = [a, b].map((spot, i) => {
+      const { dx, dy } = labelOffset(screen.getByRole('button', { name: close[i].name }))
+      return labelBox({ x: spot[0] * scale, y: spot[1] * scale, w: 80, h: 16 }, { dx, dy })
+    })
+    const ring = ([x, y]: [number, number]) => ({ x: x * scale - size / 2, y: y * scale - size / 2, w: size, h: size })
+    expect(intersects(la, lb)).toBe(false)
+    expect(intersects(la, ring(b))).toBe(false)
+    expect(intersects(lb, ring(a))).toBe(false)
+    // The far pin stays on its place.
+    expect(c[0]).toBeCloseTo(truth[2][0])
+    expect(c[1]).toBeCloseTo(truth[2][1])
+    // Each nudged pin still covers its true spot.
+    ;[a, b].forEach((spot, i) => expect(Math.hypot(spot[0] - truth[i][0], spot[1] - truth[i][1]) * scale).toBeLessThan(size / 2))
   })
 
   it('hides a region name a pin covers', () => {

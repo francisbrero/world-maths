@@ -141,7 +141,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(16px, -50%);
+  transform: translate(17.5px, -50%);
   white-space: nowrap;
   line-height: 1.2;
   letter-spacing: 0.01em;
@@ -164,6 +164,8 @@
   box-sizing: border-box;
   border-radius: 50%;
   background: var(--color-ink);
+  /* The 3.5px ring, and the hover ring and scale below, are copied in
+     src/engine/spread.ts and src/content/levels/levels.test.ts: keep in step. */
   box-shadow:
     0 0 0 2px var(--color-surface),
     0 0 0 3.5px var(--pin-ring);
@@ -209,7 +211,7 @@
   }
 
   .world-map__label {
-    transform: translate(12px, -50%);
+    transform: translate(14.5px, -50%);
   }
 
   .world-map__dot {

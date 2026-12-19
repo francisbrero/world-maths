@@ -71,6 +71,20 @@ describe('placeLabels', () => {
     expect(a.x + a.w).toBeLessThan(200)
   })
 
+  it('puts a label above or below, flush with its dot, when the centred and diagonal spots are blocked', () => {
+    // A at the left edge: left, centred and left-diagonal spots fall off the map;
+    // B's dot blocks the right, C's and D's dots the right diagonals.
+    const pins = [
+      { x: 20, y: 100, w: 60, h: 14 },
+      { x: 50, y: 100, w: 1, h: 1 },
+      { x: 85, y: 92, w: 1, h: 1 },
+      { x: 85, y: 108, w: 1, h: 1 },
+    ]
+    const boxes = place(pins)
+    expect(collisions(pins, boxes)).toEqual([])
+    expect(boxes[0].x).toBe(20 - DOT / 2)
+  })
+
   it('avoids a soft box when there is another free spot', () => {
     const soft = [{ x: 110, y: 90, w: 60, h: 20 }]
     const [box] = place([{ x: 100, y: 100, w: 50, h: 14 }], 400, 200, soft)
