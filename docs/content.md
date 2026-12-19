@@ -56,14 +56,21 @@ Era N of [eras.md](content/eras.md) is order N, so the Ancient level is order
 The map frames each level on its own: it zooms in on the level's locations,
 with room around them, up to 8 times the whole-world view. Each pin's name goes
 beside its dot (right, left, above, below or a diagonal), wherever it covers no
-other name or dot. A region name of the base map that a pin or its name would
-cover is hidden. Nothing to set in the level file.
+other name or dot. Nothing to set in the level file.
+
+The base map's region names follow the same frame. A name that the edge of the
+map would cut is moved inside it; a name whose place is off the map, that would
+overlap a name listed before it in the map file, or that a pin or its name
+would cover or crowd, is hidden. So a level shows only the names around its
+locations.
 
 `npm test` checks that every level's names fit without overlap on a laptop and
 a phone screen, using an estimate of each name's width. When a level fails,
 shorten a long `name` or move a pin to the city that best fits the card.
 Places a degree or two apart (Göttingen and Halle, say) still fit their names,
-but their dots touch on a phone.
+but their dots touch on a phone. It also checks that every level shows at
+least two whole region names on a laptop; when one doesn't, add names near its
+locations to its base map.
 
 ## An example
 
@@ -128,16 +135,17 @@ A level's `map` names one of these (storyline.md, decision 4):
 |---|---|
 | `ancient-world` | A parchment map of the land with no modern borders, a graticule and region names of the era (Egypt, Mesopotamia, Persia…). |
 | `medieval-world` | Vellum land in brown ink with no borders or graticule, and region names of c. 500 to 1450 in red (Abbasid Caliphate, Song China, Kerala…). |
-| `early-modern-world` | An engraved sea chart: pale blue sea, cream land, a graticule and region names of c. 1450 to 1700 (Ottoman Empire, Mughal Empire, Ming China…). |
-| `modern-world` | Today's countries and borders. |
+| `early-modern-world` | An engraved sea chart: pale blue sea, cream land, a graticule and region names of c. 1450 to 1700 (Ottoman Empire, France, Dutch Republic…). |
+| `modern-world` | Today's countries and borders, and the names of some of today's countries (United States, France, India…). |
 
 All four are drawn from [Natural Earth](https://www.naturalearthdata.com/) 1:110m
 data (public domain), shipped by the `world-atlas` package (ISC licence). The
-region names of the three historical maps live in `src/content/maps/<id>.json`
-as `{ "name", "lat", "lon" }` entries, placed like pins. They mark the region
-roughly, nudged so that no two names, and no name and a pin from
-[eras.md](content/eras.md), overlap on a laptop screen. Pins land in the same
-place on every base map, so a level needs only its geographies' lat/long.
+region names of each base map live in `src/content/maps/<id>.json` as
+`{ "name", "lat", "lon" }` entries, placed like pins. They mark the region
+roughly, away from the pins of [eras.md](content/eras.md). List the
+names that matter most first: when two would overlap at a level's zoom, the
+later one is hidden. Pins land in the same place on every base map, so a level
+needs only its geographies' lat/long.
 
 `npm test` fails when a level names a base map that doesn't exist. Adding a
 new base map is engine work in `src/engine/maps.ts`.

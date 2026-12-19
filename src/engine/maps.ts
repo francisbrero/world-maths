@@ -7,6 +7,7 @@ import countries110m from 'world-atlas/countries-110m.json'
 import ancientWorld from '../content/maps/ancient-world.json'
 import earlyModernWorld from '../content/maps/early-modern-world.json'
 import medievalWorld from '../content/maps/medieval-world.json'
+import modernWorld from '../content/maps/modern-world.json'
 
 // Base maps a level can name in its `map` field. Shapes are Natural Earth 1:110m
 // (public domain) from the world-atlas package; labels are map data files in
@@ -47,7 +48,7 @@ const baseMaps: Record<string, BaseMap> = {
   'modern-world': {
     theme: 'modern',
     shapes: feature(countries, countries.objects.countries),
-    labels: [],
+    labels: modernWorld.labels,
     graticule: false,
   },
   'ancient-world': {

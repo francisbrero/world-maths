@@ -39,6 +39,31 @@
       "name": "Songhai Empire",
       "lat": 16,
       "lon": 0
+    },
+    {
+      "name": "Scotland",
+      "lat": 57.3,
+      "lon": -4.6
+    },
+    {
+      "name": "England",
+      "lat": 51,
+      "lon": -1.8
+    },
+    {
+      "name": "Dutch Republic",
+      "lat": 53.3,
+      "lon": 6.6
+    },
+    {
+      "name": "France",
+      "lat": 46.6,
+      "lon": 2.4
+    },
+    {
+      "name": "Papal States",
+      "lat": 42.9,
+      "lon": 12.6
     }
   ]
 }

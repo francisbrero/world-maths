@@ -1,7 +1,7 @@
 import { geoPath } from 'd3-geo'
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { frameProjection } from './frame'
-import { coveredBy, placeLabels, type Box, type Offset } from './labels'
+import { layoutMap, type Offset } from './labels'
 import { getBaseMap, graticule, MAP_HEIGHT, MAP_WIDTH } from './maps'
 import type { Geography } from './types'
 import './WorldMap.css'
@@ -20,8 +20,10 @@ export interface WorldMapProps {
 /**
  * A world map as SVG, drawn from the named base map and framed on the
  * geographies, with one pin button per geography. Each pin's label is placed
- * beside its dot where it covers no other label or dot; a region name under
- * a dot, or under a label that can't avoid it, is hidden.
+ * beside its dot where it covers no other label or dot. A region name is
+ * moved inside the frame when it would be cut by its edge, and hidden when
+ * its place is off the map, it would overlap an earlier name, or it lies under
+ * a dot or under a label that can't avoid it.
  */
 export function WorldMap({ mapId, geographies, doneIds = [], openId = null, onSelect }: WorldMapProps) {
   const baseMap = getBaseMap(mapId)
@@ -29,9 +31,11 @@ export function WorldMap({ mapId, geographies, doneIds = [], openId = null, onSe
   const path = useMemo(() => geoPath(projection), [projection])
   const shapes = useMemo(() => baseMap.shapes.features.map((f) => path(f) ?? ''), [baseMap, path])
   const pins = useMemo(() => geographies.map(({ lon, lat }) => projection([lon, lat]) ?? [0, 0]), [geographies, projection])
+  const anchors = useMemo(() => baseMap.labels.map(({ lon, lat }) => projection([lon, lat]) ?? [0, 0]), [baseMap, projection])
 
   const rootRef = useRef<HTMLDivElement>(null)
-  const [placed, setPlaced] = useState<{ offsets: Offset[]; hiddenRegions: boolean[] }>({ offsets: [], hiddenRegions: [] })
+  // Each region name's shift from its place, or null when it is hidden.
+  const [placed, setPlaced] = useState<{ offsets: Offset[]; regions: (Offset | null)[] }>({ offsets: [], regions: [] })
 
   // Label sizes and the map's width are only known once drawn, and change
   // with the screen: measure, then place the labels in CSS pixels.
@@ -47,21 +51,30 @@ export function WorldMap({ mapId, geographies, doneIds = [], openId = null, onSe
         const label = button.querySelector<HTMLElement>('.world-map__label')
         return { x: pins[i][0] * scale, y: pins[i][1] * scale, w: label?.offsetWidth ?? 0, h: label?.offsetHeight ?? 0 }
       })
-      const regions: Box[] = [...root.querySelectorAll<SVGTextElement>('.world-map__region')].flatMap((text) => {
-        if (typeof text.getBBox !== 'function') return []
-        const { x, y, width: w, height: h } = text.getBBox()
-        return [{ x: x * scale, y: y * scale, w: w * scale, h: h * scale }]
-      })
+      // Region names in map units, as drawn at their place: getBBox includes
+      // any shift already applied, so it is taken off again.
+      const texts = [...root.querySelectorAll<SVGTextElement>('.world-map__region')]
+      const measured = texts.every((text) => typeof text.getBBox === 'function')
+      const regions = measured
+        ? texts.map((text, i) => {
+            const [x, y] = anchors[i]
+            const box = text.getBBox()
+            return {
+              x,
+              y,
+              box: { x: box.x - Number(text.getAttribute('x')) + x, y: box.y - Number(text.getAttribute('y')) + y, w: box.width, h: box.height },
+            }
+          })
+        : []
       const dot = buttons[0]?.offsetWidth ?? 0
-      const offsets = placeLabels(labels, width, MAP_HEIGHT * scale, dot, regions)
-      setPlaced({ offsets, hiddenRegions: coveredBy(regions, labels, offsets, dot) })
+      setPlaced(layoutMap(labels, regions, MAP_WIDTH, MAP_HEIGHT, scale, dot))
     }
     place()
     if (typeof ResizeObserver === 'undefined') return
     const observer = new ResizeObserver(place)
     observer.observe(root)
     return () => observer.disconnect()
-  }, [pins])
+  }, [pins, anchors])
 
   return (
     <div ref={rootRef} className="world-map" data-map={mapId} data-theme={baseMap.theme}>
@@ -71,16 +84,17 @@ export function WorldMap({ mapId, geographies, doneIds = [], openId = null, onSe
         {shapes.map((d, i) => (
           <path key={i} className="world-map__shape" d={d} />
         ))}
-        {baseMap.labels.map(({ name, lat, lon }, i) => {
-          const [x, y] = projection([lon, lat]) ?? [0, 0]
+        {baseMap.labels.map(({ name }, i) => {
+          const [x, y] = anchors[i]
+          const shift = placed.regions[i]
           return (
             <text
               key={name}
               className="world-map__region"
-              x={x}
-              y={y}
+              x={x + (shift?.dx ?? 0)}
+              y={y + (shift?.dy ?? 0)}
               textAnchor="middle"
-              visibility={placed.hiddenRegions[i] ? 'hidden' : undefined}
+              visibility={shift === null ? 'hidden' : undefined}
             >
               {name}
             </text>
