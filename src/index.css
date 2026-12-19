@@ -1,5 +1,7 @@
 /* Design tokens: the editorial atlas look (storyline.md, decision 11).
-   Every colour in src/ CSS reads one of these. Light theme only. */
+   Every UI colour in src/ CSS reads one of these. The era base-map palettes
+   in WorldMap.css are map paint and stay there until the map redesign (#48).
+   Light theme only. */
 :root {
   --color-paper: #f6f1e7;
   --color-surface: #fffdf8;
@@ -52,9 +54,19 @@
   box-sizing: border-box;
 }
 
+/* The root size the rem-based map pins and labels were sized for (see the
+   label fixture in src/content/levels/levels.test.ts). Text sizes use the
+   px tokens. */
 html {
+  font-size: 18px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+}
+
+@media (max-width: 1024px) {
+  html {
+    font-size: 16px;
+  }
 }
 
 body {
