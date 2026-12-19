@@ -14,6 +14,8 @@
 - Key fact: rendered upright in Fraunces at --text-xl with an accent rule; the self-hosted Fraunces has no italic, and font-synthesis is off. decided by: default
 - Rebased on #45 (Button, Chip, IconButton used for the close button, back link, footer actions and chips) and on #47 (Header).
 
+PR: https://github.com/francisbrero/world-maths/pull/54
+
 ## Gates
 
 Gate 1: not asked (background session); requirements taken as written, size M
