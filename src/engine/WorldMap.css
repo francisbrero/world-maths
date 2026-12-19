@@ -1,7 +1,15 @@
+/* The map is framed as a panel. The border is a ring in the shadow, so it
+   takes no room: the pins' percentages stay true to the drawing. */
 .world-map {
   position: relative;
   width: 100%;
   aspect-ratio: 960 / 500;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow:
+    0 0 0 1px var(--color-line),
+    var(--shadow-panel);
   /* Remounted per level (keyed by level id), so the new era's map fades in. */
   animation: world-map-in 600ms ease-out both;
 }
@@ -15,48 +23,83 @@
   }
 }
 
-.world-map svg {
+.world-map > svg {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.world-map__sphere {
-  fill: var(--color-paper);
-  stroke: var(--color-line);
-}
-
-.world-map__shape {
-  fill: var(--color-line);
-  stroke: var(--color-surface);
-  stroke-width: 0.5;
+/* Map paint. Each theme sets the colours from the --map-* tokens in index.css;
+   the rules below draw with them. The modern theme is a quiet atlas (soft
+   grey-blue sea, paper land, fine borders) so the pins carry the colour. */
+.world-map {
+  --map-sea: var(--map-modern-sea);
+  --map-sea-edge: var(--map-modern-sea-edge);
+  --map-land: var(--map-modern-land);
+  --map-ink: var(--map-modern-border);
+  --map-region: var(--map-ancient-region);
+  --map-land-stroke: 0.5;
 }
 
 /* The ancient theme: a parchment map of the land with no modern borders. */
-.world-map[data-theme='ancient'] .world-map__sphere {
-  fill: #dfe7df;
-  stroke: #8b6f47;
+.world-map[data-theme='ancient'] {
+  --map-sea: var(--map-ancient-sea);
+  --map-sea-edge: var(--map-ancient-ink);
+  --map-land: var(--map-ancient-land);
+  --map-ink: var(--map-ancient-ink);
+  --map-land-stroke: 0.7;
 }
 
-.world-map[data-theme='ancient'] .world-map__shape {
-  fill: #efe2c4;
-  stroke: #8b6f47;
-  stroke-width: 0.7;
+/* The medieval theme: vellum land drawn in brown ink, region names in red
+   like a manuscript's rubrics, no graticule. */
+.world-map[data-theme='medieval'] {
+  --map-sea: var(--map-medieval-sea);
+  --map-sea-edge: var(--map-medieval-ink);
+  --map-land: var(--map-medieval-land);
+  --map-ink: var(--map-medieval-ink);
+  --map-region: var(--map-medieval-region);
+  --map-land-stroke: 0.9;
 }
 
-.world-map[data-theme='ancient'] .world-map__pin {
-  color: #2b1d0e;
+/* The early modern theme: an engraved sea chart, pale blue sea, cream land
+   and dark ink, with a graticule. */
+.world-map[data-theme='early-modern'] {
+  --map-sea: var(--map-early-modern-sea);
+  --map-sea-edge: var(--map-early-modern-ink);
+  --map-land: var(--map-early-modern-land);
+  --map-ink: var(--map-early-modern-ink);
+  --map-region: var(--map-early-modern-ink);
+  --map-land-stroke: 0.6;
+}
+
+.world-map__sphere {
+  fill: var(--map-sea);
+  stroke: var(--map-sea-edge);
+}
+
+.world-map[data-theme='medieval'] .world-map__sphere {
+  stroke-width: 1.5;
+}
+
+.world-map__shape {
+  fill: var(--map-land);
+  stroke: var(--map-ink);
+  stroke-width: var(--map-land-stroke);
 }
 
 .world-map__graticule {
   fill: none;
-  stroke: #8b6f47;
+  stroke: var(--map-ink);
   stroke-opacity: 0.2;
   stroke-width: 0.5;
 }
 
+.world-map[data-theme='early-modern'] .world-map__graticule {
+  stroke-opacity: 0.25;
+}
+
 .world-map__region {
-  fill: #6b4f2a;
+  fill: var(--map-region);
   fill-opacity: 0.75;
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 10px;
@@ -65,59 +108,16 @@
   text-transform: uppercase;
 }
 
-/* The medieval theme: vellum land drawn in brown ink, region names in red
-   like a manuscript's rubrics, no graticule. */
-.world-map[data-theme='medieval'] .world-map__sphere {
-  fill: #c8d3c4;
-  stroke: #5a3e1b;
-  stroke-width: 1.5;
-}
-
-.world-map[data-theme='medieval'] .world-map__shape {
-  fill: #ead6a6;
-  stroke: #5a3e1b;
-  stroke-width: 0.9;
-}
-
 .world-map[data-theme='medieval'] .world-map__region {
-  fill: #9b2c1f;
   fill-opacity: 0.85;
   font-style: normal;
   font-weight: 600;
 }
 
-.world-map[data-theme='medieval'] .world-map__pin {
-  color: #2b1d0e;
-}
-
-/* The early modern theme: an engraved sea chart, pale blue sea, cream land
-   and dark ink, with a graticule. */
-.world-map[data-theme='early-modern'] .world-map__sphere {
-  fill: #cfe0e8;
-  stroke: #2f3e4e;
-}
-
-.world-map[data-theme='early-modern'] .world-map__shape {
-  fill: #f7f0dc;
-  stroke: #2f3e4e;
-  stroke-width: 0.6;
-}
-
-.world-map[data-theme='early-modern'] .world-map__graticule {
-  stroke: #2f3e4e;
-  stroke-opacity: 0.25;
-}
-
-.world-map[data-theme='early-modern'] .world-map__region {
-  fill: #2f3e4e;
-}
-
-.world-map[data-theme='early-modern'] .world-map__pin {
-  color: #1c2733;
-}
-
-/* The button is the dot, centred on the place; its label sits beside it, where
-   WorldMap places it (on the right until then). */
+/* Pins: the button is the dot, centred on the place; its label sits beside it,
+   where WorldMap places it (on the right until then). Ink dots with an accent
+   ring; a done place is a success dot with a check; hover, focus and the pin
+   whose card is open enlarge the dot and widen its ring. */
 .world-map__pin {
   position: absolute;
   transform: translate(-50%, -50%);
@@ -126,48 +126,95 @@
   border: none;
   background: none;
   color: var(--color-ink);
-  font: inherit;
-  font-size: 0.85rem;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.world-map__pin:focus-visible {
+  outline: none;
 }
 
 .world-map__label {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(0.9rem, -50%);
+  transform: translate(16px, -50%);
   white-space: nowrap;
   line-height: 1.2;
+  letter-spacing: 0.01em;
+  /* A soft paper halo, so the name reads over land, sea and borders. */
+  text-shadow:
+    0 0 1px var(--color-paper),
+    1px 0 1px var(--color-paper),
+    -1px 0 1px var(--color-paper),
+    0 1px 1px var(--color-paper),
+    0 -1px 1px var(--color-paper),
+    0 0 6px var(--color-paper);
 }
 
 .world-map__dot {
+  --pin-ring: var(--color-accent);
   display: grid;
   place-items: center;
-  width: 1.2rem;
-  height: 1.2rem;
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
   border-radius: 50%;
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  font-size: 0.8rem;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 40%, transparent);
+  background: var(--color-ink);
+  box-shadow:
+    0 0 0 2px var(--color-surface),
+    0 0 0 3.5px var(--pin-ring);
+  transition:
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out;
 }
 
 .world-map__pin[data-state='done'] .world-map__dot {
+  --pin-ring: var(--color-success);
   background: var(--color-success);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-success) 40%, transparent);
+}
+
+.world-map__check {
+  width: 70%;
+  height: 70%;
+  fill: none;
+  stroke: var(--color-on-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.world-map__pin:hover .world-map__dot,
+.world-map__pin:focus-visible .world-map__dot,
+.world-map__pin[data-open] .world-map__dot {
+  transform: scale(1.15);
+  box-shadow:
+    0 0 0 2px var(--color-surface),
+    0 0 0 4.5px var(--pin-ring),
+    0 0 0 7px color-mix(in srgb, var(--pin-ring) 22%, transparent);
+}
+
+.world-map__pin[data-open] .world-map__label {
+  font-weight: 600;
 }
 
 /* Phones: smaller dots and labels, so close places stay apart. The label and
    dot sizes here are copied in src/content/levels/levels.test.ts: keep in step. */
 @media (max-width: 600px) {
   .world-map__pin {
-    font-size: 0.75rem;
+    font-size: 12px;
+  }
+
+  .world-map__label {
+    transform: translate(12px, -50%);
   }
 
   .world-map__dot {
-    width: 0.9rem;
-    height: 0.9rem;
-    font-size: 0.6rem;
+    width: 14px;
+    height: 14px;
   }
 }
 
@@ -175,10 +222,8 @@
   .world-map {
     animation: none;
   }
-}
 
-.world-map__pin:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 4px;
-  border-radius: 4px;
+  .world-map__dot {
+    transition: none;
+  }
 }

@@ -12,6 +12,8 @@ export interface WorldMapProps {
   geographies: Pick<Geography, 'id' | 'name' | 'lat' | 'lon'>[]
   /** Ids of the geographies the player has completed. */
   doneIds?: readonly string[]
+  /** Id of the geography whose card is open: its pin stays highlighted. */
+  openId?: string | null
   onSelect: (geographyId: string) => void
 }
 
@@ -21,7 +23,7 @@ export interface WorldMapProps {
  * beside its dot where it covers no other label or dot; a region name under
  * a dot, or under a label that can't avoid it, is hidden.
  */
-export function WorldMap({ mapId, geographies, doneIds = [], onSelect }: WorldMapProps) {
+export function WorldMap({ mapId, geographies, doneIds = [], openId = null, onSelect }: WorldMapProps) {
   const baseMap = getBaseMap(mapId)
   const projection = useMemo(() => frameProjection(geographies.map(({ lon, lat }) => [lon, lat] as const)), [geographies])
   const path = useMemo(() => geoPath(projection), [projection])
@@ -95,12 +97,17 @@ export function WorldMap({ mapId, geographies, doneIds = [], onSelect }: WorldMa
             type="button"
             className="world-map__pin"
             data-state={done ? 'done' : 'not-done'}
+            data-open={id === openId || undefined}
             aria-label={done ? `${name} (done)` : name}
             style={{ left: `${(x / MAP_WIDTH) * 100}%`, top: `${(y / MAP_HEIGHT) * 100}%` }}
             onClick={() => onSelect(id)}
           >
             <span className="world-map__dot" aria-hidden="true">
-              {done ? '✓' : ''}
+              {done && (
+                <svg className="world-map__check" viewBox="0 0 12 12">
+                  <path d="M2.5 6.4 4.9 8.7 9.5 3.6" />
+                </svg>
+              )}
             </span>
             <span className="world-map__label" style={offset && { transform: `translate(${offset.dx}px, ${offset.dy}px)` }}>
               {name}

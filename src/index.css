@@ -1,7 +1,6 @@
 /* Design tokens: the editorial atlas look (storyline.md, decision 11).
-   Every UI colour in src/ CSS reads one of these. The era base-map palettes
-   in WorldMap.css are map paint and stay there until the map redesign (#48).
-   Light theme only. */
+   Every UI colour in src/ CSS reads one of these, the base maps' paint too
+   (--map-*, used by WorldMap.css). Light theme only. */
 :root {
   --color-paper: #f6f1e7;
   --color-surface: #fffdf8;
@@ -44,6 +43,24 @@
   --shadow-panel: 0 1px 2px rgb(74 52 24 / 0.06), 0 8px 24px -6px rgb(74 52 24 / 0.14);
 
   --measure: 62ch;
+
+  /* Base-map paint, one set per theme (sea, land, ink for coasts and
+     graticule, region names). */
+  --map-modern-sea: #dde6e6;
+  --map-modern-sea-edge: #b9c7c9;
+  --map-modern-land: #fbf8f1;
+  --map-modern-border: #c9b99c;
+  --map-ancient-sea: #dfe7df;
+  --map-ancient-land: #efe2c4;
+  --map-ancient-ink: #8b6f47;
+  --map-ancient-region: #6b4f2a;
+  --map-medieval-sea: #c8d3c4;
+  --map-medieval-land: #ead6a6;
+  --map-medieval-ink: #5a3e1b;
+  --map-medieval-region: #9b2c1f;
+  --map-early-modern-sea: #cfe0e8;
+  --map-early-modern-land: #f7f0dc;
+  --map-early-modern-ink: #2f3e4e;
 
   color-scheme: light;
 }

@@ -13,32 +13,24 @@
   }
 }
 
-.app__banner {
-  margin: 0 auto 1rem;
-  padding: 0.75rem 1rem;
-  border-radius: 8px;
-  background: var(--color-success);
-  color: var(--color-on-accent);
-  font-weight: 600;
-  animation: app-banner-in 500ms ease-out both;
+/* The map and the level-complete panel share one grid cell, so the panel
+   lies over the map and the cell grows when the panel is the taller. */
+.app__stage {
+  display: grid;
 }
 
-.app__banner p {
-  margin: 0;
+.app__stage > * {
+  grid-area: 1 / 1;
 }
 
-.app__banner .button {
-  margin-top: var(--space-2);
+.app__map {
+  align-self: center;
 }
 
-@keyframes app-banner-in {
-  from {
-    opacity: 0;
-    transform: translateY(-1rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+/* Phones: the map is too short to hold the panel, so the panel takes its place. */
+@media (max-width: 600px) {
+  .app__stage:has(.level-complete) > .app__map {
+    visibility: hidden;
   }
 }
 
@@ -50,10 +42,4 @@
   padding: 1rem;
   background: var(--color-scrim);
   overflow-y: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .app__banner {
-    animation: none;
-  }
 }
