@@ -90,3 +90,5 @@ Settled on 2026-12-18. Change a row here when a decision changes.
 | 8 | Audience and difficulty | Curious adults and teens; questions answerable in under 2 minutes without a calculator |
 | 9 | First eras | The placeholder levels are gone (#26): the game opens on the Ancient level (`01-ancient.json`, order 1) and era N of the list is order N. Five eras, each with 3 to 6 locations, are listed in [docs/content/eras.md](docs/content/eras.md) (#12) |
 | 10 | Workflow tooling | The `hg` plugin's AISDLC (`/hg:fix-issue`), trimmed for a personal repo: no CI gate and no releases for now |
+| 11 | Visual style | **Editorial atlas** (#45): warm paper background (#F6F1E7), surface #FFFDF8, deep ink text (#1F2A37), one terracotta accent (#B4532A), Fraunces serif headings and Inter sans body text, both self-hosted. Light theme only. The design tokens live in `src/index.css`, the shared Button, Chip and IconButton in `src/engine/ui/` |
+| 12 | Card layout | **Story, then challenge** (#45): the card is a side panel (a bottom sheet on phones) that tells the story first, then a "Take the challenge" step with large answer tiles |
