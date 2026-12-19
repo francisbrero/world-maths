@@ -333,7 +333,7 @@
           "options": ["Yes, given enough memory", "No: no such program can exist", "Yes, by running it for an hour", "Only if the program is written in binary"],
           "answerIndex": 1,
           "hint": "This is exactly the kind of problem the paper showed no algorithm can decide.",
-          "explanation": "No such program can exist. Running a program for an hour does not help: it might stop one second later. More memory or a different alphabet does not change the answer."
+          "explanation": "No such program can exist. Running a program for an hour does not help: it might stop one second later. More memory or a different alphabet does not change the answer. Turing never used the word 'halting' in his published work: the name came in the 1950s."
         },
         {
           "id": "universal",
@@ -403,7 +403,7 @@
         "date": "1955",
         "history": [
           "Yutaka Taniyama (1927–1958) and Goro Shimura (1930–2019) studied mathematics at the University of Tokyo in the hard years after the Second World War. They worked closely together and wrote a book in Japanese, Modern Number Theory (1957).",
-          "At a 1955 symposium on algebraic number theory held in Tokyo and Nikko, Taniyama posed a set of problems. They led to a bold conjecture: every elliptic curve over the rational numbers is modular. An elliptic curve here is an equation such as y² = x³ − x, and 'modular' means it is tied to modular forms, functions with a great deal of symmetry from quite another part of mathematics. Shimura later refined the idea into a precise statement.",
+          "At a 1955 symposium on algebraic number theory held in Tokyo and Nikko, Taniyama posed a set of problems. They led to a bold conjecture: every elliptic curve over the rational numbers is modular. An elliptic curve here is an equation such as y² = x³ − x, and 'modular' means it is tied to modular forms, functions with a great deal of symmetry from quite another part of mathematics. Later work by Shimura, and by André Weil, made the conjecture precise.",
           "Taniyama died in Tokyo in 1958, aged 31; Shimura moved to Princeton in 1962 and lived there for the rest of his life. In the 1980s it was shown that the conjecture would imply Fermat's Last Theorem, and it became the bridge Andrew Wiles used to prove it in 1994."
         ]
       },
@@ -450,11 +450,11 @@
         },
         {
           "id": "shimura",
-          "prompt": "What did Goro Shimura do with Taniyama's idea?",
-          "options": ["He refined it into a precise conjecture", "He proved it in 1955", "He showed it was false", "He translated it from French"],
+          "prompt": "Taniyama posed his problems in 1955. What did later work by Goro Shimura, and by André Weil, do with them?",
+          "options": ["They made them into a precise conjecture", "They proved them in 1955", "They showed they were false", "They translated them from French"],
           "answerIndex": 0,
-          "hint": "That is why the conjecture often carries both names.",
-          "explanation": "Shimura later refined the idea into a precise statement. It was not proved until much later: the part needed for Fermat in 1994."
+          "hint": "That is why the conjecture carries Shimura's name, and sometimes Weil's too.",
+          "explanation": "Taniyama's problems were a first, rough version. Further work by Shimura, and by Weil, made them into a precise conjecture, sometimes called the Shimura–Taniyama–Weil conjecture. It was not proved until much later: the part needed for Fermat in 1994."
         },
         {
           "id": "book",
@@ -547,11 +547,11 @@
         },
         {
           "id": "years-open",
-          "prompt": "Fermat made his claim around 1637, and Wiles completed the proof in 1994. About how long was the problem open?",
-          "options": ["157 years", "257 years", "357 years", "457 years"],
+          "prompt": "Fermat wrote his claim in the margin of a book in the 1630s, and Wiles completed the proof in 1994. About how long was the problem open?",
+          "options": ["About 160 years", "About 260 years", "About 360 years", "About 460 years"],
           "answerIndex": 2,
-          "hint": "1994 − 1637.",
-          "explanation": "1994 − 1637 = 357 years: 'more than 350 years'."
+          "hint": "Try 1994 − 1630 and 1994 − 1639: both round to the same answer.",
+          "explanation": "1994 − 1630 = 364 and 1994 − 1639 = 355, so about 360 years: 'more than 350 years'. The note is undated; MacTutor puts it around 1630, other sources around 1637."
         },
         {
           "id": "seven-years",
@@ -563,7 +563,7 @@
         },
         {
           "id": "n-eight",
-          "prompt": "Fermat himself proved that xⁿ + yⁿ = zⁿ has no solutions in positive whole numbers for n = 4. Why does that settle n = 8 too?",
+          "prompt": "A proof Fermat left settles the case n = 4: x⁴ + y⁴ = z⁴ has no solutions in positive whole numbers. Why does that settle n = 8 too?",
           "options": ["Because 8 is even", "Because 8 is a cube", "Because x⁸ = (x²)⁴, so a solution for 8 would give one for 4", "It does not settle n = 8"],
           "answerIndex": 2,
           "hint": "Write each eighth power as a fourth power.",
