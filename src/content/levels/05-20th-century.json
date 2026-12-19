@@ -333,7 +333,7 @@
           "options": ["Yes, given enough memory", "No: no such program can exist", "Yes, by running it for an hour", "Only if the program is written in binary"],
           "answerIndex": 1,
           "hint": "This is exactly the kind of problem the paper showed no algorithm can decide.",
-          "explanation": "No such program can exist. Running a program for an hour does not help: it might stop one second later. More memory or a different alphabet does not change the answer. Turing himself never used the word 'halting': the name came in the 1950s."
+          "explanation": "No such program can exist. Running a program for an hour does not help: it might stop one second later. More memory or a different alphabet does not change the answer. Turing never used the word 'halting' in his published work: the name came in the 1950s."
         },
         {
           "id": "universal",

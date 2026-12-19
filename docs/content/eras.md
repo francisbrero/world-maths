@@ -184,7 +184,7 @@ The research list for the content track (issue #12). Each era is one game level,
 - Breakthrough: Euler showed the Königsberg bridge problem has no solution: no walk crosses each of the city's seven bridges exactly once. The paper is often cited as the earliest in graph theory.
 - People: Leonhard Euler
 - Date: 1735 (published 1741)
-- Sources: [MacTutor: Leonhard Euler](https://mathshistory.st-andrews.ac.uk/Biographies/Euler/); [Euler Archive: Solutio problematis ad geometriam situs pertinentis](https://scholarlycommons.pacific.edu/euler-works/53/); [MacTutor: A history of Topology](https://mathshistory.st-andrews.ac.uk/HistTopics/Topology_in_mathematics/) (Euler's rule: a graph has a path along each edge exactly once if exactly two vertices have odd degree); [Wikipedia: Seven Bridges of Königsberg](https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg) (two islands, Kneiphof and Lomse; four land areas, one touched by 5 bridges and three by 3; at most two land areas can be the ends of a walk)
+- Sources: [MacTutor: Leonhard Euler](https://mathshistory.st-andrews.ac.uk/Biographies/Euler/); [Euler Archive: Solutio problematis ad geometriam situs pertinentis](https://scholarlycommons.pacific.edu/euler-works/53/); [MacTutor: A history of Topology](https://mathshistory.st-andrews.ac.uk/HistTopics/Topology_in_mathematics/) (Euler's rule: a connected graph has a path along each edge exactly once if exactly two vertices have odd degree); [Wikipedia: Seven Bridges of Königsberg](https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg) (two islands, Kneiphof and Lomse; four land areas, one touched by 5 bridges and three by 3; at most two land areas can be the ends of a walk)
 - Note: Euler worked in St Petersburg; the pin marks the bridges the problem is about. MacTutor's topology page dates the paper 1736, the date of the journal volume; the Euler Archive gives 1735 (written) and 1741 (published), which the card uses.
 
 ### Göttingen
@@ -228,8 +228,8 @@ The research list for the content track (issue #12). Each era is one game level,
 - Breakthrough: Cantor proved the real numbers cannot be listed one by one: some infinities are bigger than others.
 - People: Georg Cantor
 - Date: 1874
-- Sources: [MacTutor: Georg Cantor](https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/); [MacTutor: Joseph Liouville](https://mathshistory.st-andrews.ac.uk/Biographies/Liouville/) (transcendental numbers exist: 1844, with further results in 1851)
-- Note: Liouville's result is dated 1844 or 1851 depending on the source, so the card says "a few decades earlier" than 1874.
+- Sources: [MacTutor: Georg Cantor](https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/); [MacTutor: Joseph Liouville](https://mathshistory.st-andrews.ac.uk/Biographies/Liouville/) (he proved transcendental numbers exist in 1844, and published further results on them in 1851)
+- Note: Some sources date Liouville's transcendental numbers to his 1851 paper rather than 1844, so the card says "a few decades earlier" than 1874.
 
 ## Era 5: 20th century
 
@@ -266,7 +266,7 @@ The research list for the content track (issue #12). Each era is one game level,
 - Breakthrough: Turing's "On Computable Numbers" defined the Turing machine and proved some problems can never be decided by any algorithm.
 - People: Alan Turing
 - Date: 1936 (in print 1936–37)
-- Sources: [MacTutor: Alan Turing](https://mathshistory.st-andrews.ac.uk/Biographies/Turing/); [Wikipedia: Halting problem](https://en.wikipedia.org/wiki/Halting_problem) (Turing's 1936 paper proved related problems undecidable but never used the word "halting"; the halting problem and its name date from the 1950s, with Martin Davis)
+- Sources: [MacTutor: Alan Turing](https://mathshistory.st-andrews.ac.uk/Biographies/Turing/); [Wikipedia: Halting problem](https://en.wikipedia.org/wiki/Halting_problem) (Turing proved related problems undecidable in his 1936 paper but never used the word "halting" in his published work; the halting problem and its name date from the 1950s, with Martin Davis)
 - Note: A question may retell Turing's result as the halting problem, but must not say Turing posed it in that form.
 
 ### Tokyo
@@ -284,5 +284,5 @@ The research list for the content track (issue #12). Each era is one game level,
 - Breakthrough: Wiles proved Fermat's Last Theorem (xⁿ + yⁿ = zⁿ has no solutions in positive whole numbers when n > 2), more than 350 years after Fermat claimed it.
 - People: Andrew Wiles, with Richard Taylor
 - Date: 1994
-- Sources: [MacTutor: Andrew Wiles](https://mathshistory.st-andrews.ac.uk/Biographies/Wiles/) (in 1998, being over forty, he could not receive a Fields Medal, so the IMU gave him a silver plaque); [MacTutor: Fermat's last theorem](https://mathshistory.st-andrews.ac.uk/HistTopics/Fermat%27s_last_theorem/) (the marginal note was written around 1630; Fermat's one surviving proof, that the area of a right triangle cannot be a square, easily gives the case n = 4); [Wikipedia: Fermat's Last Theorem](https://en.wikipedia.org/wiki/Fermat%27s_Last_Theorem) (the note dated around 1637; the proof by infinite descent); [IMU: Fields Medal](https://www.mathunion.org/imu-awards/fields-medal) (a candidate's 40th birthday must not fall before 1 January of the year of the Congress)
+- Sources: [MacTutor: Andrew Wiles](https://mathshistory.st-andrews.ac.uk/Biographies/Wiles/) (in 1998, being over forty, he could not receive a Fields Medal, so the IMU gave him a silver plaque); [MacTutor: Fermat's last theorem](https://mathshistory.st-andrews.ac.uk/HistTopics/Fermat%27s_last_theorem/) (the marginal note was written around 1630; Fermat's one surviving proof, that a right triangle with rational sides cannot have a square area, easily gives the case n = 4); [Wikipedia: Fermat's Last Theorem](https://en.wikipedia.org/wiki/Fermat%27s_Last_Theorem) (the note dated around 1637; the proof by infinite descent); [IMU: Fields Medal](https://www.mathunion.org/imu-awards/fields-medal) (a candidate's 40th birthday must not fall before 1 January of the year of the Congress)
 - Note: Announced in Cambridge in 1993; a gap was found and closed with Taylor in 1994; published 1995. Fermat's marginal note is undated: MacTutor puts it around 1630, most other sources around 1637, so the cards say "the 17th century" or "the 1630s".
