@@ -25,11 +25,17 @@ const completePanel = () => screen.queryByRole('region', { name: /^You've comple
 
 type User = ReturnType<typeof userEvent.setup>
 
+/** Opens a location's card from its pin and moves on to the challenge. */
+async function openCard(user: User, name: string) {
+  await user.click(screen.getByRole('button', { name }))
+  await user.click(screen.getByRole('button', { name: 'Take the challenge' }))
+}
+
 /** Accomplishes every location of `lvl` by picking each card's right answer. */
 async function completeLevel(user: User, lvl: (typeof levels)[number]) {
   for (const g of lvl.geographies) {
     const q = g.questions[0]
-    await user.click(screen.getByRole('button', { name: g.name }))
+    await openCard(user, g.name)
     await user.click(screen.getByRole('button', { name: q.options[q.answerIndex] }))
     await user.click(screen.getByRole('button', { name: 'Close' }))
   }
@@ -113,7 +119,7 @@ describe('App', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(completePanel()).toBeNull()
 
-    await user.click(screen.getByRole('button', { name: geography.name }))
+    await openCard(user, geography.name)
     const card = screen.getByRole('dialog', { name: geography.card.title })
 
     await user.click(within(card).getByRole('button', { name: wrong }))
@@ -133,7 +139,7 @@ describe('App', () => {
   it('reopens a done card as accomplished', async () => {
     const user = userEvent.setup()
     render(<App />)
-    await user.click(screen.getByRole('button', { name: geography.name }))
+    await openCard(user, geography.name)
     await user.click(screen.getByRole('button', { name: right }))
     await user.click(screen.getByRole('button', { name: 'Close' }))
     expect(screen.queryByRole('dialog')).toBeNull()
@@ -143,13 +149,33 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: `${geography.name} (done)` }))
     const card = screen.getByRole('dialog', { name: geography.card.title })
     expect(within(card).getByRole('img', { name: 'Accomplished' })).toBeTruthy()
+    await user.click(within(card).getByRole('button', { name: 'See the challenge' }))
     expect((within(card).getByRole('button', { name: right }) as HTMLButtonElement).disabled).toBe(true)
+  })
+
+  it('moves focus into the card when it opens and back to the pin when it closes', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const pin = screen.getByRole('button', { name: geography.name })
+
+    await user.click(pin)
+    expect(document.activeElement).toBe(screen.getByRole('dialog', { name: geography.card.title }))
+    await user.click(screen.getByRole('button', { name: 'Close' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(document.activeElement).toBe(pin)
+
+    // From the keyboard: Enter on the pin, Take the challenge, Escape.
+    await user.keyboard('{Enter}')
+    await user.click(screen.getByRole('button', { name: 'Take the challenge' }))
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(document.activeElement).toBe(pin)
   })
 
   it('never shows a failed question again until all of them are failed, then restarts the card', async () => {
     const user = userEvent.setup()
     render(<App />)
-    await user.click(screen.getByRole('button', { name: geography.name }))
+    await openCard(user, geography.name)
     expect(geography.questions).toHaveLength(10)
 
     const failed: string[] = []
@@ -167,12 +193,12 @@ describe('App', () => {
   it('keeps failed questions out after a reload', async () => {
     const user = userEvent.setup()
     render(<App />)
-    await user.click(screen.getByRole('button', { name: geography.name }))
+    await openCard(user, geography.name)
     const id = await failShownQuestion(user)
     expect(id).toBe(question.id)
 
     reload()
-    await user.click(screen.getByRole('button', { name: geography.name }))
+    await openCard(user, geography.name)
     expect(savedFailed()).toEqual([question.id])
     expect(screen.queryByText(question.prompt)).toBeNull()
     expect(screen.getByText(geography.questions[1].prompt)).toBeTruthy()
@@ -184,23 +210,23 @@ describe('App', () => {
     const last = geography.questions[geography.questions.length - 1]
     const user = userEvent.setup()
     render(<App />)
-    await user.click(screen.getByRole('button', { name: geography.name }))
+    await openCard(user, geography.name)
     expect(await failShownQuestion(user)).toBe(question.id)
     await user.click(screen.getByRole('button', { name: 'Next question' }))
     expect(shownPrompt()).toBe(last.prompt)
 
     await user.click(screen.getByRole('button', { name: 'Close' }))
-    await user.click(screen.getByRole('button', { name: geography.name }))
+    await openCard(user, geography.name)
     expect(shownPrompt()).toBe(last.prompt)
 
     reload()
     expect(saved().current[level.id][geography.id]).toBe(last.id)
-    await user.click(screen.getByRole('button', { name: geography.name }))
+    await openCard(user, geography.name)
     expect(shownPrompt()).toBe(last.prompt)
 
     await user.click(screen.getByRole('button', { name: 'Close' }))
     await resetProgress(user)
-    await user.click(screen.getByRole('button', { name: geography.name }))
+    await openCard(user, geography.name)
     expect(shownPrompt()).toBe(question.prompt)
   })
 
@@ -350,7 +376,7 @@ describe('App', () => {
     expect(screen.queryByRole('button', { name: / \(done\)$/ })).toBeNull()
     expect(completePanel()).toBeNull()
     const g = first.geographies[0]
-    await user.click(screen.getByRole('button', { name: g.name }))
+    await openCard(user, g.name)
     expect(within(screen.getByRole('dialog', { name: g.card.title })).getByText(g.questions[0].prompt)).toBeTruthy()
   })
 })

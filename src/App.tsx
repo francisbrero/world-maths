@@ -52,7 +52,7 @@ function App() {
   }
 
   return (
-    <main className="app">
+    <main className="app" data-card-open={open ? '' : undefined}>
       <Header done={placesDone} total={level.geographies.length} onReset={reset} />
       <Timeline levels={levels} progress={progress} currentIndex={index} onSelect={goTo} />
       <LevelHeading title={level.title} period={level.period} done={placesDone} total={level.geographies.length} />
@@ -79,19 +79,18 @@ function App() {
         )}
       </div>
       {open && (
-        <div className="app__overlay">
-          <LocationCard
-            key={open.id}
-            geography={open}
-            accomplished={doneIds.includes(open.id)}
-            onComplete={complete}
-            failedIds={failedAt(progress, level.id, open.id)}
-            currentId={currentAt(progress, level.id, open.id)}
-            onQuestionChange={(questionId) => setProgress((p) => setCurrent(p, level.id, open.id, questionId))}
-            onFail={(questionId) => setProgress((p) => recordFail(p, level.id, open.id, open.questions, questionId))}
-            onClose={() => setOpenId(null)}
-          />
-        </div>
+        <LocationCard
+          key={open.id}
+          geography={open}
+          levelTitle={level.title}
+          accomplished={doneIds.includes(open.id)}
+          onComplete={complete}
+          failedIds={failedAt(progress, level.id, open.id)}
+          currentId={currentAt(progress, level.id, open.id)}
+          onQuestionChange={(questionId) => setProgress((p) => setCurrent(p, level.id, open.id, questionId))}
+          onFail={(questionId) => setProgress((p) => recordFail(p, level.id, open.id, open.questions, questionId))}
+          onClose={() => setOpenId(null)}
+        />
       )}
     </main>
   )

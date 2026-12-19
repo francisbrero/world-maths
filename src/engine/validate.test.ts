@@ -13,7 +13,7 @@ const validLevel = () => ({
       name: 'Geo A',
       lat: 10,
       lon: 20,
-      card: { title: 'Card A', date: 'Date A', history: ['Paragraph A'] },
+      card: { title: 'Card A', date: 'Date A', history: ['Paragraph A'] } as { title: string; date: string; history: string[]; keyFact?: unknown },
       questions: [{ id: 'q-a', prompt: 'Prompt A', options: ['x', 'y'], answerIndex: 1, hint: 'Hint A' }],
     },
   ],
@@ -26,6 +26,13 @@ describe('validateLevel', () => {
     expect(validateLevel(validLevel(), 'a.json')).toEqual(expect.objectContaining({ id: 'level-a' }))
   })
 
+  it('accepts an optional key fact of up to 160 characters', () => {
+    const data = validLevel()
+    data.geographies[0].card.keyFact = 'k'.repeat(160)
+    expect(validateLevel(data, 'a.json').geographies[0].card.keyFact).toBe('k'.repeat(160))
+    expect(validateLevel(validLevel(), 'a.json').geographies[0].card).not.toHaveProperty('keyFact')
+  })
+
   it.each<[string, (d: Data) => unknown, string]>([
     ['not an object', () => null, 'a.json: (root) must be an object'],
     ['missing title', (d) => ({ ...d, title: undefined }), 'a.json: title must be a non-empty string'],
@@ -33,6 +40,8 @@ describe('validateLevel', () => {
     ['no geographies', (d) => ({ ...d, geographies: [] }), 'a.json: geographies must be a list of at least 1'],
     ['lat out of range', (d) => { d.geographies[0].lat = 91; return d }, 'a.json: geographies[0].lat must be a number from -90 to 90'],
     ['card history not text', (d) => { d.geographies[0].card.history = [3 as unknown as string]; return d }, 'a.json: geographies[0].card.history[0] must be a non-empty string'],
+    ['key fact empty', (d) => { d.geographies[0].card.keyFact = ' '; return d }, 'a.json: geographies[0].card.keyFact must be a non-empty string'],
+    ['key fact too long', (d) => { d.geographies[0].card.keyFact = 'k'.repeat(161); return d }, 'a.json: geographies[0].card.keyFact must be at most 160 characters'],
     ['no questions', (d) => { d.geographies[0].questions = []; return d }, 'a.json: geographies[0].questions must be a list of at least 1'],
     ['one option', (d) => { d.geographies[0].questions[0].options = ['x']; return d }, 'a.json: geographies[0].questions[0].options must be a list of at least 2'],
     ['answerIndex out of range', (d) => { d.geographies[0].questions[0].answerIndex = 2; return d }, 'a.json: geographies[0].questions[0].answerIndex must be an integer from 0 to 1'],

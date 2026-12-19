@@ -2,6 +2,9 @@ import type { Card, Geography, Level, Question } from './types'
 
 type Obj = Record<string, unknown>
 
+/** The longest a card's `keyFact` may be, in characters. */
+export const KEY_FACT_MAX = 160
+
 class Checker {
   private readonly source: string
 
@@ -80,7 +83,14 @@ export function validateLevel(data: unknown, source: string): Level {
 
   const card = (value: unknown, path: string): Card => {
     const o = c.object(value, path)
-    return { title: c.string(o, 'title', path), date: c.string(o, 'date', path), history: c.list(o, 'history', path, 1, text) }
+    const keyFact = c.optionalString(o, 'keyFact', path)
+    if (keyFact !== undefined && keyFact.length > KEY_FACT_MAX) c.fail(join(path, 'keyFact'), `must be at most ${KEY_FACT_MAX} characters`)
+    return {
+      title: c.string(o, 'title', path),
+      date: c.string(o, 'date', path),
+      history: c.list(o, 'history', path, 1, text),
+      ...(keyFact === undefined ? {} : { keyFact }),
+    }
   }
 
   const geography = (value: unknown, path: string): Geography => {

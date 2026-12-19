@@ -25,8 +25,12 @@ A geography (a place on the map):
 | `name` | string | Shown on the map and card. |
 | `lat` | number | Latitude, from -90 to 90. |
 | `lon` | number | Longitude, from -180 to 180. |
-| `card` | object | The history card: `title`, `date` (display text, e.g. `"c. 300 BCE"`) and `history` (a list of paragraphs, at least 1). |
+| `card` | object | The history card: `title`, `date` (display text, e.g. `"c. 300 BCE"`), `history` (a list of paragraphs, at least 1) and an optional `keyFact`. |
 | `questions` | list, at least 1 | The exercises. Ids unique within the geography. |
+
+A card's `keyFact` is one striking fact from the card, at most 160 characters,
+shown as a pull quote after the first paragraph of the story. Leave it out
+when no fact stands out; the card shows the paragraphs alone.
 
 A question (multiple choice):
 

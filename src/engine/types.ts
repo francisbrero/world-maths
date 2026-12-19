@@ -18,6 +18,8 @@ export interface Card {
   date: string
   /** Paragraphs of history text. */
   history: string[]
+  /** One striking fact, shown as a pull quote after the first paragraph. At most 160 characters. */
+  keyFact?: string
 }
 
 /** A place on the map, with its card and its exercises. */
