@@ -54,6 +54,13 @@ function shownPrompt(): string {
   return shown[0].prompt
 }
 
+/** Resets progress from the header menu, confirming when asked. */
+async function resetProgress(user: User) {
+  await user.click(screen.getByRole('button', { name: 'Menu' }))
+  await user.click(screen.getByRole('button', { name: 'Reset progress' }))
+  await user.click(screen.getByRole('button', { name: 'Reset' }))
+}
+
 /** Unmounts and mounts the app again, as a page reload does. */
 function reload() {
   cleanup()
@@ -76,6 +83,23 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: 'World Maths' })).toBeTruthy()
     expect(screen.getByRole('heading', { name: level.title })).toBeTruthy()
     expect(screen.getByRole('button', { name: geography.name })).toBeTruthy()
+  })
+
+  it('shows the places done in the level on screen, in the header and the level progress bar', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const total = level.geographies.length
+    const bar = () => screen.getByRole('progressbar', { name: 'Level progress' })
+    expect(screen.getByText(`0 of ${total} ${total === 1 ? 'place' : 'places'}`)).toBeTruthy()
+    expect(bar().getAttribute('aria-valuenow')).toBe('0')
+
+    await completeLevel(user, level)
+    expect(screen.getByText(`${total} of ${total} ${total === 1 ? 'place' : 'places'}`)).toBeTruthy()
+    expect(bar().getAttribute('aria-valuenow')).toBe(String(total))
+
+    await user.click(screen.getByRole('button', { name: 'Next level' }))
+    expect(bar().getAttribute('aria-valuenow')).toBe('0')
+    expect(bar().getAttribute('aria-valuemax')).toBe(String(second.geographies.length))
   })
 
   it('plays the V0 loop: pin, wrong answer, right answer, accomplished card and banner', async () => {
@@ -165,7 +189,7 @@ describe('App', () => {
     expect(shownPrompt()).toBe(last.prompt)
 
     await user.click(screen.getByRole('button', { name: 'Close' }))
-    await user.click(screen.getByRole('button', { name: 'Reset progress' }))
+    await resetProgress(user)
     await user.click(screen.getByRole('button', { name: geography.name }))
     expect(shownPrompt()).toBe(question.prompt)
   })
@@ -244,7 +268,13 @@ describe('App', () => {
     await completeLevel(user, level)
     await user.click(screen.getByRole('button', { name: 'Next level' }))
 
+    // Cancel keeps everything.
+    await user.click(screen.getByRole('button', { name: 'Menu' }))
     await user.click(screen.getByRole('button', { name: 'Reset progress' }))
+    await user.click(screen.getByRole('button', { name: 'Cancel' }))
+    expect(screen.getByRole('heading', { name: second.title })).toBeTruthy()
+
+    await resetProgress(user)
     expect(screen.getByRole('heading', { name: level.title })).toBeTruthy()
     expect(screen.getByRole('button', { name: geography.name })).toBeTruthy()
     expect(screen.queryByRole('alert')).toBeNull()
