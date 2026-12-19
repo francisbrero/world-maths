@@ -16,6 +16,7 @@ import {
   setCurrent,
 } from './engine/progress'
 import { Timeline } from './engine/Timeline'
+import { Button } from './engine/ui'
 import { WorldMap } from './engine/WorldMap'
 
 function App() {
@@ -46,9 +47,9 @@ function App() {
     <main className="app">
       <header className="app__header">
         <h1>World Maths</h1>
-        <button type="button" className="app__reset" onClick={reset}>
+        <Button variant="ghost" size="sm" onClick={reset}>
           Reset progress
-        </button>
+        </Button>
       </header>
       <Timeline levels={levels} progress={progress} currentIndex={index} onSelect={goTo} />
       <h2>{level.title}</h2>
@@ -59,9 +60,9 @@ function App() {
             Level complete! You finished {level.title}.{!next && ' You finished every level.'}
           </p>
           {next && (
-            <button type="button" className="app__next" onClick={goNext}>
+            <Button variant="secondary" onClick={goNext}>
               Next level
-            </button>
+            </Button>
           )}
         </div>
       )}

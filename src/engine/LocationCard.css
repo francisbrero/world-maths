@@ -3,15 +3,15 @@
   max-width: 480px;
   margin: 1rem auto;
   padding: 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
-  box-shadow: var(--shadow);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-panel);
   text-align: left;
 }
 
 .location-card[data-state='accomplished'] {
-  border-color: #16a34a;
+  border-color: var(--color-success);
 }
 
 .location-card__close {
@@ -39,9 +39,9 @@
   top: 3.5rem;
   right: 1rem;
   padding: 0.2rem 0.6rem;
-  border: 3px solid #16a34a;
-  border-radius: 6px;
-  color: #16a34a;
+  border: 3px solid var(--color-success);
+  border-radius: var(--radius-sm);
+  color: var(--color-success);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;

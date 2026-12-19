@@ -22,13 +22,13 @@
 }
 
 .world-map__sphere {
-  fill: var(--accent-bg);
-  stroke: var(--border);
+  fill: var(--color-paper);
+  stroke: var(--color-line);
 }
 
 .world-map__shape {
-  fill: var(--code-bg);
-  stroke: var(--border);
+  fill: var(--color-line);
+  stroke: var(--color-surface);
   stroke-width: 0.5;
 }
 
@@ -125,7 +125,7 @@
   padding: 0;
   border: none;
   background: none;
-  color: var(--text-h);
+  color: var(--color-ink);
   font: inherit;
   font-size: 0.85rem;
   cursor: pointer;
@@ -146,15 +146,15 @@
   width: 1.2rem;
   height: 1.2rem;
   border-radius: 50%;
-  background: var(--accent);
-  color: #fff;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   font-size: 0.8rem;
-  box-shadow: 0 0 0 3px var(--accent-border);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 40%, transparent);
 }
 
 .world-map__pin[data-state='done'] .world-map__dot {
-  background: #16a34a;
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.4);
+  background: var(--color-success);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-success) 40%, transparent);
 }
 
 /* Phones: smaller dots and labels, so close places stay apart. The label and
@@ -178,7 +178,7 @@
 }
 
 .world-map__pin:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--color-accent);
   outline-offset: 4px;
   border-radius: 4px;
 }
