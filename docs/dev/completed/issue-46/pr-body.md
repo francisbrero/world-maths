@@ -2,7 +2,7 @@
 
 Closes #46. The location card is now a panel that slides in from the right, with the map still visible and clickable beside it. On phones (under 720px) it is a bottom sheet. It opens on the story: the place, the title, chips for the date and the level, the paragraphs, and an optional key fact as a pull quote. "Take the challenge" then shows the question as large answer tiles. The answer rules haven't changed: two tries, a hint after the first wrong answer, a new question after two, the current question remembered, and the accomplished state.
 
-Rebased on #45 and #47. The close button, the back link, the footer actions and the chips use #45's `IconButton`, `Button` and `Chip`.
+Rebased on #45, #47 and #48. The close button, the back link, the footer actions and the chips use #45's `IconButton`, `Button` and `Chip`.
 
 **What changes**
 
@@ -22,10 +22,10 @@ At 1280x800 and 390x844, headless Chrome, Ancient level, Babylon. **The key fact
 
 | Step | Laptop | Phone |
 |---|---|---|
-| Story | ![laptop-1-story](https://github.com/francisbrero/world-maths/blob/198ddc25878eb24d0e30cd2c945cd32581a79b3d/docs/dev/completed/issue-46/evidence/laptop-1-story.png?raw=true) | ![phone-1-story](https://github.com/francisbrero/world-maths/blob/198ddc25878eb24d0e30cd2c945cd32581a79b3d/docs/dev/completed/issue-46/evidence/phone-1-story.png?raw=true) |
-| Challenge | ![laptop-2-challenge](https://github.com/francisbrero/world-maths/blob/198ddc25878eb24d0e30cd2c945cd32581a79b3d/docs/dev/completed/issue-46/evidence/laptop-2-challenge.png?raw=true) | ![phone-2-challenge](https://github.com/francisbrero/world-maths/blob/198ddc25878eb24d0e30cd2c945cd32581a79b3d/docs/dev/completed/issue-46/evidence/phone-2-challenge.png?raw=true) |
-| Wrong answer with hint | ![laptop-3-wrong-hint](https://github.com/francisbrero/world-maths/blob/198ddc25878eb24d0e30cd2c945cd32581a79b3d/docs/dev/completed/issue-46/evidence/laptop-3-wrong-hint.png?raw=true) | ![phone-3-wrong-hint](https://github.com/francisbrero/world-maths/blob/198ddc25878eb24d0e30cd2c945cd32581a79b3d/docs/dev/completed/issue-46/evidence/phone-3-wrong-hint.png?raw=true) |
-| Accomplished | ![laptop-4-accomplished](https://github.com/francisbrero/world-maths/blob/198ddc25878eb24d0e30cd2c945cd32581a79b3d/docs/dev/completed/issue-46/evidence/laptop-4-accomplished.png?raw=true) | ![phone-4-accomplished](https://github.com/francisbrero/world-maths/blob/198ddc25878eb24d0e30cd2c945cd32581a79b3d/docs/dev/completed/issue-46/evidence/phone-4-accomplished.png?raw=true) |
+| Story | ![laptop-1-story](https://github.com/francisbrero/world-maths/blob/2c5f55a7a6468697af0554fcbd1c9cfa41a8e0d8/docs/dev/completed/issue-46/evidence/laptop-1-story.png?raw=true) | ![phone-1-story](https://github.com/francisbrero/world-maths/blob/2c5f55a7a6468697af0554fcbd1c9cfa41a8e0d8/docs/dev/completed/issue-46/evidence/phone-1-story.png?raw=true) |
+| Challenge | ![laptop-2-challenge](https://github.com/francisbrero/world-maths/blob/2c5f55a7a6468697af0554fcbd1c9cfa41a8e0d8/docs/dev/completed/issue-46/evidence/laptop-2-challenge.png?raw=true) | ![phone-2-challenge](https://github.com/francisbrero/world-maths/blob/2c5f55a7a6468697af0554fcbd1c9cfa41a8e0d8/docs/dev/completed/issue-46/evidence/phone-2-challenge.png?raw=true) |
+| Wrong answer with hint | ![laptop-3-wrong-hint](https://github.com/francisbrero/world-maths/blob/2c5f55a7a6468697af0554fcbd1c9cfa41a8e0d8/docs/dev/completed/issue-46/evidence/laptop-3-wrong-hint.png?raw=true) | ![phone-3-wrong-hint](https://github.com/francisbrero/world-maths/blob/2c5f55a7a6468697af0554fcbd1c9cfa41a8e0d8/docs/dev/completed/issue-46/evidence/phone-3-wrong-hint.png?raw=true) |
+| Accomplished | ![laptop-4-accomplished](https://github.com/francisbrero/world-maths/blob/2c5f55a7a6468697af0554fcbd1c9cfa41a8e0d8/docs/dev/completed/issue-46/evidence/laptop-4-accomplished.png?raw=true) | ![phone-4-accomplished](https://github.com/francisbrero/world-maths/blob/2c5f55a7a6468697af0554fcbd1c9cfa41a8e0d8/docs/dev/completed/issue-46/evidence/phone-4-accomplished.png?raw=true) |
 
 ## Decisions I made (change any)
 
@@ -45,7 +45,7 @@ At 1280x800 and 390x844, headless Chrome, Ancient level, Babylon. **The key fact
 - **Focus returns to the pin** → pass (App test, after Close and after Escape from the keyboard). The headless Chrome run shows the same: after "Back to the map", focus is on the "Babylon (done)" pin at both sizes.
 - **Existing behaviour** → pass. Every two-tries, hint, rotation, current-question and accomplished test still passes. They now click "Take the challenge" first.
 - **`keyFact` is optional, validated and documented** → pass. `validate.test.ts` accepts 160 characters and rejects empty text and 161 characters. It is documented in `docs/content.md`.
-- **`npm run verify`** → pass, 186 tests, after rebasing on origin/main at 7d5ab70 (#45 and #47).
+- **`npm run verify`** → pass, 192 tests, after rebasing on origin/main at 1fea58d (#45, #47 and #48).
 - **The new tests catch breakage.** Each was run against a broken version and failed:
   - focus not restored on close;
   - no Escape listener;
