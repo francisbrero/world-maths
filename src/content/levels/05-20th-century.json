@@ -17,7 +17,8 @@
           "Srinivasa Ramanujan was born in 1887 in Erode, in southern India. He taught himself mathematics largely from one book, G. S. Carr's Synopsis of elementary results in pure mathematics, a terse list of theorems and formulae with only short proofs. He lost his college scholarship by neglecting his other subjects and never earned a degree in India. Working alone, he made his own discoveries on divergent series, Bernoulli numbers and continued fractions; his 1911 paper on Bernoulli numbers in the Journal of the Indian Mathematical Society first brought him notice.",
           "From 1912 he worked as a clerk in the accounts section of the Madras Port Trust. In January 1913 he wrote to G. H. Hardy at Cambridge, sending a long list of theorems without proofs. Hardy sorted them: some were already known, some were new but mainly curious, and some were new and important. A few of his claims about prime numbers were wrong, but the rest were enough: Hardy and his colleague E. H. Neville arranged for him to come to Cambridge in 1914.",
           "At Cambridge Ramanujan worked with Hardy, including on p(n), the number of ways to write a whole number n as a sum of positive whole numbers. In 1918 he was elected a Fellow of the Royal Society. Often ill in England, he returned to India in 1919 and died in 1920, aged 32, leaving notebooks of results that mathematicians still study."
-        ]
+        ],
+        "keyFact": "In 1913 Ramanujan, a self-taught clerk in Madras, sent Hardy a long list of theorems without proofs, and it brought him to Cambridge."
       },
       "questions": [
         {
@@ -114,7 +115,8 @@
           "Kurt Gödel was born in 1906 in Brünn, in Austria-Hungary (now Brno, Czechia). He went to the University of Vienna in 1923 and finished his doctorate there in 1929. At the time, many mathematicians, led by David Hilbert, hoped to rest all of mathematics on a set of axioms from which every true statement could be proved, and to prove that those axioms never contradict themselves.",
           "In 1931, while working at the University of Vienna, Gödel published 'On formally undecidable propositions of Principia Mathematica and related systems'. It showed that any consistent system of axioms that can be listed mechanically and is strong enough for arithmetic contains statements it can neither prove nor disprove. Such a system cannot prove its own consistency either.",
           "The result ended a long hope of capturing all of mathematics in one complete set of axioms, and dealt a severe blow to Hilbert's programme. Gödel left Vienna in 1940 for the Institute for Advanced Study in Princeton, where Albert Einstein became a close friend. He died in Princeton in 1978."
-        ]
+        ],
+        "keyFact": "Gödel's theorems of 1931 ended the long hope of capturing all of mathematics in one complete set of axioms."
       },
       "questions": [
         {
@@ -211,7 +213,8 @@
           "Andrey Kolmogorov was born in 1903 in Tambov, Russia. He entered Moscow State University in 1920, where he studied history and metallurgy as well as mathematics. In 1925, while still an undergraduate, he published eight papers, including his first on probability, written with Aleksandr Khinchin. He became a professor at Moscow University in 1931.",
           "People had calculated with chances since Fermat and Pascal, but the subject had no firm foundation. In 1933 Kolmogorov's book Grundbegriffe der Wahrscheinlichkeitsrechnung (Foundations of the Theory of Probability) built probability in a rigorous way from a few axioms: every event has a probability of 0 or more, the certain event has probability 1, and for events that cannot happen together, the probability that one of them happens is the sum of their probabilities. This is the basis used today.",
           "The book was a major contribution to Hilbert's sixth problem, which asked for physics, probability included, to be built on axioms. Kolmogorov went on to lay the foundations of Markov processes and to work on turbulence and planetary motion, and he gave much of his time to a school for gifted children. He died in Moscow in 1987."
-        ]
+        ],
+        "keyFact": "In 1933 Kolmogorov built probability from a few axioms, the foundation still used today."
       },
       "questions": [
         {
@@ -308,7 +311,8 @@
           "Alan Turing, born in London in 1912, studied mathematics at King's College, Cambridge, from 1931 and was elected a fellow of the college in 1935. In spring 1935 he attended Max Newman's course on the foundations of mathematics. It covered Gödel's theorems and Hilbert's decision problem, the Entscheidungsproblem: is there a mechanical method that decides, for any mathematical statement, whether it can be proved?",
           "His answer, 'On Computable Numbers, with an application to the Entscheidungsproblem', was finished in 1936 and in print in 1936–37. It described an imaginary machine, now called a Turing machine, that reads and writes symbols on a tape, one square at a time, following a fixed table of rules. Turing showed that one universal machine can do the work of any other, given its instructions on the tape, and that some problems can never be decided by any algorithm. In Princeton, Alonzo Church reached a similar result by another route in 1936.",
           "Turing went to Princeton to study under Church. In the Second World War he worked at Bletchley Park, where his ideas helped break the German Enigma cipher. Afterwards he designed a computer, the ACE, and in 1950 proposed what is now called the Turing Test. He died in 1954."
-        ]
+        ],
+        "keyFact": "In 1936 Turing showed, with an imaginary machine reading and writing symbols on a tape, that some problems can never be decided by any algorithm."
       },
       "questions": [
         {
@@ -405,7 +409,8 @@
           "Yutaka Taniyama (1927–1958) and Goro Shimura (1930–2019) studied mathematics at the University of Tokyo in the hard years after the Second World War. They worked closely together and wrote a book in Japanese, Modern Number Theory (1957).",
           "At a 1955 symposium on algebraic number theory held in Tokyo and Nikko, Taniyama posed a set of problems. They led to a bold conjecture: every elliptic curve over the rational numbers is modular. An elliptic curve here is an equation such as y² = x³ − x, and 'modular' means it is tied to modular forms, functions with a great deal of symmetry from quite another part of mathematics. Later work by Shimura, and by André Weil, made the conjecture precise.",
           "Taniyama died in Tokyo in 1958, aged 31; Shimura moved to Princeton in 1962 and lived there for the rest of his life. In the 1980s it was shown that the conjecture would imply Fermat's Last Theorem, and it became the bridge Andrew Wiles used to prove it in 1994."
-        ]
+        ],
+        "keyFact": "Taniyama's problems of 1955 led to the conjecture that became the bridge Andrew Wiles used to prove Fermat's Last Theorem."
       },
       "questions": [
         {
@@ -502,7 +507,8 @@
           "Pierre de Fermat claimed in the 17th century that xⁿ + yⁿ = zⁿ has no solutions in positive whole numbers when n is greater than 2. Nobody could prove it for more than 350 years. Andrew Wiles, born in Cambridge, England, in 1953, read about the problem in a library book when he was ten and set out to solve it.",
           "In the 1980s Gerhard Frey and Ken Ribet showed that Fermat's Last Theorem would follow from the Taniyama–Shimura conjecture. Wiles, by then a professor at Princeton, dropped his other research and spent about seven years on the conjecture without discussing it publicly. On 23 June 1993 he announced a proof at the end of a lecture series at the Isaac Newton Institute in Cambridge, England.",
           "When the proof was written up, a gap was found. Working with Richard Taylor, Wiles closed it in September 1994, completing the proof that every semistable elliptic curve over the rational numbers is modular, which is enough for Fermat. The proof was published in the Annals of Mathematics in 1995. Being over 40, he was too old for a Fields Medal, so in 1998 he received a special silver plaque instead."
-        ]
+        ],
+        "keyFact": "Wiles read about Fermat's Last Theorem in a library book at ten, and proved it in 1994, more than 350 years after Fermat claimed it."
       },
       "questions": [
         {

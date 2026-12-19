@@ -17,7 +17,8 @@
           "Scipione del Ferro lectured in arithmetic and geometry at the University of Bologna from 1496 until his death in 1526. There, in the early 16th century, he became the first person to find a formula for solving a cubic equation, one with an x³ term: the case 'cubes and unknowns equal to a number', x³ + mx = n in today's notation (he may have solved the other main case too). He never published it. He shared it with a few friends and students and wrote it in a notebook, and none of his writings survive.",
           "His student Antonio Maria Fior knew the method and met Niccolò Tartaglia in a contest in 1535, but Tartaglia found the method again for himself. Gerolamo Cardano learned it from Tartaglia under a promise of secrecy. When Cardano saw del Ferro's notebook in Bologna in 1543, he felt free to publish the method in his Ars Magna (1545), writing that del Ferro had found it 'almost thirty years ago'.",
           "Rafael Bombelli was born in Bologna in 1526, the year del Ferro died, but he wrote his Algebra elsewhere: he began it while his marsh-draining work in the Val di Chiana was paused, and revised it after visits to Rome. Its first three books came out in 1572. It sets out the rules for signed numbers, such as minus times minus makes plus, and Bombelli was the first to write down rules for adding, subtracting and multiplying square roots of negative numbers, what we now call complex numbers. He showed that with them the cubic formula gives correct real answers even when such roots appear along the way."
-        ]
+        ],
+        "keyFact": "Del Ferro found the first formula for solving a cubic equation, but he never published it and shared it only with a few friends and students."
       },
       "questions": [
         {
@@ -114,7 +115,8 @@
           "John Napier was born in 1550 at Merchiston Castle in Edinburgh, into a family of Scottish landowners. Mathematics was only a hobby for him. He ran the family estates, and he thought his most important work was a book on the Revelation of St John (1593).",
           "In 1614 he published Mirifici Logarithmorum Canonis Descriptio (A Description of the Wonderful Table of Logarithms). Its preface says nothing troubles calculators more than multiplying, dividing and taking roots of large numbers, and logarithms replace those mostly with addition and subtraction. Napier's logarithms were not quite ours: they were built around the number 10⁷, and the logarithm of 1 was not 0.",
           "Henry Briggs read the book and travelled from London to Edinburgh in 1615 to meet Napier. They agreed that new tables should use base 10 with log 1 = 0, and Briggs went on to make them. Napier also invented 'Napier's bones', numbered ivory rods for multiplying, described in a book of 1617, the year he died. Laplace later said that logarithms, by shortening the labour, had doubled the life of the astronomer."
-        ]
+        ],
+        "keyFact": "Laplace said that logarithms, by shortening the labour, had doubled the life of the astronomer."
       },
       "questions": [
         {
@@ -211,7 +213,8 @@
           "René Descartes, born in France in 1596, settled in the Dutch Republic in 1628 to work in peace, away from the bustle of Paris. He stayed about twenty years, keeping his address secret from all but a few, such as his friend Marin Mersenne.",
           "In 1637 his Discourse on Method was published in Leiden with three appendices: one on optics, one on the weather, and La Géométrie. La Géométrie was by far the most important. It joined algebra and geometry: a curve can be described by an equation, and a geometry problem can be turned into algebra and solved. He did not draw today's x–y grid, but the idea is his, which is why we speak of Cartesian geometry, after Descartes.",
           "La Géométrie shaped the mathematics that followed. Isaac Newton taught himself from it as a student at Cambridge in the 1660s. Descartes left the Netherlands in 1649 for Stockholm, at the invitation of Queen Christina of Sweden, and died there in 1650."
-        ]
+        ],
+        "keyFact": "Descartes showed that a curve can be described by an equation, which is why we speak of Cartesian geometry."
       },
       "questions": [
         {
@@ -308,7 +311,8 @@
           "Pierre de Fermat was a lawyer: from 1631 a councillor at the parliament of Toulouse. His duties left him little time, but he was preoccupied with mathematics, which he shared mostly in letters. In the summer of 1654 Blaise Pascal wrote to him about a gambling question, and Fermat replied from Toulouse. Pascal began the correspondence, which ran to five letters.",
           "Their main puzzle was the 'problem of points'. Two players stake money on a game of several rounds, and the game stops before either has won. How should the stakes be shared fairly? Cardano had considered it, and so had Pacioli and Tartaglia. Fermat and Pascal solved it for two players, though not for three or more, and they also discussed a dice problem: how many throws of two dice before you can expect a double six? This short exchange laid the foundations of probability theory, and the two are regarded as its joint founders.",
           "Fermat is best remembered for number theory, above all for 'Fermat's Last Theorem'. He wrote it in the margin of a book, claiming a proof the margin was too small to contain. It is now believed his proof was wrong, though no one can be sure. Andrew Wiles proved the theorem in 1994, more than 300 years later."
-        ]
+        ],
+        "keyFact": "Letters between Fermat and Pascal in 1654, about sharing the stakes of an unfinished game, laid the foundations of probability theory."
       },
       "questions": [
         {
@@ -405,7 +409,8 @@
           "Isaac Newton entered Trinity College, Cambridge, in 1661. When the plague closed the university in 1665, he went home to Lincolnshire, and there, in less than two years and still under 25, he laid the foundations of his calculus, which he called the method of fluxions. Its key insight is that integrating is the reverse of differentiating.",
           "In 1669 he became Lucasian professor of mathematics at Cambridge. He wrote up his fluxions in 1671, but the book was not printed until 1736. In 1684 Edmond Halley asked him what orbit a body would follow under a force that weakens with the square of the distance, and then persuaded him to write out his new physics in full.",
           "The result was the Principia (1687). It explained the orbits of the planets, the paths of comets and the tides with one law: all matter attracts all other matter with a force proportional to the product of their masses and inversely proportional to the square of the distance between them."
-        ]
+        ],
+        "keyFact": "When the plague closed Cambridge in 1665, Newton went home and, still under 25, laid the foundations of his calculus."
       },
       "questions": [
         {
@@ -502,7 +507,8 @@
           "Gottfried Wilhelm Leibniz, a German lawyer and diplomat born in Leipzig in 1646, came to Paris in 1672 on a political mission. While he was there he studied mathematics with Christiaan Huygens, and within a few years he went from an ordinary mathematician to a creative one.",
           "In Paris he worked out the basic features of his calculus. In a manuscript of 21 November 1675 he wrote ∫ f(x) dx for the first time, and gave the product rule. By autumn 1676 he had the rule d(xⁿ) = nxⁿ⁻¹ dx. He left Paris in 1676 to work in Hanover, and published his calculus in 1684, in the journal Acta Eruditorum. The ∫ sign first appeared in print in 1686.",
           "Newton had found his own calculus about ten years earlier but had not published it. Newton and Leibniz found the calculus independently, but a bitter dispute over who came first followed. In 1713 a Royal Society committee found in Newton's favour; Newton wrote its report himself. Leibniz's notation won all the same: ∫ and dx are what students use today."
-        ]
+        ],
+        "keyFact": "Leibniz first wrote ∫ f(x) dx on 21 November 1675, and his notation is the one students still use today."
       },
       "questions": [
         {
