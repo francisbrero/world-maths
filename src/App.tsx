@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import { levels } from './content/levels'
+import { Header, LevelHeading } from './engine/Header'
 import { LocationCard } from './engine/LocationCard'
 import {
   currentLevelIndex,
@@ -29,6 +30,7 @@ function App() {
   const level = levels[index]
   const next = levels[index + 1]
   const doneIds = progress.done[level.id] ?? []
+  const placesDone = level.geographies.filter((g) => doneIds.includes(g.id)).length
   const open = level.geographies.find((g) => g.id === openId)
   const levelDone = isLevelComplete(level, progress)
 
@@ -45,15 +47,9 @@ function App() {
 
   return (
     <main className="app">
-      <header className="app__header">
-        <h1>World Maths</h1>
-        <Button variant="ghost" size="sm" onClick={reset}>
-          Reset progress
-        </Button>
-      </header>
+      <Header done={placesDone} total={level.geographies.length} onReset={reset} />
       <Timeline levels={levels} progress={progress} currentIndex={index} onSelect={goTo} />
-      <h2>{level.title}</h2>
-      <p className="app__period">{level.period}</p>
+      <LevelHeading title={level.title} period={level.period} done={placesDone} total={level.geographies.length} />
       {levelDone && (
         <div className="app__banner" role="alert">
           <p>
