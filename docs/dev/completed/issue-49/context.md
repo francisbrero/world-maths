@@ -23,9 +23,22 @@ Tracker: GitHub only, no Jira
 
 Plan review: skipped. Background session, change under 200 lines; CLAUDE.md keeps plans short.
 
+## Code Review
+
+Round: 1/2
+Reviewer: hg:code-reviewer, external (codex hg)
+MATERIAL_FINDINGS: true
+- [high] Halle said Cantor "proved" the result in 1874; the card says proved by December 1873, published 1874 → fixed: "In 1874 Cantor published his proof that…"
+- Checked and passed: all 29 locations have a keyFact (longest 145); the other 28 make no claim beyond their card and eras.md; Tokyo and Princeton respect the eras.md notes; no engine change; npm run verify exits 0.
+Converged at: one-word wording fix, no second round
+
+## CI Green Gate
+
+No CI in this repo (profile: none). The local pre-PR gate (npm run verify) is the gate, per CLAUDE.md.
+
 ## Test Evidence
 
-- npm run verify: pass (check, tests, build).
+- npm run verify: pass, 192 tests (check, tests, build).
 - validate.ts rejects a key fact over 160 characters; the longest here is 145.
 
 ## Story Evidence
