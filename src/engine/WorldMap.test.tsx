@@ -154,11 +154,11 @@ describe('WorldMap', () => {
     const place = { id: 'p', name: 'P', lat: 43.7, lon: 10.4 }
     const frame = frameProjection([[place.lon, place.lat]])
     const labels = getBaseMap('medieval-world').labels
-    // Every name is 300 map units wide, drawn centred on its place.
+    // Every name is 300 by 120 map units, centred on its place.
     Object.defineProperty(SVGElement.prototype, 'getBBox', {
       configurable: true,
       value(this: SVGTextElement) {
-        return { x: Number(this.getAttribute('x')) - 150, y: Number(this.getAttribute('y')) - 10, width: 300, height: 12 }
+        return { x: Number(this.getAttribute('x')) - 150, y: Number(this.getAttribute('y')) - 60, width: 300, height: 120 }
       },
     })
     try {
@@ -173,16 +173,17 @@ describe('WorldMap', () => {
       texts.forEach((text, i) => {
         if (!onMap[i]) return expect(text.getAttribute('visibility'), labels[i].name).toBe('hidden')
         if (text.getAttribute('visibility') === 'hidden') return
-        const x = Number(text.getAttribute('x'))
+        const [x, y] = [Number(text.getAttribute('x')), Number(text.getAttribute('y'))]
         expect(x - 150, labels[i].name).toBeGreaterThanOrEqual(0)
         expect(x + 150, labels[i].name).toBeLessThanOrEqual(MAP_WIDTH)
+        expect(y - 60, labels[i].name).toBeGreaterThanOrEqual(0)
+        expect(y + 60, labels[i].name).toBeLessThanOrEqual(MAP_HEIGHT)
       })
-      // At least one name was cut by the edge where it was placed, and now shows moved inside.
-      const moved = texts.filter((text, i) => {
-        const [x] = frame([labels[i].lon, labels[i].lat])!
-        return text.getAttribute('visibility') !== 'hidden' && Number(text.getAttribute('x')) !== x
-      })
-      expect(moved.length).toBeGreaterThan(0)
+      // Names cut by a side edge and by the top or bottom edge where they were placed now show, moved inside.
+      const shown = texts.filter((text) => text.getAttribute('visibility') !== 'hidden')
+      const placedAt = (text: SVGTextElement) => frame([labels[texts.indexOf(text)].lon, labels[texts.indexOf(text)].lat])!
+      expect(shown.some((text) => Number(text.getAttribute('x')) !== placedAt(text)[0])).toBe(true)
+      expect(shown.some((text) => Number(text.getAttribute('y')) !== placedAt(text)[1])).toBe(true)
     } finally {
       delete (SVGElement.prototype as { getBBox?: unknown }).getBBox
     }

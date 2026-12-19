@@ -144,9 +144,11 @@ describe('layoutMap', () => {
     expect(regions).toEqual([null, { dx: 0, dy: 0 }])
   })
 
-  it('hides a region name cut off by the edge only when its place is off the map', () => {
-    const { regions } = layoutMap([], [region(395, 100), region(420, 100)], 400, 200, 1, DOT)
-    expect(regions[0]!.dx).toBeLessThan(0)
-    expect(regions[1]).toBeNull()
+  it('keeps region names the same CSS pixels from the edge whatever the scale', () => {
+    // 6 CSS px of room: 6 map units at 1 px per unit, 12 at half a pixel.
+    const [atOne] = layoutMap([], [region(395, 100)], 400, 200, 1, DOT).regions
+    const [atHalf] = layoutMap([], [region(395, 100)], 400, 200, 0.5, DOT).regions
+    expect(395 + 30 + atOne!.dx).toBe(394)
+    expect(395 + 30 + atHalf!.dx).toBe(388)
   })
 })
