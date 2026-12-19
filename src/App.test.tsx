@@ -18,6 +18,10 @@ const question = geography.questions[0]
 const right = question.options[question.answerIndex]
 const wrong = question.options.find((_, i) => i !== question.answerIndex) as string
 const second = levels[1]
+const continueName = `Continue to ${second.title}`
+
+/** The level-complete panel over the map, if shown. */
+const completePanel = () => screen.queryByRole('region', { name: /^You've completed the |^You finished every level$/ })
 
 type User = ReturnType<typeof userEvent.setup>
 
@@ -98,16 +102,16 @@ describe('App', () => {
     expect(screen.getByText(placesText(total, total))).toBeTruthy()
     expect(bar().getAttribute('aria-valuenow')).toBe(String(total))
 
-    await user.click(screen.getByRole('button', { name: 'Next level' }))
+    await user.click(screen.getByRole('button', { name: continueName }))
     expect(bar().getAttribute('aria-valuenow')).toBe('0')
     expect(bar().getAttribute('aria-valuemax')).toBe(String(second.geographies.length))
   })
 
-  it('plays the V0 loop: pin, wrong answer, right answer, accomplished card and banner', async () => {
+  it('plays the V0 loop: pin, wrong answer, right answer, accomplished card and level complete', async () => {
     const user = userEvent.setup()
     render(<App />)
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(screen.queryByRole('alert')).toBeNull()
+    expect(completePanel()).toBeNull()
 
     await user.click(screen.getByRole('button', { name: geography.name }))
     const card = screen.getByRole('dialog', { name: geography.card.title })
@@ -115,12 +119,15 @@ describe('App', () => {
     await user.click(within(card).getByRole('button', { name: wrong }))
     expect(within(card).getByRole('status').textContent).toBe('Not quite, try again.')
     expect(within(card).queryByRole('img', { name: 'Accomplished' })).toBeNull()
-    expect(screen.queryByRole('alert')).toBeNull()
+    expect(completePanel()).toBeNull()
 
     await user.click(within(card).getByRole('button', { name: right }))
     expect(within(card).getByRole('img', { name: 'Accomplished' })).toBeTruthy()
     expect(screen.getByRole('button', { name: `${geography.name} (done)` })).toBeTruthy()
-    expect(screen.getByRole('alert').textContent).toContain('Level complete!')
+    // The celebration waits until the card is closed, so it isn't hidden behind it.
+    expect(completePanel()).toBeNull()
+    await user.click(within(card).getByRole('button', { name: 'Close' }))
+    expect(completePanel()?.textContent).toContain('Level complete')
   })
 
   it('reopens a done card as accomplished', async () => {
@@ -130,6 +137,8 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: right }))
     await user.click(screen.getByRole('button', { name: 'Close' }))
     expect(screen.queryByRole('dialog')).toBeNull()
+    // The fixture level has one place, so the level-complete panel covers the map.
+    await user.click(screen.getByRole('button', { name: 'Stay on this map' }))
 
     await user.click(screen.getByRole('button', { name: `${geography.name} (done)` }))
     const card = screen.getByRole('dialog', { name: geography.card.title })
@@ -195,19 +204,42 @@ describe('App', () => {
     expect(shownPrompt()).toBe(question.prompt)
   })
 
-  it('keeps level 2 locked until level 1 is complete, then moves on with Next level', async () => {
+  it('keeps level 2 locked until level 1 is complete, then moves on with the Continue button', async () => {
     const user = userEvent.setup()
     render(<App />)
     expect(screen.queryByRole('heading', { name: second.title })).toBeNull()
-    expect(screen.queryByRole('button', { name: 'Next level' })).toBeNull()
+    expect(screen.queryByRole('button', { name: continueName })).toBeNull()
 
     await completeLevel(user, level)
-    await user.click(within(screen.getByRole('alert')).getByRole('button', { name: 'Next level' }))
+    const panel = completePanel()!
+    expect(panel.textContent).toContain(`You've completed the ${level.title} level`)
+    expect(panel.querySelector('.level-complete__number')?.textContent).toBe(String(level.geographies.length))
+    await user.click(within(panel).getByRole('button', { name: continueName }))
 
     expect(screen.getByRole('heading', { name: second.title })).toBeTruthy()
     expect(screen.queryByRole('heading', { name: level.title })).toBeNull()
     expect(screen.getByRole('button', { name: second.geographies[0].name })).toBeTruthy()
-    expect(screen.queryByRole('alert')).toBeNull()
+    expect(completePanel()).toBeNull()
+  })
+
+  it('closes the level-complete panel to show the finished map, and shows it again on a return to the level', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await completeLevel(user, level)
+    const pin = () => screen.getByRole('button', { name: `${geography.name} (done)` })
+    // Under the panel the map is inert.
+    expect(pin().closest('[inert]')).not.toBeNull()
+    await user.click(within(completePanel()!).getByRole('button', { name: 'Stay on this map' }))
+    expect(completePanel()).toBeNull()
+    expect(pin().closest('[inert]')).toBeNull()
+    await user.click(screen.getByRole('button', { name: `${geography.name} (done)` }))
+    expect(screen.getByRole('dialog', { name: geography.card.title })).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: 'Close' }))
+
+    const timeline = screen.getByRole('navigation', { name: 'Timeline' })
+    await user.click(within(timeline).getByRole('button', { name: `${second.title}, ${second.period}` }))
+    await user.click(within(timeline).getByRole('button', { name: `${level.title}, ${level.period} (done)` }))
+    expect(within(completePanel()!).getByRole('button', { name: continueName })).toBeTruthy()
   })
 
   it('draws each level on its own base map, fading the new one in', async () => {
@@ -218,7 +250,7 @@ describe('App', () => {
     expect(first?.dataset.map).toBe(level.map)
 
     await completeLevel(user, level)
-    await user.click(screen.getByRole('button', { name: 'Next level' }))
+    await user.click(screen.getByRole('button', { name: continueName }))
     expect(map()?.dataset.map).toBe(second.map)
     expect(second.map).not.toBe(level.map)
     // A new map element, so its fade-in animation plays again.
@@ -235,7 +267,7 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: level.title })).toBeTruthy()
 
     await completeLevel(user, level)
-    await user.click(screen.getByRole('button', { name: 'Next level' }))
+    await user.click(screen.getByRole('button', { name: continueName }))
     expect(stop(second).getAttribute('aria-current')).toBe('step')
 
     await user.click(stop(level, ' (done)'))
@@ -257,7 +289,7 @@ describe('App', () => {
     reload()
     expect(screen.getByRole('heading', { name: level.title })).toBeTruthy()
     expect(screen.getByRole('button', { name: `${geography.name} (done)` })).toBeTruthy()
-    await user.click(screen.getByRole('button', { name: 'Next level' }))
+    await user.click(screen.getByRole('button', { name: continueName }))
 
     reload()
     expect(screen.getByRole('heading', { name: second.title })).toBeTruthy()
@@ -267,7 +299,7 @@ describe('App', () => {
     const user = userEvent.setup()
     render(<App />)
     await completeLevel(user, level)
-    await user.click(screen.getByRole('button', { name: 'Next level' }))
+    await user.click(screen.getByRole('button', { name: continueName }))
 
     // Cancel keeps everything.
     await user.click(screen.getByRole('button', { name: 'Menu' }))
@@ -278,14 +310,14 @@ describe('App', () => {
     await resetProgress(user)
     expect(screen.getByRole('heading', { name: level.title })).toBeTruthy()
     expect(screen.getByRole('button', { name: geography.name })).toBeTruthy()
-    expect(screen.queryByRole('alert')).toBeNull()
+    expect(completePanel()).toBeNull()
 
     reload()
     expect(screen.getByRole('heading', { name: level.title })).toBeTruthy()
     expect(screen.getByRole('button', { name: geography.name })).toBeTruthy()
   })
 
-  it('with a single level: completing it finishes the game, with no Next level and one timeline stop', async () => {
+  it('with a single level: completing it finishes the game, with no Continue button and one timeline stop', async () => {
     content.levels = [level]
     const user = userEvent.setup()
     render(<App />)
@@ -293,8 +325,8 @@ describe('App', () => {
     expect(within(timeline).getAllByRole('button')).toHaveLength(1)
 
     await completeLevel(user, level)
-    expect(screen.getByRole('alert').textContent).toContain('You finished every level.')
-    expect(screen.queryByRole('button', { name: 'Next level' })).toBeNull()
+    expect(completePanel()?.textContent).toContain('You finished every level')
+    expect(screen.queryByRole('button', { name: /^Continue to / })).toBeNull()
     expect(within(timeline).getByRole('button', { name: `${level.title}, ${level.period} (done)` })).toBeTruthy()
   })
 
@@ -316,7 +348,7 @@ describe('App', () => {
 
     expect(screen.getByRole('heading', { name: first.title })).toBeTruthy()
     expect(screen.queryByRole('button', { name: / \(done\)$/ })).toBeNull()
-    expect(screen.queryByRole('alert')).toBeNull()
+    expect(completePanel()).toBeNull()
     const g = first.geographies[0]
     await user.click(screen.getByRole('button', { name: g.name }))
     expect(within(screen.getByRole('dialog', { name: g.card.title })).getByText(g.questions[0].prompt)).toBeTruthy()

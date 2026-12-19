@@ -152,6 +152,16 @@ describe('WorldMap', () => {
     expect(screen.getByRole('button', { name: 'B' }).dataset.state).toBe('not-done')
   })
 
+  it('highlights the pin whose card is open, and draws a check in done dots', () => {
+    const { container } = render(
+      <WorldMap mapId="modern-world" geographies={geographies} doneIds={['a']} openId="b" onSelect={() => {}} />,
+    )
+    expect(screen.getByRole('button', { name: 'B' }).dataset.open).toBe('true')
+    expect(screen.getByRole('button', { name: 'A (done)' }).dataset.open).toBeUndefined()
+    expect(container.querySelectorAll('.world-map__check')).toHaveLength(1)
+    expect(screen.getByRole('button', { name: 'A (done)' }).querySelector('.world-map__check')).not.toBeNull()
+  })
+
   it('calls onSelect with the id on click', async () => {
     const onSelect = vi.fn()
     render(<WorldMap mapId="modern-world" geographies={geographies} onSelect={onSelect} />)

@@ -45,12 +45,12 @@ describe.each(levels.map((l) => [l.id, l] as const))('%s level content', (_id, l
 const intersects = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
 
 // The map at a laptop (1280x800) and a phone (390x844) screen: its width in
-// pixels, the label font size and the dot size there (WorldMap.css, with an
-// 18px root font on the laptop and 16px on the phone; keep in step). Label
+// pixels, the label font size and the dot size there (WorldMap.css: --text-sm
+// labels and 20px dots, 12px labels and 14px dots under 600px; keep in step). Label
 // widths are estimated from the name's length, as jsdom draws no text.
 const screens = [
-  { screen: 'laptop', width: 888, font: 15.3, dot: 21.6 },
-  { screen: 'phone', width: 324, font: 12, dot: 14.4 },
+  { screen: 'laptop', width: 888, font: 14, dot: 20 },
+  { screen: 'phone', width: 324, font: 12, dot: 14 },
 ]
 
 describe.each(levels.map((l) => [l.id, l] as const))('%s level map', (_id, level) => {

@@ -1,0 +1,182 @@
+/* Laid over the map: App puts the map and this in the same grid cell. The
+   veil dims the finished map; the panel sits in the middle, and on a phone,
+   where the map is shorter than the panel, the cell grows to fit it. */
+.level-complete {
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-paper) 55%, transparent);
+  backdrop-filter: blur(1.5px);
+  animation: level-complete-veil 300ms ease-out both;
+}
+
+.level-complete__panel {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 26rem);
+  padding: var(--space-6) var(--space-6) var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-panel);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  text-align: center;
+  animation: level-complete-rise 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* The ink stamp: an accent seal with an ink check, pressed onto the page. */
+.level-complete__stamp {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto var(--space-4);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  box-shadow:
+    0 0 0 4px var(--color-surface),
+    0 0 0 5px color-mix(in srgb, var(--color-accent) 45%, transparent);
+  transform: rotate(-8deg);
+  animation: level-complete-stamp 500ms cubic-bezier(0.3, 1.5, 0.5, 1) 250ms both;
+}
+
+.level-complete__stamp svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The ripple of ink as the stamp lands. */
+.level-complete__stamp::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: level-complete-ripple 700ms ease-out 550ms both;
+}
+
+.level-complete__eyebrow {
+  margin: 0;
+  color: var(--color-accent-strong);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.level-complete__title {
+  margin: var(--space-2) 0 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.level-complete__copy {
+  margin: var(--space-3) auto 0;
+  max-width: var(--measure);
+  color: var(--color-ink);
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+.level-complete__count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: var(--space-1) var(--space-4);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.level-complete__number {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.level-complete__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+/* The main action spans the panel. */
+.level-complete__continue {
+  width: 100%;
+}
+
+@keyframes level-complete-veil {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes level-complete-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+@keyframes level-complete-stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-28deg) scale(1.9);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+@keyframes level-complete-ripple {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+/* Phones: the panel takes the map's place (App.css hides the map). */
+@media (max-width: 600px) {
+  .level-complete {
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+  }
+
+  .level-complete__panel {
+    padding: var(--space-5) var(--space-4) var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .level-complete,
+  .level-complete__panel,
+  .level-complete__stamp,
+  .level-complete__stamp::after {
+    animation: none;
+  }
+}
