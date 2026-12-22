@@ -17,15 +17,21 @@ describe('series', () => {
     expect(sums.slice(0, 20).every((s, i) => (i % 2 === 0 ? s > Math.PI : s < Math.PI))).toBe(true)
   })
 
-  it('√12 × (1 − 1/(3·3) + …): 22 terms give π to 11 decimal places', () => {
+  it('√12 × (1 − 1/(3·3) + …): 21 terms give 3.14159265359, Madhava\'s π to 11 decimal places', () => {
     const sums = partialSums(SERIES['madhava-pi'], 22)
     expect(sums[0]).toBeCloseTo(Math.sqrt(12), 14)
     expect(sums[1]).toBeCloseTo(Math.sqrt(12) * (1 - 1 / 9), 14)
-    expect(Math.abs(sums[21] - Math.PI)).toBeLessThan(5e-12)
-    expect(sums[21].toFixed(11)).toBe('3.14159265359')
+    // The first 11 decimals, cut: S21 = 3.14159265359563…, MacTutor's "21 terms".
+    const cut = (x: number) => x.toFixed(14).slice(0, 13)
+    expect(cut(sums[20])).toBe('3.14159265359')
+    expect(cut(sums[19])).toBe('3.14159265357')
+    // Madhava's value is π rounded to 11 places.
+    expect(Math.PI.toFixed(11)).toBe('3.14159265359')
+    // Rounded rather than cut, S21 would show …360; 22 terms are the first within half a unit of the 11th place.
+    expect(sums[20].toFixed(11)).toBe('3.14159265360')
     expect(Math.abs(sums[20] - Math.PI)).toBeGreaterThan(5e-12)
+    expect(Math.abs(sums[21] - Math.PI)).toBeLessThan(5e-12)
   })
-
   it('1/2 + 1/4 + …: n terms leave exactly 1/2ⁿ', () => {
     const sums = partialSums(SERIES['geometric-half'], 30)
     sums.forEach((sum, i) => expect(sum).toBe(1 - 2 ** -(i + 1)))

@@ -28,9 +28,10 @@ describe('diagonal argument maths', () => {
     expect(new Set(rows.map((r) => r.join(''))).size).toBe(8)
     expect(stepSymbol(null, 'binary')).toBe('0')
     expect(stepSymbol('1', 'binary')).toBe('0')
-    expect(stepSymbol('0', 'digits', -1)).toBe('9')
+    expect(stepSymbol(null, 'digits')).toBe('1')
+    expect(stepSymbol('8', 'digits')).toBe('1')
+    expect(stepSymbol('1', 'digits', -1)).toBe('8')
   })
-
   it('validates its params', () => {
     expect(validate({ rows: 6, alphabet: 'binary' })).toBeNull()
     expect(validate({ rows: ['0101', '1100', '0011', '1111'], alphabet: 'binary' })).toBeNull()
@@ -75,6 +76,45 @@ describe('DiagonalArgument', () => {
     await user.keyboard('1')
     expect(status()).toBe('Your row differs from every row in the list at its diagonal place, so it is not in the list.')
     expect(onInteract).toHaveBeenCalledTimes(1)
+  })
+
+  it('with digits, taps cycle 1 to 8, and typing 0 or 9 changes nothing and says why', async () => {
+    const user = userEvent.setup()
+    render(<DiagonalArgument params={{ rows: ['4096', '1729', '3807', '6253'], alphabet: 'digits' }} mode="interactive" />)
+    const status = () => document.querySelector('[aria-live]')!.textContent
+    const place = (i: number) => screen.getByRole('button', { name: new RegExp(`^Place ${i} of your row`) })
+    expect(screen.getByText(/Digits run from 1 to 8\./)).toBeTruthy()
+
+    // place 1: the first tap gives 1, eight more go 2, …, 8 and back to 1, never 9 or 0
+    const shown: string[] = []
+    for (let i = 0; i < 9; i++) {
+      await user.click(place(1))
+      shown.push(place(1).getAttribute('aria-label')!.match(/your row: (\d)/)![1])
+    }
+    expect(shown).toEqual(['1', '2', '3', '4', '5', '6', '7', '8', '1'])
+
+    // place 2 by keyboard: ArrowDown from empty gives 8; typing 9 or 0 leaves it at 8
+    place(2).focus()
+    await user.keyboard('{ArrowDown}')
+    expect(place(2).getAttribute('aria-label')).toMatch(/your row: 8\./)
+    await user.keyboard('9')
+    expect(place(2).getAttribute('aria-label')).toMatch(/your row: 8\./)
+    expect(status()).toBe('0 and 9 are left out, because 0.1999… and 0.2 are the same number.')
+    await user.keyboard('0')
+    expect(place(2).getAttribute('aria-label')).toMatch(/your row: 8\./)
+
+    // a digit it can use clears the message
+    await user.keyboard('5')
+    expect(status()).toBe('2 of 4 diagonal places changed so far.')
+  })
+
+  it('keeps 0 and 1 for binary rows', async () => {
+    const user = userEvent.setup()
+    render(<DiagonalArgument params={{ rows: ['010', '111', '000'], alphabet: 'binary' }} mode="interactive" />)
+    expect(screen.queryByText(/1 to 8/)).toBeNull()
+    screen.getByRole('button', { name: /^Place 1 of your row/ }).focus()
+    await user.keyboard('0')
+    expect(screen.getByRole('button', { name: /^Place 1 of your row/ }).getAttribute('aria-label')).toMatch(/your row: 0\./)
   })
 
   it('flips the whole diagonal with a button, and starts a new list', async () => {

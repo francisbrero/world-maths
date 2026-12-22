@@ -1,5 +1,6 @@
-// Sine as a half-chord: in a circle of radius R, the half-chord under an
-// angle θ at the centre is R sin θ. A table lists it every few degrees to 90°.
+// Sine as a half-chord: in a circle of radius R, the chord under an angle 2θ
+// at the centre is 2R sin θ, so half of it is R sin θ. A table lists the
+// half-chord every few degrees of θ up to 90°.
 
 export const DEFAULT_STEP = 15
 /** The longest table the widget draws. */

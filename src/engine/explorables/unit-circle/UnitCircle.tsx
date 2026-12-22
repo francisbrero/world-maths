@@ -52,7 +52,7 @@ export function UnitCircle({ params, mode, onInteract }: ExplorableProps) {
       label={name}
       radius={p.radius}
       onPick={figure ? undefined : choose}
-      description={`A circle with the angle θ = ${formatAngle(angle)} at its centre. The half-chord under it, ${name}, is ${shown}${
+      description={`A circle with the angle θ = ${formatAngle(angle)} at its centre. The half-chord, ${name}, is half of the chord under the angle 2θ; it is ${shown}${
         p.radius === 1 ? '' : ` for a radius of ${p.radius}`
       }.`}
     />

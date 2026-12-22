@@ -1,7 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { Button } from '../../ui'
 import type { ExplorableProps } from '../types'
-import { differences, diagonal, flipDiagonal, makeRows, rowsFromStrings, stepSymbol, SYMBOLS, type Alphabet } from './diagonal'
+import { differences, diagonal, flipDiagonal, makeRows, NEW_ROW_SYMBOLS, rowsFromStrings, stepSymbol, SYMBOLS, type Alphabet } from './diagonal'
 import './DiagonalArgument.css'
 import { validate } from './validate'
 
@@ -9,6 +9,9 @@ const CELL = 40
 const HEADER = 24
 const LABEL = 40
 const GAP = 22
+
+/** Why digits leave out 0 and 9 (see NEW_ROW_SYMBOLS). */
+const NO_0_OR_9 = '0 and 9 are left out, because 0.1999… and 0.2 are the same number.'
 
 /** Figure mode draws in a 3:2 box (a story beat's frame), the drawing centred in it, so the svg fills the frame exactly. */
 function figureBox(width: number, height: number): string {
@@ -33,6 +36,8 @@ export function DiagonalArgument({ params, mode, onInteract }: ExplorableProps) 
   const n = rows.length
   const interactive = mode === 'interactive'
   const [built, setBuilt] = useState<(string | null)[]>(() => (interactive ? Array(n).fill(null) : flipDiagonal(rows, alphabet)))
+  /** Set when the player types a symbol the new row can't use; cleared by the next change. */
+  const [refused, setRefused] = useState(false)
   const interacted = useRef(false)
   const slots = useRef<(SVGGElement | null)[]>([])
 
@@ -44,6 +49,7 @@ export function DiagonalArgument({ params, mode, onInteract }: ExplorableProps) 
 
   function setPlace(i: number, symbol: string | null) {
     touch()
+    setRefused(false)
     setBuilt((row) => row.map((s, j) => (j === i ? symbol : s)))
   }
 
@@ -55,13 +61,15 @@ export function DiagonalArgument({ params, mode, onInteract }: ExplorableProps) 
     else if (key === 'ArrowRight') slots.current[Math.min(n - 1, i + 1)]?.focus()
     else if (key === 'ArrowLeft') slots.current[Math.max(0, i - 1)]?.focus()
     else if (key === 'Backspace' || key === 'Delete') setPlace(i, null)
-    else if (SYMBOLS[alphabet].includes(key)) setPlace(i, key)
+    else if (NEW_ROW_SYMBOLS[alphabet].includes(key)) setPlace(i, key)
+    else if (SYMBOLS[alphabet].includes(key)) setRefused(true)
     else handled = false
     if (handled) event.preventDefault()
   }
 
   function flip() {
     touch()
+    setRefused(false)
     setBuilt(flipDiagonal(rows, alphabet))
   }
 
@@ -69,6 +77,7 @@ export function DiagonalArgument({ params, mode, onInteract }: ExplorableProps) 
     touch()
     const next = seed + 1
     setSeed(next)
+    setRefused(false)
     setRows(makeRows(n, alphabet, next * 7919))
     setBuilt(Array(n).fill(null))
   }
@@ -84,7 +93,8 @@ export function DiagonalArgument({ params, mode, onInteract }: ExplorableProps) 
   const height = newY + CELL + 6
 
   let status: string
-  if (count === n) status = 'Your row differs from every row in the list at its diagonal place, so it is not in the list.'
+  if (refused) status = NO_0_OR_9
+  else if (count === n) status = 'Your row differs from every row in the list at its diagonal place, so it is not in the list.'
   else if (matches.length > 0) status = `Place ${matches[0]} is the same as row ${matches[0]} there. Change it.`
   else if (count === 0) status = `None of the ${n} diagonal places changed yet.`
   else status = `${count} of ${n} diagonal places changed so far.`
@@ -201,7 +211,10 @@ export function DiagonalArgument({ params, mode, onInteract }: ExplorableProps) 
       <p className="diagonal-argument__status" aria-live="polite" data-done={count === n ? 'true' : undefined}>
         {status}
       </p>
-      <p className="diagonal-argument__help">Tap a place in your row to change it, or use the arrow keys.</p>
+      <p className="diagonal-argument__help">
+        Tap a place in your row to change it, or use the arrow keys.
+        {alphabet === 'digits' && ' Digits run from 1 to 8.'}
+      </p>
       <div className="diagonal-argument__actions">
         <Button variant="secondary" size="sm" onClick={flip}>
           Flip the diagonal

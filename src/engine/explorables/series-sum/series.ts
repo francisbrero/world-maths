@@ -11,6 +11,8 @@ export interface SeriesDef {
   /** What limit leaves out: the exact limit minus the double `limit`, so a gap near it is right to the last digit shown. */
   limitLow: number
   limitLabel: string
+  /** Decimals in the readout: enough to see the last place the series is known for. */
+  decimals: number
   /** Term k, counting from 0. */
   term: (k: number) => number
   /** Term k as written in the series, with its sign: "4", "− 4/3", "+ 4/5". */
@@ -28,11 +30,14 @@ const BASEL_LOW = 3.0406723503984755e-17
 
 export const SERIES: Record<SeriesKind, SeriesDef> = {
   // π = √12 (1 − 1/(3·3) + 1/(5·3²) − …): the fast arctangent series at 1/√3.
+  // 21 terms give 3.14159265359…, Madhava's π to 11 places (MacTutor), so the
+  // readout shows 12 decimals: one more than that, so the 11th can be seen.
   'madhava-pi': {
     formula: `π = √12 × (1 ${MINUS} 1/(3·3) + 1/(5·3²) ${MINUS} …)`,
     limit: Math.PI,
     limitLow: PI_LOW,
     limitLabel: 'π',
+    decimals: 12,
     term: (k) => (Math.sqrt(12) * (k % 2 === 0 ? 1 : -1)) / ((2 * k + 1) * 3 ** k),
     termLabel: (k) => signed(k, k % 2 === 1, k === 0 ? '√12' : `√12/(${2 * k + 1}·3${k === 1 ? '' : superscript(k)})`),
   },
@@ -42,6 +47,7 @@ export const SERIES: Record<SeriesKind, SeriesDef> = {
     limit: Math.PI,
     limitLow: PI_LOW,
     limitLabel: 'π',
+    decimals: 10,
     term: (k) => (4 * (k % 2 === 0 ? 1 : -1)) / (2 * k + 1),
     termLabel: (k) => signed(k, k % 2 === 1, k === 0 ? '4' : `4/${2 * k + 1}`),
   },
@@ -50,6 +56,7 @@ export const SERIES: Record<SeriesKind, SeriesDef> = {
     limit: 1,
     limitLow: 0,
     limitLabel: '1',
+    decimals: 10,
     term: (k) => 1 / 2 ** (k + 1),
     termLabel: (k) => signed(k, false, `1/${(2n ** BigInt(k + 1)).toString()}`),
   },
@@ -58,6 +65,7 @@ export const SERIES: Record<SeriesKind, SeriesDef> = {
     limit: Math.PI ** 2 / 6,
     limitLow: BASEL_LOW,
     limitLabel: 'π²/6',
+    decimals: 10,
     term: (k) => 1 / (k + 1) ** 2,
     termLabel: (k) => signed(k, false, k === 0 ? '1' : `1/${(k + 1) ** 2}`),
   },
@@ -94,7 +102,7 @@ export function gapToLimit(series: SeriesDef, sum: ExactSum): number {
   return Math.abs(sum.high - series.limit + (sum.low - series.limitLow))
 }
 
-/** Ten decimals, with a true minus sign. */
+/** Ten decimals (or as many as asked), with a true minus sign. */
 export function formatDecimal(value: number, decimals = 10): string {
   const text = value.toFixed(decimals)
   return text.startsWith('-') ? MINUS + text.slice(1) : text

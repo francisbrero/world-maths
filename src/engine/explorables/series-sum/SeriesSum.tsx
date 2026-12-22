@@ -126,15 +126,15 @@ function SeriesSumView({
         </div>
         <div>
           <dt>Sum of {n === 1 ? '1 term' : `${n} terms`}</dt>
-          <dd>{formatDecimal(sum)}</dd>
+          <dd>{formatDecimal(sum, series.decimals)}</dd>
         </div>
         <div>
           <dt>Target, {series.limitLabel}</dt>
-          <dd>{formatDecimal(series.limit)}</dd>
+          <dd>{formatDecimal(series.limit, series.decimals)}</dd>
         </div>
         <div>
           <dt>Off by</dt>
-          <dd data-accent="true">{formatGap(gap)}</dd>
+          <dd data-accent="true">{formatGap(gap, series.decimals)}</dd>
         </div>
       </dl>
       <div className="series-sum__controls">

@@ -47,6 +47,24 @@ describe('SeriesSum', () => {
     expect(onInteract).toHaveBeenCalledTimes(1)
   })
 
+  it("shows Madhava's √12 series to 12 decimals, so 21 terms read 3.14159265359…", () => {
+    render(<SeriesSum params={{ series: 'madhava-pi', maxTerms: 25 }} mode="interactive" />)
+    const slider = screen.getByRole('slider', { name: 'Terms added' })
+    fireEvent.change(slider, { target: { value: '21' } })
+    expect(readout()).toEqual({
+      'Latest term': '+ √12/(41·3²⁰)',
+      'Sum of 21 terms': '3.141592653596',
+      'Target, π': '3.141592653590',
+      'Off by': '0.000000000006',
+    })
+    expect(readout()['Sum of 21 terms']?.slice(0, 13)).toBe('3.14159265359')
+    fireEvent.change(slider, { target: { value: '22' } })
+    expect(readout()['Sum of 22 terms']).toBe('3.141592653588')
+    expect(readout()['Off by']).toBe('0.000000000002')
+    fireEvent.change(slider, { target: { value: '25' } })
+    expect(readout()['Off by']).toBe('less than 0.000000000001')
+  })
+
   it('names its target', () => {
     render(<SeriesSum params={{ series: 'basel', maxTerms: 50 }} mode="interactive" />)
     expect(readout()['Target, π²/6']).toBe('1.6449340668')

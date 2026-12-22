@@ -11,6 +11,16 @@ export const SYMBOLS: Record<Alphabet, readonly string[]> = {
   digits: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
 }
 
+/**
+ * The symbols a player may put in the new row. Digits leave out 0 and 9, as
+ * flipDiagonal does: a number ending in 0s or 9s has a second decimal form
+ * (0.1999... is 0.2000...), which might be on the list.
+ */
+export const NEW_ROW_SYMBOLS: Record<Alphabet, readonly string[]> = {
+  binary: SYMBOLS.binary,
+  digits: ['1', '2', '3', '4', '5', '6', '7', '8'],
+}
+
 /** A small seeded generator (mulberry32), so a list is the same on every render. */
 function random(seed: number): () => number {
   let t = seed >>> 0
@@ -65,9 +75,9 @@ export function differences(newRow: readonly (string | null)[], rows: readonly (
   return rows.map((row, i) => newRow[i] != null && newRow[i] !== row[i])
 }
 
-/** The next symbol in the alphabet, wrapping round; an empty place starts at the first symbol. */
+/** The next symbol a new row may use (see NEW_ROW_SYMBOLS), wrapping round; an empty place starts at the first one. */
 export function stepSymbol(symbol: string | null, alphabet: Alphabet, direction: 1 | -1 = 1): string {
-  const symbols = SYMBOLS[alphabet]
+  const symbols = NEW_ROW_SYMBOLS[alphabet]
   if (symbol == null) return direction === 1 ? symbols[0] : symbols[symbols.length - 1]
   const index = symbols.indexOf(symbol)
   return symbols[(index + direction + symbols.length) % symbols.length]
