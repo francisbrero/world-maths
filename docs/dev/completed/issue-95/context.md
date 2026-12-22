@@ -9,7 +9,7 @@
 - Danger variant: the header's colours moved into Button.css as they were (fill and border --color-danger, text --color-on-accent; hover mixes 15% ink in). The hover now darkens the border with the fill, which the header's version kept at plain danger. decided by: default
 - Header: refs on the menu button and Cancel replace `querySelector` on class names; the `header__cancel` and `header__danger` classes are gone. decided by: issue
 
-PR: (set at P5)
+PR: https://github.com/francisbrero/world-maths/pull/98
 
 ## Gates
 
