@@ -51,7 +51,7 @@
         "params": { "b": 6, "c": 16 },
         "title": "Complete the square",
         "prompt": "Drag the pieces of x² + 6x = 16 into one square to find x.",
-        "takeaway": "The cubic formula leans on this move: it turns x³ + mx = n into a quadratic, then solves that by completing the square."
+        "takeaway": "Completing the square solves any quadratic, and the cubic formula of del Ferro and Cardano rests on it too: it brings x³ + mx = n down to a quadratic first."
       },
       "questions": [
         {
@@ -425,7 +425,7 @@
             "alt": "The opening of Pascal's letter to Fermat of 29 July 1654: Impatience has seized me as well as it has you"
           },
           {
-            "text": "Their main puzzle was the problem of points. Two players stake money on a game of several rounds, and it stops before either has won. How should the stakes be shared fairly? Cardano, Pacioli and Tartaglia had tried it; Fermat and Pascal solved it for two players.",
+            "text": "Their main puzzle was the problem of points: a game of several rounds stops before anyone has won, so how should the stakes be shared fairly? Fermat and Pascal solved it for two players. They also asked how many throws of two dice it takes to expect a double six.",
             "visual": {
               "kind": "figure",
               "widget": "probability-sim",
@@ -570,9 +570,9 @@
             "visual": {
               "kind": "figure",
               "widget": "coordinate-plot",
-              "params": { "family": "parabola", "coefficients": [1, 0, 0], "showArea": true, "area": [0, 3] }
+              "params": { "family": "parabola", "coefficients": [1, 0, 0], "showArea": true, "area": [0, 2] }
             },
-            "alt": "The curve y = x² with the area under it shaded from x = 0 to x = 3: the area is 9"
+            "alt": "The curve y = x² with the area under it shaded from x = 0 to x = 2: the area is 8/3, about 2.67"
           },
           {
             "text": "In 1669 he became Lucasian professor of mathematics at Cambridge. He wrote up his fluxions in 1671, but the book was not printed until 1736. In 1684 Edmond Halley asked him what orbit a body would follow under a force that weakens with the square of the distance.",
@@ -601,7 +601,7 @@
         "params": { "family": "parabola", "coefficients": [1, 0, 0], "showArea": true, "area": [0, 2] },
         "title": "Areas and rates",
         "prompt": "Slide the right edge of the shaded area under y = x² from 1 to 2 to 3, and watch how fast the area grows.",
-        "takeaway": "The area up to x is x³/3, and it grows at the rate x², the curve's own height: integrating undoes differentiating, the heart of Newton's fluxions."
+        "takeaway": "For y = x², the area up to x is x³/3, and it grows at the rate x², the curve's own height: integrating undoes differentiating, the heart of Newton's fluxions."
       },
       "questions": [
         {
@@ -623,11 +623,10 @@
         {
           "id": "triple-distance",
           "type": "fill",
-          "prompt": "Under the inverse-square law, at three times the distance, what fraction of the original force is left? Write it as a fraction, like 1/2.",
-          "answer": "1/9",
-          "accept": ["1 / 9", "one ninth", "a ninth"],
-          "hint": "Square 3, then turn it upside down.",
-          "explanation": "3² = 9, so the force is 1/9 of what it was."
+          "prompt": "Under the inverse-square law, at three times the distance, the force is divided by what number?",
+          "answer": "9",
+          "hint": "Square 3.",
+          "explanation": "3² = 9, so the force is divided by 9: 1/9 of what it was."
         },
         {
           "id": "plague",
@@ -686,7 +685,7 @@
         {
           "id": "newton-years",
           "type": "order",
-          "prompt": "Put these moments of Newton's life in order, earliest first.",
+          "prompt": "Put these events in Newton's story in order, earliest first.",
           "items": ["He enters Trinity College, Cambridge", "The plague closes the university", "He becomes Lucasian professor", "The Principia is published", "His book on fluxions is first printed"],
           "hint": "His fluxions waited longest of all to be printed.",
           "explanation": "Trinity in 1661, the plague in 1665, the Lucasian chair in 1669, the Principia in 1687, and the fluxions in print only in 1736, nine years after his death."
@@ -718,7 +717,7 @@
             "alt": "The integral sign in ∫ f(x) dx"
           },
           {
-            "text": "Newton had found his own calculus about ten years earlier but had not published it. They found it independently, but a bitter dispute over who came first followed. Leibniz's notation won all the same: ∫ and dx are what students use today.",
+            "text": "Newton had found his calculus about ten years earlier but not published it; they found it independently. In the bitter dispute that followed, a Royal Society report of 1713, written by Newton himself, found for Newton. Leibniz's notation won all the same: ∫ and dx are what students use today.",
             "visual": {
               "kind": "artifact",
               "style": "codex",
@@ -735,7 +734,7 @@
         "params": { "series": "leibniz-pi", "maxTerms": 1000 },
         "title": "Sum your way to π",
         "prompt": "Add the terms of 4 − 4/3 + 4/5 − 4/7 + … one at a time, then many at once, and watch the sums close in on π.",
-        "takeaway": "The sums zigzag ever closer to π, but slowly. Leibniz found this Madhava–Leibniz series in Paris, after Huygens set him reading about infinite series."
+        "takeaway": "The sums zigzag ever closer to π, but slowly: Leibniz found this Madhava–Leibniz series in Paris after Huygens set him reading about infinite series."
       },
       "questions": [
         {

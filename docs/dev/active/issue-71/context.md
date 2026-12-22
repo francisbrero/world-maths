@@ -16,6 +16,20 @@
 - Tracker: GitHub only
 - CI: none; `npm run verify` is the gate
 
+## Code Review
+
+### Round 1 (hg:code-reviewer, external codex hg; MATERIAL_FINDINGS: true)
+1. [high] npm test doesn't enforce the per-place game card rules (explorable present, 3 non-choice, 2 new types, 2 visual kinds) → not in this PR: levels.test.ts is shared by the five parallel era sessions and the other eras are still in the history format until their PRs land; follow-up issue suggested. All six places meet the rules (counted by script).
+2. [major] Cambridge beat 2 shading clipped at y = 5 with area [0, 3] → fixed: area [0, 2], alt updated.
+3. [major] triple-distance fill took a fraction as text → fixed: asks "divided by what number?", answer 9.
+4. [major] Cambridge takeaway wrong once a, b, c move → fixed: "For y = x², …".
+5. [minor] Paris takeaway was two sentences → fixed: one sentence.
+6. [minor] committee, leibniz-years and double-six tested facts no beat carried → fixed: Paris beat 4 names the 1713 report; Toulouse beat 2 names the double-six dice problem.
+7. [minor] Bologna takeaway read as a historical method → reworded as maths (the formula reduces the cubic to a quadratic); flagged in the PR.
+
+### Blind re-solve (independent Sonnet agent, keys hidden)
+60/60 match, no second defensible answer. Flags: notebook ("none survive", kept: MacTutor and the earlier fact check), who-started (kept: eras.md note), newton-years prompt said "moments of Newton's life" though fluxions were printed after his death → reworded.
+
 ## Story Evidence
 
 - npm run verify: 65 test files, 865 tests, build OK
