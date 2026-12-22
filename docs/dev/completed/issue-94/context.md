@@ -23,3 +23,21 @@ Tracker: GitHub only, no Jira
 ## Plan Review
 
 Plan review: skipped. Under about 200 production lines of logic per CLAUDE.md's trimmed flow, one self-contained widget.
+
+## Code Review
+
+Round: 1/2
+Reviewer: hg:code-reviewer, external (codex hg)
+MATERIAL_FINDINGS: true
+- [high] the circle readout showed rounded equalities that were false (8.89² = 79.01 for diameter 10) → fixed: a side with a short decimal shows exactly (8.75² = 76.5625); otherwise as a fraction with ≈, (80/9)² ≈ 79.01, and the side label reads ≈ 8.89. Tests added.
+- [high] screenshots for both modes at both widths → in evidence/ and the PR body.
+- [major] the registry was only tested by a count → fixed: a test that getExplorable('unit-fractions') is the widget.
+- [major] no break run recorded → done: a wrong table row, a wrong biggest-fit formula and a wrong implied π each fail the suite.
+- [major] the Take away stepper ran backwards → fixed: − takes away less (1/9 to 1/10), + takes away more.
+- [minor] the table match depended on the order pieces were added → fixed, with a test.
+- [minor] RHIND_2N_TABLE and 'rhind-circle' name a source in the engine → kept: the issue names the mode, the table is the widget's data, and no UI string names a place or person (reviewer agreed).
+
+## Verification
+
+- npm run verify: pass, 904 tests, on origin/main at 2d377a9.
+- Browser: npx vite and playwright-core with local Chrome headless at 1280x800 and 390x844 (phone as a touch device at 2x, reduced motion). Gallery, both modes, both settings; Thebes beat 2 and Try it in the real card. No console errors (one 404 is the gallery page's missing favicon).
