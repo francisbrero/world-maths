@@ -210,7 +210,7 @@
           "step": 1,
           "answer": 1931,
           "tolerance": 2,
-          "hint": "Between the two World Wars, two years after his 1929 doctorate.",
+          "hint": "Between the two World Wars, two years after he finished his doctoral thesis in 1929.",
           "explanation": "The paper appeared in 1931, while Gödel worked at the University of Vienna. Anything from 1929 to 1933 counts."
         },
         {
@@ -252,12 +252,12 @@
           "items": [
             "He is born in Brünn, in Austria-Hungary",
             "He arrives at the University of Vienna",
-            "He finishes his doctorate in Vienna",
+            "He finishes his doctoral thesis in Vienna",
             "He publishes his incompleteness theorems",
             "He leaves Vienna for Princeton"
           ],
-          "hint": "His doctorate came two years before the famous paper.",
-          "explanation": "Born in Brünn in 1906, he came to the University of Vienna in 1923, finished his doctorate in 1929, published the incompleteness theorems in 1931 and left for Princeton in 1940."
+          "hint": "He finished his doctoral thesis two years before the famous paper.",
+          "explanation": "Born in Brünn in 1906, he came to the University of Vienna in 1923, finished his doctoral thesis in 1929, published the incompleteness theorems in 1931 and left for Princeton in 1940."
         },
         {
           "id": "princeton",
@@ -295,7 +295,7 @@
         "date": "1933",
         "beats": [
           {
-            "text": "Andrey Kolmogorov, born in 1903 in Tambov, Russia, entered Moscow State University in 1920, where he studied history and metallurgy as well as mathematics. In 1925, still an undergraduate, he published eight papers, among them his first on probability, written with Aleksandr Khinchin.",
+            "text": "Andrey Kolmogorov, born in 1903 in Tambov, Russia, entered Moscow State University in 1920, where he studied history and metallurgy as well as mathematics. In 1925 he published eight papers, all written as an undergraduate, among them his first on probability, with Aleksandr Khinchin.",
             "visual": { "kind": "portrait", "name": "Andrey Kolmogorov", "years": "1903–1987" },
             "alt": "An engraved medallion with the name Andrey Kolmogorov, 1903 to 1987."
           },
@@ -315,7 +315,7 @@
             "alt": "The addition rule: the probability of A or B equals the probability of A plus the probability of B, when A and B cannot happen together."
           },
           {
-            "text": "Take two dice. Their 36 outcomes are equally likely, and the six that total 7 add up to 6/36 = 1/6, the most of any total. Kolmogorov went on to lay the foundations of Markov processes, and gave much of his time to a school for gifted children.",
+            "text": "Take two dice. Their 36 outcomes are equally likely, and the six that total 7 add up to 6/36 = 1/6, the most of any total. Kolmogorov also laid the foundations of Markov processes, and gave much of his time to a school for gifted children.",
             "visual": { "kind": "figure", "widget": "probability-sim", "params": { "game": "dice-sum", "dice": 2 } },
             "alt": "A bar chart of the chance of each total with two dice, from 2 to 12, rising to its highest at 7 and falling again."
           }
@@ -374,9 +374,9 @@
         {
           "id": "two-coins",
           "type": "fill",
-          "prompt": "Two fair coins are tossed. What is the probability that both land heads? Give a fraction or a decimal.",
+          "prompt": "Two fair coins are tossed. What is the probability that both land heads? Give a fraction in lowest terms or a decimal.",
           "answer": "1/4",
-          "accept": ["0.25", "25%", "1 / 4", "0,25"],
+          "accept": ["0.25", "25%", "25 %", "1 / 4", "0,25"],
           "hint": "List the outcomes: HH, HT, TH, TT.",
           "explanation": "There are 4 equally likely outcomes and only HH is both heads, so the probability is 1/4 (or 1/2 × 1/2)."
         },
@@ -450,9 +450,9 @@
               "kind": "artifact",
               "style": "codex",
               "title": "On Computable Numbers,",
-              "lines": ["with an Application to the", "Entscheidungsproblem.", "By A. M. Turing.", "[Received 28 May, 1936.]"]
+              "lines": ["with an Application to the", "Entscheidungsproblem", "By A. M. Turing.", "[Received 28 May, 1936.—Read", "12 November, 1936.]"]
             },
-            "alt": "The heading of Turing's paper: On Computable Numbers, with an Application to the Entscheidungsproblem, by A. M. Turing, received 28 May 1936."
+            "alt": "The heading of Turing's paper: On Computable Numbers, with an Application to the Entscheidungsproblem, by A. M. Turing, received 28 May 1936, read 12 November 1936."
           },
           {
             "text": "Turing then studied under Church at Princeton. In the Second World War, at Bletchley Park, his ideas helped break the German Enigma cipher. Afterwards he designed a computer, the ACE, and in 1950 proposed what is now called the Turing Test. He died in 1954.",
@@ -609,7 +609,7 @@
         "kind": "elliptic-curve",
         "params": { "a": 0, "b": 1, "showAddition": true },
         "title": "Add points on a curve",
-        "prompt": "Pick two rational points and watch the line through them find a third, then slide a and b to change the curve.",
+        "prompt": "Pick two rational points with different x and watch the line through them find a third, then slide a and b to change the curve.",
         "takeaway": "Two rational points give a third, so each curve has an arithmetic of its own; the conjecture said each one is also tied to a modular form."
       },
       "questions": [
@@ -694,8 +694,8 @@
           "prompt": "Taniyama posed his problems in 1955, and Wiles used the Taniyama–Shimura conjecture to settle Fermat in 1994. How many years apart is that?",
           "answer": "39",
           "accept": ["thirty-nine"],
-          "hint": "1995 − 1955 = 40.",
-          "explanation": "1994 − 1955 = 39 (one less than 1995 − 1955 = 40)."
+          "hint": "1955 + 40 = 1995, and 1994 is one year earlier.",
+          "explanation": "1994 − 1955 = 39 years."
         },
         {
           "id": "contradiction",
@@ -763,7 +763,7 @@
         "params": { "maxValue": 20 },
         "title": "Balance the powers",
         "prompt": "Find whole numbers that balance x² + y² against z², then switch to n = 3 and try to balance cubes.",
-        "takeaway": "Squares balance again and again, but cubes and higher powers only ever come close, as in 6³ + 8³ = 9³ − 1: Wiles proved that no whole numbers can ever balance them."
+        "takeaway": "Squares balance again and again, but cubes and higher powers only ever come close, as in 6³ + 8³ = 9³ − 1: Wiles proved that no positive whole numbers can ever balance them."
       },
       "questions": [
         {
@@ -795,7 +795,7 @@
           "prompt": "Wiles proved Fermat's Last Theorem by proving part of which conjecture?",
           "options": ["The Goldbach conjecture", "The Riemann hypothesis", "The Poincaré conjecture", "The Taniyama–Shimura conjecture"],
           "answerIndex": 3,
-          "hint": "Two Japanese mathematicians posed it in the 1950s.",
+          "hint": "It grew from problems a Japanese mathematician posed at a symposium in 1955.",
           "explanation": "He proved that every semistable elliptic curve over the rational numbers is modular, the part of the Taniyama–Shimura conjecture that Frey and Ribet had shown implies Fermat."
         },
         {
