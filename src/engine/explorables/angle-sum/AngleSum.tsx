@@ -35,6 +35,12 @@ const FIGURE: Record<Surface, Triangle> = {
 const svgPoint = (p: Point) => ({ x: MID + p.x * SCALE, y: MID + p.y * SCALE })
 const fmt = (n: number) => n.toFixed(1)
 
+/** A viewBox around the given box, grown to 3:2 about its centre, so the figure fills a 3:2 frame exactly (no letterbox shifts a tap question's hotspots). */
+function frame32(x: number, y: number, w: number, h: number): string {
+  const [W, H] = w / h > 1.5 ? [w, w / 1.5] : [h * 1.5, h]
+  return `${fmt(x - (W - w) / 2)} ${fmt(y - (H - h) / 2)} ${fmt(W)} ${fmt(H)}`
+}
+
 function pathOf(points: Point[], close = false): string {
   const d = points.map((p, i) => {
     const s = svgPoint(p)
@@ -138,7 +144,7 @@ function Figure({ surfaces }: { surfaces: Surface[] }) {
   const readings = surfaces.map((s) => readTriangle(s, FIGURE[s]))
   const label = `Triangles ${surfaces.map((s) => ON[s]).join(' and ')}: their angles add up to ${readings.map((r) => `${r.total}°`).join(' and ')}.`
   return (
-    <svg className="angle-sum__svg" viewBox={`0 0 ${width} ${SIZE + 84}`} role="img" aria-label={label}>
+    <svg className="angle-sum__svg" viewBox={frame32(0, 0, width, SIZE + 84)} role="img" aria-label={label}>
       {surfaces.map((s, i) => (
         <g key={s} transform={`translate(${i * (SIZE + gap)} 0)`}>
           <Drawing surface={s} triangle={FIGURE[s]} parts={readings[i].parts} />

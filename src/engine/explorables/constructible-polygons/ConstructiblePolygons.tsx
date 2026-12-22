@@ -7,6 +7,12 @@ import './ConstructiblePolygons.css'
 
 const fmt = (n: number) => n.toFixed(1)
 
+/** A viewBox around the given box, grown to 3:2 about its centre, so the figure fills a 3:2 frame exactly (no letterbox shifts a tap question's hotspots). */
+function frame32(x: number, y: number, w: number, h: number): string {
+  const [W, H] = w / h > 1.5 ? [w, w / 1.5] : [h * 1.5, h]
+  return `${fmt(x - (W - w) / 2)} ${fmt(y - (H - h) / 2)} ${fmt(W)} ${fmt(H)}`
+}
+
 /**
  * A regular n-gon in its compass circle. One that can be built is drawn solid,
  * with a compass mark at each corner (each side stepped off from the corner
@@ -52,7 +58,7 @@ function Figure({ sides }: { sides: number[] }) {
   const parts = [can.length ? `${list(can)} can be built with ruler and compass` : '', cannot.length ? `${list(cannot)} cannot` : '']
   const label = `Regular polygons with ${list(sides)} sides: ${parts.filter(Boolean).join(', ')}.`
   return (
-    <svg className="constructible__svg" viewBox={`0 0 ${sides.length * cell} 250`} role="img" aria-label={label}>
+    <svg className="constructible__svg" viewBox={frame32(0, 0, sides.length * cell, 250)} role="img" aria-label={label}>
       {sides.map((n, i) => (
         <g key={n}>
           <Polygon n={n} cx={i * cell + cell / 2} cy={105} r={86} big={false} />

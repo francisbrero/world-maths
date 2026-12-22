@@ -9,6 +9,12 @@ const SIZE = 300
 const MID = SIZE / 2
 const RADIUS = 104
 const fmt = (n: number) => n.toFixed(1)
+
+/** A viewBox around the given box, grown to 3:2 about its centre, so the figure fills a 3:2 frame exactly (no letterbox shifts a tap question's hotspots). */
+function frame32(x: number, y: number, w: number, h: number): string {
+  const [W, H] = w / h > 1.5 ? [w, w / 1.5] : [h * 1.5, h]
+  return `${fmt(x - (W - w) / 2)} ${fmt(y - (H - h) / 2)} ${fmt(W)} ${fmt(H)}`
+}
 const at = (p: { x: number; y: number }, r = RADIUS, c = MID) => ({ x: c + p.x * r, y: c + p.y * r })
 
 /** The fixed outline: the polygon itself, or the circle the roots sit on with the real and imaginary axes. */
@@ -136,7 +142,7 @@ function Figure({ group }: { group: Group }) {
   }
   return (
     <div className="symmetry" data-mode="figure">
-      <svg className="symmetry__svg" viewBox={`-20 -20 ${SIZE + 40} ${SIZE + 40}`} role="img" aria-label={label}>
+      <svg className="symmetry__svg" viewBox={frame32(-20, -20, SIZE + 40, SIZE + 40)} role="img" aria-label={label}>
         <defs>
           <marker id={markerId} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0 0 L10 5 L0 10 z" className="symmetry__arrowhead" />
