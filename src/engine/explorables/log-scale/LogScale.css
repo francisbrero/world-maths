@@ -1,0 +1,159 @@
+.log-scale {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.log-scale__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-display);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.log-scale__body {
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+}
+
+.log-scale__body--fixed {
+  fill: color-mix(in srgb, var(--color-paper) 70%, var(--color-line));
+}
+
+.log-scale__body--slide {
+  fill: var(--color-surface);
+}
+
+.log-scale__tick {
+  stroke: var(--color-ink);
+  stroke-width: 1;
+}
+
+.log-scale__tick[data-size='decade'] {
+  stroke-width: 2;
+}
+
+.log-scale__tick[data-size='minor'] {
+  stroke: var(--color-ink-muted);
+}
+
+.log-scale__label,
+.log-scale__caption,
+.log-scale__length {
+  fill: var(--color-ink);
+  pointer-events: none;
+}
+
+.log-scale__label {
+  font-size: 15px;
+  /* A halo in the ruler's colour, so the cursor's hairline passes behind the numbers. */
+  paint-order: stroke;
+  stroke: var(--color-surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.log-scale__caption {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.log-scale__length {
+  font-size: 14px;
+  fill: var(--color-ink-muted);
+}
+
+.log-scale__length--total {
+  font-size: 15px;
+  font-weight: 600;
+  fill: var(--color-accent-strong);
+}
+
+.log-scale__bracket {
+  fill: none;
+  stroke: var(--color-ink-muted);
+  stroke-width: 1.5;
+}
+
+.log-scale__total {
+  stroke: var(--color-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.log-scale__total-end,
+.log-scale__handle {
+  fill: var(--color-accent);
+}
+
+.log-scale__hairline {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.log-scale__cursor-hit {
+  fill: transparent;
+}
+
+.log-scale__slide,
+.log-scale__moves {
+  transition: transform 200ms ease-out;
+}
+
+.log-scale__slide[data-draggable='true'],
+.log-scale__cursor[data-draggable='true'] {
+  cursor: grab;
+  touch-action: none;
+}
+
+.log-scale__svg[data-dragging] .log-scale__slide,
+.log-scale__svg[data-dragging] .log-scale__moves {
+  cursor: grabbing;
+  transition: none;
+}
+
+.log-scale__svg[data-dragging='slide'] .log-scale__body--slide {
+  stroke: var(--color-accent-strong);
+  stroke-width: 2;
+}
+
+.log-scale__result {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.log-scale__explain {
+  font-size: var(--text-base);
+  color: var(--color-ink-muted);
+}
+
+.log-scale__fields {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.log-scale__field {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-base);
+  color: var(--color-ink);
+}
+
+.log-scale__field strong {
+  font-family: var(--font-display);
+  color: var(--color-accent-strong);
+}
+
+.log-scale__field input[type='range'] {
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  accent-color: var(--color-accent);
+  touch-action: pan-y;
+}
