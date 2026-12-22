@@ -1,0 +1,524 @@
+/* The answer areas of the challenge step for order, estimate, fill and tap questions.
+   Choice tiles are styled in LocationCard.css. Same feedback language as the tiles:
+   a shake and the danger colour on a wrong try, the success colour on the right one. */
+
+.question__check {
+  justify-self: start;
+  min-width: 140px;
+}
+
+@keyframes question-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+/* Order */
+
+.order-question {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.order-question__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order-question[data-state='wrong'] .order-question__list {
+  animation: question-shake 360ms ease-in-out;
+}
+
+.order-question__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 56px;
+  padding: var(--space-1) var(--space-1) var(--space-1) 0;
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--text-base);
+  line-height: 1.4;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.order-question__item[data-dragging] {
+  z-index: 1;
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-panel);
+  transition: none;
+}
+
+.order-question[data-state='wrong'] .order-question__item {
+  border-color: var(--color-danger);
+  background: color-mix(in srgb, var(--color-danger) 7%, var(--color-surface));
+}
+
+.order-question[data-state='right'] .order-question__item {
+  border-color: var(--color-success);
+  background: color-mix(in srgb, var(--color-success) 9%, var(--color-surface));
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+/* The drag handle: the full height of the row, so a thumb finds it; dragging it never scrolls the card. */
+.order-question__grip {
+  display: grid;
+  flex: none;
+  align-self: stretch;
+  place-items: center;
+  width: 32px;
+  color: var(--color-ink-muted);
+  cursor: grab;
+  touch-action: none;
+}
+
+.order-question__grip svg {
+  width: 10px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.order-question__item[data-dragging] .order-question__grip {
+  color: var(--color-accent);
+  cursor: grabbing;
+}
+
+.order-question__grip[data-disabled] {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.order-question__number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-paper);
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.order-question[data-state='wrong'] .order-question__number {
+  border-color: var(--color-danger);
+  background: var(--color-danger);
+  color: var(--color-on-accent);
+}
+
+.order-question[data-state='right'] .order-question__number {
+  border-color: var(--color-success);
+  background: var(--color-success);
+  color: var(--color-on-accent);
+}
+
+.order-question__text {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-2) 0;
+  overflow-wrap: anywhere;
+}
+
+.order-question__moves {
+  display: flex;
+  flex: none;
+}
+
+/* Under 44px they'd be too small to tap; the row gives them its height. */
+.order-question__moves .button.icon-button {
+  width: 40px;
+  min-height: 44px;
+  color: var(--color-ink);
+}
+
+.order-question__announce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Estimate */
+
+.estimate-question {
+  --thumb: 28px;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.estimate-question__value {
+  margin: 0 0 var(--space-2);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  transition: color 150ms ease;
+}
+
+.estimate-question[data-state='wrong'] .estimate-question__value {
+  color: var(--color-danger);
+  animation: question-shake 360ms ease-in-out;
+}
+
+.estimate-question[data-state='right'] .estimate-question__value {
+  color: var(--color-success);
+}
+
+/* The slider: a ruled track filled in accent up to the thumb. --at is the thumb's place, 0% to 100%. */
+.estimate-question__slider {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.estimate-question__slider:disabled {
+  cursor: default;
+}
+
+.estimate-question__slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--color-accent) var(--at), var(--color-paper) var(--at));
+}
+
+.estimate-question__slider::-moz-range-track {
+  height: 8px;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--color-accent) var(--at), var(--color-paper) var(--at));
+}
+
+.estimate-question__slider::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc(-1 * var(--thumb) / 2 + 3px);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: 0 1px 3px rgb(74 52 24 / 0.25);
+  -webkit-appearance: none;
+}
+
+.estimate-question__slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: 0 1px 3px rgb(74 52 24 / 0.25);
+}
+
+/* Once right: no fill, and the values that counted as right marked on the track in success green. */
+.estimate-question[data-state='right'] .estimate-question__slider::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--color-paper) var(--from), color-mix(in srgb, var(--color-success) 55%, var(--color-paper)) var(--from) var(--to), var(--color-paper) var(--to));
+}
+
+.estimate-question[data-state='right'] .estimate-question__slider::-moz-range-track {
+  background: linear-gradient(to right, var(--color-paper) var(--from), color-mix(in srgb, var(--color-success) 55%, var(--color-paper)) var(--from) var(--to), var(--color-paper) var(--to));
+}
+
+.estimate-question[data-state='wrong'] .estimate-question__slider::-webkit-slider-thumb {
+  border-color: var(--color-danger);
+}
+
+.estimate-question[data-state='right'] .estimate-question__slider::-webkit-slider-thumb {
+  border-color: var(--color-success);
+}
+
+.estimate-question[data-state='wrong'] .estimate-question__slider::-moz-range-thumb {
+  border-color: var(--color-danger);
+}
+
+.estimate-question[data-state='right'] .estimate-question__slider::-moz-range-thumb {
+  border-color: var(--color-success);
+}
+
+.estimate-question__slider:focus-visible {
+  outline-offset: 4px;
+}
+
+/* Marks under the track, lined up with the thumb's centre: inset by half a thumb each side. */
+.estimate-question__track {
+  position: relative;
+  height: 20px;
+  margin: calc(-1 * var(--space-2)) calc(var(--thumb) / 2) 0;
+}
+
+.estimate-question__mark {
+  position: absolute;
+  top: 0;
+  left: var(--at);
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+
+.estimate-question__mark[data-kind='wrong'] {
+  color: var(--color-danger);
+}
+
+/* The answer: a success pin pointing up at the track. */
+.estimate-question__mark[data-kind='answer']::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-right: 7px solid transparent;
+  border-bottom: 11px solid var(--color-success);
+  border-left: 7px solid transparent;
+}
+
+.estimate-question__ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.estimate-question__reveal {
+  max-width: var(--measure);
+  margin: var(--space-2) 0;
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+.estimate-question__reveal strong {
+  color: var(--color-success);
+}
+
+.estimate-question .question__check {
+  margin-top: var(--space-3);
+}
+
+/* Fill */
+
+.fill-question {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.fill-question__field {
+  position: relative;
+  flex: 1 1 200px;
+  max-width: 320px;
+}
+
+.fill-question__input {
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-3) var(--space-7) var(--space-3) var(--space-4);
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+  transition: border-color 150ms ease;
+}
+
+.fill-question__input:focus-visible {
+  border-color: var(--color-accent);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 0;
+}
+
+.fill-question[data-state='wrong'] .fill-question__input {
+  border-color: var(--color-danger);
+  background: color-mix(in srgb, var(--color-danger) 7%, var(--color-surface));
+  color: var(--color-danger);
+  outline-color: var(--color-danger);
+}
+
+.fill-question[data-state='wrong'] .fill-question__field {
+  animation: question-shake 360ms ease-in-out;
+}
+
+.fill-question[data-state='right'] .fill-question__input {
+  border-color: var(--color-success);
+  background: color-mix(in srgb, var(--color-success) 9%, var(--color-surface));
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.fill-question__input:disabled {
+  opacity: 1;
+}
+
+.fill-question__mark {
+  position: absolute;
+  top: 50%;
+  right: var(--space-4);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--color-on-accent);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  transform: translateY(-50%);
+}
+
+.fill-question[data-state='wrong'] .fill-question__mark {
+  background: var(--color-danger);
+}
+
+.fill-question[data-state='right'] .fill-question__mark {
+  background: var(--color-success);
+}
+
+.fill-question .question__check {
+  min-height: 56px;
+}
+
+/* Tap */
+
+/* The same 3:2 frame as a figure visual in a story beat (visuals/Visual.css), so a widget's figure
+   looks the same in both. x is percent of the frame's width, y of its height, r of its width. */
+.tap-question__figure {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+/* The widget fills the frame: an SVG with a viewBox scales to it. */
+.tap-question__art {
+  position: absolute;
+  inset: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-3xl);
+}
+
+.tap-question__art > * {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* A circle centred on (x, y), 2r percent of the frame's width across, and never smaller than a fingertip. */
+.tap-question__spot {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: grid;
+  place-items: center;
+  width: max(44px, var(--d));
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2.5px solid var(--color-accent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-accent-soft) 45%, transparent);
+  color: var(--color-on-accent);
+  font-size: var(--text-base);
+  font-weight: 700;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.tap-question__spot:disabled {
+  cursor: default;
+}
+
+.tap-question__spot[data-state='idle']:disabled {
+  border-color: var(--color-ink-muted);
+  opacity: 0.5;
+}
+
+.tap-question__spot[data-state='wrong'] {
+  border-color: var(--color-danger);
+  background: color-mix(in srgb, var(--color-danger) 80%, transparent);
+  animation: question-shake-centred 360ms ease-in-out;
+}
+
+.tap-question__spot[data-state='right'] {
+  border-color: var(--color-success);
+  background: color-mix(in srgb, var(--color-success) 85%, transparent);
+}
+
+@media (hover: hover) {
+  .tap-question__spot:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  }
+
+  .order-question__moves .button.icon-button:hover:not(:disabled) {
+    color: var(--color-accent-strong);
+  }
+}
+
+@keyframes question-shake-centred {
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+  }
+  20% {
+    transform: translate(calc(-50% - 6px), -50%);
+  }
+  40% {
+    transform: translate(calc(-50% + 6px), -50%);
+  }
+  60% {
+    transform: translate(calc(-50% - 4px), -50%);
+  }
+  80% {
+    transform: translate(calc(-50% + 4px), -50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .order-question__list,
+  .order-question__item,
+  .estimate-question__value,
+  .fill-question__field,
+  .fill-question__input,
+  .tap-question__spot {
+    animation: none;
+    transition: none;
+  }
+}

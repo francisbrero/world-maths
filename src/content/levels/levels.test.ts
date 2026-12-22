@@ -41,7 +41,7 @@ describe.each(levels.map((l) => [l.id, l] as const))('%s level content', (_id, l
     for (const question of geography.questions) {
       expect(question.hint, question.id).toBeTruthy()
       expect(question.explanation, question.id).toBeTruthy()
-      expect(new Set(question.options).size, question.id).toBe(question.options.length)
+      if ('options' in question) expect(new Set(question.options).size, question.id).toBe(question.options.length)
     }
   })
 })

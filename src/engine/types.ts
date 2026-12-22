@@ -3,16 +3,67 @@
 
 import type { ExplorableKind } from './explorables/types'
 
-/** A multiple-choice exercise. `id` stays stable so later versions can track failed questions. */
-export interface Question {
+/** What every exercise has. `id` stays stable: saved progress tracks failed and current questions by id. */
+interface QuestionBase {
   id: string
   prompt: string
-  options: string[]
-  /** Index into `options` of the right answer. */
-  answerIndex: number
   hint?: string
   explanation?: string
 }
+
+/** Multiple choice. `type` may be omitted: every question written before the other types is one. */
+export interface ChoiceQuestion extends QuestionBase {
+  type?: 'choice'
+  options: string[]
+  /** Index into `options` of the right answer. */
+  answerIndex: number
+}
+
+/** Put the items in order. `items` is the right order; the player sees them shuffled. */
+export interface OrderQuestion extends QuestionBase {
+  type: 'order'
+  items: string[]
+}
+
+/** Pick a value on a slider from `min` to `max` in steps of `step`; right when within `tolerance` of `answer`. */
+export interface EstimateQuestion extends QuestionBase {
+  type: 'estimate'
+  min: number
+  max: number
+  step: number
+  answer: number
+  tolerance: number
+  /** Shown after the value, e.g. "km" or "%". */
+  unit?: string
+}
+
+/** A short typed answer: trimmed, case-insensitive, numbers compared as numbers; `accept` lists other right answers. */
+export interface FillQuestion extends QuestionBase {
+  type: 'fill'
+  answer: string
+  accept?: string[]
+}
+
+/** A spot to tap on a tap question's figure: `x`, `y` and radius `r` in a 0–100 box over the figure. */
+export interface TapHotspot {
+  id: string
+  x: number
+  y: number
+  r: number
+  /** The accessible name of the spot's button. */
+  label: string
+}
+
+/** Tap the right spot on a widget's still figure. */
+export interface TapQuestion extends QuestionBase {
+  type: 'tap'
+  figure: { widget: ExplorableKind; params: Record<string, unknown> }
+  hotspots: TapHotspot[]
+  /** Id of the right hotspot. */
+  answerId: string
+}
+
+export type Question = ChoiceQuestion | OrderQuestion | EstimateQuestion | FillQuestion | TapQuestion
 
 /** One screen of a card's story: a drawn visual above a short text. */
 export interface Beat {

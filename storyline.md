@@ -84,7 +84,7 @@ Settled on 2026-12-18. Change a row here when a decision changes.
 | 2 | Where content lives | One JSON file per level in `src/content/levels/`, validated against the engine's types and discovered automatically, so the content track adds files without touching code |
 | 3 | Player progress | Saved in the browser (localStorage) from V1; no accounts |
 | 4 | Map | **V0:** a pin at a lat/long on a modern world map. **V1:** each level names its base map and the map changes as the player moves to the next level: ancient levels show places like Mesopotamia and Alexandria, the modern era shows modern countries |
-| 5 | Question format | Multiple choice |
+| 5 | Question format | Multiple choice. **Game cards:** also put-in-order, estimate on a slider, a short typed answer, and tap the right spot on a figure (docs/game-cards.md) |
 | 6 | Wrong answers | **V0 and V1:** the card says the answer is wrong and the player can pick again. **V2:** two tries with a hint after the first wrong one; after two wrong tries, rotate to one of the other 9 questions, never one already failed; all 10 failed restarts the card |
 | 7 | Order within a level | Locations can be done in any order |
 | 8 | Audience and difficulty | Curious adults and teens; questions answerable in under 2 minutes without a calculator |

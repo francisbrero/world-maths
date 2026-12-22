@@ -255,6 +255,37 @@ describe('LocationCard', () => {
     await user.keyboard('{Enter}')
     expect(document.activeElement).toBe(button('Next question'))
   })
+
+  it('plays the two tries over a mix of question types, moving on past failed ones', async () => {
+    const fill = { id: 'q-fill', type: 'fill' as const, prompt: 'Prompt F', answer: '7', hint: 'Hint F' }
+    const estimate = { id: 'q-est', type: 'estimate' as const, prompt: 'Prompt E', min: 0, max: 10, step: 1, answer: 7, tolerance: 0 }
+    const tap = {
+      id: 'q-tap',
+      type: 'tap' as const,
+      prompt: 'Prompt T',
+      figure: { widget: 'graph-walk' as const, params: {} },
+      hotspots: [
+        { id: 'a', x: 20, y: 20, r: 5, label: 'Spot A' },
+        { id: 'b', x: 60, y: 60, r: 5, label: 'Spot B' },
+      ],
+      answerId: 'b',
+    }
+    // The choice question is failed already, so the card opens on the fill question.
+    const { onFail, onComplete, user } = await renderCard({ ...geography, questions: [geography.questions[0], fill, estimate, tap] }, ['q-a', 'q-est'])
+    expect(screen.getByText('Prompt F')).toBeTruthy()
+    await user.type(screen.getByRole('textbox', { name: 'Prompt F' }), '6{Enter}')
+    expect(screen.getByText('Hint: Hint F')).toBeTruthy()
+    await user.keyboard('8{Enter}')
+    expect(onFail).toHaveBeenCalledExactlyOnceWith('q-fill')
+
+    // The only question neither failed nor current is the tap question.
+    await user.click(button('Next question'))
+    expect(screen.getByText('Prompt T')).toBeTruthy()
+    expect(screen.getByRole('status').textContent).toBe('')
+    await user.click(button('Spot B'))
+    expect(screen.getByRole('status').textContent).toBe('Correct!')
+    expect(onComplete).toHaveBeenCalledWith('geo-a')
+  })
 })
 
 // A card in the beats format, with an explorable. Its widget is a stand-in registered for the test.

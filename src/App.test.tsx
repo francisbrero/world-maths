@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { loadLevels } from './engine/loadLevels'
 import { placesText } from './engine/places'
-import type { Level } from './engine/types'
+import type { ChoiceQuestion, Level, Question } from './engine/types'
 
 // The app plays fixture levels, so these tests don't depend on real content.
 // A test can swap `content.levels` before rendering.
@@ -14,7 +14,8 @@ vi.mock('./content/levels', () => content)
 const levels = loadLevels(import.meta.glob('./engine/__fixtures__/game/*.json', { eager: true, import: 'default' }))
 const level = levels[0]
 const geography = level.geographies[0]
-const question = geography.questions[0]
+// The fixture levels' questions are all multiple choice.
+const question = geography.questions[0] as ChoiceQuestion
 const right = question.options[question.answerIndex]
 const wrong = question.options.find((_, i) => i !== question.answerIndex) as string
 const second = levels[1]
@@ -34,7 +35,7 @@ async function openCard(user: User, name: string) {
 /** Accomplishes every location of `lvl` by picking each card's right answer. */
 async function completeLevel(user: User, lvl: (typeof levels)[number]) {
   for (const g of lvl.geographies) {
-    const q = g.questions[0]
+    const q = g.questions[0] as ChoiceQuestion
     await openCard(user, g.name)
     await user.click(screen.getByRole('button', { name: q.options[q.answerIndex] }))
     await user.click(screen.getByRole('button', { name: 'Close' }))
@@ -46,7 +47,7 @@ async function failShownQuestion(user: User): Promise<string> {
   const card = screen.getByRole('dialog', { name: geography.card.title })
   const shown = geography.questions.filter((q) => within(card).queryByText(q.prompt))
   expect(shown).toHaveLength(1)
-  const [q] = shown
+  const [q] = shown as ChoiceQuestion[]
   const wrongs = q.options.filter((_, i) => i !== q.answerIndex)
   await user.click(within(card).getByRole('button', { name: wrongs[0] }))
   await user.click(within(card).getByRole('button', { name: wrongs[1] }))
@@ -341,6 +342,40 @@ describe('App', () => {
     reload()
     expect(screen.getByRole('heading', { name: level.title })).toBeTruthy()
     expect(screen.getByRole('button', { name: geography.name })).toBeTruthy()
+  })
+
+  it('rotates and tracks failed questions across question types, also after a reload', async () => {
+    const order: Question = { id: 'q-order', type: 'order', prompt: 'Order these', items: ['a', 'b', 'c'] }
+    const fill: Question = { id: 'q-fill', type: 'fill', prompt: 'Type it', answer: '42' }
+    content.levels = [{ ...level, geographies: [{ ...geography, questions: [order, fill] }, ...level.geographies.slice(1)] }]
+    const user = userEvent.setup()
+    render(<App />)
+    await openCard(user, geography.name)
+    const card = () => screen.getByRole('dialog', { name: geography.card.title })
+    const shownOrder = () => [...card().querySelectorAll('.order-question__text')].map((el) => el.textContent)
+
+    // Two wrong orders: the shuffled one, then another one put together with Move up.
+    await user.click(within(card()).getByRole('button', { name: 'Check' }))
+    const target = shownOrder().join() === 'c,b,a' ? ['b', 'c', 'a'] : ['c', 'b', 'a']
+    for (let i = 0; i < target.length; i++) {
+      while (shownOrder().indexOf(target[i]) > i) await user.click(within(card()).getByRole('button', { name: `Move ${target[i]} up` }))
+    }
+    await user.click(within(card()).getByRole('button', { name: 'Check' }))
+    expect(within(card()).getByRole('status').textContent).toBe('No tries left.')
+    expect(savedFailed()).toEqual(['q-order'])
+
+    await user.click(within(card()).getByRole('button', { name: 'Next question' }))
+    expect(within(card()).getByText('Type it')).toBeTruthy()
+    reload()
+    await openCard(user, geography.name)
+    expect(within(card()).getByText('Type it')).toBeTruthy()
+    expect(within(card()).queryByText('Order these')).toBeNull()
+
+    // Failing the fill question too fails the whole pool: the card restarts.
+    await user.type(within(card()).getByRole('textbox', { name: 'Type it' }), '41{Enter}')
+    await user.keyboard('43{Enter}')
+    expect(within(card()).getByRole('status').textContent).toBe('No tries left.')
+    expect(savedFailed()).toEqual([])
   })
 
   it('with a single level: completing it finishes the game, with no Continue button and one timeline stop', async () => {
