@@ -33,6 +33,11 @@ interface LocationCardProps {
   onClose: () => void
   /** Open the card already answered, e.g. when the player reopens a done geography. */
   accomplished?: boolean
+  /**
+   * Where focus goes back to on close: the pin that opened the card. Without it the card uses whatever
+   * had focus when it opened, which misses the pin in Safari, where a click doesn't focus a button.
+   */
+  opener?: HTMLElement | null
 }
 
 /**
@@ -43,7 +48,7 @@ interface LocationCardProps {
  * answer the card shows the hint; after the second, the answer area locks, `onFail` is called
  * and a button moves on to a random question not in `failedIds` (the parent records the fail).
  * Answer state lives here, so the parent should key the card by geography id.
- * Focus moves into the panel when it opens and back to what opened it when it closes.
+ * Focus moves into the panel when it opens and back to what opened it (`opener`) when it closes.
  */
 export function LocationCard({
   geography,
@@ -56,6 +61,7 @@ export function LocationCard({
   currentId,
   onQuestionChange,
   accomplished = false,
+  opener: openerProp = null,
 }: LocationCardProps) {
   const [step, setStep] = useState<Step>('story')
   const [question, setQuestion] = useState(() =>
@@ -71,6 +77,8 @@ export function LocationCard({
   const [takeawayShown, setTakeawayShown] = useState(false)
   // Set by a footer action, whose button the step change removes: focus then goes to the new step.
   const focusBodyNext = useRef(false)
+  // The opener as it was when the card opened: the card is keyed by geography, so it never changes.
+  const openerOnOpen = useRef(openerProp)
   const titleId = useId()
   const promptId = useId()
   const tabsId = useId()
@@ -93,7 +101,7 @@ export function LocationCard({
   // Focus into the panel on open, and back to what opened it (the pin) on close,
   // unless the player has since moved focus elsewhere, e.g. to another pin.
   useEffect(() => {
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const opener = openerOnOpen.current ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null)
     const panel = panelRef.current
     panel?.focus()
     return () => {

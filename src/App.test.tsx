@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
@@ -171,6 +171,44 @@ describe('App', () => {
     await user.keyboard('{Escape}')
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(document.activeElement).toBe(pin)
+  })
+
+  it('puts focus back on the pin after a click that left focus elsewhere, as in Safari', async () => {
+    // Safari doesn't focus a button on click: a bare click event leaves focus on the page.
+    const user = userEvent.setup()
+    render(<App />)
+    const pin = screen.getByRole('button', { name: geography.name })
+
+    fireEvent.click(pin)
+    expect(document.activeElement).toBe(screen.getByRole('dialog', { name: geography.card.title }))
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(document.activeElement).toBe(pin)
+
+    ;(document.activeElement as HTMLElement).blur()
+    fireEvent.click(pin)
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(document.activeElement).toBe(pin)
+
+  })
+
+  it('puts focus back on the last pin clicked when another pin is clicked while a card is open', async () => {
+    const neighbour = { ...geography, id: 'neighbour', name: 'Neighbour', card: { ...geography.card, title: 'Neighbour card' } }
+    content.levels = [{ ...level, geographies: [geography, neighbour] }]
+    const user = userEvent.setup()
+    render(<App />)
+    const pin = screen.getByRole('button', { name: geography.name })
+    const other = screen.getByRole('button', { name: neighbour.name })
+
+    // Safari-style clicks: focus is in the first card when the second pin is clicked, and the
+    // click itself doesn't move it.
+    fireEvent.click(pin)
+    fireEvent.click(other)
+    expect(screen.getByRole('dialog', { name: neighbour.card.title })).toBeTruthy()
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(document.activeElement).toBe(other)
   })
 
   it('never shows a failed question again until all of them are failed, then restarts the card', async () => {

@@ -277,11 +277,11 @@ describe('WorldMap', () => {
     expect(screen.getByRole('button', { name: 'A (done)' }).querySelector('.world-map__check')).not.toBeNull()
   })
 
-  it('calls onSelect with the id on click', async () => {
+  it('calls onSelect with the id and the pin on click', async () => {
     const onSelect = vi.fn()
     render(<WorldMap mapId="modern-world" geographies={geographies} onSelect={onSelect} />)
     await userEvent.click(screen.getByRole('button', { name: 'B' }))
-    expect(onSelect).toHaveBeenCalledExactlyOnceWith('b')
+    expect(onSelect).toHaveBeenCalledExactlyOnceWith('b', screen.getByRole('button', { name: 'B' }))
   })
 
   it('lets the keyboard reach and press a pin', async () => {
@@ -290,6 +290,6 @@ describe('WorldMap', () => {
     await userEvent.tab()
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'A' }))
     await userEvent.keyboard('{Enter}')
-    expect(onSelect).toHaveBeenCalledExactlyOnceWith('a')
+    expect(onSelect).toHaveBeenCalledExactlyOnceWith('a', screen.getByRole('button', { name: 'A' }))
   })
 })

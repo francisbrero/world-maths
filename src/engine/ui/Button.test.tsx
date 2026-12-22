@@ -1,4 +1,5 @@
 import { cleanup, render, screen } from '@testing-library/react'
+import { createRef } from 'react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Button } from './Button'
@@ -24,6 +25,19 @@ describe('Button', () => {
     expect(button.dataset.variant).toBe('ghost')
     expect(button.dataset.size).toBe('sm')
     expect(button.className).toBe('button app__reset')
+  })
+
+  it('has a danger variant for destructive actions', () => {
+    render(<Button variant="danger">Reset</Button>)
+    expect(screen.getByRole('button', { name: 'Reset' }).dataset.variant).toBe('danger')
+  })
+
+  it('passes its ref to the button element', () => {
+    const ref = createRef<HTMLButtonElement>()
+    render(<Button ref={ref}>Cancel</Button>)
+    expect(ref.current).toBe(screen.getByRole('button', { name: 'Cancel' }))
+    ref.current?.focus()
+    expect(document.activeElement).toBe(ref.current)
   })
 
   it('calls onClick when enabled, and not when disabled', async () => {

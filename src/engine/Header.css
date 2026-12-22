@@ -97,16 +97,6 @@
   gap: var(--space-2);
 }
 
-.button.header__danger {
-  border-color: var(--color-danger);
-  background: var(--color-danger);
-}
-
-.button.header__danger:hover:not(:disabled) {
-  border-color: var(--color-danger);
-  background: color-mix(in srgb, var(--color-danger) 85%, var(--color-ink));
-}
-
 .level-heading {
   display: flex;
   flex-direction: column;
