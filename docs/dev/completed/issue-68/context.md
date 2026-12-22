@@ -11,7 +11,7 @@
 - Estimate answer and band shown only once right, not after a fail, like choice (the question can come back after a restart). decided by: default
 - Estimate values: step's decimals, thousands grouped only when the track reaches 10,000 (years read 1637), true minus sign, no space before %, °. decided by: default
 - Fill: numbers are plain decimals with optional thousands groups; fractions, decimal commas and exponents compare as text (content can list them in accept). Inner spaces collapse. Number pad (inputMode decimal) only for a numeric answer of 0 or more (iOS decimal pad has no minus). decided by: default
-- Tap: the figure sits in a square frame (max 420px), widget fills it; x, y, r are percent of its side; hotspots at least 44px; at least 2 hotspots. Recorded in docs/game-cards.md. decided by: default (issue/contract say "0–100 box")
+- Tap: the figure sits in the same 3:2 frame as #62's figure visual, widget fills it; x is percent of the width, y of the height, r of the width; hotspots at least 44px; at least 2 hotspots. Recorded in docs/game-cards.md. Was a square until #75 merged with its 3:2 figure frame. decided by: default (contract: "0–100 box"; coordinator: figures fill a 3:2 frame)
 - A second check of an answer already tried wrong is disabled (Check greyed, same as a disabled wrong tile). Check is hidden once the question is locked. decided by: default
 - Wrong tap spots are disabled like wrong tiles; hotspot labels are accessible names only, not drawn (drawn labels could give the answer away). decided by: default
 
@@ -41,7 +41,7 @@ MATERIAL_FINDINGS: true
 ## Test Evidence
 
 - Mutations reverted after: order area not starting from last answer, old float slack, no remount key on Try again, range sentence on tolerance > 0 → each caught by a test.
-- `npm run verify`: check, 452 tests, build pass on origin/main a0b82c8 (#74).
+- `npm run verify`: check, 452 tests, build pass on origin/main 14e9bc2 (#75).
 
 ## Story Evidence
 

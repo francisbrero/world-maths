@@ -4,9 +4,10 @@ import type { TapQuestion as Tap } from '../types'
 import { isLocked, type QuestionViewProps } from './types'
 
 /**
- * Tap the right spot: the widget's still figure in a square frame, with a button over each
- * hotspot at x, y with radius r, all in percent of the frame's side (0–100 from the top left).
- * Tapping a spot answers; a wrong spot is disabled, like a wrong choice tile.
+ * Tap the right spot: the widget's still figure in a 3:2 frame (as in a story beat), with a button
+ * over each hotspot at x (percent of the frame's width) and y (percent of its height), from the
+ * top left, r across in percent of its width. Tapping a spot answers; a wrong spot is disabled,
+ * like a wrong choice tile.
  */
 export function TapQuestion({ question, status, wrong, onAnswer, labelledBy }: QuestionViewProps<Tap>) {
   const { component: Figure } = getExplorable(question.figure.widget)
