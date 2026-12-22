@@ -38,7 +38,17 @@ MATERIAL_FINDINGS: true
 - [major] onInteract count asserted only after two changes -> fixed in all four suites
 - [major] no break check -> done: 9 deliberate breaks (bounds, onInteract once, closest numerator, next closer, sine, table fill, Roman CM, Egyptian counts, max) each failed its suite
 
-Round: 2/2 (fixes only): see below
+Round: 2/2 (fixes only)
+Reviewer: hg:code-reviewer, external (codex hg)
+MATERIAL_FINDINGS: true
+- [high] "None closer up to N" still ignored smaller denominators (at 377/120, 355/113 is closer) -> fixed: the label reads "None closer from <den> to <max>", which is what the button searches
+- [high] a decimal target such as 9.2 showed 9.1999999999 beside an exact 46/5 -> fixed: truncated() starts from the shortest decimal for the double; tests for 9.2 and 1e-8
+- [major] the one-step nudge made log-scale drags bounce -> fixed: the thumb keeps its own position in state; nudge only on a single step; tests drag forward through 40 positions and check the values never go back; checked in Chrome with a mouse drag
+- [major] the "no controls" check is repeated in figureViewBox.test.tsx and each suite -> accepted: the suites also check each widget's own figure label; the shared test adds the 3:2 and same-on-rerender checks
+- [major] (unverified, process) record of breaks for the new tests -> accepted: the 9 breaks above are recorded; the new 3:2, log-slider and halving tests were each seen failing before their fix
+Converged: the round cap (2) is reached; no finding left open.
+
+Rebased on #77, #78, #79: registry keeps every widget, in catalogue order. The gallery now lists only widgets with sample params (another widget crashed on empty params there; that widget is not this PR's).
 
 ## CI Green Gate
 
@@ -46,7 +56,7 @@ No CI in this repo (profile: none). The local pre-PR gate (npm run verify) is th
 
 ## Test Evidence
 
-- npm run verify: pass, 544 tests (check, tests, build), after rebasing on #76.
+- npm run verify: pass, 769 tests (check, tests, build), after rebasing on #79.
 - Maths tests: 96-gon bounds 3.14103 and 3.14272 inside 3 10/71 and 3 1/7; trig bounds equal the hexagon doubling recurrence (no π) to 1e-12 for 6 to 24,576 sides; 24,576 sides settle 3.1415926; π best approximations to 120 by brute force; √2 records 3/2 … 239/169; 1;24,51,10 is the closest fraction with denominator 60³; half-chords against the law of cosines; R = 3438 table starts 225, 449, 671, 890; Roman round trip 1 to 3999; base 60 round trip.
 
 ## Story Evidence

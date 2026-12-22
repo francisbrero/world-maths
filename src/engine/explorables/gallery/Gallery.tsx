@@ -9,7 +9,8 @@ export function Gallery() {
   const only = query.get('kind')
   const mode = query.get('mode') as ExplorableMode | null
   const sample = Number(query.get('sample') ?? 0)
-  const kinds = (Object.keys(explorables) as ExplorableKind[]).filter((k) => !only || k === only)
+  // Widgets with sample params below; add a line to samples.ts to see another.
+  const kinds = (Object.keys(explorables) as ExplorableKind[]).filter((k) => samples[k] && (!only || k === only))
   return (
     <main className="gallery">
       <h1>Explorables</h1>
