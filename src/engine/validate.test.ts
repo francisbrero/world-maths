@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it } from 'vitest'
-import { explorables } from './explorables'
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
+import { explorables, type ExplorableDefinition } from './explorables'
 import { Placeholder } from './explorables/Placeholder'
 import { validateLevel } from './validate'
 
@@ -112,5 +112,85 @@ describe('validateLevel', () => {
     ['duplicate question id', (d) => { d.geographies[0].questions.push({ ...d.geographies[0].questions[0] }); return d }, 'a.json: geographies[0].questions[1].id duplicates id "q-a"'],
   ])('rejects %s, naming the file and field', (_, break_, message) => {
     expect(() => validateLevel(break_(validLevel()), 'a.json')).toThrow(message)
+  })
+})
+
+describe('validateLevel: question types', () => {
+  // A stand-in graph-walk widget, so these tests don't depend on the real widget's params.
+  const real = explorables['graph-walk']
+  const stub: ExplorableDefinition = { component: Placeholder, validate: (p) => (Array.isArray(p.nodes) ? null : 'nodes must be a list') }
+  beforeAll(() => {
+    explorables['graph-walk'] = stub
+  })
+  afterAll(() => {
+    if (real) explorables['graph-walk'] = real
+    else delete explorables['graph-walk']
+  })
+
+  const withQuestion = (question: Record<string, unknown>) => {
+    const data = validLevel() as unknown as { geographies: { questions: unknown[] }[] }
+    data.geographies[0].questions = [question]
+    return data
+  }
+  const first = (question: Record<string, unknown>) => validateLevel(withQuestion(question), 'a.json').geographies[0].questions[0]
+  const base = { id: 'q', prompt: 'Prompt' }
+  const order = { ...base, type: 'order', items: ['a', 'b', 'c'] }
+  const estimate = { ...base, type: 'estimate', min: 0, max: 10, step: 0.5, answer: 3.5, tolerance: 0.5, unit: 'km' }
+  const fill = { ...base, type: 'fill', answer: '0.5', accept: ['1/2'] }
+  const tap = {
+    ...base,
+    type: 'tap',
+    figure: { widget: 'graph-walk', params: { nodes: [] } },
+    hotspots: [
+      { id: 'h1', x: 20, y: 30, r: 8, label: 'North bank' },
+      { id: 'h2', x: 70, y: 60, r: 8, label: 'Island' },
+    ],
+    answerId: 'h2',
+  }
+
+  it.each([
+    ['choice with type left out', { ...base, options: ['x', 'y'], answerIndex: 0 }],
+    ['choice with type written out', { ...base, type: 'choice', options: ['x', 'y'], answerIndex: 0 }],
+    ['order', order],
+    ['estimate', estimate],
+    ['fill', fill],
+    ['tap', tap],
+  ])('accepts %s', (_, question) => {
+    expect(first(question)).toEqual(expect.objectContaining(question))
+  })
+
+  it('accepts an estimate answer on a step even with floating-point steps', () => {
+    expect(first({ ...estimate, min: 0, max: 1, step: 0.1, answer: 0.3, tolerance: 0 })).toEqual(expect.objectContaining({ answer: 0.3 }))
+    // 0.3 - 0.1 is 0.19999999999999998, a hair under the step.
+    expect(first({ ...estimate, min: 0.1, max: 0.3, step: 0.2, answer: 0.3, tolerance: 0 })).toEqual(expect.objectContaining({ step: 0.2 }))
+  })
+
+  const at = 'a.json: geographies[0].questions[0]'
+  it.each<[string, Record<string, unknown>, string]>([
+    ['an unknown type', { ...base, type: 'match' }, `${at}.type must be one of choice, order, estimate, fill, tap`],
+    ['order with 2 items', { ...order, items: ['a', 'b'] }, `${at}.items must be a list of at least 3`],
+    ['order with a repeated item', { ...order, items: ['a', 'b', 'a'] }, `${at}.items[2] repeats "a"`],
+    ['estimate answer below min', { ...estimate, answer: -1 }, `${at}.answer must be a number from 0 to 10`],
+    ['estimate answer above max', { ...estimate, answer: 10.5 }, `${at}.answer must be a number from 0 to 10`],
+    ['estimate answer off a step', { ...estimate, answer: 3.2 }, `${at}.answer must be on a step`],
+    ['estimate max not above min', { ...estimate, max: 0 }, `${at}.max must be greater than min`],
+    ['estimate step of 0', { ...estimate, step: 0 }, `${at}.step must be greater than 0`],
+    ['estimate track not a whole number of steps', { ...estimate, step: 3, answer: 3 }, `${at}.max must be min plus a whole number of steps of 3`],
+    ['estimate tolerance covering the whole track', { ...estimate, tolerance: 6.5 }, `${at}.tolerance must leave some of the track wrong`],
+    ['estimate negative tolerance', { ...estimate, tolerance: -1 }, `${at}.tolerance must be a number from 0 to 10`],
+    ['estimate without tolerance', { ...estimate, tolerance: undefined }, `${at}.tolerance must be a number`],
+    ['fill with an empty answer', { ...fill, answer: '  ' }, `${at}.answer must be a non-empty string`],
+    ['fill with an empty alternative', { ...fill, accept: [''] }, `${at}.accept[0] must be a non-empty string`],
+    ['tap answerId not a hotspot', { ...tap, answerId: 'h3' }, `${at}.answerId must be the id of one of the hotspots, not "h3"`],
+    ['tap with an unknown widget', { ...tap, figure: { widget: 'abacus', params: {} } }, `${at}.figure.widget must be a widget kind`],
+    ['tap without params', { ...tap, figure: { widget: 'graph-walk' } }, `${at}.figure.params must be an object`],
+    ['tap with params its widget rejects', { ...tap, figure: { widget: 'graph-walk', params: {} } }, `${at}.figure.params nodes must be a list`],
+    ['tap with one hotspot', { ...tap, hotspots: [tap.hotspots[1]] }, `${at}.hotspots must be a list of at least 2`],
+    ['tap hotspot outside the box', { ...tap, hotspots: [tap.hotspots[0], { ...tap.hotspots[1], x: 101 }] }, `${at}.hotspots[1].x must be a number from 0 to 100`],
+    ['tap hotspot of radius 0', { ...tap, hotspots: [tap.hotspots[0], { ...tap.hotspots[1], r: 0 }] }, `${at}.hotspots[1].r must be greater than 0`],
+    ['tap hotspot without a label', { ...tap, hotspots: [tap.hotspots[0], { ...tap.hotspots[1], label: '' }] }, `${at}.hotspots[1].label must be a non-empty string`],
+    ['tap hotspots sharing an id', { ...tap, hotspots: [tap.hotspots[0], { ...tap.hotspots[1], id: 'h1' }], answerId: 'h1' }, `${at}.hotspots[1].id duplicates id "h1"`],
+  ])('rejects %s, naming the file and field', (_, question, message) => {
+    expect(() => validateLevel(withQuestion(question), 'a.json')).toThrow(message)
   })
 })

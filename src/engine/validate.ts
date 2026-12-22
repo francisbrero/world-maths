@@ -1,5 +1,6 @@
 import { getExplorable, isExplorableKind } from './explorables'
-import type { Beat, Card, Explorable, Geography, Level, Question } from './types'
+import { validateQuestion } from './questions/validateQuestion'
+import type { Beat, Card, Explorable, Geography, Level } from './types'
 import { validateVisual } from './visuals/validateVisual'
 
 type Obj = Record<string, unknown>
@@ -12,7 +13,8 @@ export const BEATS_MAX = 4
 /** The most words in a beat's text. */
 export const BEAT_WORDS_MAX = 50
 
-class Checker {
+/** Reads one value of a level file, failing with the file name and the field's path. */
+export class Checker {
   private readonly source: string
 
   constructor(source: string) {
@@ -75,18 +77,7 @@ export function validateLevel(data: unknown, source: string): Level {
   const c = new Checker(source)
   const text = (value: unknown, path: string) => c.text(value, path)
 
-  const question = (value: unknown, path: string): Question => {
-    const o = c.object(value, path)
-    const options = c.list(o, 'options', path, 2, text)
-    return {
-      id: c.string(o, 'id', path),
-      prompt: c.string(o, 'prompt', path),
-      options,
-      answerIndex: c.number(o, 'answerIndex', path, 0, options.length - 1, true),
-      hint: c.optionalString(o, 'hint', path),
-      explanation: c.optionalString(o, 'explanation', path),
-    }
-  }
+  const question = (value: unknown, path: string) => validateQuestion(c, value, path)
 
   const beat = (value: unknown, path: string): Beat => {
     const o = c.object(value, path)

@@ -3,19 +3,16 @@ import { storyBeats } from './card/beats'
 import { StepTabs, type StepTab } from './card/StepTabs'
 import { StoryNav, StoryStep } from './card/StoryStep'
 import { TryItStep } from './card/TryItStep'
-import { checkAnswer } from './checkAnswer'
+import { checkAnswer, type Answer } from './checkAnswer'
+import { QuestionInput } from './questions/QuestionInput'
+import type { ChallengeStatus } from './questions/types'
 import { firstQuestion, nextQuestion } from './rotation'
 import type { Geography } from './types'
 import { Button, Chip, IconButton } from './ui'
 import './LocationCard.css'
 
-/** 'done': opened already accomplished; the question shown may not be the one the player answered. */
-type Status = 'idle' | 'wrong' | 'right' | 'failed' | 'done'
+type Status = ChallengeStatus
 type Step = 'story' | 'try' | 'challenge'
-
-/** Options this long or shorter sit two to a row in a wide panel; longer ones get a row each. */
-const SHORT_OPTION = 16
-const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
 interface LocationCardProps {
   geography: Geography
@@ -42,9 +39,9 @@ interface LocationCardProps {
  * The card for one geography, as a side panel (a bottom sheet on phones) in three steps behind tabs:
  * the story (a carousel of beats), Try it (the place's explorable, when it has one), then the challenge
  * (one question from its pool). Every card opens on the story, done ones too (docs/game-cards.md).
- * The player gets two tries: after the first wrong pick the card shows the hint and
- * disables that option; after the second, the options lock, `onFail` is called and a
- * button moves on to a random question not in `failedIds` (the parent records the fail).
+ * The player gets two tries at a question of any type (questions/): after the first wrong
+ * answer the card shows the hint; after the second, the answer area locks, `onFail` is called
+ * and a button moves on to a random question not in `failedIds` (the parent records the fail).
  * Answer state lives here, so the parent should key the card by geography id.
  * Focus moves into the panel when it opens and back to what opened it when it closes.
  */
@@ -65,7 +62,10 @@ export function LocationCard({
     firstQuestion(geography.questions, failedIds, accomplished ? undefined : currentId),
   )
   const [status, setStatus] = useState<Status>(accomplished ? 'done' : 'idle')
-  const [wrongPicks, setWrongPicks] = useState<number[]>([])
+  // The answers given to this question, oldest first: wrong ones, then the right one if any.
+  const [answers, setAnswers] = useState<Answer[]>([])
+  // Counts moves to a question, so "Try again" on the same question starts its answer area afresh.
+  const [attempt, setAttempt] = useState(0)
   const [beat, setBeat] = useState(0)
   const [beatDirection, setBeatDirection] = useState<'forward' | 'back'>('forward')
   const [takeawayShown, setTakeawayShown] = useState(false)
@@ -120,13 +120,14 @@ export function LocationCard({
   }, [step])
 
   // After a pick the picked tile is disabled, so focus would fall to the page: move it to the next
-  // thing to do (another option, or Next question / Back to the map). Then bring the feedback (and the
-  // hint or explanation) into view: on a phone it can sit below the fold.
+  // thing to do (another option, the input or slider to try again, or Next question / Back to the
+  // map). Then bring the feedback (and the hint or explanation) into view: on a phone it can sit
+  // below the fold.
   useEffect(() => {
     if (status === 'idle' || status === 'done') return
     const next =
       status === 'wrong'
-        ? optionsRef.current?.querySelector<HTMLButtonElement>('button:not(:disabled)')
+        ? optionsRef.current?.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled)')
         : footerRef.current?.querySelector<HTMLButtonElement>('button')
     next?.focus({ preventScroll: true })
     const smooth = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -159,28 +160,23 @@ export function LocationCard({
     const next = nextQuestion(geography.questions, failedIds, question.id)
     setQuestion(next)
     onQuestionChange?.(next.id)
-    setWrongPicks([])
+    setAnswers([])
+    setAttempt(attempt + 1)
     setStatus('idle')
   }
 
-  const pick = (optionIndex: number) => {
-    if (checkAnswer(question, optionIndex)) {
+  const answer = (given: Answer) => {
+    if (status !== 'idle' && status !== 'wrong') return
+    setAnswers([...answers, given])
+    if (checkAnswer(question, given)) {
       setStatus('right')
       onComplete(geography.id)
-    } else if (wrongPicks.length === 0) {
-      setWrongPicks([optionIndex])
+    } else if (answers.length === 0) {
       setStatus('wrong')
     } else {
-      setWrongPicks([...wrongPicks, optionIndex])
       setStatus('failed')
       onFail?.(question.id)
     }
-  }
-
-  const optionState = (i: number) => {
-    if (wrongPicks.includes(i)) return 'wrong'
-    if (status === 'right' && i === question.answerIndex) return 'right'
-    return 'idle'
   }
 
   const challengeLabel = isDone ? 'See the challenge' : 'Take the challenge'
@@ -217,7 +213,6 @@ export function LocationCard({
     )
   }
 
-  const short = question.options.every((option) => option.length <= SHORT_OPTION)
 
   return (
     <>
@@ -282,25 +277,16 @@ export function LocationCard({
               <p id={promptId} className="location-card__prompt">
                 {question.prompt}
               </p>
-              <div ref={optionsRef} className="location-card__options" role="group" aria-labelledby={promptId} data-layout={short ? 'grid' : 'list'}>
-                {question.options.map((option, i) => {
-                  const state = optionState(i)
-                  return (
-                    <button
-                      key={i}
-                      type="button"
-                      className="location-card__option"
-                      data-state={state}
-                      disabled={isDone || status === 'failed' || wrongPicks.includes(i)}
-                      onClick={() => pick(i)}
-                    >
-                      <span className="location-card__letter" aria-hidden="true">
-                        {state === 'wrong' ? '✕' : state === 'right' ? '✓' : LETTERS[i]}
-                      </span>
-                      <span>{option}</span>
-                    </button>
-                  )
-                })}
+              <div ref={optionsRef} className="location-card__answer">
+                <QuestionInput
+                  key={attempt}
+                  question={question}
+                  status={status}
+                  wrong={status === 'right' ? answers.slice(0, -1) : answers}
+                  last={answers.at(-1)}
+                  onAnswer={answer}
+                  labelledBy={promptId}
+                />
               </div>
               <div ref={feedbackRef} className="location-card__feedback">
                 <p role="status" className="location-card__status" data-tone={status}>

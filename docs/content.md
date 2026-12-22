@@ -71,6 +71,8 @@ A question (multiple choice):
 | `hint` | string, optional | Shown after the first wrong answer. |
 | `explanation` | string, optional | Shown after the answer. |
 
+A multiple-choice question may also say `"type": "choice"`. The other question types (`order`, `estimate`, `fill` and `tap`) share `id`, `prompt`, `hint` and `explanation`; their own fields and rules are in [game-cards.md](./game-cards.md).
+
 Every string must be non-empty.
 
 ## File names and orders
