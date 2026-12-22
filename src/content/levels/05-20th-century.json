@@ -13,12 +13,41 @@
       "card": {
         "title": "Madras: Ramanujan's letter to Hardy",
         "date": "1913",
-        "history": [
-          "Srinivasa Ramanujan was born in 1887 in Erode, in southern India. He taught himself mathematics largely from one book, G. S. Carr's Synopsis of elementary results in pure mathematics, a terse list of theorems and formulae with only short proofs. He lost his college scholarship by neglecting his other subjects and never earned a degree in India. Working alone, he made his own discoveries on divergent series, Bernoulli numbers and continued fractions; his 1911 paper on Bernoulli numbers in the Journal of the Indian Mathematical Society first brought him notice.",
-          "From 1912 he worked as a clerk in the accounts section of the Madras Port Trust. In January 1913 he wrote to G. H. Hardy at Cambridge, sending a long list of theorems without proofs. Hardy sorted them: some were already known, some were new but mainly curious, and some were new and important. A few of his claims about prime numbers were wrong, but the rest were enough: Hardy and his colleague E. H. Neville arranged for him to come to Cambridge in 1914.",
-          "At Cambridge Ramanujan worked with Hardy, including on p(n), the number of ways to write a whole number n as a sum of positive whole numbers. In 1918 he was elected a Fellow of the Royal Society. Often ill in England, he returned to India in 1919 and died in 1920, aged 32, leaving notebooks of results that mathematicians still study."
+        "beats": [
+          {
+            "text": "Srinivasa Ramanujan, born in 1887 in Erode in southern India, taught himself mathematics largely from one terse book, G. S. Carr's Synopsis, a list of theorems with only short proofs. Working alone, he made his own discoveries on series, Bernoulli numbers and continued fractions.",
+            "visual": { "kind": "portrait", "name": "Srinivasa Ramanujan", "years": "1887–1920" },
+            "alt": "An engraved medallion with the name Srinivasa Ramanujan, 1887 to 1920."
+          },
+          {
+            "text": "In January 1913, a clerk at the Madras Port Trust with no degree, he wrote to G. H. Hardy at Cambridge, sending a long list of theorems without proofs. Some were known and a few were wrong, but many were new. Hardy brought him to Cambridge in 1914.",
+            "visual": {
+              "kind": "artifact",
+              "style": "letter",
+              "title": "Dear Sir,",
+              "lines": ["I beg to introduce myself", "to you as a clerk in the", "Accounts Department of the", "Port Trust Office at Madras…"]
+            },
+            "alt": "The opening of Ramanujan's letter to Hardy: Dear Sir, I beg to introduce myself to you as a clerk in the Accounts Department of the Port Trust Office at Madras."
+          },
+          {
+            "text": "At Cambridge he worked with Hardy on p(n), the number of ways to write a whole number n as a sum of positive whole numbers, ignoring order. The number 4 can be written in 5 ways, so p(4) = 5.",
+            "visual": { "kind": "figure", "widget": "sequence-grower", "params": { "sequence": "partitions", "terms": 4 } },
+            "alt": "Dot pictures of the 5 ways to write 4 as a sum: 4, 3 + 1, 2 + 2, 2 + 1 + 1 and 1 + 1 + 1 + 1."
+          },
+          {
+            "text": "In tables of p(n) he saw patterns no one had noticed: p(4), p(9), p(14) and every fifth value after them are multiples of 5. Elected a Fellow of the Royal Society in 1918, he went home to India in 1919, ill, and died in 1920, aged 32.",
+            "visual": { "kind": "formula", "text": "p(4) = 5, p(9) = 30, p(14) = 135", "caption": "Every fifth value of p(n), from p(4) on, is a multiple of 5" },
+            "alt": "The values p(4) = 5, p(9) = 30 and p(14) = 135, all multiples of 5."
+          }
         ],
         "keyFact": "In 1913 Ramanujan, a self-taught clerk in Madras, sent Hardy a long list of theorems without proofs, and it brought him to Cambridge."
+      },
+      "explorable": {
+        "kind": "sequence-grower",
+        "params": { "sequence": "partitions", "terms": 8 },
+        "title": "Ways to split a number",
+        "prompt": "Step n from 1 up to 8 and watch every way of writing n as a sum of whole numbers appear.",
+        "takeaway": "p(n) runs 1, 2, 3, 5, 7, 11, 15, 22 and soon grows huge, yet Ramanujan found order in it, such as every fifth value from p(4) on being a multiple of 5."
       },
       "questions": [
         {
@@ -30,12 +59,18 @@
           "explanation": "In January 1913 Ramanujan wrote to G. H. Hardy at Cambridge, after reading Hardy's book Orders of infinity. Hardy replied on 8 February, and Ramanujan came to Cambridge in 1914."
         },
         {
-          "id": "job",
-          "prompt": "What was Ramanujan's job when he wrote to Hardy?",
-          "options": ["Clerk at the Madras Port Trust", "Professor at the University of Madras", "Teacher at his old school", "Railway engineer"],
-          "answerIndex": 0,
-          "hint": "He had no degree, and he worked in an accounts section.",
-          "explanation": "From March 1912 he was a clerk in the accounts section of the Madras Port Trust. He had failed his First Arts examination, so he could not enter the University of Madras."
+          "id": "road-to-cambridge",
+          "type": "order",
+          "prompt": "Put these moments in Ramanujan's life in order, earliest first.",
+          "items": [
+            "His paper on Bernoulli numbers appears",
+            "He starts work as a clerk at the Madras Port Trust",
+            "He writes to G. H. Hardy at Cambridge",
+            "He arrives in Cambridge",
+            "He is elected a Fellow of the Royal Society"
+          ],
+          "hint": "The paper that first brought him notice came out the year before he took the clerk's job.",
+          "explanation": "The Bernoulli paper appeared in 1911, he joined the Port Trust in March 1912, wrote to Hardy in January 1913, reached Cambridge in April 1914 and was elected a Fellow of the Royal Society in May 1918."
         },
         {
           "id": "carr",
@@ -47,9 +82,10 @@
         },
         {
           "id": "partitions-five",
+          "type": "fill",
           "prompt": "Ramanujan and Hardy studied p(n), the number of ways to write n as a sum of positive whole numbers, ignoring order. For example p(3) = 3: 3, 2 + 1 and 1 + 1 + 1. What is p(5)?",
-          "options": ["5", "6", "7", "8"],
-          "answerIndex": 2,
+          "answer": "7",
+          "accept": ["seven"],
           "hint": "List them from the largest first part down: 5, then 4 + 1, then 3 + 2, and so on.",
           "explanation": "The partitions of 5 are 5, 4 + 1, 3 + 2, 3 + 1 + 1, 2 + 2 + 1, 2 + 1 + 1 + 1 and 1 + 1 + 1 + 1 + 1: seven in all."
         },
@@ -79,9 +115,9 @@
         },
         {
           "id": "sum-to-100",
+          "type": "fill",
           "prompt": "In 1900, aged 12, Ramanujan began summing series on his own. What is 1 + 2 + 3 + … + 100?",
-          "options": ["5,000", "5,050", "5,100", "10,100"],
-          "answerIndex": 1,
+          "answer": "5050",
           "hint": "Pair the first number with the last: 1 + 100, 2 + 99, 3 + 98…",
           "explanation": "Each pair 1 + 100, 2 + 99, …, 50 + 51 adds up to 101, and there are 50 pairs: 50 × 101 = 5,050."
         },
@@ -111,29 +147,71 @@
       "card": {
         "title": "Vienna: Gödel's incompleteness theorems",
         "date": "1931",
-        "history": [
-          "Kurt Gödel was born in 1906 in Brünn, in Austria-Hungary (now Brno, Czechia). He went to the University of Vienna in 1923 and finished his doctorate there in 1929. At the time, many mathematicians, led by David Hilbert, hoped to rest all of mathematics on a set of axioms from which every true statement could be proved, and to prove that those axioms never contradict themselves.",
-          "In 1931, while working at the University of Vienna, Gödel published 'On formally undecidable propositions of Principia Mathematica and related systems'. It showed that any consistent system of axioms that can be listed mechanically and is strong enough for arithmetic contains statements it can neither prove nor disprove. Such a system cannot prove its own consistency either.",
-          "The result ended a long hope of capturing all of mathematics in one complete set of axioms, and dealt a severe blow to Hilbert's programme. Gödel left Vienna in 1940 for the Institute for Advanced Study in Princeton, where Albert Einstein became a close friend. He died in Princeton in 1978."
+        "beats": [
+          {
+            "text": "Kurt Gödel was born in 1906 in Brünn, now Brno in Czechia, and came to the University of Vienna in 1923. At the time many mathematicians, led by David Hilbert, hoped to rest all of mathematics on axioms that could prove every true statement and never contradict themselves.",
+            "visual": { "kind": "portrait", "name": "Kurt Gödel", "years": "1906–1978" },
+            "alt": "An engraved medallion with the name Kurt Gödel, 1906 to 1978."
+          },
+          {
+            "text": "In 1931, in Vienna, he published 'On formally undecidable propositions of Principia Mathematica and related systems'. Any consistent system of axioms that can be listed mechanically and is strong enough for arithmetic has statements it can neither prove nor disprove. Nor can it prove its own consistency.",
+            "visual": {
+              "kind": "artifact",
+              "style": "codex",
+              "title": "Monatshefte, Band 38, 1931",
+              "lines": ["Über formal unentscheidbare", "Sätze der Principia", "Mathematica und verwandter", "Systeme I.", "Von Kurt Gödel in Wien."]
+            },
+            "alt": "The title of Gödel's 1931 paper in German, in the journal Monatshefte, volume 38: On formally undecidable propositions of Principia Mathematica and related systems I, by Kurt Gödel in Vienna."
+          },
+          {
+            "text": "His key trick turned formulas into numbers. A list such as (2, 1, 1) becomes 2² × 3¹ × 5¹ = 60, and because whole numbers split into primes in only one way, the list can be read back. Statements about numbers could then speak about statements, even about themselves.",
+            "visual": {
+              "kind": "formula",
+              "text": "(2, 1, 1) → 2² × 3¹ × 5¹ = 60",
+              "caption": "Gödel numbering: a list becomes one number, and the number gives the list back"
+            },
+            "alt": "The list 2, 1, 1 coded as 2 squared times 3 times 5, which is 60."
+          },
+          {
+            "text": "The theorems dealt a severe blow to Hilbert's programme: no such system can settle every statement it can express. Gödel left Vienna in 1940 for the Institute for Advanced Study in Princeton, where Albert Einstein became a close friend. He died in Princeton in 1978.",
+            "visual": { "kind": "quote", "text": "We must know. We will know.", "by": "David Hilbert, Königsberg, 1930" },
+            "alt": "A quotation from David Hilbert, Königsberg, 1930: We must know. We will know."
+          }
         ],
         "keyFact": "Gödel's theorems of 1931 ended the long hope of capturing all of mathematics in one complete set of axioms."
+      },
+      "explorable": {
+        "kind": "diagonal-argument",
+        "params": { "rows": 6, "alphabet": "binary" },
+        "title": "The diagonal trick",
+        "prompt": "Build a new row that differs from row 1 at place 1, from row 2 at place 2, and so on down the diagonal.",
+        "takeaway": "Your row can't be anywhere in the list; Gödel's proof turns the same diagonal trick on a system's own proofs, to build a statement that says, in effect, 'I cannot be proved'."
       },
       "questions": [
         {
           "id": "claim",
           "prompt": "What do Gödel's incompleteness theorems say about a consistent system of axioms that can be listed mechanically and is strong enough for arithmetic?",
-          "options": ["It can prove every true statement about whole numbers", "It contains statements it can neither prove nor disprove", "It must contain a contradiction", "It cannot describe addition"],
+          "options": [
+            "It can prove every true statement about whole numbers",
+            "It contains statements it can neither prove nor disprove",
+            "It must contain a contradiction",
+            "It cannot describe addition"
+          ],
           "answerIndex": 1,
           "hint": "'Incomplete' means something is missing.",
           "explanation": "Any such system (one whose axioms can be listed mechanically) has statements it can neither prove nor disprove. A consistent system has no contradiction, so that option is ruled out, and it can describe addition by assumption."
         },
         {
           "id": "year",
+          "type": "estimate",
           "prompt": "In which year did Gödel publish his incompleteness theorems?",
-          "options": ["1905", "1931", "1945", "1969"],
-          "answerIndex": 1,
-          "hint": "Between the two World Wars, two years after his 1929 doctorate.",
-          "explanation": "The paper appeared in 1931, while Gödel worked at the University of Vienna."
+          "min": 1900,
+          "max": 1960,
+          "step": 1,
+          "answer": 1931,
+          "tolerance": 2,
+          "hint": "Between the two World Wars, two years after he finished his doctoral thesis in 1929.",
+          "explanation": "The paper appeared in 1931, while Gödel worked at the University of Vienna. Anything from 1929 to 1933 counts."
         },
         {
           "id": "own-consistency",
@@ -168,12 +246,18 @@
           "explanation": "David Hilbert wanted to show that mathematics, built on axioms, was complete and consistent. Gödel showed that no such system strong enough for arithmetic can prove its own consistency. Euler, Euclid and Newton lived long before."
         },
         {
-          "id": "birthplace",
-          "prompt": "Where was Gödel born?",
-          "options": ["Berlin", "Paris", "Brünn (Brno)", "Princeton"],
-          "answerIndex": 2,
-          "hint": "It was in Austria-Hungary in 1906; today it is in Czechia.",
-          "explanation": "He was born in Brünn in 1906, now Brno in Czechia, and moved to Vienna in 1923 to study at the university."
+          "id": "life",
+          "type": "order",
+          "prompt": "Put these moments in Gödel's life in order, earliest first.",
+          "items": [
+            "He is born in Brünn, in Austria-Hungary",
+            "He arrives at the University of Vienna",
+            "He finishes his doctoral thesis in Vienna",
+            "He publishes his incompleteness theorems",
+            "He leaves Vienna for Princeton"
+          ],
+          "hint": "He finished his doctoral thesis two years before the famous paper.",
+          "explanation": "Born in Brünn in 1906, he came to the University of Vienna in 1923, finished his doctoral thesis in 1929, published the incompleteness theorems in 1931 and left for Princeton in 1940."
         },
         {
           "id": "princeton",
@@ -193,9 +277,9 @@
         },
         {
           "id": "godel-number",
+          "type": "fill",
           "prompt": "Gödel turned formulas into whole numbers. In a coding like his, the list (3, 1, 2) becomes 2³ × 3¹ × 5². What number is that?",
-          "options": ["60", "180", "600", "1,200"],
-          "answerIndex": 2,
+          "answer": "600",
           "hint": "2³ = 8 and 5² = 25, and 8 × 25 = 200.",
           "explanation": "2³ × 3 × 5² = 8 × 3 × 25 = 24 × 25 = 600. Because whole numbers factor into primes in only one way, the list can be read back from the number."
         }
@@ -209,12 +293,41 @@
       "card": {
         "title": "Moscow: Kolmogorov's axioms for probability",
         "date": "1933",
-        "history": [
-          "Andrey Kolmogorov was born in 1903 in Tambov, Russia. He entered Moscow State University in 1920, where he studied history and metallurgy as well as mathematics. In 1925, while still an undergraduate, he published eight papers, including his first on probability, written with Aleksandr Khinchin. He became a professor at Moscow University in 1931.",
-          "People had calculated with chances since Fermat and Pascal, but the subject had no firm foundation. In 1933 Kolmogorov's book Grundbegriffe der Wahrscheinlichkeitsrechnung (Foundations of the Theory of Probability) built probability in a rigorous way from a few axioms: every event has a probability of 0 or more, the certain event has probability 1, and for events that cannot happen together, the probability that one of them happens is the sum of their probabilities. This is the basis used today.",
-          "The book was a major contribution to Hilbert's sixth problem, which asked for physics, probability included, to be built on axioms. Kolmogorov went on to lay the foundations of Markov processes and to work on turbulence and planetary motion, and he gave much of his time to a school for gifted children. He died in Moscow in 1987."
+        "beats": [
+          {
+            "text": "Andrey Kolmogorov, born in 1903 in Tambov, Russia, entered Moscow State University in 1920, where he studied history and metallurgy as well as mathematics. In 1925 he published eight papers, all written as an undergraduate, among them his first on probability, with Aleksandr Khinchin.",
+            "visual": { "kind": "portrait", "name": "Andrey Kolmogorov", "years": "1903–1987" },
+            "alt": "An engraved medallion with the name Andrey Kolmogorov, 1903 to 1987."
+          },
+          {
+            "text": "People had calculated with chances since Fermat and Pascal, but probability had no firm foundation. In 1933 Kolmogorov's book Foundations of the Theory of Probability, written in German, built it from a few axioms. It was a major contribution to Hilbert's sixth problem, and it is the basis used today.",
+            "visual": {
+              "kind": "artifact",
+              "style": "codex",
+              "title": "Grundbegriffe der",
+              "lines": ["Wahrscheinlichkeitsrechnung", "A. Kolmogoroff", "Berlin · Springer · 1933"]
+            },
+            "alt": "The title page of Kolmogorov's 1933 book in German, Grundbegriffe der Wahrscheinlichkeitsrechnung, Foundations of the Theory of Probability, Berlin, Springer."
+          },
+          {
+            "text": "The axioms are short. Every event has a probability of 0 or more. The certain event has probability 1. For events that cannot happen together, the probability that one of them happens is the sum of their probabilities. The rest of the theory follows from these.",
+            "visual": { "kind": "formula", "text": "P(A or B) = P(A) + P(B)", "caption": "when A and B cannot happen together" },
+            "alt": "The addition rule: the probability of A or B equals the probability of A plus the probability of B, when A and B cannot happen together."
+          },
+          {
+            "text": "Take two dice. Their 36 outcomes are equally likely, and the six that total 7 add up to 6/36 = 1/6, the most of any total. Kolmogorov also laid the foundations of Markov processes, and gave much of his time to a school for gifted children.",
+            "visual": { "kind": "figure", "widget": "probability-sim", "params": { "game": "dice-sum", "dice": 2 } },
+            "alt": "A bar chart of the chance of each total with two dice, from 2 to 12, rising to its highest at 7 and falling again."
+          }
         ],
         "keyFact": "In 1933 Kolmogorov built probability from a few axioms, the foundation still used today."
+      },
+      "explorable": {
+        "kind": "probability-sim",
+        "params": { "game": "dice-sum", "dice": 2 },
+        "title": "Roll two dice",
+        "prompt": "Roll two dice once, then many times, and watch which totals come up most often.",
+        "takeaway": "The bars settle near the chances the axioms give: 7 comes up about 1 time in 6, since 6 of the 36 equally likely outcomes total 7."
       },
       "questions": [
         {
@@ -235,9 +348,10 @@
         },
         {
           "id": "complement",
+          "type": "fill",
           "prompt": "The probability of rain tomorrow is 0.3. What is the probability of no rain?",
-          "options": ["0", "0.3", "0.7", "1.3"],
-          "answerIndex": 2,
+          "answer": "0.7",
+          "accept": ["7/10", "70%", "0,7"],
           "hint": "Rain and no rain cannot both happen, and one of them must.",
           "explanation": "The two events cannot happen together, so their probabilities add up to the probability of the certain event, 1. So P(no rain) = 1 − 0.3 = 0.7."
         },
@@ -259,9 +373,10 @@
         },
         {
           "id": "two-coins",
-          "prompt": "Two fair coins are tossed. What is the probability that both land heads?",
-          "options": ["1/8", "1/4", "1/3", "1/2"],
-          "answerIndex": 1,
+          "type": "fill",
+          "prompt": "Two fair coins are tossed. What is the probability that both land heads? Give a fraction in lowest terms or a decimal.",
+          "answer": "1/4",
+          "accept": ["0.25", "25%", "25 %", "1 / 4", "0,25"],
           "hint": "List the outcomes: HH, HT, TH, TT.",
           "explanation": "There are 4 equally likely outcomes and only HH is both heads, so the probability is 1/4 (or 1/2 × 1/2)."
         },
@@ -276,18 +391,29 @@
         {
           "id": "hilbert-sixth",
           "prompt": "Kolmogorov's 1933 book was a major contribution to one of Hilbert's 1900 problems. What did that problem ask for?",
-          "options": ["A proof of the Riemann hypothesis", "Physics, probability included, built on axioms", "A proof of Fermat's Last Theorem", "A way to square the circle"],
+          "options": [
+            "A proof of the Riemann hypothesis",
+            "Physics, probability included, built on axioms",
+            "A proof of Fermat's Last Theorem",
+            "A way to square the circle"
+          ],
           "answerIndex": 1,
           "hint": "His book was about foundations.",
           "explanation": "Hilbert's sixth problem asked for the physical sciences to be treated by axioms. Kolmogorov's book did this for the probability part."
         },
         {
-          "id": "undergraduate",
-          "prompt": "How many papers did Kolmogorov publish in 1925, while still an undergraduate?",
-          "options": ["1", "3", "8", "40"],
-          "answerIndex": 2,
-          "hint": "More than a handful, but fewer than ten.",
-          "explanation": "He published eight papers in 1925, all as an undergraduate, among them his first on probability, with Khinchin. By 1929 he had 18."
+          "id": "timeline",
+          "type": "order",
+          "prompt": "Put these steps in the story of probability in order, earliest first.",
+          "items": [
+            "Fermat and Pascal write to each other about games of chance",
+            "Hilbert lists his problems, the sixth asking for axioms for physics",
+            "Kolmogorov enters Moscow State University",
+            "Kolmogorov publishes his first paper on probability, with Khinchin",
+            "Kolmogorov's Foundations of the Theory of Probability appears"
+          ],
+          "hint": "Hilbert gave his list of problems at the very start of the 20th century.",
+          "explanation": "Fermat and Pascal's letters date from 1654 and Hilbert's problems from 1900. Kolmogorov entered Moscow State University in 1920, published his first probability paper with Khinchin in 1925 and his Foundations in 1933."
         },
         {
           "id": "school",
@@ -307,12 +433,41 @@
       "card": {
         "title": "Cambridge: Turing's machines",
         "date": "1936",
-        "history": [
-          "Alan Turing, born in London in 1912, studied mathematics at King's College, Cambridge, from 1931 and was elected a fellow of the college in 1935. In spring 1935 he attended Max Newman's course on the foundations of mathematics. It covered Gödel's theorems and Hilbert's decision problem, the Entscheidungsproblem: is there a mechanical method that decides, for any mathematical statement, whether it can be proved?",
-          "His answer, 'On Computable Numbers, with an application to the Entscheidungsproblem', was finished in 1936 and in print in 1936–37. It described an imaginary machine, now called a Turing machine, that reads and writes symbols on a tape, one square at a time, following a fixed table of rules. Turing showed that one universal machine can do the work of any other, given its instructions on the tape, and that some problems can never be decided by any algorithm. In Princeton, Alonzo Church reached a similar result by another route in 1936.",
-          "Turing went to Princeton to study under Church. In the Second World War he worked at Bletchley Park, where his ideas helped break the German Enigma cipher. Afterwards he designed a computer, the ACE, and in 1950 proposed what is now called the Turing Test. He died in 1954."
+        "beats": [
+          {
+            "text": "Alan Turing, born in London in 1912, studied mathematics at King's College, Cambridge. In 1935 Max Newman's lectures put Hilbert's decision problem to him: is there a mechanical method that decides, for any mathematical statement, whether it can be proved?",
+            "visual": { "kind": "portrait", "name": "Alan Turing", "years": "1912–1954" },
+            "alt": "An engraved medallion with the name Alan Turing, 1912 to 1954."
+          },
+          {
+            "text": "Turing's answer began with an imaginary machine. It reads and writes symbols on a tape, one square at a time, following a fixed table of rules. Here a table with two states has walked along the binary number 1011 and is ready to add 1 to it.",
+            "visual": { "kind": "figure", "widget": "turing-machine", "params": { "program": "add-one", "input": "1011" } },
+            "alt": "A tape holding 1011, with the machine's head on the blank square just after it in state A, and its two-state table of rules below."
+          },
+          {
+            "text": "His paper 'On Computable Numbers', finished in 1936, showed that one universal machine can do the work of any other, given its rules on the tape, and that some problems can never be decided by any algorithm. In Princeton, Alonzo Church reached a similar result by another route.",
+            "visual": {
+              "kind": "artifact",
+              "style": "codex",
+              "title": "On Computable Numbers,",
+              "lines": ["with an Application to the", "Entscheidungsproblem", "By A. M. Turing.", "[Received 28 May, 1936.—Read", "12 November, 1936.]"]
+            },
+            "alt": "The heading of Turing's paper: On Computable Numbers, with an Application to the Entscheidungsproblem, by A. M. Turing, received 28 May 1936, read 12 November 1936."
+          },
+          {
+            "text": "Turing then studied under Church at Princeton. In the Second World War, at Bletchley Park, his ideas helped break the German Enigma cipher. Afterwards he designed a computer, the ACE, and in 1950 proposed what is now called the Turing Test. He died in 1954.",
+            "visual": { "kind": "quote", "text": "I propose to consider the question, 'Can machines think?'", "by": "Alan Turing, 1950" },
+            "alt": "The opening line of Turing's 1950 paper: I propose to consider the question, 'Can machines think?'"
+          }
         ],
         "keyFact": "In 1936 Turing showed, with an imaginary machine reading and writing symbols on a tape, that some problems can never be decided by any algorithm."
+      },
+      "explorable": {
+        "kind": "turing-machine",
+        "params": { "program": "add-one", "input": "1011" },
+        "title": "Run a Turing machine",
+        "prompt": "Step the machine through its table of rules as it adds 1 to the binary number on its tape, then try a number of your own.",
+        "takeaway": "A table of rules applied one square at a time is all the machine has, yet Turing argued that such machines can carry out any calculation a person could do by following rules."
       },
       "questions": [
         {
@@ -326,7 +481,12 @@
         {
           "id": "undecidable",
           "prompt": "What did Turing prove about some problems in 'On Computable Numbers'?",
-          "options": ["No algorithm can ever decide them", "Only very fast computers can solve them", "They are all about prime numbers", "They need at least a million steps"],
+          "options": [
+            "No algorithm can ever decide them",
+            "Only very fast computers can solve them",
+            "They are all about prime numbers",
+            "They need at least a million steps"
+          ],
           "answerIndex": 0,
           "hint": "Hilbert's decision problem got a 'no'.",
           "explanation": "He showed that some problems cannot be decided by any algorithm at all, however fast the machine or however long it runs. So the answer to the Entscheidungsproblem is no."
@@ -342,34 +502,44 @@
         {
           "id": "universal",
           "prompt": "What can Turing's universal machine do?",
-          "options": ["Solve every mathematical problem", "Break any code instantly", "Do the work of any other Turing machine, given its instructions", "Run without a tape"],
+          "options": [
+            "Solve every mathematical problem",
+            "Break any code instantly",
+            "Do the work of any other Turing machine, given its instructions",
+            "Run without a tape"
+          ],
           "answerIndex": 2,
           "hint": "Think of one computer running whatever program you load into it.",
           "explanation": "Given the description of another machine on its tape, the universal machine does what that machine would do: the idea behind the stored-program computer. It cannot solve undecidable problems, which no machine can."
         },
         {
           "id": "binary-add",
+          "type": "fill",
           "prompt": "A Turing machine adds 1 to a binary number on its tape. The tape holds 1011 (eleven). What does it hold afterwards?",
-          "options": ["1010", "1012", "1100", "10000"],
-          "answerIndex": 2,
+          "answer": "1100",
           "hint": "In binary 1 + 1 = 10: write 0 and carry 1.",
-          "explanation": "From the right: 1 + 1 = 10, write 0 and carry 1; 1 + 1 = 10, write 0 and carry 1; 0 + 1 = 1; the leading 1 stays. Result 1100 = 8 + 4 = 12. (1012 is not binary.)"
+          "explanation": "From the right: 1 + 1 = 10, write 0 and carry 1; 1 + 1 = 10, write 0 and carry 1; 0 + 1 = 1; the leading 1 stays. The result is 1100, which is 8 + 4 = 12."
         },
         {
           "id": "countable",
           "prompt": "Turing showed that π is computable, yet most real numbers are not. Why?",
-          "options": ["Most real numbers are too large to write", "Real numbers have no decimal expansion", "Machines cannot write digits", "There are only countably many machines, but uncountably many real numbers"],
+          "options": [
+            "Most real numbers are too large to write",
+            "Real numbers have no decimal expansion",
+            "Machines cannot write digits",
+            "There are only countably many machines, but uncountably many real numbers"
+          ],
           "answerIndex": 3,
           "hint": "Each machine is a finite table of rules, so the machines can be listed one by one. Remember Cantor.",
           "explanation": "Machines can be listed, so there are only countably many computable numbers. Cantor showed the real numbers cannot be listed, so most of them are not computable."
         },
         {
           "id": "year",
+          "type": "fill",
           "prompt": "In which year did Turing finish 'On Computable Numbers'?",
-          "options": ["1912", "1936", "1945", "1954"],
-          "answerIndex": 1,
+          "answer": "1936",
           "hint": "Five years after Gödel's 1931 theorems.",
-          "explanation": "He finished it in 1936 and it was in print in 1936–37. 1912 is his birth, 1954 his death."
+          "explanation": "He finished it in 1936, and it was in print in 1936–37."
         },
         {
           "id": "enigma",
@@ -380,12 +550,18 @@
           "explanation": "Turing's ideas, and the Bombe he developed with Gordon Welchman from earlier Polish work, broke Enigma messages. Caesar and Vigenère are much older ciphers, and RSA dates from 1977."
         },
         {
-          "id": "turing-test",
-          "prompt": "In 1950 Turing proposed a test of whether a machine can think. What is it now called?",
-          "options": ["The Gödel test", "The Turing Test", "The Church test", "The Enigma test"],
-          "answerIndex": 1,
-          "hint": "It bears his own name.",
-          "explanation": "He proposed it in 'Computing machinery and intelligence' (1950), and it is now called the Turing Test."
+          "id": "life",
+          "type": "order",
+          "prompt": "Put these moments in Turing's life in order, earliest first.",
+          "items": [
+            "He is born in London",
+            "He finishes 'On Computable Numbers'",
+            "He goes to Princeton to study under Alonzo Church",
+            "He works at Bletchley Park on the Enigma cipher",
+            "He proposes what is now called the Turing Test"
+          ],
+          "hint": "He crossed the Atlantic soon after finishing his famous paper, and the war came after that.",
+          "explanation": "Born in London in 1912, he finished 'On Computable Numbers' in spring 1936 and went to Princeton that autumn. He worked at Bletchley Park during the Second World War and proposed the Turing Test in 1950."
         },
         {
           "id": "church",
@@ -405,18 +581,47 @@
       "card": {
         "title": "Tokyo: the Taniyama–Shimura conjecture",
         "date": "1955",
-        "history": [
-          "Yutaka Taniyama (1927–1958) and Goro Shimura (1930–2019) studied mathematics at the University of Tokyo in the hard years after the Second World War. They worked closely together and wrote a book in Japanese, Modern Number Theory (1957).",
-          "At a 1955 symposium on algebraic number theory held in Tokyo and Nikko, Taniyama posed a set of problems. They led to a bold conjecture: every elliptic curve over the rational numbers is modular. An elliptic curve here is an equation such as y² = x³ − x, and 'modular' means it is tied to modular forms, functions with a great deal of symmetry from quite another part of mathematics. Later work by Shimura, and by André Weil, made the conjecture precise.",
-          "Taniyama died in Tokyo in 1958, aged 31; Shimura moved to Princeton in 1962 and lived there for the rest of his life. In the 1980s it was shown that the conjecture would imply Fermat's Last Theorem, and it became the bridge Andrew Wiles used to prove it in 1994."
+        "beats": [
+          {
+            "text": "Yutaka Taniyama (1927–1958) and Goro Shimura (1930–2019) studied mathematics at the University of Tokyo in the hard years after the Second World War. They worked closely together, and in 1957 they published a book in Japanese, Modern Number Theory.",
+            "visual": { "kind": "map-inset" },
+            "alt": "Tokyo marked on a map of Japan."
+          },
+          {
+            "text": "Among their subjects were elliptic curves, equations such as y² = x³ − x + 1. Number theorists hunt for their rational points, where x and y are both whole numbers or fractions. This curve passes through (1, 1) and (3, 5), among others.",
+            "visual": { "kind": "figure", "widget": "elliptic-curve", "params": { "a": -1, "b": 1 } },
+            "alt": "The curve y² = x³ − x + 1 drawn on a grid, symmetric about the x-axis, with its rational points marked as dots, among them (1, 1) and (3, 5)."
+          },
+          {
+            "text": "At a 1955 symposium in Tokyo and Nikko, Taniyama posed problems that led to a bold conjecture: every elliptic curve over the rational numbers is modular, tied to modular forms, highly symmetric functions from quite another part of mathematics. Later work by Shimura, and by André Weil, made it precise.",
+            "visual": { "kind": "portrait", "name": "Yutaka Taniyama", "years": "1927–1958" },
+            "alt": "An engraved medallion with the name Yutaka Taniyama, 1927 to 1958."
+          },
+          {
+            "text": "Taniyama died in 1958, aged 31. In the 1980s Gerhard Frey and Ken Ribet showed that a solution to Fermat's equation would give a curve like this one that is not modular. So proving the conjecture would prove Fermat's Last Theorem.",
+            "visual": { "kind": "formula", "text": "y² = x(x − aⁿ)(x + bⁿ)", "caption": "Frey's curve, built from a solution of aⁿ + bⁿ = cⁿ" },
+            "alt": "Frey's curve, y squared equals x times x minus a to the n times x plus b to the n, built from a solution of Fermat's equation."
+          }
         ],
         "keyFact": "Taniyama's problems of 1955 led to the conjecture that became the bridge Andrew Wiles used to prove Fermat's Last Theorem."
+      },
+      "explorable": {
+        "kind": "elliptic-curve",
+        "params": { "a": 0, "b": 1, "showAddition": true },
+        "title": "Add points on a curve",
+        "prompt": "Pick two rational points with different x and watch the line through them find a third, then slide a and b to change the curve.",
+        "takeaway": "Two rational points give a third, so each curve has an arithmetic of its own; the conjecture said each one is also tied to a modular form."
       },
       "questions": [
         {
           "id": "claim",
           "prompt": "What did the Taniyama–Shimura conjecture say?",
-          "options": ["Every even number above 2 is a sum of two primes", "There are infinitely many twin primes", "Every map can be coloured with four colours", "Every elliptic curve over the rational numbers is modular"],
+          "options": [
+            "Every even number above 2 is a sum of two primes",
+            "There are infinitely many twin primes",
+            "Every map can be coloured with four colours",
+            "Every elliptic curve over the rational numbers is modular"
+          ],
           "answerIndex": 3,
           "hint": "It links elliptic curves with modular forms.",
           "explanation": "It says every elliptic curve over the rational numbers is modular. The other options are Goldbach's conjecture, the twin prime conjecture and the four colour theorem."
@@ -432,18 +637,32 @@
         {
           "id": "fermat-bridge",
           "prompt": "Why did the Taniyama–Shimura conjecture become famous well beyond number theory?",
-          "options": ["It gave a formula for every prime number", "It was the bridge used to prove Fermat's Last Theorem", "It solved the cubic equation", "It disproved Gödel's theorems"],
+          "options": [
+            "It gave a formula for every prime number",
+            "It was the bridge used to prove Fermat's Last Theorem",
+            "It solved the cubic equation",
+            "It disproved Gödel's theorems"
+          ],
           "answerIndex": 1,
           "hint": "Andrew Wiles proved enough of it in 1994 to settle a problem more than 350 years old.",
           "explanation": "In the 1980s it was shown that the conjecture implies Fermat's Last Theorem. Wiles proved the part that was needed in 1994."
         },
         {
-          "id": "point-on-curve",
-          "prompt": "Which point lies on the elliptic curve y² = x³ + 1?",
-          "options": ["(1, 1)", "(1, 2)", "(2, 3)", "(3, 2)"],
-          "answerIndex": 2,
-          "hint": "Put x into x³ + 1 and check whether you get y².",
-          "explanation": "For (2, 3): 2³ + 1 = 9 = 3². For (1, 1) and (1, 2): 1³ + 1 = 2, but y² is 1 or 4. For (3, 2): 3³ + 1 = 28, not 4."
+          "id": "third-point",
+          "type": "tap",
+          "prompt": "On the curve y² = x³ + 1, the straight line through (0, 1) and (2, 3) meets the curve at exactly one more point. Tap it.",
+          "figure": {
+            "widget": "elliptic-curve",
+            "params": { "a": 0, "b": 1, "view": { "x": [-2, 3], "y": [-4, 4] } }
+          },
+          "hotspots": [
+            { "id": "minus-one-zero", "x": 25.8, "y": 53.6, "r": 5, "label": "The point (−1, 0)" },
+            { "id": "zero-minus-one", "x": 41.9, "y": 64.5, "r": 5, "label": "The point (0, −1)" },
+            { "id": "two-minus-three", "x": 74.2, "y": 86.1, "r": 5, "label": "The point (2, −3)" }
+          ],
+          "answerId": "minus-one-zero",
+          "hint": "The line rises 2 as it goes 2 to the right, so it is y = x + 1. Follow it to the left.",
+          "explanation": "The line is y = x + 1. Putting it into the curve gives (x + 1)² = x³ + 1, so x³ − x² − 2x = 0, or x(x − 2)(x + 1) = 0. x = 0 and x = 2 are the two points we started from, so the third is x = −1, y = 0: the point (−1, 0). Lines through rational points find new rational points this way."
         },
         {
           "id": "zeros",
@@ -471,19 +690,12 @@
         },
         {
           "id": "years-apart",
+          "type": "fill",
           "prompt": "Taniyama posed his problems in 1955, and Wiles used the Taniyama–Shimura conjecture to settle Fermat in 1994. How many years apart is that?",
-          "options": ["29", "37", "39", "41"],
-          "answerIndex": 2,
-          "hint": "1995 − 1955 = 40.",
-          "explanation": "1994 − 1955 = 39 (one less than 1995 − 1955 = 40)."
-        },
-        {
-          "id": "rational",
-          "prompt": "The Taniyama–Shimura conjecture is about curves 'over the rational numbers'. Which of these is NOT a rational number?",
-          "options": ["3/4", "−5", "√2", "0.25"],
-          "answerIndex": 2,
-          "hint": "A rational number is a ratio of two integers, the bottom one not zero.",
-          "explanation": "3/4 is already a ratio of integers, −5 = −5/1 and 0.25 = 1/4. √2 cannot be written as a ratio of two integers, as the ancient Greeks proved."
+          "answer": "39",
+          "accept": ["thirty-nine"],
+          "hint": "1955 + 40 = 1995, and 1994 is one year earlier.",
+          "explanation": "1994 − 1955 = 39 years."
         },
         {
           "id": "contradiction",
@@ -492,6 +704,20 @@
           "answerIndex": 3,
           "hint": "The proof of Fermat works by contradiction with the conjecture.",
           "explanation": "A solution aⁿ + bⁿ = cⁿ would give the curve y² = x(x − aⁿ)(x + bⁿ), which could not be modular. So once enough of the conjecture is proved, no such solution can exist."
+        },
+        {
+          "id": "timeline",
+          "type": "order",
+          "prompt": "Put these steps on the road from Tokyo to Fermat in order, earliest first.",
+          "items": [
+            "Taniyama poses his problems at a symposium in Tokyo and Nikko",
+            "Taniyama and Shimura publish Modern Number Theory",
+            "Taniyama dies, aged 31",
+            "Frey and Ribet tie the conjecture to Fermat's Last Theorem",
+            "Wiles proves enough of the conjecture to settle Fermat"
+          ],
+          "hint": "The book came out two years after the symposium, and Taniyama died the year after that.",
+          "explanation": "The symposium was in 1955, the book in 1957 and Taniyama died in 1958. Frey and Ribet linked the conjecture to Fermat in the 1980s, and Wiles finished in 1994."
         }
       ]
     },
@@ -503,12 +729,41 @@
       "card": {
         "title": "Princeton: Wiles proves Fermat's Last Theorem",
         "date": "1994",
-        "history": [
-          "Pierre de Fermat claimed in the 17th century that xⁿ + yⁿ = zⁿ has no solutions in positive whole numbers when n is greater than 2. Nobody could prove it for more than 350 years. Andrew Wiles, born in Cambridge, England, in 1953, read about the problem in a library book when he was ten and set out to solve it.",
-          "In the 1980s Gerhard Frey and Ken Ribet showed that Fermat's Last Theorem would follow from the Taniyama–Shimura conjecture. Wiles, by then a professor at Princeton, dropped his other research and spent about seven years on the conjecture without discussing it publicly. On 23 June 1993 he announced a proof at the end of a lecture series at the Isaac Newton Institute in Cambridge, England.",
-          "When the proof was written up, a gap was found. Working with Richard Taylor, Wiles closed it in September 1994, completing the proof that every semistable elliptic curve over the rational numbers is modular, which is enough for Fermat. The proof was published in the Annals of Mathematics in 1995. Being over 40, he was too old for a Fields Medal, so in 1998 he received a special silver plaque instead."
+        "beats": [
+          {
+            "text": "In the 17th century Pierre de Fermat noted in his copy of Diophantus that xⁿ + yⁿ = zⁿ has no solutions in positive whole numbers when n is greater than 2, adding that the margin was too narrow for his proof. Nobody found one for over 350 years.",
+            "visual": {
+              "kind": "artifact",
+              "style": "codex",
+              "title": "Fermat, in the margin",
+              "lines": ["…a cube into two cubes…", "I have discovered a truly", "marvellous proof of this, which", "this margin is too narrow", "to contain."]
+            },
+            "alt": "Fermat's note in the margin of Diophantus, in English: it is impossible to split a cube into two cubes; I have discovered a truly marvellous proof of this, which this margin is too narrow to contain."
+          },
+          {
+            "text": "Andrew Wiles, born in Cambridge, England, in 1953, read about the problem in a library book when he was ten. In the 1980s Frey and Ribet showed it would follow from the Taniyama–Shimura conjecture, and Wiles, a professor at Princeton, spent about seven years on it without discussing it publicly.",
+            "visual": { "kind": "portrait", "name": "Andrew Wiles", "years": "born 1953" },
+            "alt": "An engraved medallion with the name Andrew Wiles, born 1953."
+          },
+          {
+            "text": "Whole numbers can come close. 9³ + 10³ = 1729, just one more than 12³ = 1728. But for n greater than 2, Fermat claimed, no choice of x, y and z ever balances exactly.",
+            "visual": { "kind": "figure", "widget": "fermat-search", "params": { "maxValue": 20, "start": [9, 10, 12, 3] } },
+            "alt": "A balance with cubes 9³ and 10³, totalling 1729, on the left pan and 12³, 1728, on the right: the left side is heavier by 1."
+          },
+          {
+            "text": "Wiles announced a proof in Cambridge, England, on 23 June 1993. Writing it up revealed a gap, which he closed with Richard Taylor in September 1994; the proof appeared in 1995. Being over 40, he was too old for a Fields Medal, and in 1998 received a silver plaque instead.",
+            "visual": { "kind": "formula", "text": "xⁿ + yⁿ ≠ zⁿ when n > 2", "caption": "for positive whole numbers x, y and z: proved in 1994" },
+            "alt": "Fermat's Last Theorem: x to the n plus y to the n never equals z to the n for positive whole numbers when n is greater than 2."
+          }
         ],
         "keyFact": "Wiles read about Fermat's Last Theorem in a library book at ten, and proved it in 1994, more than 350 years after Fermat claimed it."
+      },
+      "explorable": {
+        "kind": "fermat-search",
+        "params": { "maxValue": 20 },
+        "title": "Balance the powers",
+        "prompt": "Find whole numbers that balance x² + y² against z², then switch to n = 3 and try to balance cubes.",
+        "takeaway": "Squares balance again and again, but cubes and higher powers only ever come close, as in 6³ + 8³ = 9³ − 1: Wiles proved that no positive whole numbers can ever balance them."
       },
       "questions": [
         {
@@ -540,7 +795,7 @@
           "prompt": "Wiles proved Fermat's Last Theorem by proving part of which conjecture?",
           "options": ["The Goldbach conjecture", "The Riemann hypothesis", "The Poincaré conjecture", "The Taniyama–Shimura conjecture"],
           "answerIndex": 3,
-          "hint": "Two Japanese mathematicians posed it in the 1950s.",
+          "hint": "It grew from problems a Japanese mathematician posed at a symposium in 1955.",
           "explanation": "He proved that every semistable elliptic curve over the rational numbers is modular, the part of the Taniyama–Shimura conjecture that Frey and Ribet had shown implies Fermat."
         },
         {
@@ -553,19 +808,30 @@
         },
         {
           "id": "years-open",
-          "prompt": "Fermat wrote his claim in the margin of a book in the 1630s, and Wiles completed the proof in 1994. About how long was the problem open?",
-          "options": ["About 160 years", "About 260 years", "About 360 years", "About 460 years"],
-          "answerIndex": 2,
+          "type": "estimate",
+          "prompt": "Fermat wrote his claim in the margin of a book in the 1630s, and Wiles completed the proof in 1994. About how many years was the problem open?",
+          "min": 100,
+          "max": 600,
+          "step": 10,
+          "answer": 360,
+          "tolerance": 10,
+          "unit": "years",
           "hint": "Try 1994 − 1630 and 1994 − 1639: both round to the same answer.",
-          "explanation": "1994 − 1630 = 364 and 1994 − 1639 = 355, so about 360 years: 'more than 350 years'. The note is undated; MacTutor puts it around 1630, other sources around 1637."
+          "explanation": "1994 − 1630 = 364 and 1994 − 1639 = 355, so about 360 years: 'more than 350 years'. Anything from 350 to 370 counts. The note is undated; MacTutor puts it around 1630, other sources around 1637."
         },
         {
-          "id": "seven-years",
-          "prompt": "For about how long did Wiles work on Fermat's Last Theorem without discussing it publicly, before his 1993 announcement?",
-          "options": ["7 months", "7 years", "3 years", "30 years"],
-          "answerIndex": 1,
-          "hint": "He started after Ribet's result in the mid-1980s.",
-          "explanation": "He worked on it for about seven years, from the mid-1980s to 1993, keeping it to himself."
+          "id": "road-to-proof",
+          "type": "order",
+          "prompt": "Put these steps towards the proof of Fermat's Last Theorem in order, earliest first.",
+          "items": [
+            "Fermat writes his claim in a margin",
+            "Frey and Ribet link Fermat to the Taniyama–Shimura conjecture",
+            "Wiles announces a proof in Cambridge, England",
+            "Wiles and Taylor close the gap in the proof",
+            "The proof is published in the Annals of Mathematics"
+          ],
+          "hint": "A gap has to be found before it can be closed.",
+          "explanation": "Fermat wrote his note in the 1630s. Frey and Ribet made the link in the 1980s. Wiles announced his proof in June 1993, closed the gap with Taylor in September 1994, and the proof was published in 1995."
         },
         {
           "id": "n-eight",
@@ -577,9 +843,10 @@
         },
         {
           "id": "age",
+          "type": "fill",
           "prompt": "How old was Wiles when he first read about Fermat's Last Theorem in a library book?",
-          "options": ["10", "16", "21", "40"],
-          "answerIndex": 0,
+          "answer": "10",
+          "accept": ["ten"],
           "hint": "He was still at primary school.",
           "explanation": "He was ten when he found Eric Temple Bell's The Last Problem in his local library, and decided to solve it."
         },
