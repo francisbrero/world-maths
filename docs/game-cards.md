@@ -96,3 +96,11 @@ Each widget lives in `src/engine/explorables/<kind>/` and is registered in `src/
 - One explorable from the catalogue, with a short title, a one-sentence prompt and a one-sentence takeaway that ties back to the breakthrough.
 - 10 questions, at least 3 of them not multiple choice, using at least 2 of the new types. Keep the id of any question that stays the same question (saved progress tracks ids); give new questions new ids.
 - Facts stay true to docs/content/eras.md and its sources.
+
+## Widget notes: graph-walk, sequence-grower, series-sum, signed-numbers
+
+- **Figure mode** draws one 3:2 SVG, hidden from screen readers (the beat's `alt` or the tap question's hotspot labels say what it shows). It fills the 3:2 figure frame exactly, so a hotspot at (x, y) percent is at the same point of the drawing on every screen.
+- **`graph-walk`:** node `x` and `y` run from 0 to 100 across and down the drawing, which is 3:2 in both modes, so a tap hotspot at a node's `x` and `y` sits on that node. Two edges between the same nodes bow apart. Optional per node: `labelSide: 'above' | 'below' | 'left' | 'right'` (by default above in the top half, below in the bottom half). Optional `showDegrees` (on in interactive mode, off in figures). With `backdrop: 'konigsberg'`, put the four pieces of land at north bank (40, 12), south bank (40, 88), the island (35, 50) and the land between the river's arms (80, 50). Edges are called bridges on that backdrop and lines otherwise. At most 12 nodes and 16 edges.
+- **`sequence-grower`:** `terms` is how far the player can step; the figure shows all of them. Caps: fibonacci 20, pascal 12 rows, partitions 8 (p(1) to p(8), every partition drawn), bernoulli 12 (B₀, B₁, B₂, B₄ … B₂₀, with B₁ = −1/2; the odd ones after B₁ are 0 and skipped), primes 25 (up to 97).
+- **`series-sum`:** `madhava-pi` is π = √12 × (1 − 1/(3·3) + 1/(5·3²) − …), which reaches π to 11 decimal places in 22 terms; `leibniz-pi` is π = 4 − 4/3 + 4/5 − …. `maxTerms` runs from 2 to 2000. The figure shows the first 12 terms.
+- **`signed-numbers`:** `range` must run from below zero to above it, at most 40 wide. `operations` defaults to all three. Optional `start` (default 0) and `example: { start, operation, amount }`, the hop the figure draws; by default it starts half way to the right end and adds a debt that lands half way to the left end.

@@ -8,6 +8,7 @@ import { diagonalArgument } from './diagonal-argument'
 import { ellipticCurve } from './elliptic-curve'
 import { fermatSearch } from './fermat-search'
 import { fractionApprox } from './fraction-approx'
+import { graphWalk } from './graph-walk'
 import { LogScale } from './log-scale/LogScale'
 import { validateLogScale } from './log-scale/validate'
 import { numberBases } from './number-bases'
@@ -15,6 +16,9 @@ import { Placeholder } from './Placeholder'
 import { polygonSqueeze } from './polygon-squeeze'
 import { ProbabilitySim } from './probability-sim/ProbabilitySim'
 import { validateProbabilitySim } from './probability-sim/validate'
+import { sequenceGrower } from './sequence-grower'
+import { seriesSum } from './series-sum'
+import { signedNumbers } from './signed-numbers'
 import { symmetryShuffle } from './symmetry-shuffle'
 import { turingMachine } from './turing-machine'
 import { unitCircle } from './unit-circle'
@@ -28,6 +32,10 @@ export const explorables: Partial<Record<ExplorableKind, ExplorableDefinition>> 
   'fraction-approx': fractionApprox,
   'unit-circle': unitCircle,
   'number-bases': numberBases,
+  'graph-walk': graphWalk,
+  'sequence-grower': sequenceGrower,
+  'series-sum': seriesSum,
+  'signed-numbers': signedNumbers,
   'complete-square': { component: CompleteSquare, validate: validateCompleteSquare },
   'log-scale': { component: LogScale, validate: validateLogScale },
   'coordinate-plot': { component: CoordinatePlot, validate: validateCoordinatePlot },

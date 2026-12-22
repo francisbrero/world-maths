@@ -1,0 +1,275 @@
+/* sequence-grower: a sequence stepped forward, one picture per term. A 320-wide
+   SVG box that scales to its container; tokens from src/index.css. */
+
+.sequence-grower {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  color: var(--color-ink);
+}
+
+.sequence-grower__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+}
+
+.sequence-grower__svg text {
+  fill: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-variant-numeric: lining-nums;
+}
+
+@keyframes sequence-grower-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes sequence-grower-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Squares in a spiral. */
+.sequence-grower__square rect {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 1;
+}
+
+.sequence-grower__square[data-newest='true'] rect {
+  fill: var(--color-accent-soft);
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sequence-grower-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.sequence-grower__spiral {
+  fill: none;
+  stroke: var(--color-ink-muted);
+  stroke-width: 1.2;
+}
+
+.sequence-grower__spiral[data-newest='true'] {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+/* The triangle. */
+.sequence-grower__link {
+  stroke: var(--color-accent);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.sequence-grower__cell circle {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 0.8;
+}
+
+.sequence-grower__cell[data-state='newest'] circle {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+}
+
+.sequence-grower__cell[data-state='newest'] {
+  animation: sequence-grower-fade 300ms ease-out both;
+}
+
+.sequence-grower__svg .sequence-grower__cell[data-state='newest'] text {
+  fill: var(--color-on-accent);
+}
+
+.sequence-grower__cell[data-state='later'] circle {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-dasharray: 2 2;
+}
+
+/* Dot diagrams. */
+.sequence-grower__diagram {
+  animation: sequence-grower-fade 260ms ease-out both;
+}
+
+.sequence-grower__diagram circle {
+  fill: var(--color-ink);
+}
+
+.sequence-grower__svg .sequence-grower__diagram text {
+  fill: var(--color-ink-muted);
+  font-family: var(--font-body);
+}
+
+/* Fraction tiles. */
+.sequence-grower__tile rect {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 0.8;
+}
+
+.sequence-grower__tile[data-state='newest'] rect {
+  fill: var(--color-accent-soft);
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+}
+
+.sequence-grower__tile[data-state='newest'] {
+  animation: sequence-grower-fade 300ms ease-out both;
+}
+
+.sequence-grower__tile[data-state='later'] rect {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-dasharray: 3 3;
+}
+
+.sequence-grower__svg .sequence-grower__tile-name {
+  fill: var(--color-ink-muted);
+  font-family: var(--font-body);
+  font-size: 10px;
+  text-anchor: start;
+}
+
+.sequence-grower__tile-value {
+  font-size: 18px;
+}
+
+.sequence-grower__tile-value[data-small='true'] {
+  font-size: 13px;
+}
+
+.sequence-grower__svg .sequence-grower__tile[data-state='later'] .sequence-grower__tile-value {
+  fill: var(--color-line);
+}
+
+.sequence-grower__bar {
+  stroke: var(--color-ink);
+  stroke-width: 1;
+}
+
+/* Rows of ten. */
+.sequence-grower__svg .sequence-grower__number text {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.sequence-grower__number circle {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 1;
+}
+
+.sequence-grower__number[data-state='newest'] circle {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sequence-grower-in 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.sequence-grower__svg .sequence-grower__number[data-state='newest'] text {
+  fill: var(--color-on-accent);
+  font-weight: 700;
+}
+
+.sequence-grower__svg .sequence-grower__number[data-state='prime'] text {
+  font-weight: 700;
+}
+
+.sequence-grower__svg .sequence-grower__number[data-state='struck'] text {
+  fill: var(--color-ink-muted);
+}
+
+.sequence-grower__number line {
+  stroke: var(--color-ink-muted);
+  stroke-width: 1;
+}
+
+.sequence-grower__svg .sequence-grower__number[data-state='later'] text {
+  fill: var(--color-ink-muted);
+  opacity: 0.4;
+}
+
+/* Text and controls under the picture. */
+.sequence-grower__title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.25;
+  font-variant-numeric: lining-nums;
+}
+
+.sequence-grower__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sequence-grower__title sub,
+.sequence-grower__rule sub {
+  font-size: 0.65em;
+  line-height: 0;
+}
+
+.sequence-grower__rule {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.sequence-grower__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sequence-grower__count {
+  margin-left: auto;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A figure is a still drawing that fits its frame: the whole of a fixed-size
+   frame (the drawing centred, never cropped), or the frame's width when its
+   height is free. */
+.sequence-grower[data-mode='figure'] {
+  display: block;
+  height: 100%;
+}
+
+.sequence-grower[data-mode='figure'] .sequence-grower__svg {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.sequence-grower[data-mode='figure'] * {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sequence-grower__diagram {
+    animation-delay: 0ms !important;
+  }
+}
