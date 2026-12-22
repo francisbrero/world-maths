@@ -1,0 +1,220 @@
+/* elliptic-curve: the curve in ink on a faint graticule, rational points as dots, the addition in accent. */
+
+.elliptic-curve {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.elliptic-curve__svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+  font-family: var(--font-display);
+}
+
+.elliptic-curve__frame {
+  fill: var(--color-surface);
+  stroke: var(--color-line);
+}
+
+.elliptic-curve__grid {
+  stroke: var(--color-line);
+  stroke-width: 0.75;
+}
+
+.elliptic-curve__axis {
+  stroke: var(--color-ink-muted);
+  stroke-width: 1;
+}
+
+.elliptic-curve__tick {
+  fill: var(--color-ink-muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.elliptic-curve__tick--y {
+  text-anchor: end;
+}
+
+.elliptic-curve__equation {
+  fill: var(--color-ink);
+  font-size: 20px;
+  font-weight: 600;
+  dominant-baseline: central;
+}
+
+.elliptic-curve__singular {
+  fill: var(--color-danger);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  text-anchor: end;
+  dominant-baseline: central;
+}
+
+.elliptic-curve__curve {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 2.25;
+  stroke-linejoin: round;
+}
+
+.elliptic-curve__chord {
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+}
+
+.elliptic-curve__mirror {
+  stroke: var(--color-accent);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 4;
+}
+
+.elliptic-curve__third {
+  fill: var(--color-surface);
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.elliptic-curve__hit {
+  fill: transparent;
+}
+
+.elliptic-curve__point {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 2;
+  transition: r 150ms ease;
+}
+
+.elliptic-curve__point[data-new] {
+  stroke: var(--color-accent);
+}
+
+.elliptic-curve__point[data-picked] {
+  fill: var(--color-ink);
+}
+
+.elliptic-curve__sum {
+  fill: var(--color-accent);
+  stroke: var(--color-surface);
+  stroke-width: 1.5;
+}
+
+.elliptic-curve__label {
+  fill: var(--color-ink);
+  font-size: 17px;
+  font-weight: 600;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: var(--color-surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.elliptic-curve__label--accent {
+  fill: var(--color-accent-strong);
+}
+
+.elliptic-curve__pick {
+  cursor: pointer;
+  outline: none;
+}
+
+.elliptic-curve__pick:focus-visible .elliptic-curve__hit {
+  stroke: var(--color-accent);
+  stroke-width: 3;
+}
+
+@media (hover: hover) {
+  .elliptic-curve__pick:hover .elliptic-curve__point {
+    stroke: var(--color-accent);
+  }
+}
+
+.elliptic-curve__status {
+  min-height: 3em;
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.elliptic-curve__readout {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+}
+
+.elliptic-curve__readout div {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+.elliptic-curve__readout dt {
+  min-width: 3.5em;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.elliptic-curve__readout dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.elliptic-curve__readout [data-accent] dd,
+.elliptic-curve__readout [data-accent] dt {
+  color: var(--color-accent-strong);
+}
+
+.elliptic-curve__sliders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.elliptic-curve__slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.elliptic-curve__slider-name {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.elliptic-curve__slider input {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.elliptic-curve__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* A figure fills its container exactly, so a tap question's 0-100 hotspot box lines up with it. */
+.elliptic-curve[data-mode='figure'] .elliptic-curve__svg {
+  max-width: none;
+}

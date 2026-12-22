@@ -1,0 +1,160 @@
+/* diagonal-argument: a list of rows, the diagonal in accent, a new row of tappable places. */
+
+.diagonal-argument {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.diagonal-argument__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+  font-family: var(--font-display);
+}
+
+.diagonal-argument__svg text {
+  dominant-baseline: central;
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.diagonal-argument__place {
+  fill: var(--color-ink-muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+}
+
+.diagonal-argument__row-label {
+  fill: var(--color-ink-muted);
+  font-size: 15px;
+}
+
+.diagonal-argument__svg .diagonal-argument__row-label,
+.diagonal-argument__svg .diagonal-argument__prefix {
+  text-anchor: end;
+}
+
+.diagonal-argument__row-label--new {
+  fill: var(--color-accent-strong);
+  font-weight: 600;
+}
+
+.diagonal-argument__prefix {
+  fill: var(--color-ink);
+  font-size: 20px;
+}
+
+.diagonal-argument__cell {
+  fill: var(--color-surface);
+  stroke: var(--color-line);
+  stroke-width: 1;
+}
+
+.diagonal-argument__cell--diagonal {
+  fill: var(--color-accent-soft);
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+}
+
+.diagonal-argument__symbol {
+  fill: var(--color-ink);
+  font-size: 20px;
+}
+
+.diagonal-argument__symbol--diagonal {
+  fill: var(--color-accent-strong);
+  font-weight: 600;
+}
+
+.diagonal-argument__symbol--empty {
+  fill: var(--color-ink-muted);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.diagonal-argument__symbol--new {
+  font-weight: 600;
+}
+
+.diagonal-argument__more {
+  fill: var(--color-ink-muted);
+  font-size: 18px;
+}
+
+.diagonal-argument__mark {
+  fill: var(--color-success);
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.diagonal-argument__mark--same {
+  fill: var(--color-danger);
+}
+
+.diagonal-argument__rule {
+  stroke: var(--color-ink);
+  stroke-width: 1;
+}
+
+.diagonal-argument__slot-box {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+  transition: fill 150ms ease, stroke 150ms ease;
+}
+
+.diagonal-argument__slot {
+  cursor: pointer;
+  outline: none;
+}
+
+.diagonal-argument__slot[data-differs='true'] .diagonal-argument__slot-box {
+  fill: color-mix(in srgb, var(--color-success) 12%, var(--color-surface));
+  stroke: var(--color-success);
+}
+
+.diagonal-argument__slot[data-differs='false'] .diagonal-argument__slot-box {
+  fill: color-mix(in srgb, var(--color-danger) 10%, var(--color-surface));
+  stroke: var(--color-danger);
+}
+
+.diagonal-argument__slot:focus-visible .diagonal-argument__slot-box {
+  stroke: var(--color-accent);
+  stroke-width: 3;
+}
+
+@media (hover: hover) {
+  .diagonal-argument__slot:hover .diagonal-argument__slot-box {
+    stroke: var(--color-accent);
+  }
+}
+
+.diagonal-argument__status {
+  min-height: 3em;
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+.diagonal-argument__status[data-done='true'] {
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.diagonal-argument__help {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.diagonal-argument__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
