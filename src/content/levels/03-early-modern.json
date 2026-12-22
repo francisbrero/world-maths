@@ -342,10 +342,10 @@
           "prompt": "On this grid, tap the point (−4, −2).",
           "figure": { "widget": "coordinate-plot", "params": { "family": "circle", "coefficients": [0, 0, 2] } },
           "hotspots": [
-            { "id": "a", "x": 26, "y": 68, "r": 5, "label": "The point (−4, −2)" },
-            { "id": "b", "x": 38, "y": 86, "r": 5, "label": "The point (−2, −4)" },
-            { "id": "c", "x": 74, "y": 68, "r": 5, "label": "The point (4, −2)" },
-            { "id": "d", "x": 26, "y": 32, "r": 5, "label": "The point (−4, 2)" }
+            { "id": "a", "x": 23.3, "y": 70, "r": 5, "label": "The point (−4, −2)" },
+            { "id": "b", "x": 36.7, "y": 90, "r": 5, "label": "The point (−2, −4)" },
+            { "id": "c", "x": 76.7, "y": 70, "r": 5, "label": "The point (4, −2)" },
+            { "id": "d", "x": 23.3, "y": 30, "r": 5, "label": "The point (−4, 2)" }
           ],
           "answerId": "a",
           "hint": "x first: 4 to the left of the origin. Then y: 2 down.",
@@ -666,9 +666,9 @@
           "prompt": "This is the curve y = x², whose slope at any x is 2x. Tap the point where its slope is 4.",
           "figure": { "widget": "coordinate-plot", "params": { "family": "parabola", "coefficients": [1, 0, 0] } },
           "hotspots": [
-            { "id": "left", "x": 38, "y": 14, "r": 5, "label": "The point (−2, 4)" },
+            { "id": "left", "x": 36.7, "y": 10, "r": 5, "label": "The point (−2, 4)" },
             { "id": "bottom", "x": 50, "y": 50, "r": 5, "label": "The point (0, 0)" },
-            { "id": "right", "x": 62, "y": 14, "r": 5, "label": "The point (2, 4)" }
+            { "id": "right", "x": 63.3, "y": 10, "r": 5, "label": "The point (2, 4)" }
           ],
           "answerId": "right",
           "hint": "Solve 2x = 4 for x, then find that point on the curve.",

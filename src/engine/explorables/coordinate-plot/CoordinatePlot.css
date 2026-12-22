@@ -31,9 +31,9 @@
   stroke-width: 1.5;
 }
 
+/* Font sizes come from the frame (frame.ts): figures letter larger, to read on a phone. */
 .coordinate-plot__tick-labels text,
 .coordinate-plot__axis-name {
-  font-size: 13px;
   fill: var(--color-ink-muted);
   /* A paper halo, so a curve or a bound passing behind a number leaves it readable. */
   paint-order: stroke;
@@ -43,7 +43,6 @@
 }
 
 .coordinate-plot__axis-name {
-  font-size: 15px;
   font-style: italic;
   fill: var(--color-ink);
 }
@@ -85,12 +84,10 @@
 }
 
 .coordinate-plot__label text {
-  font-size: 15px;
   fill: var(--color-ink);
 }
 
 .coordinate-plot__label text[data-line='equation'] {
-  font-size: 16px;
   font-weight: 600;
 }
 
@@ -148,7 +145,7 @@
   accent-color: var(--color-accent);
 }
 
-/* Figure mode draws in a 3:2 viewBox, so at full width it fills a story beat's 3:2 frame exactly. */
+/* Figure mode draws the grid edge to edge in a 3:2 viewBox, so at full width it fills a story beat's 3:2 frame exactly. */
 .coordinate-plot[data-mode='figure'] {
   display: block;
   width: 100%;

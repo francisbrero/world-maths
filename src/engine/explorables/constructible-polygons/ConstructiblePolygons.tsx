@@ -16,14 +16,15 @@ function frame32(x: number, y: number, w: number, h: number): string {
 /**
  * A regular n-gon in its compass circle. One that can be built is drawn solid,
  * with a compass mark at each corner (each side stepped off from the corner
- * before); one that can't is dashed.
+ * before); one that can't is dashed. With verdict false, every polygon is drawn
+ * alike: solid, with no compass marks.
  */
-function Polygon({ n, cx, cy, r, big }: { n: number; cx: number; cy: number; r: number; big: boolean }) {
+function Polygon({ n, cx, cy, r, big, verdict = true }: { n: number; cx: number; cy: number; r: number; big: boolean; verdict?: boolean }) {
   const ok = isConstructible(n)
   const points = polygonPoints(n, cx, cy, r)
   const side = 2 * r * Math.sin(Math.PI / n)
   const marks =
-    ok && n <= 40
+    verdict && ok && n <= 40
       ? points.map((p, k) => {
           // A short arc of the circle about the previous corner, through this one.
           const prev = points[(k + n - 1) % n]
@@ -35,7 +36,7 @@ function Polygon({ n, cx, cy, r, big }: { n: number; cx: number; cy: number; r: 
         })
       : []
   return (
-    <g className="constructible__polygon" data-constructible={ok}>
+    <g className="constructible__polygon" data-constructible={verdict ? ok : undefined}>
       <circle className="constructible__circle" cx={cx} cy={cy} r={r} />
       <circle className="constructible__centre" cx={cx} cy={cy} r={2.5} />
       <polygon className="constructible__shape" points={points.map((p) => `${fmt(p.x)},${fmt(p.y)}`).join(' ')} />
@@ -50,21 +51,26 @@ function Polygon({ n, cx, cy, r, big }: { n: number; cx: number; cy: number; r: 
   )
 }
 
-function Figure({ sides }: { sides: number[] }) {
+/** The still drawing. Without the verdict the polygons stay where they are, so a tap question's hotspots don't move. */
+function Figure({ sides, verdict }: { sides: number[]; verdict: boolean }) {
   const cell = 210
   const can = sides.filter(isConstructible)
   const cannot = sides.filter((n) => !isConstructible(n))
   const list = (ns: number[]) => (ns.length > 1 ? `${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}` : String(ns[0]))
   const parts = [can.length ? `${list(can)} can be built with ruler and compass` : '', cannot.length ? `${list(cannot)} cannot` : '']
-  const label = `Regular polygons with ${list(sides)} sides: ${parts.filter(Boolean).join(', ')}.`
+  const label = verdict
+    ? `Regular polygons with ${list(sides)} sides: ${parts.filter(Boolean).join(', ')}.`
+    : `Regular polygons with ${list(sides)} sides.`
   return (
     <svg className="constructible__svg" viewBox={frame32(0, 0, sides.length * cell, 250)} role="img" aria-label={label}>
       {sides.map((n, i) => (
         <g key={n}>
-          <Polygon n={n} cx={i * cell + cell / 2} cy={105} r={86} big={false} />
-          <text className="constructible__caption" x={i * cell + cell / 2} y={228} textAnchor="middle" data-constructible={isConstructible(n)}>
-            {isConstructible(n) ? '✓ constructible' : '✗ not constructible'}
-          </text>
+          <Polygon n={n} cx={i * cell + cell / 2} cy={105} r={86} big={false} verdict={verdict} />
+          {verdict && (
+            <text className="constructible__caption" x={i * cell + cell / 2} y={228} textAnchor="middle" data-constructible={isConstructible(n)}>
+              {isConstructible(n) ? '✓ constructible' : '✗ not constructible'}
+            </text>
+          )}
         </g>
       ))}
     </svg>
@@ -166,11 +172,11 @@ function Interactive({ maxN, highlight, onInteract }: { maxN: number; highlight:
 
 /** Pick n and see whether a regular n-gon can be built with ruler and compass, and why. */
 export function ConstructiblePolygons({ params, mode, onInteract }: ExplorableProps) {
-  const { maxN, highlight } = readParams(params)
+  const { maxN, highlight, showVerdict } = readParams(params)
   if (mode === 'figure') {
     return (
       <div className="constructible" data-mode="figure">
-        <Figure sides={figureSides(maxN, highlight)} />
+        <Figure sides={figureSides(maxN, highlight)} verdict={showVerdict} />
       </div>
     )
   }

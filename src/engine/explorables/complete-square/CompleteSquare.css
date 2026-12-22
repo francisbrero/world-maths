@@ -180,3 +180,19 @@ rect.complete-square__half {
   display: block;
   width: 100%;
 }
+
+/* accent: false. The corner is drawn like the rectangles and nothing is in the accent colour,
+   so a tap question can ask for the corner without pointing at it. */
+.complete-square[data-accent='false'] .complete-square__corner rect {
+  fill: var(--color-accent-soft);
+}
+
+.complete-square[data-accent='false'] .complete-square__area--corner {
+  fill: var(--color-ink);
+  font-weight: 500;
+}
+
+.complete-square[data-accent='false'] .complete-square__side--total {
+  fill: var(--color-ink-muted);
+  font-weight: 400;
+}
