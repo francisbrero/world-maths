@@ -88,7 +88,7 @@
           ]
         },
         "title": "Cross every bridge once",
-        "prompt": "Tap the bridges to walk through Königsberg, and try to cross each of the seven exactly once.",
+        "prompt": "Pick an area to start from, then tap bridges to walk through Königsberg, and try to cross each of the seven exactly once.",
         "takeaway": "All four areas have an odd number of bridges, but only a walk's start and finish can, so a bridge is always left over."
       },
       "questions": [
@@ -173,8 +173,8 @@
           "prompt": "Königsberg's seven bridges crossed which river?",
           "options": ["The Rhine", "The Neva", "The Pregel", "The Danube"],
           "answerIndex": 2,
-          "hint": "The river of Königsberg itself, not the one of St Petersburg where Euler worked.",
-          "explanation": "The bridges crossed the River Pregel, which runs through Königsberg (Kaliningrad) towards the Baltic Sea. The Neva runs through St Petersburg, where Euler worked."
+          "hint": "It runs through Königsberg itself, towards the Baltic Sea.",
+          "explanation": "The bridges crossed the River Pregel, which runs through Königsberg (Kaliningrad) towards the Baltic Sea. The Neva runs through St Petersburg."
         },
         {
           "id": "where-euler",
@@ -281,7 +281,7 @@
           ],
           "answerId": "n17",
           "hint": "Its number of sides is a prime, one more than 16.",
-          "explanation": "The 17-gon was Gauss's discovery of 30 March 1796. The triangle, the square and the hexagon were all built in Euclid's Elements, about 2,000 years earlier."
+          "explanation": "The 17-gon was Gauss's discovery, the first new regular polygon built with ruler and compass since the Greeks. The triangle, the square and the hexagon were all built in Euclid's Elements, about 2,000 years earlier."
         },
         {
           "id": "tools",
@@ -297,7 +297,7 @@
           "options": ["1777", "1796", "1801", "1855"],
           "answerIndex": 1,
           "hint": "He was a student at Göttingen University, which he entered in 1795.",
-          "explanation": "30 March 1796. 1777 is the year he was born, 1801 the year he published the construction in the Disquisitiones Arithmeticae, and 1855 the year he died."
+          "explanation": "30 March 1796. 1777 is the year he was born, 1801 the year he published the construction, and 1855 the year he died."
         },
         {
           "id": "power-of-two",
@@ -322,7 +322,7 @@
           "prompt": "Put these moments of Gauss's life in order, earliest first.",
           "items": ["Born in Brunswick", "Enters Göttingen University", "Builds a regular polygon with 17 sides", "Publishes the Disquisitiones Arithmeticae", "Dies in Göttingen"],
           "hint": "He found the 17-gon while still a student, and published it five years later.",
-          "explanation": "Born in 1777; at Göttingen University from 1795; the 17-gon on 30 March 1796, while still a student; the Disquisitiones Arithmeticae in 1801; died in Göttingen in 1855."
+          "explanation": "Born in 1777; at Göttingen University from 1795; the 17-gon a few months later, while still a student; the Disquisitiones Arithmeticae in 1801; died in Göttingen in 1855."
         },
         {
           "id": "sum-100",
@@ -346,7 +346,7 @@
           "options": ["The discovery of the planet Neptune", "His appointment at the Göttingen observatory", "The construction of a regular 7-gon", "His first proof of the law of quadratic reciprocity"],
           "answerIndex": 3,
           "hint": "Another result in number theory, about prime numbers.",
-          "explanation": "About a week after 30 March 1796 he obtained his first proof of the law of quadratic reciprocity. He joined the observatory only in 1807, and a regular 7-gon cannot be built with ruler and compass."
+          "explanation": "About a week after 30 March 1796 he obtained his first proof of the law of quadratic reciprocity. A regular 7-gon cannot be built with ruler and compass at all."
         },
         {
           "id": "observatory",
@@ -448,22 +448,22 @@
         {
           "id": "year",
           "type": "estimate",
-          "prompt": "In which year did Lobachevsky publish his geometry in the Kazan Messenger?",
+          "prompt": "About when did Lobachevsky publish his geometry in the Kazan Messenger?",
           "min": 1750,
           "max": 1900,
           "step": 1,
           "answer": 1829,
           "tolerance": 3,
           "hint": "Late in the 1820s.",
-          "explanation": "He published it in 1829, the first account of non-Euclidean geometry in print."
+          "explanation": "He published it in the Kazan Messenger in 1829."
         },
         {
           "id": "first-in-print",
           "prompt": "What was new about Lobachevsky's 1829 publication?",
           "options": ["It was the first account of non-Euclidean geometry in print", "It proved the fifth postulate from the other four", "It was the first book printed in Russia", "It won the St Petersburg Academy's prize"],
           "answerIndex": 0,
-          "hint": "He did not prove the fifth postulate: he dropped it.",
-          "explanation": "It was the first account of non-Euclidean geometry to appear in print. Far from proving the fifth postulate, Lobachevsky dropped it."
+          "hint": "No one had printed a geometry like it before.",
+          "explanation": "It was the first account of non-Euclidean geometry to appear in print."
         },
         {
           "id": "rector",
@@ -487,15 +487,15 @@
           "options": ["It won a gold medal", "It was translated into French at once", "The Tsar banned it", "Ostrogradski rejected it"],
           "answerIndex": 3,
           "hint": "The new idea was not welcomed at first.",
-          "explanation": "Ostrogradski rejected it. Lobachevsky's geometry was not recognised in his lifetime."
+          "explanation": "Ostrogradski rejected it."
         },
         {
           "id": "special-case",
           "prompt": "How did Lobachevsky see Euclid's geometry?",
           "options": ["As a special case of his more general geometry", "As simply wrong", "As useful only for astronomy", "As having nothing to do with his own"],
           "answerIndex": 0,
-          "hint": "Add the fifth postulate back into his geometry, and what do you get?",
-          "explanation": "Lobachevsky treated Euclidean geometry as a special case of a more general geometry in which the fifth postulate does not necessarily hold: assume the postulate, and Euclid's geometry is what you get."
+          "hint": "Put back the postulate he did without, and what do you get?",
+          "explanation": "Lobachevsky treated Euclidean geometry as a special case of a more general geometry in which one of Euclid's postulates does not necessarily hold: assume that postulate, and Euclid's geometry is what you get."
         },
         {
           "id": "recognition",
@@ -629,6 +629,7 @@
           "type": "fill",
           "prompt": "Galois died in 1832 and his papers were published in 1846. How many years passed?",
           "answer": "14",
+          "accept": ["fourteen"],
           "hint": "Subtract 1832 from 1846.",
           "explanation": "1846 − 1832 = 14 years."
         },
@@ -638,7 +639,7 @@
           "prompt": "Put these moments of Galois's life in order, earliest first.",
           "items": ["Is born near Paris", "Fails the École Polytechnique exam for the first time", "Is expelled from the École Normale", "Is held in Sainte-Pélagie prison", "Dies after a duel"],
           "hint": "He took the Polytechnique exam at 16 and was expelled from the École Normale at 19.",
-          "explanation": "Born in 1811; failed the Polytechnique exam in 1828 (and again in 1829); expelled from the École Normale in December 1830; held in Sainte-Pélagie in 1831; died after the duel on 31 May 1832, aged 20."
+          "explanation": "Born in 1811; failed the Polytechnique exam in 1828 (and again in 1829); expelled from the École Normale in December 1830; held in Sainte-Pélagie in 1831; died after the duel in 1832."
         }
       ]
     },
@@ -701,7 +702,7 @@
           "options": ["The Difference Engine", "The Analytical Engine", "The Jacquard loom", "Pascal's calculator"],
           "answerIndex": 1,
           "hint": "Babbage's second, more ambitious design, which was never built.",
-          "explanation": "The Notes are about Babbage's Analytical Engine. She had seen the earlier Difference Engine in 1833; the Jacquard loom inspired the punched cards."
+          "explanation": "The Notes are about Babbage's Analytical Engine. She had seen the earlier Difference Engine in 1833."
         },
         {
           "id": "bernoulli",
@@ -769,6 +770,7 @@
           "type": "fill",
           "prompt": "Ada Lovelace was born on 10 December 1815 and died on 27 November 1852. How old was she?",
           "answer": "36",
+          "accept": ["thirty-six", "thirty six"],
           "hint": "1852 − 1815 = 37, but did she reach her birthday in 1852?",
           "explanation": "She would have turned 37 on 10 December 1852. She died on 27 November, two weeks before, so she was 36."
         },
@@ -830,8 +832,8 @@
         "kind": "diagonal-argument",
         "params": { "rows": 6, "alphabet": "digits" },
         "title": "Build a number not on the list",
-        "prompt": "Choose each digit of a new number so it differs from the nth number on the list in its nth place.",
-        "takeaway": "Your number differs from every number on the list somewhere, so whatever the list, some real number is missing from it."
+        "prompt": "Choose each digit of a new number so it differs from the nth number on the list in its nth place, skipping 0 and 9, since 0.1999… and 0.2 are the same number.",
+        "takeaway": "A number built this way differs from every number on the list somewhere, so whatever the list, some real number is missing from it."
       },
       "questions": [
         {
@@ -863,6 +865,7 @@
           "type": "fill",
           "prompt": "Cantor-style pairing matches each counting number n with the even number 2n. Which counting number is paired with 100?",
           "answer": "50",
+          "accept": ["fifty"],
           "hint": "Which number doubled gives 100?",
           "explanation": "2 × 50 = 100, so 50 is paired with 100."
         },
@@ -872,7 +875,7 @@
           "options": ["The real numbers", "The rational numbers (fractions)", "All the points on a line", "All the points in a square"],
           "answerIndex": 1,
           "hint": "He did this in 1873, a year before his main result.",
-          "explanation": "In 1873 he showed the rational numbers are countable. The real numbers, and so the points of a line or a square, cannot be listed."
+          "explanation": "In 1873 he showed the rational numbers are countable: they can be listed one by one."
         },
         {
           "id": "transcendental",
