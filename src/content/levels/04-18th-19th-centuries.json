@@ -663,9 +663,9 @@
               "kind": "artifact",
               "style": "codex",
               "title": "Sketch of the Analytical Engine",
-              "lines": ["invented by Charles Babbage", "by L. F. Menabrea, of Turin", "with notes upon the Memoir", "by the Translator"]
+              "lines": ["invented by Charles Babbage", "by L. F. Menabrea, of Turin", "with notes by the Translator"]
             },
-            "alt": "The title page of the 1843 translation: Sketch of the Analytical Engine invented by Charles Babbage, by L. F. Menabrea, of Turin, with notes upon the Memoir by the Translator."
+            "alt": "The title page of the 1843 translation: Sketch of the Analytical Engine invented by Charles Babbage, by L. F. Menabrea, of Turin, with notes by the Translator."
           },
           {
             "text": "Published in 1843 under the initials A.A.L., the Notes include a step-by-step method for the engine to compute the Bernoulli numbers, often called the first computer program. Babbage wrote that he did the algebra for that example, and she sent it back after finding a grave mistake.",
