@@ -1,14 +1,13 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
-import { Button } from '../../ui'
+import { Button, IconButton } from '../../ui'
 import type { ExplorableProps } from '../types'
 import {
   PRESETS,
   angleMark,
-  clampToSurface,
   equilateral,
-  isFarFromOthers,
   readTriangle,
   side,
+  tryMove,
   type Point,
   type Surface,
   type Triangle,
@@ -160,6 +159,8 @@ function Interactive({ surfaces, onInteract }: { surfaces: Surface[]; onInteract
   const [triangles, setTriangles] = useState(() => ({ flat: PRESETS.flat[0], hyperbolic: PRESETS.hyperbolic[0], sphere: PRESETS.sphere[0] }))
   const [presets, setPresets] = useState({ flat: 0, hyperbolic: 0, sphere: 0 })
   const [announcement, setAnnouncement] = useState('')
+  // The corner the arrow buttons move: the last one touched or picked.
+  const [selected, setSelected] = useState(0)
   const interacted = useRef(false)
   const dragging = useRef<number | null>(null)
   const svgRef = useRef<SVGSVGElement>(null)
@@ -167,7 +168,7 @@ function Interactive({ surfaces, onInteract }: { surfaces: Surface[]; onInteract
 
   const triangle = triangles[surface]
   const { parts, total, verdict } = readTriangle(surface, triangle)
-  const message = `${NAMES[surface]}: the angles add up to ${total}°, ${verdict}.`
+  const message = `${NAMES[surface]}: ${parts.map((p, i) => `${CORNERS[i]} ${p}°`).join(', ')}. They add up to ${total}°, ${verdict}.`
 
   // Announce the sum once the player pauses, not on every step of a drag.
   useEffect(() => {
@@ -183,13 +184,13 @@ function Interactive({ surfaces, onInteract }: { surfaces: Surface[]; onInteract
   }
 
   const moveCorner = (i: number, to: Point) => {
-    const p = clampToSurface(surface, to)
-    if (!isFarFromOthers(p, triangle.filter((_, j) => j !== i))) return
-    const next = [...triangle] as Triangle
-    next[i] = p
+    const next = tryMove(surface, triangle, i, to)
+    if (!next) return
     setTriangles((t) => ({ ...t, [surface]: next }))
     touched()
   }
+
+  const nudge = (d: Point) => moveCorner(selected, { x: triangle[selected].x + d.x, y: triangle[selected].y + d.y })
 
   const toModel = (e: PointerEvent): Point | null => {
     const box = svgRef.current?.getBoundingClientRect()
@@ -210,6 +211,7 @@ function Interactive({ surfaces, onInteract }: { surfaces: Surface[]; onInteract
     const d = delta[e.key]
     if (!d) return
     e.preventDefault()
+    setSelected(i)
     moveCorner(i, { x: triangle[i].x + d.x, y: triangle[i].y + d.y })
   }
 
@@ -264,8 +266,10 @@ function Interactive({ surfaces, onInteract }: { surfaces: Surface[]; onInteract
               aria-label={`Corner ${CORNERS[i]}, ${parts[i]}°`}
               aria-describedby={hintId}
               onKeyDown={onKeyDown(i)}
+              data-selected={i === selected}
               onPointerDown={(e) => {
                 dragging.current = i
+                setSelected(i)
                 e.currentTarget.setPointerCapture?.(e.pointerId)
               }}
               onPointerMove={(e) => {
@@ -304,12 +308,35 @@ function Interactive({ surfaces, onInteract }: { surfaces: Surface[]; onInteract
       <p className="angle-sum__verdict" data-surface={surface}>
         {verdict}
       </p>
+      <div className="angle-sum__nudge">
+        <div className="angle-sum__pick" role="group" aria-label="Corner to move">
+          {CORNERS.map((c, i) => (
+            <Button key={c} size="sm" variant={i === selected ? 'primary' : 'secondary'} aria-pressed={i === selected} aria-label={`Corner ${c}`} onClick={() => setSelected(i)}>
+              {c}
+            </Button>
+          ))}
+        </div>
+        <div className="angle-sum__arrows" role="group" aria-label={`Move corner ${CORNERS[selected]}`}>
+          <IconButton size="sm" variant="secondary" label="Left" onClick={() => nudge({ x: -STEP, y: 0 })}>
+            ←
+          </IconButton>
+          <IconButton size="sm" variant="secondary" label="Up" onClick={() => nudge({ x: 0, y: -STEP })}>
+            ↑
+          </IconButton>
+          <IconButton size="sm" variant="secondary" label="Down" onClick={() => nudge({ x: 0, y: STEP })}>
+            ↓
+          </IconButton>
+          <IconButton size="sm" variant="secondary" label="Right" onClick={() => nudge({ x: STEP, y: 0 })}>
+            →
+          </IconButton>
+        </div>
+      </div>
       <div className="angle-sum__actions">
         <Button size="sm" variant="secondary" onClick={newTriangle}>
           New triangle
         </Button>
         <p id={hintId} className="angle-sum__hint">
-          Drag a corner, or focus it and use the arrow keys.
+          Drag a corner, or pick one and use the arrows.
         </p>
       </div>
       <p className="angle-sum__live" aria-live="polite">

@@ -174,6 +174,22 @@ export function clampToSurface(surface: Surface, p: Point): Point {
   return r <= limit ? p : { x: (p.x / r) * limit, y: (p.y / r) * limit }
 }
 
+/** No angle may open past this: three corners on one line would read 0° + 0° + 180° on every surface. */
+export const MAX_ANGLE = 170
+
+/**
+ * The triangle with corner i moved to `to` (kept on the surface), or null when
+ * the move would bring two corners together or squash the triangle flat.
+ */
+export function tryMove(surface: Surface, triangle: Triangle, i: number, to: Point): Triangle | null {
+  const p = clampToSurface(surface, to)
+  if (!isFarFromOthers(p, triangle.filter((_, j) => j !== i))) return null
+  const next = [...triangle] as Triangle
+  next[i] = p
+  if (Math.max(...angles(surface, next)) >= MAX_ANGLE) return null
+  return next
+}
+
 /** Corners must stay apart, or the triangle has no angles to measure. */
 export const MIN_GAP = 0.14
 

@@ -10,14 +10,14 @@ afterEach(cleanup)
 const slider = () => screen.getByRole('slider', { name: 'Sides' }) as HTMLInputElement
 
 describe('constructible-polygons params', () => {
-  it('accepts maxN from 3 to 1000 and up to 4 highlights within it', () => {
+  it('accepts maxN from 4 to 1000 and up to 4 highlights within it', () => {
     expect(validateConstructiblePolygons({ maxN: 20 })).toBeNull()
     expect(validateConstructiblePolygons({ maxN: 300, highlight: [7, 17, 257] })).toBeNull()
   })
 
   it('rejects a bad maxN or highlight', () => {
     expect(validateConstructiblePolygons({})).toMatch(/maxN/)
-    expect(validateConstructiblePolygons({ maxN: 2 })).toMatch(/maxN/)
+    expect(validateConstructiblePolygons({ maxN: 3 })).toMatch(/from 4 to 1000/)
     expect(validateConstructiblePolygons({ maxN: 12.5 })).toMatch(/maxN/)
     expect(validateConstructiblePolygons({ maxN: 1001 })).toMatch(/maxN/)
     expect(validateConstructiblePolygons({ maxN: 20, highlight: [] })).toMatch(/1 to 4/)

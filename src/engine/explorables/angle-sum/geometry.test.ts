@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  MAX_ANGLE,
   PRESETS,
   angles,
   clampToSurface,
@@ -10,6 +11,7 @@ import {
   roundToTotal,
   side,
   toCentre,
+  tryMove,
   type Point,
   type Triangle,
 } from './geometry'
@@ -145,6 +147,23 @@ describe('readout', () => {
     expect(h.verdict).toBe(`${180 - h.total}° less than 180°`)
     const s = readTriangle('sphere', PRESETS.sphere[0])
     expect(s.verdict).toBe(`${s.total - 180}° more than 180°`)
+  })
+
+  it('refuses a move that brings two corners together or puts all three on one line', () => {
+    const t: Triangle = [{ x: -0.5, y: 0.3 }, { x: 0, y: -0.4 }, { x: 0.5, y: 0.3 }]
+    for (const s of ['flat', 'hyperbolic', 'sphere'] as const) {
+      // Onto another corner.
+      expect(tryMove(s, t, 1, { x: 0.45, y: 0.3 })).toBeNull()
+      // Onto the line (or geodesic) through the other two: the middle of the far side.
+      const middle = side(s, t[0], t[2], 2)[1]
+      expect(tryMove(s, t, 1, middle)).toBeNull()
+      // An ordinary move is fine and keeps the other corners.
+      const moved = tryMove(s, t, 1, { x: 0.1, y: -0.3 })
+      expect(moved?.[1]).toEqual({ x: 0.1, y: -0.3 })
+      expect(moved?.[0]).toBe(t[0])
+    }
+    // Every starting triangle is a proper one.
+    for (const s of ['flat', 'hyperbolic', 'sphere'] as const) for (const p of PRESETS[s]) expect(Math.max(...angles(s, p))).toBeLessThan(MAX_ANGLE)
   })
 
   it('keeps points on the surface', () => {

@@ -38,6 +38,11 @@ describe('SymmetryShuffle, figure mode', () => {
       'A triangle with corners numbered 1, 2, 3, its 3 mirror lines and its turn of 120°: 6 symmetries in all.',
     )
     expect(document.querySelectorAll('.symmetry__mirror')).toHaveLength(3)
+    // The turn arrow sweeps exactly one turn: its chord subtends 120° at the centre.
+    const d = document.querySelector('.symmetry__arrow')!.getAttribute('d')!
+    const [x1, y1, , , , , , x2, y2] = d.replace(/[MA]/g, ' ').trim().split(/\s+/).map(Number)
+    const angle = (x: number, y: number) => Math.atan2(x - 150, -(y - 150))
+    expect(((angle(x2, y2) - angle(x1, y1)) * 180) / Math.PI).toBeCloseTo(120, 1)
     expect(screen.queryAllByRole('button')).toHaveLength(0)
   })
 

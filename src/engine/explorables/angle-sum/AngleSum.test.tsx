@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { getExplorable } from '../index'
@@ -41,6 +41,23 @@ describe('AngleSum, figure mode', () => {
 })
 
 describe('AngleSum, interactive mode', () => {
+  it('announces a corner move on flat paper too, where the total never changes', async () => {
+    vi.useFakeTimers()
+    try {
+      render(<AngleSum mode="interactive" params={{ surfaces: ['flat'] }} />)
+      const live = document.querySelector('[aria-live="polite"]')!
+      fireEvent.keyDown(corner('A'), { key: 'ArrowLeft' })
+      await act(() => vi.advanceTimersByTimeAsync(600))
+      const first = live.textContent
+      expect(first).toMatch(/^Flat paper: A \d+°, B \d+°, C \d+°\. They add up to 180°, exactly 180°\.$/)
+      fireEvent.keyDown(corner('A'), { key: 'ArrowLeft', shiftKey: true })
+      await act(() => vi.advanceTimersByTimeAsync(600))
+      expect(live.textContent).not.toBe(first)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('opens on the first surface with its angles adding up to 180° on flat paper', () => {
     render(<AngleSum mode="interactive" params={{ surfaces: ['flat', 'hyperbolic'] }} />)
     expect(screen.getByRole('button', { name: /Flat paper/ }).getAttribute('aria-pressed')).toBe('true')
@@ -87,16 +104,18 @@ describe('AngleSum, interactive mode', () => {
     expect(sumText()).not.toBe(first)
   })
 
-  it('will not let two corners meet', () => {
-    render(<AngleSum mode="interactive" params={{ surfaces: ['flat'] }} />)
-    // A starts at the top; pushing it down many times stops before it reaches the other corners' gap.
-    const labels = new Set<string>()
-    for (let i = 0; i < 60; i += 1) {
-      fireEvent.keyDown(corner('A'), { key: 'ArrowDown' })
-      labels.add(sumText() ?? '')
-    }
-    for (const label of labels) expect(label).toMatch(/= 180°$/)
-    expect(corner('A').getAttribute('aria-label')).not.toMatch(/Corner A, 0°/)
+  it('moves the picked corner with the arrow buttons, for players who cannot drag', async () => {
+    const onInteract = vi.fn()
+    render(<AngleSum mode="interactive" params={{ surfaces: ['flat'] }} onInteract={onInteract} />)
+    await userEvent.click(screen.getByRole('button', { name: 'Corner B' }))
+    expect(screen.getByRole('button', { name: 'Corner B' }).getAttribute('aria-pressed')).toBe('true')
+    const before = corner('B').getAttribute('aria-label')
+    const arrows = screen.getByRole('group', { name: 'Move corner B' })
+    await userEvent.click(within(arrows).getByRole('button', { name: 'Up' }))
+    await userEvent.click(within(arrows).getByRole('button', { name: 'Up' }))
+    expect(corner('B').getAttribute('aria-label')).not.toBe(before)
+    expect(sumText()).toMatch(/= 180°$/)
+    expect(onInteract).toHaveBeenCalledTimes(1)
   })
 
   it('announces the sum politely once the player pauses', async () => {
@@ -107,7 +126,7 @@ describe('AngleSum, interactive mode', () => {
       expect(live.textContent).toBe('')
       fireEvent.click(screen.getByRole('button', { name: /Hyperbolic disc/ }))
       await act(() => vi.advanceTimersByTimeAsync(600))
-      expect(live.textContent).toMatch(/^Hyperbolic disc: the angles add up to \d+°, \d+° less than 180°\.$/)
+      expect(live.textContent).toMatch(/^Hyperbolic disc: A \d+°, B \d+°, C \d+°\. They add up to \d+°, \d+° less than 180°\.$/)
     } finally {
       vi.useRealTimers()
     }

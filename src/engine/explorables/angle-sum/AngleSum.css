@@ -177,6 +177,30 @@
   font-weight: 600;
 }
 
+.angle-sum__nudge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.angle-sum__pick,
+.angle-sum__arrows {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.angle-sum__pick .button {
+  min-width: var(--space-6);
+  font-family: var(--font-display);
+}
+
+/* The corner the arrow buttons move. */
+.angle-sum__handle[data-selected='true'] .angle-sum__dot {
+  fill: var(--color-accent-soft);
+}
+
 .angle-sum__actions {
   display: flex;
   flex-direction: column;

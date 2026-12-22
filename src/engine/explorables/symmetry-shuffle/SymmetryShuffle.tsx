@@ -126,8 +126,10 @@ function Figure({ group }: { group: Group }) {
   }
   const turnArc = () => {
     const r = RADIUS + 34
-    const from = (-10 * Math.PI) / 180
-    const to = (70 * Math.PI) / 180
+    // Exactly one turn's worth of arc, centred over the top right.
+    const step = 360 / group.n
+    const from = ((30 - step / 2) * Math.PI) / 180
+    const to = ((30 + step / 2) * Math.PI) / 180
     const p = (t: number) => ({ x: MID + r * Math.sin(t), y: MID - r * Math.cos(t) })
     const [s, e] = [p(from), p(to)]
     return `M${fmt(s.x)} ${fmt(s.y)} A${r} ${r} 0 0 1 ${fmt(e.x)} ${fmt(e.y)}`
