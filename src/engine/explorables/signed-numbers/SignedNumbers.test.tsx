@@ -86,6 +86,21 @@ describe('SignedNumbers', () => {
     expect(container.querySelector('.signed-numbers__hop')).toBeTruthy()
   })
 
+  it.each([
+    [{ start: -3, operation: 'multiply', amount: 2 }, `${M}3 × 2 = ${M}6`],
+    [{ start: -3, operation: 'multiply', amount: -2 }, `${M}3 × (${M}2) = 6`],
+    [{ start: 0, operation: 'subtract', amount: -4 }, `0 ${M} (${M}4) = 4`],
+    [{ start: 2, operation: 'add', amount: -5 }, `2 + (${M}5) = ${M}3`],
+  ])('writes the figure example %j as a caption over the line', (example, caption) => {
+    const { container } = render(<SignedNumbers params={{ range: [-8, 8], example }} mode="figure" />)
+    expect(container.querySelector('.signed-numbers__caption')?.textContent).toBe(caption)
+  })
+
+  it('captions the default example too', () => {
+    const { container } = render(<SignedNumbers params={{ range: [-10, 10] }} mode="figure" />)
+    expect(container.querySelector('.signed-numbers__caption')?.textContent).toBe(`5 + (${M}10) = ${M}5`)
+  })
+
   it('renders empty params as the placeholder in both modes', () => {
     for (const mode of ['interactive', 'figure'] as const) {
       render(<SignedNumbers params={{}} mode={mode} />)

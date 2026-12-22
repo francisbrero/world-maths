@@ -7,6 +7,9 @@ const RIGHT = 300
 const LINE_Y = 82
 const TOKEN_Y = 63
 const HOP_Y = 46
+/** In a figure with a caption: the caption's baseline, and the room left under the line. */
+const CAPTION_Y = 50
+const FIGURE_FOOT = 22
 /** The number line: unit tokens from zero to the value (fortunes right, debts left), the value marked, and the last hop. */
 export function NumberLine({
   range: [min, max],
@@ -14,6 +17,7 @@ export function NumberLine({
   hop,
   hopKey,
   figure = false,
+  caption,
 }: {
   range: [number, number]
   value: number
@@ -22,6 +26,8 @@ export function NumberLine({
   hopKey?: number
   /** Draw it 3:2, the shape of the figure frame, with the line centred in it. */
   figure?: boolean
+  /** A figure's sum, written over the line: the hop alone doesn't say what was multiplied. */
+  caption?: string
 }) {
   const unit = (RIGHT - LEFT) / (max - min)
   const x = (v: number) => LEFT + (v - min) * unit
@@ -97,7 +103,17 @@ export function NumberLine({
     const height = (WIDTH * 2) / 3
     return (
       <svg className="signed-numbers__svg" viewBox={`0 0 ${WIDTH} ${height}`} aria-hidden="true">
-        <svg width={WIDTH} height={height} viewBox={`0 0 ${WIDTH} ${LINE_HEIGHT}`}>
+        {caption && (
+          <text className="signed-numbers__caption" x={WIDTH / 2} y={CAPTION_Y}>
+            {caption}
+          </text>
+        )}
+        <svg
+          y={caption ? height - LINE_HEIGHT - FIGURE_FOOT : 0}
+          width={WIDTH}
+          height={caption ? LINE_HEIGHT : height}
+          viewBox={`0 0 ${WIDTH} ${LINE_HEIGHT}`}
+        >
           {content}
         </svg>
       </svg>

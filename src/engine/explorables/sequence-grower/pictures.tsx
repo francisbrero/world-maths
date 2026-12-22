@@ -10,6 +10,7 @@ import {
   primes,
   type SequenceKind,
 } from './sequences'
+import { partitionLayout } from './partitionLayout'
 
 /** Every picture is WIDTH wide; its height depends on the sequence and on the widget's terms, never on the step. */
 export const WIDTH = 320
@@ -139,52 +140,42 @@ function pascalPicture(shown: number, terms: number): Picture {
   }
 }
 
-/** One dot diagram per way of writing n: a row of dots per part, largest first. */
+/** Partition labels: their size, and the line a row of them takes. */
+const PARTITION_LABEL_SIZE = 12
+const PARTITION_LABEL_LINE = 20
+/** The biggest dot spacing, so a small n doesn't fill the picture with a few huge dots. */
+const PARTITION_MAX_DOT = 20
+
+/** One dot diagram per way of writing n: a row of dots per part, largest first, laid out in shelves as big as fits. */
 function partitionsPicture(n: number): Picture {
   const height = 220
   const ways = partitionsOf(n)
   const labelled = ways.length <= 7
-  // Pick the number of columns that gives the biggest dots.
-  let best = { columns: 1, dot: 0 }
-  for (let columns = 1; columns <= ways.length; columns++) {
-    const rows = Math.ceil(ways.length / columns)
-    const dot = Math.min(
-      (WIDTH - 2 * MARGIN) / (columns * (n + 1)),
-      (height - 2 * MARGIN) / (rows * (n + 1 + (labelled ? 1.6 : 0))),
-      18,
-    )
-    if (dot > best.dot) best = { columns, dot }
-  }
-  const { columns, dot } = best
-  const rows = Math.ceil(ways.length / columns)
-  const boxW = (n + 1) * dot
-  const boxH = (n + 1 + (labelled ? 1.6 : 0)) * dot
-  const startX = (WIDTH - columns * boxW) / 2
-  const startY = (height - rows * boxH) / 2
+  const { dot, diagrams } = partitionLayout(ways, {
+    width: WIDTH - 2 * MARGIN,
+    height: height - 2 * MARGIN,
+    maxDot: PARTITION_MAX_DOT,
+    labelWidth: labelled ? (parts) => partitionLabel(parts).length * PARTITION_LABEL_SIZE * 0.6 : undefined,
+    labelHeight: labelled ? PARTITION_LABEL_LINE : 0,
+  })
   return {
     height,
     description: `The ${ways.length} ways to write ${n}: ${ways.map((parts) => parts.join(' + ')).join(', ')}`,
     content: (
       <g className="sequence-grower__partitions">
-        {ways.map((parts, i) => {
-          const left = startX + (i % columns) * boxW + dot
-          const top = startY + Math.floor(i / columns) * boxH + dot * 0.9
-          const width = parts[0] * dot
+        {diagrams.map(({ parts, x, y, width, labelY }, i) => {
+          const left = MARGIN + x + (width - parts[0] * dot) / 2 + dot / 2
+          const top = MARGIN + y + dot / 2
           return (
             <g key={parts.join('+')} className="sequence-grower__diagram" style={{ animationDelay: `${Math.min(i * 30, 600)}ms` }}>
               {parts.map((part, row) =>
                 Array.from({ length: part }, (_, col) => (
-                  <circle
-                    key={`${row}-${col}`}
-                    cx={left + col * dot}
-                    cy={top + row * dot}
-                    r={dot * 0.34}
-                  />
+                  <circle key={`${row}-${col}`} cx={left + col * dot} cy={top + row * dot} r={dot * 0.34} />
                 )),
               )}
               {labelled && (
-                <text x={left - dot / 2 + width / 2} y={top - dot * 0.9 + boxH - dot * 0.8} style={{ fontSize: Math.min(dot * 0.9, 12) }}>
-                  {parts.join('+')}
+                <text x={MARGIN + x + width / 2} y={MARGIN + labelY} style={{ fontSize: PARTITION_LABEL_SIZE }}>
+                  {partitionLabel(parts)}
                 </text>
               )}
             </g>
@@ -194,6 +185,8 @@ function partitionsPicture(n: number): Picture {
     ),
   }
 }
+
+const partitionLabel = (parts: number[]) => parts.join('+')
 
 /** A tile per number, as a stacked fraction; tiles still to come are blank. */
 function bernoulliPicture(shown: number, terms: number): Picture {

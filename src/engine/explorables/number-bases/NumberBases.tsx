@@ -1,8 +1,8 @@
 import { useId, useRef, useState, type ReactNode } from 'react'
 import { IconButton } from '../../ui'
-import { figureViewBox } from '../figureViewBox'
 import type { ExplorableProps } from '../types'
-import { babylonianGlyphs, egyptianGlyphs, GLYPH_H, type Drawn } from './glyphs'
+import { FIGURE_H, FIGURE_W, figureLayout, NAME_X, type Place } from './figureLayout'
+import { babylonianDigit, babylonianGlyphs, egyptianGlyphs, egyptianGroup, GLYPH_H, type Drawn } from './glyphs'
 import {
   digitsIn,
   EGYPTIAN_SIGNS,
@@ -247,45 +247,56 @@ function Rendering({ system, n }: { system: NumberSystem; n: number }) {
   )
 }
 
-const FIG_W = 440
-const ROW_H = 46
-const LABEL_W = 140
-const TEXT_SIZE = 22
+/** Glyphs and numerals take at most this share of a row's height, and this much of their column. */
+const BAND = 0.58
+const MAX_BAND = 64
+const FILL = 0.84
+/** Rough widths of the figure's characters, in ems of Fraunces semibold: erring wide keeps them in their column. */
+const CHAR_W: Record<string, number> = { M: 0.95, D: 0.8, C: 0.74, L: 0.64, X: 0.74, V: 0.74, I: 0.4, '—': 0.9 }
+const textWidth = (text: string) => [...text].reduce((sum, c) => sum + (CHAR_W[c] ?? 0.62), 0)
+/** Cap height of the figure's numerals, in ems: centring the caps centres the numeral on its column. */
+const CAP = 0.7
 
-/** Figure mode: one SVG, so the whole drawing scales to its box. */
+const glyphFor = (place: Place): Drawn | null => {
+  if (place.kind === 'text' || place.kind === 'empty') return null
+  const drawn = place.kind === 'babylonian' ? babylonianDigit(place.digit, place.power) : egyptianGroup(place.power, place.count)
+  // The class the interactive drawing styles its wedges and hieroglyphs by.
+  const style = place.kind === 'babylonian' ? 'number-bases__wedges' : 'number-bases__hieroglyphs'
+  return { width: drawn.width, node: <g className={style}>{drawn.node}</g> }
+}
+
+/** Figure mode: one SVG on the 3:2 grid of figureLayout, each numeral centred in its own column. */
 function Figure({ n, systems }: { n: number; systems: NumberSystem[] }) {
-  const room = FIG_W - LABEL_W - 4
-  const rows = systems.map((system, i) => {
-    const y = i * ROW_H
-    let body: ReactNode
-    if (system === 'babylonian' || system === 'egyptian') {
-      const drawn = system === 'babylonian' ? babylonianGlyphs(n) : egyptianGlyphs(n)
-      const scale = Math.min(1.1, room / Math.max(drawn.width, 1))
-      body = (
-        <g transform={`translate(${LABEL_W} ${y + (ROW_H - GLYPH_H * scale) / 2}) scale(${scale})`}>{drawn.node}</g>
-      )
-    } else {
-      const text =
-        system === 'roman'
-          ? (toRoman(n) ?? '—')
-          : system === 'binary'
-            ? binaryGroups(n)
-                .map((g) => g.map(({ bit }) => bit).join(''))
-                .join(' ')
-            : String(n)
-      body = (
-        <text className="number-bases__fig-text" x={LABEL_W} y={y + ROW_H / 2 + TEXT_SIZE * 0.35} textLength={text.length * TEXT_SIZE * 0.62 > room ? room : undefined}>
-          {text}
-        </text>
-      )
-    }
+  const rows = figureLayout(systems, n).map((row, i) => {
+    const band = Math.min(row.height * BAND, MAX_BAND)
+    const room = row.column * FILL
+    const glyphs = row.numerals.map(({ place }) => glyphFor(place))
+    // One size for the whole row, so a wedge or a digit is the same size wherever it stands.
+    const scale = Math.min(band / GLYPH_H, ...glyphs.map((g) => (g ? room / Math.max(g.width, 1) : Infinity)))
+    const font = Math.min(band / CAP, ...row.numerals.map(({ place }) => (place.kind === 'text' ? room / textWidth(place.text) : Infinity)))
     return (
-      <g key={system}>
-        {i > 0 && <line className="number-bases__fig-rule" x1={0} x2={FIG_W} y1={y} y2={y} />}
-        <text className="number-bases__fig-name" x={0} y={y + ROW_H / 2 + 5}>
-          {SYSTEM_NAMES[system]}
+      <g key={row.system}>
+        {i > 0 && <line className="number-bases__fig-rule" x1={NAME_X} x2={FIGURE_W - NAME_X} y1={row.top} y2={row.top} />}
+        <text className="number-bases__fig-name" x={NAME_X} y={row.y + 6}>
+          {SYSTEM_NAMES[row.system]}
         </text>
-        {body}
+        {row.numerals.map(({ place, x }, j) => {
+          const glyph = glyphs[j]
+          if (place.kind === 'empty') return null
+          return (
+            <g key={j} className="number-bases__fig-place" data-width={glyph?.width}>
+              {glyph ? (
+                <g transform={`translate(${x - (glyph.width * scale) / 2} ${row.y - (GLYPH_H * scale) / 2}) scale(${scale})`}>{glyph.node}</g>
+              ) : (
+                place.kind === 'text' && (
+                  <text className="number-bases__fig-text" x={x} y={row.y + (font * CAP) / 2} style={{ fontSize: font }}>
+                    {place.text}
+                  </text>
+                )
+              )}
+            </g>
+          )
+        })}
       </g>
     )
   })
@@ -293,7 +304,7 @@ function Figure({ n, systems }: { n: number; systems: NumberSystem[] }) {
     <div className="number-bases" data-mode="figure">
       <svg
         className="number-bases__figure"
-        viewBox={figureViewBox(-16, -8, FIG_W + 32, systems.length * ROW_H + 16)}
+        viewBox={`0 0 ${FIGURE_W} ${FIGURE_H}`}
         role="img"
         aria-label={`${n} written ${systems.length} ways: ${systems.map((s) => `${SYSTEM_NAMES[s]} ${spoken(s, n)}`).join('; ')}`}
       >

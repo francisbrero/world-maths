@@ -15,6 +15,7 @@ import {
   targetSymbol,
   truncated,
 } from './maths'
+import { fitLabel, labelWidth, overlaps, type LabelBox } from './labels'
 import './FractionApprox.css'
 
 const W = 440
@@ -24,6 +25,12 @@ const PLOT = { left: 50, right: 430, top: 34, bottom: 160 }
 const BAR_LIMIT = 220
 const LINEAR_RANGE_MAX = 300
 const LOG_STEPS = 1000
+/** Font sizes of the chart's labels (FractionApprox.css), and how close to the right edge one may sit. */
+const MARK_SIZE = 13
+const CURRENT_SIZE = 15
+const EDGE = 2
+/** Labels stay right of the y axis's tick labels, which end at PLOT.left - 8. */
+const LABEL_LEFT = PLOT.left - 4
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n))
 
@@ -246,7 +253,22 @@ function Chart({ value, maxDen, den, records, highlight, label, onPick }: ChartP
   const ticks = []
   for (let n = 2; n <= top; n += 2) ticks.push(n)
   const current = closest(value, den)
-  const labelled = highlight.filter(([, d]) => d !== den && Math.abs(xOf(d) - xOf(den)) > 44)
+  // Labels sit over their bars, moved in from the edges so none is cut off; a highlight whose label
+  // would run into one already placed (the current fraction's first) is left unlabelled.
+  const place = (num: number, d: number, size: number): LabelBox => {
+    const width = labelWidth(`${num}/${d}`, size)
+    return { x: fitLabel(xOf(d), width, LABEL_LEFT, W - EDGE), y: y(heights[d]) - 6, width }
+  }
+  const currentLabel = place(current.num, den, CURRENT_SIZE)
+  const placed = [currentLabel]
+  const labelled: (LabelBox & { num: number; den: number })[] = []
+  for (const [n, d] of highlight) {
+    if (d === den) continue
+    const box = place(n, d, MARK_SIZE)
+    if (placed.some((other) => overlaps(box, other, CURRENT_SIZE))) continue
+    placed.push(box)
+    labelled.push({ ...box, num: n, den: d })
+  }
 
   const pick = (e: PointerEvent<SVGSVGElement>) => {
     const box = e.currentTarget.getBoundingClientRect()
@@ -299,18 +321,12 @@ function Chart({ value, maxDen, den, records, highlight, label, onPick }: ChartP
       <text className="fraction-approx__axis-title" x={(PLOT.left + PLOT.right) / 2} y={PLOT.bottom + 30} textAnchor="middle">
         denominator
       </text>
-      {labelled.map(([n, d]) => (
-        <text key={d} className="fraction-approx__mark" x={xOf(d)} y={y(heights[d]) - 6} textAnchor="middle">
-          {n}/{d}
+      {labelled.map((label) => (
+        <text key={label.den} className="fraction-approx__mark" x={label.x} y={label.y} textAnchor="middle">
+          {label.num}/{label.den}
         </text>
       ))}
-      <text
-        className="fraction-approx__mark"
-        data-kind="current"
-        x={clamp(xOf(den), PLOT.left + 16, PLOT.right - 16)}
-        y={y(heights[den]) - 6}
-        textAnchor="middle"
-      >
+      <text className="fraction-approx__mark" data-kind="current" x={currentLabel.x} y={currentLabel.y} textAnchor="middle">
         {current.num}/{den}
       </text>
     </svg>
