@@ -37,7 +37,7 @@ No CI in this repo (profile: none). The local pre-PR gate (npm run verify) is th
 
 ## Test Evidence
 
-- npm run verify: pass (check, tests, build).
+- npm run verify: pass, 887 tests, after rebasing on origin/main at e6c0dd3 (#97).
 - Mutations, each seen failing and reverted:
   - App passes `opener={null}` (the old behaviour): both new App focus tests fail (focus stays on the page).
   - Button drops `ref` from its props: the Button and IconButton ref tests fail, and two Header tests fail (Cancel not focused on the confirmation, menu button not focused after Escape).
