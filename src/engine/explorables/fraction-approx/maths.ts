@@ -72,13 +72,16 @@ export function closeness(error: number): number {
 
 /**
  * x written with exactly this many decimals, cut (not rounded), so no digit is
- * promised that isn't there. Good for a double to about 14 decimals; a
- * fraction's own digits come exactly from fractionDigits().
+ * promised that isn't there. It starts from the shortest decimal that is x
+ * (9.2 is "9.2", not 9.1999…), so a target typed as a decimal reads as typed.
+ * A fraction's own digits come exactly from fractionDigits().
  */
 export function truncated(x: number, decimals = SHOWN_DECIMALS): string {
   const sign = x < 0 ? '-' : ''
-  const text = Math.abs(x).toFixed(Math.max(decimals + 5, 15))
-  return sign + text.slice(0, text.indexOf('.') + decimals + 1)
+  const shortest = String(Math.abs(x))
+  const text = shortest.includes('e') ? Math.abs(x).toFixed(Math.max(decimals + 5, 20)) : shortest
+  const [whole, fraction = ''] = text.split('.')
+  return `${sign}${whole}.${fraction.padEnd(decimals, '0').slice(0, decimals)}`
 }
 
 /** num/den (both whole, den at least 1, num at least 0) to this many decimals, cut, by exact long division. */

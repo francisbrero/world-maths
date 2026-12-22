@@ -44,6 +44,10 @@ describe('fraction-approx maths', () => {
     expect(fractionDigits(13939, 4437)).toBe('3.1415370745')
     expect(truncated(13939 / 4437)).toBe('3.1415370745')
     expect(fractionDigits(3, 4, 3)).toBe('0.750')
+    // A decimal target reads as typed, and agrees with an exact fraction.
+    expect(truncated(9.2)).toBe('9.2000000000')
+    expect(truncated(9.2)).toBe(fractionDigits(46, 5))
+    expect(truncated(1e-8)).toBe('0.0000000100')
     expect(truncated(Math.PI)).toBe('3.1415926535')
     expect(sharedStart(truncated(355 / 113), truncated(Math.PI))).toBe('3.141592')
     expect(sharedStart('3.2500000000', '3.1415926535')).toBe('3')
@@ -105,7 +109,7 @@ describe('FractionApprox', () => {
     expect(screen.getByText('179/57 is 3.140350…, off by 0.00124.')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: '355/113' }))
     expect(screen.getByText('355/113 is 3.141592…, off by 2.67 × 10⁻⁷.')).toBeTruthy()
-    expect((screen.getByRole('button', { name: 'None closer up to 120' }) as HTMLButtonElement).disabled).toBe(true)
+    expect((screen.getByRole('button', { name: 'None closer from 113 to 120' }) as HTMLButtonElement).disabled).toBe(true)
   })
 
   it('finds a closer fraction even after the last record', () => {
@@ -115,11 +119,23 @@ describe('FractionApprox', () => {
     expect(screen.getByText('377/120 is 3.141666…, off by 7.40 × 10⁻⁵.')).toBeTruthy()
   })
 
-  it('steps by one on a log scale', () => {
+  it('steps by one on a log scale, and a drag never bounces back', () => {
     render(<FractionApprox params={{ target: 'sqrt2', maxDenominator: 21600 }} mode="interactive" />)
     const slider = screen.getByRole('slider')
     fireEvent.change(slider, { target: { value: '1' } })
     expect(slider.getAttribute('aria-valuetext')).toBe('2: 3/2')
+    const seen: number[] = []
+    for (let position = 5; position <= 200; position += 5) {
+      fireEvent.change(slider, { target: { value: String(position) } })
+      seen.push(Number(slider.getAttribute('aria-valuetext')!.split(':')[0]))
+    }
+    expect(seen).toEqual([...seen].sort((a, b) => a - b))
+  })
+
+  it('shows a decimal target as typed', () => {
+    render(<FractionApprox params={{ target: 9.2, maxDenominator: 10, denominator: 5 }} mode="interactive" />)
+    expect(screen.getByText('46/5 is 9.200000…, off by 0, exactly.')).toBeTruthy()
+    expect(screen.getAllByText('9.2000000000', { selector: 'mark' })).toHaveLength(2)
   })
 
   it('notes a fraction that is not in lowest terms', () => {

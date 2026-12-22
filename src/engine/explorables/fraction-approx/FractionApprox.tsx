@@ -31,6 +31,9 @@ const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n
 export function FractionApprox({ params, mode, onInteract }: ExplorableProps) {
   const p = readParams(params)
   const [den, setDen] = useState(p.denominator)
+  // Where the slider's thumb sits; null after a button moved the value. On a log scale it keeps
+  // the thumb where it was dragged, instead of snapping it to the value and bouncing.
+  const [sliderPosition, setSliderPosition] = useState<number | null>(null)
   const touched = useRef(false)
   const sliderId = useId()
   const records = useMemo(() => recordDenominators(p.value, p.maxDenominator), [p.value, p.maxDenominator])
@@ -78,6 +81,7 @@ export function FractionApprox({ params, mode, onInteract }: ExplorableProps) {
   const ratio = Math.log(p.maxDenominator)
   const toSlider = (d: number) => (logScale ? Math.round((LOG_STEPS * Math.log(d)) / ratio) : d)
   const fromSlider = (v: number) => (logScale ? Math.round(Math.exp((v / LOG_STEPS) * ratio)) : v)
+  const sliderValue = sliderPosition !== null && fromSlider(sliderPosition) === den ? sliderPosition : toSlider(den)
   // The next denominator whose fraction is closer than this one (not just the next record).
   let nextCloser: number | undefined
   for (let d = den + 1; d <= p.maxDenominator && nextCloser === undefined; d++)
@@ -135,13 +139,17 @@ export function FractionApprox({ params, mode, onInteract }: ExplorableProps) {
             min={toSlider(1)}
             max={toSlider(p.maxDenominator)}
             step={1}
-            value={toSlider(den)}
+            value={sliderValue}
             aria-valuetext={`${den}: ${approx.num}/${den}`}
             onChange={(e) => {
               const position = Number(e.target.value)
-              const next = fromSlider(position)
-              // On the log scale one arrow step can round back to the same denominator: move by one instead.
-              choose(next === den ? den + Math.sign(position - toSlider(den)) : next)
+              const step = position - sliderValue
+              let next = fromSlider(position)
+              // On the log scale one arrow step can round back to the same value: move by one instead,
+              // and snap the thumb to it so the next step goes on from there.
+              if (next === den && Math.abs(step) === 1) next = den + step
+              setSliderPosition(next === fromSlider(position) ? position : toSlider(next))
+              choose(next)
             }}
           />
           <IconButton
@@ -156,7 +164,7 @@ export function FractionApprox({ params, mode, onInteract }: ExplorableProps) {
         </div>
         <div className="fraction-approx__jumps">
           <Button variant="secondary" size="sm" disabled={!nextCloser} onClick={() => nextCloser && choose(nextCloser)}>
-            {nextCloser ? 'Find a closer one' : `None closer up to ${p.maxDenominator}`}
+            {nextCloser ? 'Find a closer one' : `None closer from ${den} to ${p.maxDenominator}`}
           </Button>
           {p.highlight.map(([n, d]) => (
             <Button

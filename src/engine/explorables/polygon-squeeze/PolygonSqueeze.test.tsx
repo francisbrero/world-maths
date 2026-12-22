@@ -130,6 +130,12 @@ describe('PolygonSqueeze', () => {
     // One arrow step from the start rounds back to 6 sides on the log scale: it still moves by one.
     fireEvent.change(slider, { target: { value: '1' } })
     expect(slider.getAttribute('aria-valuetext')).toBe('7 sides')
+    const seen: number[] = []
+    for (let position = 5; position <= 200; position += 5) {
+      fireEvent.change(slider, { target: { value: String(position) } })
+      seen.push(Number(slider.getAttribute('aria-valuetext')!.split(' ')[0]))
+    }
+    expect(seen).toEqual([...seen].sort((a, b) => a - b))
     fireEvent.change(slider, { target: { value: '1000' } })
     expect(slider.getAttribute('aria-valuetext')).toBe('24576 sides')
     fireEvent.change(slider, { target: { value: '500' } })

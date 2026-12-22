@@ -25,6 +25,9 @@ const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n
 export function PolygonSqueeze({ params, mode, onInteract }: ExplorableProps) {
   const p = readParams(params)
   const [sides, setSides] = useState(p.sides)
+  // Where the slider's thumb sits; null after a button moved the value. On a log scale it keeps
+  // the thumb where it was dragged, instead of snapping it to the value and bouncing.
+  const [sliderPosition, setSliderPosition] = useState<number | null>(null)
   const touched = useRef(false)
   const sliderId = useId()
 
@@ -66,6 +69,7 @@ export function PolygonSqueeze({ params, mode, onInteract }: ExplorableProps) {
   const ratio = Math.log(p.maxSides / p.minSides)
   const toSlider = (n: number) => (logScale ? Math.round((LOG_STEPS * Math.log(n / p.minSides)) / ratio) : n)
   const fromSlider = (v: number) => (logScale ? Math.round(p.minSides * Math.exp((v / LOG_STEPS) * ratio)) : v)
+  const sliderValue = sliderPosition !== null && fromSlider(sliderPosition) === sides ? sliderPosition : toSlider(sides)
 
   const choose = (n: number) => {
     const next = clamp(Math.round(n), p.minSides, p.maxSides)
@@ -142,13 +146,17 @@ export function PolygonSqueeze({ params, mode, onInteract }: ExplorableProps) {
             min={toSlider(p.minSides)}
             max={toSlider(p.maxSides)}
             step={1}
-            value={toSlider(sides)}
+            value={sliderValue}
             aria-valuetext={`${sides} sides`}
             onChange={(e) => {
               const position = Number(e.target.value)
-              const next = fromSlider(position)
-              // On the log scale one arrow step can round back to the same count: move by one side instead.
-              choose(next === sides ? sides + Math.sign(position - toSlider(sides)) : next)
+              const step = position - sliderValue
+              let next = fromSlider(position)
+              // On the log scale one arrow step can round back to the same value: move by one instead,
+              // and snap the thumb to it so the next step goes on from there.
+              if (next === sides && Math.abs(step) === 1) next = sides + step
+              setSliderPosition(next === fromSlider(position) ? position : toSlider(next))
+              choose(next)
             }}
           />
           <Button
