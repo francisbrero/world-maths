@@ -100,7 +100,7 @@ describe('validateLevel', () => {
     ['a beat over 50 words', (d) => { d.geographies[0].card.beats = [beat(), beat(Array(51).fill('word').join(' '))]; return d }, 'a.json: geographies[0].card.beats[1].text must be at most 50 words'],
     ['a beat without alt', (d) => { d.geographies[0].card.beats = [beat(), { ...beat(), alt: '' }]; return d }, 'a.json: geographies[0].card.beats[1].alt must be a non-empty string'],
     ['a beat without visual', (d) => { d.geographies[0].card.beats = [{ ...beat(), visual: undefined }, beat()]; return d }, 'a.json: geographies[0].card.beats[0].visual must be an object'],
-    ['a visual without kind', (d) => { d.geographies[0].card.beats = [{ ...beat(), visual: { text: 'x' } as never }, beat()]; return d }, 'a.json: geographies[0].card.beats[0].visual.kind must be a non-empty string'],
+    ['a visual without kind', (d) => { d.geographies[0].card.beats = [{ ...beat(), visual: { text: 'x' } as never }, beat()]; return d }, 'a.json: geographies[0].card.beats[0].visual.kind must be one of artifact, figure, portrait, formula, quote, map-inset'],
     ['an unknown explorable kind', (d) => { d.geographies[0].explorable = { ...explorable(), kind: 'abacus' }; return d }, 'a.json: geographies[0].explorable.kind at "geo-a" must be a widget kind from docs/game-cards.md'],
     ['explorable params not an object', (d) => { d.geographies[0].explorable = { ...explorable(), params: [1] }; return d }, 'a.json: geographies[0].explorable.params for log-scale at "geo-a" must be an object'],
     ['explorable without takeaway', (d) => { d.geographies[0].explorable = { ...explorable(), takeaway: undefined }; return d }, 'a.json: geographies[0].explorable.takeaway must be a non-empty string'],

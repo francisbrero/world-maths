@@ -39,7 +39,7 @@ A story beat is one screen of the story: a drawn visual above a short text.
 | Field | Type | Rule |
 |---|---|---|
 | `text` | string | At most 50 words. |
-| `visual` | object | What to draw, with a `kind` (`artifact`, `figure`, `portrait`, `formula`, `quote` or `map-inset`) and that kind's fields, as in [docs/game-cards.md](game-cards.md). |
+| `visual` | object | What to draw, with a `kind` (`artifact`, `figure`, `portrait`, `formula`, `quote` or `map-inset`) and that kind's fields, within the text limits in [docs/game-cards.md](game-cards.md) (Visuals). |
 | `alt` | string | Describes the visual for screen readers. |
 
 The older card format, `history` (a list of paragraphs, at least 1) instead of
@@ -132,7 +132,7 @@ the rules below and [docs/game-cards.md](game-cards.md)).
         "beats": [
           {
             "text": "Around 300 BCE Euclid taught mathematics in Alexandria, the Greek city on the coast of Egypt. His Elements, in 13 books, starts from a short list of definitions and axioms and proves its results from them, step by step.",
-            "visual": { "kind": "artifact", "style": "scroll", "title": "Elements, Book I", "lines": ["A point is that which has no part."] },
+            "visual": { "kind": "artifact", "style": "scroll", "title": "Elements, Book I", "lines": ["A point is that", "which has no part."] },
             "alt": "A scroll of the Elements open at its first definition"
           },
           {

@@ -64,6 +64,17 @@
   /* Region names on the base maps, the same size on a phone and a laptop. */
   --map-region-size: 10px;
 
+  /* Materials of the drawn artifacts in story beats (src/engine/visuals). */
+  --visual-clay: #d8b68a;
+  --visual-clay-ink: #6e4a2b;
+  --visual-papyrus: #ead8a4;
+  --visual-papyrus-fibre: #b99a5c;
+  --visual-vellum: #f4e9cf;
+  --visual-wood: #8a6440;
+  --visual-board: #2e3b35;
+  --visual-chalk: #f1eee4;
+  --visual-rule: #a8bfd2;
+
   color-scheme: light;
 }
 

@@ -14,12 +14,6 @@ export interface Question {
   explanation?: string
 }
 
-/**
- * A drawing for a story beat. Typed loosely here: #62 owns its exact shape (docs/game-cards.md, Visual)
- * and its renderer in src/engine/visuals/.
- */
-export type Visual = { kind: string } & Record<string, unknown>
-
 /** One screen of a card's story: a drawn visual above a short text. */
 export interface Beat {
   /** At most 50 words. */
@@ -76,3 +70,23 @@ export interface Level {
   map: string
   geographies: Geography[]
 }
+
+/** The kinds of object an artifact visual can be drawn as. */
+export type ArtifactStyle = 'tablet' | 'papyrus' | 'scroll' | 'codex' | 'letter' | 'notebook' | 'blackboard'
+
+/**
+ * A picture drawn in code for a story beat (docs/game-cards.md). Drawn by
+ * src/engine/visuals/Visual.tsx and checked by src/engine/visuals/validateVisual.ts.
+ */
+export type Visual =
+  /** An object with writing on it: `title` and each line lettered inside. */
+  | { kind: 'artifact'; style: ArtifactStyle; title?: string; lines: string[] }
+  /** An explorable widget drawn in its still figure mode. */
+  | { kind: 'figure'; widget: ExplorableKind; params: Record<string, unknown> }
+  /** An engraved medallion: a generic ink silhouette (not a likeness) and a name plate. */
+  | { kind: 'portrait'; name: string; years?: string }
+  /** Unicode maths set large, e.g. "x² + 10x = 39". */
+  | { kind: 'formula'; text: string; caption?: string }
+  | { kind: 'quote'; text: string; by?: string }
+  /** This place, zoomed in on its era's map. */
+  | { kind: 'map-inset' }

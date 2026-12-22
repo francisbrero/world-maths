@@ -272,7 +272,7 @@ export function LocationCard({
               direction={beatDirection}
               onGo={goToBeat}
               keyFact={card.keyFact}
-              place={{ mapId, lat: geography.lat, lon: geography.lon }}
+              place={{ mapId, lat: geography.lat, lon: geography.lon, name: geography.name }}
             />
           ) : step === 'try' && explorable ? (
             <TryItStep explorable={explorable} revealed={takeawayShown} onReveal={() => setTakeawayShown(true)} />

@@ -1,0 +1,557 @@
+/* Drawn visuals for story beats: every kind in one 3:2 frame on paper.
+   Drawings are 600 by 400 SVG units; HTML text (formula, quote) is sized in
+   cqw, hundredths of the frame's width, so it scales with the drawings. */
+
+.visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  container-type: inline-size;
+}
+
+.visual > svg,
+.visual__backdrop {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.visual__shadow {
+  fill: var(--color-ink);
+  fill-opacity: 0.08;
+  stroke: none;
+}
+
+/* Lettering on artifacts: Fraunces; hand-written in italic with soft ends;
+   chalk in a grainy filter. */
+.visual__lettering {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.visual__lettering [data-role='title'] {
+  font-weight: 650;
+}
+
+.visual__lettering--ink {
+  fill: var(--color-ink);
+}
+
+.visual__lettering--rubric [data-role='title'] {
+  fill: var(--color-accent-strong);
+}
+
+.visual__lettering--clay {
+  fill: var(--visual-clay-ink);
+  font-weight: 600;
+}
+
+.visual__lettering--hand {
+  fill: var(--color-ink);
+  font-style: italic;
+  font-weight: 420;
+  font-variation-settings: 'SOFT' 100;
+}
+
+.visual__lettering--hand [data-role='title'] {
+  font-weight: 560;
+}
+
+.visual__lettering--chalk {
+  fill: var(--visual-chalk);
+  font-weight: 450;
+}
+
+/* Clay tablet */
+
+.visual__clay {
+  fill: var(--visual-clay);
+  stroke: var(--visual-clay-ink);
+  stroke-width: 2;
+}
+
+.visual__clay-light {
+  fill: var(--color-surface);
+  fill-opacity: 0.16;
+}
+
+.visual__clay-speck {
+  fill: var(--visual-clay-ink);
+  fill-opacity: 0.22;
+}
+
+.visual__clay-rule {
+  fill: none;
+  stroke: var(--visual-clay-ink);
+  stroke-opacity: 0.35;
+  stroke-width: 1.5;
+}
+
+.visual__wedge {
+  fill: var(--visual-clay-ink);
+  fill-opacity: 0.75;
+}
+
+.visual__wedge-tail {
+  fill: none;
+  stroke: var(--visual-clay-ink);
+  stroke-opacity: 0.75;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* Papyrus */
+
+.visual__papyrus {
+  fill: var(--visual-papyrus);
+}
+
+.visual__papyrus-edge {
+  fill: none;
+  stroke: var(--visual-papyrus-fibre);
+  stroke-width: 1.5;
+}
+
+.visual__fibre {
+  fill: none;
+  stroke: var(--visual-papyrus-fibre);
+  stroke-width: 1;
+}
+
+.visual__papyrus-join {
+  fill: none;
+  stroke: var(--visual-papyrus-fibre);
+  stroke-opacity: 0.35;
+  stroke-width: 7;
+}
+
+/* Scroll and codex */
+
+.visual__vellum {
+  fill: var(--visual-vellum);
+  stroke: var(--color-ink);
+  stroke-opacity: 0.35;
+  stroke-width: 1.2;
+}
+
+.visual__vellum-rule,
+.visual__margin-rule {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-opacity: 0.3;
+  stroke-width: 1;
+}
+
+.visual__rod {
+  fill: var(--visual-wood);
+}
+
+.visual__roll {
+  fill: color-mix(in srgb, var(--visual-vellum) 88%, var(--color-ink));
+  stroke: var(--color-ink);
+  stroke-opacity: 0.5;
+  stroke-width: 1.2;
+}
+
+.visual__roll-shade {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-opacity: 0.15;
+  stroke-width: 2;
+}
+
+.visual__roll-end {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-opacity: 0.4;
+}
+
+.visual__binding {
+  fill: var(--color-accent-strong);
+}
+
+.visual__leaf {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-opacity: 0.25;
+}
+
+.visual__gutter-dark {
+  stop-color: var(--color-ink);
+  stop-opacity: 0.16;
+}
+
+.visual__gutter-clear {
+  stop-color: var(--color-ink);
+  stop-opacity: 0;
+}
+
+/* Letter and notebook */
+
+.visual__sheet {
+  fill: var(--color-surface);
+  stroke: var(--color-line);
+  stroke-width: 1.5;
+}
+
+.visual__fold {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-width: 1.5;
+}
+
+.visual__fold-light {
+  fill: none;
+  stroke: var(--color-surface);
+  stroke-width: 1;
+}
+
+.visual__seal {
+  fill: var(--color-accent);
+}
+
+.visual__seal-ring {
+  fill: none;
+  stroke: var(--color-accent-strong);
+  stroke-width: 2;
+}
+
+.visual__notebook-rule {
+  fill: none;
+  stroke: var(--visual-rule);
+  stroke-width: 1;
+}
+
+.visual__notebook-margin {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-opacity: 0.55;
+  stroke-width: 1.2;
+}
+
+.visual__hole {
+  fill: var(--color-paper);
+  stroke: var(--color-line);
+}
+
+.visual__spiral {
+  fill: none;
+  stroke: var(--color-ink-muted);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* Blackboard */
+
+.visual__board-frame,
+.visual__board-tray {
+  fill: var(--visual-wood);
+}
+
+.visual__board {
+  fill: var(--visual-board);
+}
+
+.visual__smudge {
+  fill: none;
+  stroke: var(--visual-chalk);
+  stroke-opacity: 0.035;
+  stroke-width: 34;
+  stroke-linecap: round;
+}
+
+.visual__eraser {
+  fill: var(--visual-wood);
+  stroke: var(--color-ink);
+  stroke-opacity: 0.4;
+}
+
+.visual__eraser-felt {
+  fill: var(--color-ink-muted);
+}
+
+.visual__chalk-stick {
+  fill: var(--visual-chalk);
+}
+
+.visual__chalk-line {
+  fill: none;
+  stroke: var(--visual-chalk);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* Portrait */
+
+.visual__medallion {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 3;
+}
+
+.visual__medallion-ring,
+.visual__medallion-edge {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1;
+}
+
+.visual__hatch {
+  stroke: var(--color-ink);
+  stroke-opacity: 0.3;
+  stroke-width: 0.8;
+}
+
+.visual__silhouette {
+  fill: var(--color-ink);
+}
+
+.visual__engraving {
+  fill: none;
+  stroke: var(--color-surface);
+  stroke-opacity: 0.28;
+  stroke-width: 1.2;
+}
+
+.visual__leaf-sprig {
+  fill: var(--color-ink-muted);
+  fill-opacity: 0.8;
+}
+
+.visual__stem {
+  fill: none;
+  stroke: var(--color-ink-muted);
+  stroke-opacity: 0.8;
+  stroke-width: 1.5;
+}
+
+.visual__plate {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+}
+
+.visual__plate-rule {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1;
+}
+
+.visual__plate-name {
+  fill: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 650;
+  letter-spacing: 0.08em;
+}
+
+.visual__plate-years {
+  fill: var(--color-ink-muted);
+  font-family: var(--font-body);
+  font-variant-numeric: lining-nums;
+}
+
+/* Formula and quote: HTML text over the frame */
+
+.visual__formula,
+.visual__quote {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8cqw;
+  text-align: center;
+}
+
+.visual__formula .visual__backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.visual__rule {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-opacity: 0.35;
+  stroke-width: 1;
+}
+
+.visual__diamond {
+  fill: var(--color-accent);
+}
+
+.visual__formula-text {
+  position: relative;
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: calc(var(--fit) * 1cqw);
+  font-weight: 500;
+  line-height: 1.15;
+  font-variant-numeric: lining-nums;
+  overflow-wrap: anywhere;
+}
+
+.visual__caption {
+  position: relative;
+  max-width: 80cqw;
+  margin: 4cqw 0 0;
+  color: var(--color-ink-muted);
+  font-family: var(--font-body);
+  font-size: max(13px, 3.4cqw);
+  line-height: 1.4;
+}
+
+.visual__quote {
+  align-items: flex-start;
+  padding: 0 9cqw;
+  text-align: left;
+}
+
+.visual__quote-mark {
+  height: 0.5em;
+  margin: -0.12em 0 0 -0.06em;
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: 18cqw;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.visual__quote-text {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: calc(var(--fit) * 1cqw);
+  font-style: italic;
+  font-weight: 420;
+  font-variation-settings: 'SOFT' 100;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.visual__quote-by {
+  margin: 3cqw 0 0;
+  color: var(--color-ink-muted);
+  font-family: var(--font-body);
+  font-size: max(12px, 3cqw);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.visual__quote-by::before {
+  content: '— ';
+}
+
+/* Map inset: the base map's theme colours (WorldMap.css) */
+
+.visual__map-sea {
+  fill: var(--map-sea);
+}
+
+.visual__map-sphere {
+  fill: var(--map-sea);
+  stroke: var(--map-sea-edge);
+}
+
+.visual__map-land {
+  fill: var(--map-land);
+  stroke: var(--map-ink);
+  stroke-width: 1.2;
+}
+
+.visual__map-graticule {
+  fill: none;
+  stroke: var(--map-ink);
+  stroke-opacity: 0.25;
+  stroke-width: 0.8;
+}
+
+.visual__map-region {
+  fill: var(--map-region);
+  fill-opacity: 0.8;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.visual__map-halo {
+  fill: var(--color-accent);
+  fill-opacity: 0.14;
+}
+
+.visual__map-ring {
+  fill: var(--color-surface);
+  stroke: var(--color-accent);
+  stroke-width: 3;
+}
+
+.visual__map-dot {
+  fill: var(--color-ink);
+}
+
+.visual__map-place {
+  fill: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--color-paper);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.visual__compass {
+  fill: var(--map-ink);
+}
+
+.visual__compass circle {
+  fill: none;
+  stroke: var(--map-ink);
+  stroke-opacity: 0.6;
+}
+
+.visual__compass-north {
+  fill: var(--color-accent);
+}
+
+.visual__compass text {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.visual__map-rule {
+  fill: none;
+  stroke: var(--map-ink);
+  stroke-opacity: 0.7;
+  stroke-width: 2;
+}
+
+.visual__map-rule--fine {
+  stroke-width: 0.8;
+}
+
+/* Figure: a widget's still drawing, centred in the frame */
+
+.visual__figure {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.visual__figure > * {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.visual__figure .explorable-placeholder {
+  color: var(--color-ink-muted);
+  font-family: var(--font-display);
+  font-size: 20cqw;
+}

@@ -1,0 +1,35 @@
+/* Each visual at the width it has in the card: the card's body on a laptop
+   (LocationCard.css: 40vw, at most 520px, less 32px padding each side), the
+   screen less 16px each side on a phone. */
+.visuals-sheet {
+  padding: var(--space-6);
+}
+
+.visuals-sheet__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, clamp(296px, calc(40vw - 64px), 456px));
+  gap: var(--space-6);
+}
+
+.visuals-sheet__item {
+  margin: 0;
+}
+
+.visuals-sheet__item figcaption {
+  margin-bottom: var(--space-2);
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 719.98px) {
+  .visuals-sheet {
+    padding: var(--space-4);
+  }
+
+  .visuals-sheet__grid {
+    grid-template-columns: 1fr;
+  }
+}
