@@ -1,0 +1,234 @@
+/* angle-sum: a triangle on flat paper, a hyperbolic disc or a sphere (docs/game-cards.md).
+   Ink lines, paper fills, terracotta for the angles: the thing to notice. */
+
+.angle-sum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+/* Figure mode fills its box and the drawing fits inside it, centred (a story
+   beat's 3:2 frame); with no set height it takes the drawing's own shape. */
+.angle-sum[data-mode='figure'] {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.angle-sum[data-mode='figure'] > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.angle-sum__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.angle-sum__svg--interactive {
+  max-width: 360px;
+  aspect-ratio: 1;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.angle-sum__surfaces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.angle-sum__tab-sum {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.angle-sum__ground {
+  fill: var(--color-surface);
+  stroke: var(--color-line);
+  stroke-width: 1.5;
+}
+
+.angle-sum__rim {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+}
+
+.angle-sum__faint {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-width: 1.25;
+}
+
+.angle-sum__triangle {
+  fill: color-mix(in srgb, var(--color-accent-soft) 75%, transparent);
+  stroke: var(--color-ink);
+  stroke-width: 2.25;
+  stroke-linejoin: round;
+}
+
+.angle-sum__mark {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.angle-sum__angle {
+  fill: var(--color-accent-strong);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--color-surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+[data-mode='figure'] .angle-sum__angle {
+  font-size: 24px;
+}
+
+.angle-sum__caption {
+  fill: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.angle-sum__caption-sum {
+  fill: var(--color-accent-strong);
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Corners: a big invisible hit area, a dot, and a ring that shows focus. */
+.angle-sum__handle {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.angle-sum__handle:active {
+  cursor: grabbing;
+}
+
+.angle-sum__hit {
+  fill: transparent;
+}
+
+.angle-sum__dot {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 2.5;
+  transition: r 150ms ease;
+}
+
+.angle-sum__ring {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 3;
+}
+
+.angle-sum__handle:focus-visible .angle-sum__ring {
+  stroke: var(--color-accent);
+}
+
+@media (hover: hover) {
+  .angle-sum__handle:hover .angle-sum__dot {
+    r: 10px;
+  }
+}
+
+.angle-sum__corner {
+  fill: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: var(--color-surface);
+  stroke-width: 4px;
+}
+
+.angle-sum__sum {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.angle-sum__sum strong {
+  color: var(--color-accent-strong);
+  font-weight: 600;
+}
+
+.angle-sum__verdict {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-base);
+  text-align: center;
+}
+
+.angle-sum__verdict:not([data-surface='flat']) {
+  color: var(--color-accent-strong);
+  font-weight: 600;
+}
+
+.angle-sum__nudge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.angle-sum__pick,
+.angle-sum__arrows {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.angle-sum__pick .button {
+  min-width: var(--space-6);
+  font-family: var(--font-display);
+}
+
+/* The corner the arrow buttons move. */
+.angle-sum__handle[data-selected='true'] .angle-sum__dot {
+  fill: var(--color-accent-soft);
+}
+
+.angle-sum__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.angle-sum__hint {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.angle-sum__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
