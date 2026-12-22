@@ -6,9 +6,11 @@ import { CompleteSquare } from './CompleteSquare'
 import { readCompleteSquareParams, validateCompleteSquare } from './validate'
 
 describe('validateCompleteSquare', () => {
-  it('accepts b and c, and an optional stage', () => {
+  it('accepts b and c, and an optional stage and accent', () => {
     expect(validateCompleteSquare({ b: 10, c: 39 })).toBeNull()
     expect(validateCompleteSquare({ b: 10, c: 39, stage: 'moved' })).toBeNull()
+    expect(validateCompleteSquare({ b: 10, c: 39, accent: false })).toBeNull()
+    expect(validateCompleteSquare({ b: 10, c: 39, accent: true })).toBeNull()
   })
 
   it('rejects missing, negative or silly params', () => {
@@ -16,6 +18,7 @@ describe('validateCompleteSquare', () => {
     expect(validateCompleteSquare({ b: -2, c: 39 })).toMatch(/b must be/)
     expect(validateCompleteSquare({ b: 10, c: '39' })).toMatch(/c must be/)
     expect(validateCompleteSquare({ b: 10, c: 39, stage: 'end' })).toMatch(/stage/)
+    expect(validateCompleteSquare({ b: 10, c: 39, accent: 'no' })).toMatch(/accent must be true or false/)
     // x² + 40x = 1: x ≈ 0.025, far too small next to the 20 by x rectangles
     expect(validateCompleteSquare({ b: 40, c: 1 })).toMatch(/too small/)
     // x² + 0.001x = 10000: rectangles 0.0005 wide next to x ≈ 100
@@ -31,9 +34,8 @@ describe('validateCompleteSquare', () => {
   })
 
   it('falls back to a neutral example for bad params', () => {
-    expect(readCompleteSquareParams({ b: 'x' })).toEqual({ b: 6, c: 16, stage: 'complete' })
-  })
-})
+    expect(readCompleteSquareParams({ b: 'x' })).toEqual({ b: 6, c: 16, stage: 'complete', accent: true })
+  })})
 
 describe('CompleteSquare', () => {
   afterEach(cleanup)
@@ -42,6 +44,17 @@ describe('CompleteSquare', () => {
     render(<CompleteSquare mode="figure" params={{ b: 10, c: 39 }} />)
     expect(screen.getByRole('img').getAttribute('aria-label')).toContain('(x + 5)² = 64, so x = 3')
     expect(screen.queryByRole('button')).toBeNull()
+  })
+
+  it('marks the corner for the accent colour by default, and plain with accent: false', () => {
+    const { container, rerender } = render(<CompleteSquare mode="figure" params={{ b: 10, c: 39 }} />)
+    expect(container.querySelector('[data-accent]')).toBeNull()
+    rerender(<CompleteSquare mode="figure" params={{ b: 10, c: 39, accent: false }} />)
+    const figure = container.querySelector('.complete-square')
+    expect(figure?.getAttribute('data-accent')).toBe('false')
+    // The same drawing either way: the corner and its 25 are still there, only the colours change.
+    expect(container.querySelector('[data-piece="corner"]')).toBeTruthy()
+    expect(container.querySelector('.complete-square__area--corner')?.textContent).toBe('25')
   })
 
   it('draws the stage asked for in figure mode', () => {

@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { getExplorable } from '../index'
 import { CoordinatePlot } from './CoordinatePlot'
+import { FIGURE_FRAME, figurePercent } from './frame'
 import { readCoordinatePlotParams, validateCoordinatePlot } from './validate'
 
 describe('validateCoordinatePlot', () => {
@@ -38,8 +39,45 @@ describe('validateCoordinatePlot', () => {
   })
 })
 
+describe('the figure window', () => {
+  it('fills the 3:2 frame with x from −7.5 to 7.5 and y from −5 to 5', () => {
+    expect(FIGURE_FRAME.width / FIGURE_FRAME.height).toBe(1.5)
+    expect(2 * FIGURE_FRAME.xMax * FIGURE_FRAME.unit).toBe(FIGURE_FRAME.width)
+    expect(2 * FIGURE_FRAME.yMax * FIGURE_FRAME.unit).toBe(FIGURE_FRAME.height)
+    expect(figurePercent(0, 0)).toEqual({ x: 50, y: 50 })
+    expect(figurePercent(-7.5, 5)).toEqual({ x: 0, y: 0 })
+    const p = figurePercent(-4, -2)
+    expect(p.x).toBeCloseTo(23.33, 2)
+    expect(p.y).toBeCloseTo(70, 6)
+  })
+
+  it('letters a figure at 11px or more on a phone', () => {
+    // A 360px phone shows the figure 328px wide (the card's 16px padding each side); a 390px one, 358px.
+    const px = (units: number) => (units * 328) / FIGURE_FRAME.width
+    for (const size of Object.values(FIGURE_FRAME.text)) expect(px(size)).toBeGreaterThanOrEqual(11)
+  })})
+
 describe('CoordinatePlot', () => {
   afterEach(cleanup)
+
+  it('draws a figure edge to edge in the wider window, with tick labels sized for a phone', () => {
+    const { container } = render(<CoordinatePlot mode="figure" params={{ family: 'circle', coefficients: [0, 0, 2] }} />)
+    expect(container.querySelector('svg')?.getAttribute('viewBox')).toBe('0 0 600 400')
+    const paper = container.querySelector('.coordinate-plot__paper')
+    expect([paper?.getAttribute('x'), paper?.getAttribute('width'), paper?.getAttribute('height')]).toEqual(['0', '600', '400'])
+    const ticks = [...container.querySelectorAll('.coordinate-plot__tick-labels text')].map((t) => t.textContent)
+    expect(ticks).toEqual(['−6', '−4', '−2', '2', '4', '6', '−4', '−2', '2', '4'])
+    expect((container.querySelector('.coordinate-plot__tick-labels') as SVGElement).style.fontSize).toBe('21px')
+    // The circle of radius 2 is 2 grid units across each way: 80 SVG units at 40 a unit.
+    expect(container.querySelector('circle.coordinate-plot__curve')?.getAttribute('r')).toBe('80')
+    expect(screen.getByRole('img').getAttribute('aria-label')).toContain('from x = −7.5 to 7.5 and y = −5 to 5')
+  })
+
+  it('keeps the interactive grid square, from −5 to 5', () => {
+    const { container } = render(<CoordinatePlot mode="interactive" params={{ family: 'line' }} />)
+    expect(container.querySelector('svg')?.getAttribute('viewBox')).toBe('0 0 400 400')
+    expect(screen.getByRole('img').getAttribute('aria-label')).toContain('on a grid from −5 to 5')
+  })
 
   it('draws the curve and its equation as a figure, with no controls', () => {
     render(<CoordinatePlot mode="figure" params={{ family: 'parabola', showArea: true }} />)

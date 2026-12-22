@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { getExplorable } from '../index'
 import { GraphWalk } from './GraphWalk'
+import { TAP_RING } from './layout'
 
 const bridges = {
   nodes: [
@@ -115,6 +116,20 @@ describe('GraphWalk', () => {
     expect(container.querySelectorAll('.graph-walk__edge-line')).toHaveLength(7)
     expect(container.querySelector('.graph-walk__degree')).toBeNull()
     expect(container.querySelector('.graph-walk__status')).toBeNull()
+  })
+
+  it('draws each name in a figure clear of a tap ring round its dot', () => {
+    const { container } = render(<GraphWalk params={bridges} mode="figure" />)
+    const label = (name: string) => {
+      const text = [...container.querySelectorAll('.graph-walk__label')].find((t) => t.textContent === name)
+      return { x: Number(text?.getAttribute('x')), anchor: text?.getAttribute('text-anchor') }
+    }
+    // The north bank has no room above it, so its name goes to the right, past the ring.
+    expect(label('North').anchor).toBe('start')
+    expect(label('North').x).toBeGreaterThan(40 + TAP_RING)
+    // The island's labelSide is kept.
+    expect(label('Island').anchor).toBe('end')
+    expect(label('Island').x).toBeLessThan(35 - TAP_RING)
   })
 
   it('renders empty params as the placeholder in both modes', () => {

@@ -13,6 +13,8 @@ describe('constructible-polygons params', () => {
   it('accepts maxN from 4 to 1000 and up to 4 highlights within it', () => {
     expect(validateConstructiblePolygons({ maxN: 20 })).toBeNull()
     expect(validateConstructiblePolygons({ maxN: 300, highlight: [7, 17, 257] })).toBeNull()
+    expect(validateConstructiblePolygons({ maxN: 20, highlight: [3, 4, 7], showVerdict: false })).toBeNull()
+    expect(validateConstructiblePolygons({ maxN: 20, showVerdict: true })).toBeNull()
   })
 
   it('rejects a bad maxN or highlight', () => {
@@ -25,6 +27,7 @@ describe('constructible-polygons params', () => {
     expect(validateConstructiblePolygons({ maxN: 20, highlight: [17, 21] })).toMatch(/highlight 21/)
     expect(validateConstructiblePolygons({ maxN: 20, highlight: [2] })).toMatch(/highlight 2/)
     expect(validateConstructiblePolygons({ maxN: 20, highlight: [7, 7] })).toMatch(/twice/)
+    expect(validateConstructiblePolygons({ maxN: 20, showVerdict: 'no' })).toMatch(/showVerdict must be true or false/)
   })
 
   it('is registered under its kind', () => {
@@ -48,6 +51,24 @@ describe('ConstructiblePolygons, figure mode', () => {
     expect(screen.getAllByText('✓ constructible')).toHaveLength(2)
     expect(screen.getAllByText('✗ not constructible')).toHaveLength(1)
     expect(screen.queryByRole('slider')).toBeNull()
+  })
+
+  it('with showVerdict false, draws every polygon alike with no captions, in the same place', () => {
+    const params = { maxN: 20, highlight: [3, 4, 7, 17] }
+    const { container, rerender } = render(<ConstructiblePolygons mode="figure" params={params} />)
+    const viewBox = container.querySelector('svg')?.getAttribute('viewBox')
+    const shapes = () => [...container.querySelectorAll('.constructible__shape')].map((p) => p.getAttribute('points'))
+    const placed = shapes()
+
+    rerender(<ConstructiblePolygons mode="figure" params={{ ...params, showVerdict: false }} />)
+    // Nothing says which can be built: no captions, no solid-or-dashed split, no compass marks, no telling label.
+    expect(screen.getByRole('img').getAttribute('aria-label')).toBe('Regular polygons with 3, 4, 7 and 17 sides.')
+    expect(screen.queryByText(/constructible/)).toBeNull()
+    expect(container.querySelectorAll('[data-constructible]')).toHaveLength(0)
+    expect(container.querySelectorAll('.constructible__compass')).toHaveLength(0)
+    // The polygons don't move, so hotspots work with the verdict on or off.
+    expect(container.querySelector('svg')?.getAttribute('viewBox')).toBe(viewBox)
+    expect(shapes()).toEqual(placed)
   })
 })
 

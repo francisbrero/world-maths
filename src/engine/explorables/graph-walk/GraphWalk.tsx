@@ -14,7 +14,7 @@ import {
   type Walk,
 } from './graph'
 import { KonigsbergBackdrop } from './KonigsbergBackdrop'
-import { HEIGHT, edgeShapes, point } from './layout'
+import { HEIGHT, edgeShapes, placeLabels, point } from './layout'
 import { validateGraphWalk } from './validate'
 import './GraphWalk.css'
 
@@ -49,6 +49,7 @@ function GraphWalkView({
   const refocus = useRef(false)
 
   const shapes = edgeShapes(nodes, edges)
+  const labels = placeLabels(nodes, shapes, mode)
   const degree = degrees(nodes, edges)
   const at = interactive ? currentNode(edges, walk) : null
   const atNode = nodes.find((node) => node.id === at)
@@ -173,13 +174,8 @@ function GraphWalkView({
           const { x, y } = point(node)
           const canStart = interactive && status === 'unstarted'
           const deg = degree.get(node.id) ?? 0
-          const side = node.labelSide ?? (node.y < 50 ? 'above' : 'below')
-          const labelAt = {
-            above: { x, y: y - 4.6, anchor: 'middle' },
-            below: { x, y: y + 7, anchor: 'middle' },
-            left: { x: x - 4.2, y: y + 1.3, anchor: 'end' },
-            right: { x: x + 4.2, y: y + 1.3, anchor: 'start' },
-          }[side] as { x: number; y: number; anchor: 'middle' | 'start' | 'end' }
+          const labelAt = labels.get(node.id)
+          const side = labelAt?.side ?? (node.y < 50 ? 'above' : 'below')
           // The badge sits on a corner the label doesn't use.
           const badge = { x: side === 'right' ? x - 3.8 : x + 3.8, y: side === 'above' ? y + 3.8 : y - 3.8 }
           return (
@@ -198,7 +194,7 @@ function GraphWalkView({
               {canStart && <circle className="graph-walk__node-hit" cx={x} cy={y} r="6" />}
               {canStart && <circle className="graph-walk__node-focus" cx={x} cy={y} r="4.4" />}
               <circle className="graph-walk__node-dot" cx={x} cy={y} r="2.4" />
-              {node.label && (
+              {node.label && labelAt && (
                 <text className="graph-walk__label" x={labelAt.x} y={labelAt.y} textAnchor={labelAt.anchor} aria-hidden="true">
                   {node.label}
                 </text>

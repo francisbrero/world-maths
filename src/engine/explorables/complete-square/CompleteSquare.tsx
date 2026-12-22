@@ -32,7 +32,7 @@ function labelFits(text: string, width: number, height: number, size = 16): bool
  * one half is moved under the x² square, and the missing (b/2)² corner completes it.
  */
 function CompleteSquareWidget({ params, mode, onInteract }: ExplorableProps) {
-  const { b, c, stage: figureStage } = readCompleteSquareParams(params)
+  const { b, c, stage: figureStage, accent } = readCompleteSquareParams(params)
   const [stage, setStage] = useState<SquareStage>('start')
   const [drag, setDrag] = useState<Drag | null>(null)
   const interacted = useRef(false)
@@ -273,7 +273,7 @@ function CompleteSquareWidget({ params, mode, onInteract }: ExplorableProps) {
 
   if (!interactive) {
     return (
-      <div className="complete-square" data-mode="figure">
+      <div className="complete-square" data-mode="figure" data-accent={accent ? undefined : 'false'}>
         {svg}
       </div>
     )
