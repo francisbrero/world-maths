@@ -49,9 +49,10 @@ describe.each(levels.map((l) => [l.id, l] as const))('%s level content', (_id, l
 
 /**
  * The game-card rules from docs/game-cards.md (Content rules for each place),
- * for each place written as a game card (one with beats). validateLevel checks
- * the beat count too; here a failure names the place. One line per broken rule,
- * starting with the level and the place.
+ * for each place written as a game card (one with beats). One line per broken
+ * rule, starting with the level and the place. A level file with too few or too
+ * many beats never gets here: validateLevel rejects it on load, naming the file
+ * and the place (tested below).
  */
 const count = (n: number, thing: string) => `${n} ${thing}${n === 1 ? '' : 's'}`
 const gameCardProblems = (level: Level): string[] =>
@@ -100,14 +101,18 @@ describe('game-card content rules', () => {
       (p) => (p.card.beats = p.card.beats!.slice(0, 1)),
       ['has 1 beat, not 2 to 4', 'draws its beats with 1 visual kind, not at least 2'],
     ],
-    ['5 beats', (p) => (p.card.beats = [...p.card.beats!, ...p.card.beats!].slice(0, 5)), ['has 5 beats, not 2 to 4']],
+    ['5 beats', (p) => (p.card.beats = [...p.card.beats!, ...p.card.beats!, ...p.card.beats!].slice(0, 5)), ['has 5 beats, not 2 to 4']],
     [
       'one visual kind',
       (p) => (p.card.beats = p.card.beats!.map((beat) => ({ ...beat, visual: p.card.beats![0].visual }))),
       ['draws its beats with 1 visual kind, not at least 2'],
     ],
     ['no explorable', (p) => delete p.explorable, ['has no explorable']],
-    ['9 questions', (p) => (p.questions = p.questions.slice(0, 9)), ['has 9 questions, not 10']],
+    [
+      '9 questions',
+      (p) => p.questions.splice(p.questions.findIndex((q) => (q.type ?? 'choice') === 'choice'), 1),
+      ['has 9 questions, not 10'],
+    ],
     ['11 questions', (p) => (p.questions = [...p.questions, choice('extra')]), ['has 11 questions, not 10']],
     [
       '2 questions that are not multiple choice',
@@ -125,6 +130,14 @@ describe('game-card content rules', () => {
       expect(broken(change)).toEqual(problems.map((problem) => where + problem))
     },
   )
+
+  it.each([1, 5])('rejects a level file whose place has %i beats on load, naming the file and the place', (count) => {
+    const [path, data] = Object.entries(levelFiles).find(([, d]) => (d as Level).id === level.id)!
+    const copy = structuredClone(data) as Level
+    const place = copy.geographies[at]
+    place.card.beats = Array.from({ length: count }, (_, i) => place.card.beats![i % place.card.beats!.length])
+    expect(() => validateLevel(copy, path)).toThrow(`${path}: geographies[${at}].card.beats at "${place.id}" must be a list of 2 to 4 beats`)
+  })
 
   it('leaves a place in the older history format alone', () => {
     expect(broken((p) => delete p.card.beats)).toEqual([])

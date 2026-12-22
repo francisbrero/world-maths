@@ -86,15 +86,16 @@ export function validateLevel(data: unknown, source: string): Level {
     return { text: beatText, visual: validateVisual(o.visual, join(path, 'visual'), (at, problem) => c.fail(at, problem)), alt: c.string(o, 'alt', path) }
   }
 
-  const card = (value: unknown, path: string): Card => {
+  const card = (value: unknown, path: string, place: string): Card => {
     const o = c.object(value, path)
     const keyFact = c.optionalString(o, 'keyFact', path)
     if (keyFact !== undefined && keyFact.length > KEY_FACT_MAX) c.fail(join(path, 'keyFact'), `must be at most ${KEY_FACT_MAX} characters`)
     if (o.beats === undefined && o.history === undefined) c.fail(join(path, 'beats'), `must be a list of ${BEATS_MIN} to ${BEATS_MAX} beats (or give the older history)`)
     let beats: Beat[] | undefined
     if (o.beats !== undefined) {
+      const count = Array.isArray(o.beats) ? o.beats.length : 0
+      if (count < BEATS_MIN || count > BEATS_MAX) c.fail(join(path, 'beats'), `at ${place} must be a list of ${BEATS_MIN} to ${BEATS_MAX} beats`)
       beats = c.list(o, 'beats', path, BEATS_MIN, beat)
-      if (beats.length > BEATS_MAX) c.fail(join(path, 'beats'), `must be a list of ${BEATS_MIN} to ${BEATS_MAX} beats`)
     }
     const history = o.history === undefined ? undefined : c.list(o, 'history', path, 1, text)
     return {
@@ -133,7 +134,7 @@ export function validateLevel(data: unknown, source: string): Level {
       name: c.string(o, 'name', path),
       lat: c.number(o, 'lat', path, -90, 90),
       lon: c.number(o, 'lon', path, -180, 180),
-      card: card(o.card, join(path, 'card')),
+      card: card(o.card, join(path, 'card'), `"${id}"`),
       ...(o.explorable === undefined ? {} : { explorable: explorable(o.explorable, join(path, 'explorable'), `"${id}"`) }),
       questions,
     }
