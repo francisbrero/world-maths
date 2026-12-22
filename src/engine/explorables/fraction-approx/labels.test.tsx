@@ -5,14 +5,17 @@ import { fitLabel, labelWidth, overlaps } from './labels'
 
 afterEach(cleanup)
 
-/** The chart is 440 units wide; each label's estimated box must sit inside it. */
+/** The chart is 440 units wide, and the y axis's tick labels end at x = 42. */
 const CHART_W = 440
+const TICKS_END = 42
+/** Measured in Chrome: 355/113 is 46.8 units wide at 13px, so about 0.514 em a character. */
+const MEASURED_EM = 46.8 / 13 / 7
 
 function marks(container: HTMLElement) {
   return [...container.querySelectorAll('.fraction-approx__mark')].map((mark) => {
     const size = mark.getAttribute('data-kind') === 'current' ? 15 : 13
     const x = Number(mark.getAttribute('x'))
-    const half = labelWidth(mark.textContent ?? '', size) / 2
+    const half = ((mark.textContent ?? '').length * MEASURED_EM * size) / 2
     return { text: mark.textContent, left: x - half, right: x + half }
   })
 }
@@ -41,9 +44,13 @@ describe('fraction-approx chart labels', () => {
     const shown = marks(container)
     expect(shown.map((mark) => mark.text).sort()).toEqual([...texts].sort())
     for (const mark of shown) {
-      expect(mark.left).toBeGreaterThanOrEqual(0)
+      expect(mark.left).toBeGreaterThan(TICKS_END)
       expect(mark.right).toBeLessThanOrEqual(CHART_W)
     }
+  })
+
+  it('estimates a label at least as wide as it measures', () => {
+    expect(labelWidth('355/113', 13)).toBeGreaterThanOrEqual(46.8)
   })
 
   it('leaves a highlight unlabelled when its label would run into the current one', () => {

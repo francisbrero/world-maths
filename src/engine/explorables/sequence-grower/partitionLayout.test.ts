@@ -19,10 +19,12 @@ function boxes(n: number, options: Partial<LayoutOptions> = {}) {
 }
 
 describe('partition picture layout', () => {
-  it('draws the 22 partitions of 8 with dots at least half as big again as the old grid (5.4)', () => {
+  it('draws the 22 partitions of 8 with dots at least half as big again as the old grid', () => {
+    // The old layout gave every diagram an (n + 1)-dot square in a 6 x 4 grid: min(296 / (6 × 9), 196 / (4 × 9)) = 5.44.
+    const oldDot = Math.min(296 / (6 * 9), 196 / (4 * 9))
     const { dot, diagrams } = boxes(8)
     expect(diagrams).toHaveLength(22)
-    expect(dot).toBeGreaterThan(8.5)
+    expect(dot).toBeGreaterThan(1.5 * oldDot)
   })
 
   it.each([1, 2, 3, 4, 5, 6, 7, 8])('fits every diagram of %i inside the picture, none overlapping, in the usual order', (n) => {

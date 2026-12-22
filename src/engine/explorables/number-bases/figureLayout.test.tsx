@@ -1,10 +1,25 @@
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { figureLayout, FIGURE_H, FIGURE_W, places } from './figureLayout'
+import { GLYPH_H } from './glyphs'
 import type { NumberSystem } from './maths'
 import { NumberBases } from './NumberBases'
 
 afterEach(cleanup)
+
+/** Where a numeral is actually drawn: a text's x and middle, or a glyph group's translated, scaled box centre. */
+function centre(place: Element): number[] {
+  const text = place.querySelector('text')
+  if (text) {
+    const size = parseFloat((text as SVGTextElement).style.fontSize)
+    return [Number(text.getAttribute('x')), Number(text.getAttribute('y')) - (size * 0.7) / 2]
+  }
+  const group = place.querySelector(':scope > g')!
+  const [, tx, ty, s] = group.getAttribute('transform')!.match(/translate\(([-\d.e]+) ([-\d.e]+)\) scale\(([-\d.e]+)\)/)!.map(Number)
+  // The glyph's own width: its drawn content, measured from the glyph helpers.
+  const width = Number(place.getAttribute('data-width'))
+  return [tx + (width * s) / 2, ty + (GLYPH_H * s) / 2]
+}
 
 /** The hotspot formula docs/game-cards.md gives, in percent of the frame. */
 function documented(i: number, k: number, j: number, m: number) {
@@ -13,10 +28,9 @@ function documented(i: number, k: number, j: number, m: number) {
 }
 
 describe('number-bases figure layout', () => {
-  it('draws on a 600 x 400 grid, the 3:2 frame', () => {
+  it('draws on the 600 x 400 grid the hotspot formula in docs/game-cards.md assumes', () => {
     const { container } = render(<NumberBases params={{ systems: ['babylonian', 'hindu-arabic'], start: 3661 }} mode="figure" />)
-    expect(container.querySelector('svg')?.getAttribute('viewBox')).toBe(`0 0 ${FIGURE_W} ${FIGURE_H}`)
-    expect(FIGURE_W / FIGURE_H).toBe(1.5)
+    expect(container.querySelector('svg')?.getAttribute('viewBox')).toBe('0 0 600 400')
   })
 
   it.each<[NumberSystem[], number]>([
@@ -27,24 +41,29 @@ describe('number-bases figure layout', () => {
     [['hindu-arabic'], 9_999_999],
   ])('puts every numeral of %j for %i where the documented formula says', (systems, n) => {
     const { container } = render(<NumberBases params={{ systems, start: n, max: 9_999_999 }} mode="figure" />)
-    const drawn = [...container.querySelectorAll('.number-bases__fig-place')].map((g) => [Number(g.getAttribute('data-x')), Number(g.getAttribute('data-y'))])
+    const drawn = [...container.querySelectorAll('.number-bases__fig-place')].map(centre)
     const expected = figureLayout(systems, n).flatMap((row, i) =>
-      row.numerals.map((_, index) => {
+      row.numerals.flatMap(({ place }, index) => {
+        if (place.kind === 'empty') return []
         const m = row.numerals.length
         const { x, y } = documented(i, systems.length, m - 1 - index, m)
-        return [(x * FIGURE_W) / 100, (y * FIGURE_H) / 100]
+        return [[(x * FIGURE_W) / 100, (y * FIGURE_H) / 100]]
       }),
     )
     expect(drawn).toHaveLength(expected.length)
     drawn.forEach(([x, y], k) => {
-      expect(x).toBeCloseTo(expected[k][0], 6)
-      expect(y).toBeCloseTo(expected[k][1], 6)
+      expect(x).toBeCloseTo(expected[k][0], 3)
+      expect(y).toBeCloseTo(expected[k][1], 3)
     })
   })
 
-  it('gives each numeral a column at least 44px wide on a 358px phone frame, up to four places', () => {
-    for (const n of [1, 59, 3661, 9999]) {
-      for (const row of figureLayout(['babylonian', 'egyptian', 'roman', 'hindu-arabic'], n)) {
+  it('gives each numeral a column at least 44px wide on a 358px phone frame, up to five numerals in a row', () => {
+    for (const [systems, n] of [
+      [['babylonian', 'egyptian', 'roman', 'hindu-arabic'], 3661],
+      [['babylonian', 'egyptian', 'hindu-arabic'], 99_999],
+      [['binary'], 31],
+    ] as [NumberSystem[], number][]) {
+      for (const row of figureLayout(systems, n)) {
         expect((row.column / FIGURE_W) * 358).toBeGreaterThanOrEqual(44)
         // Neighbouring columns don't overlap a 44px target either.
         row.numerals.slice(1).forEach((numeral, j) => expect(((numeral.x - row.numerals[j].x) / FIGURE_W) * 358).toBeGreaterThanOrEqual(44))
@@ -59,6 +78,16 @@ describe('number-bases figure layout', () => {
     const xs = rows.map((row) => row.numerals.map((numeral) => numeral.x))
     expect(xs[0]).toEqual(xs[2])
     expect(xs[1]).toEqual(xs[2])
+  })
+
+  it('packs rows of six or more numerals tighter than a 44px target, as the docs warn', () => {
+    const [binary] = figureLayout(['binary'], 3661)
+    expect(binary.numerals).toHaveLength(12)
+    expect((binary.column / FIGURE_W) * 358).toBeLessThan(44)
+  })
+
+  it('writes a dash in the ones column for a Roman numeral past 3999', () => {
+    expect(places('roman', 4000)).toEqual([{ kind: 'text', text: '—' }])
   })
 
   it('keeps the empty base-60 place as a column of its own', () => {

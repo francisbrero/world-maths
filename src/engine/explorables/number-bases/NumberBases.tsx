@@ -282,8 +282,9 @@ function Figure({ n, systems }: { n: number; systems: NumberSystem[] }) {
         </text>
         {row.numerals.map(({ place, x }, j) => {
           const glyph = glyphs[j]
+          if (place.kind === 'empty') return null
           return (
-            <g key={j} className="number-bases__fig-place" data-x={x} data-y={row.y}>
+            <g key={j} className="number-bases__fig-place" data-width={glyph?.width}>
               {glyph ? (
                 <g transform={`translate(${x - (glyph.width * scale) / 2} ${row.y - (GLYPH_H * scale) / 2}) scale(${scale})`}>{glyph.node}</g>
               ) : (

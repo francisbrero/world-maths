@@ -25,10 +25,12 @@ const PLOT = { left: 50, right: 430, top: 34, bottom: 160 }
 const BAR_LIMIT = 220
 const LINEAR_RANGE_MAX = 300
 const LOG_STEPS = 1000
-/** Font sizes of the chart's labels (FractionApprox.css), and how close to the edge one may sit. */
+/** Font sizes of the chart's labels (FractionApprox.css), and how close to the right edge one may sit. */
 const MARK_SIZE = 13
 const CURRENT_SIZE = 15
 const EDGE = 2
+/** Labels stay right of the y axis's tick labels, which end at PLOT.left - 8. */
+const LABEL_LEFT = PLOT.left - 4
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n))
 
@@ -255,7 +257,7 @@ function Chart({ value, maxDen, den, records, highlight, label, onPick }: ChartP
   // would run into one already placed (the current fraction's first) is left unlabelled.
   const place = (num: number, d: number, size: number): LabelBox => {
     const width = labelWidth(`${num}/${d}`, size)
-    return { x: fitLabel(xOf(d), width, EDGE, W - EDGE), y: y(heights[d]) - 6, width }
+    return { x: fitLabel(xOf(d), width, LABEL_LEFT, W - EDGE), y: y(heights[d]) - 6, width }
   }
   const currentLabel = place(current.num, den, CURRENT_SIZE)
   const placed = [currentLabel]
