@@ -18,7 +18,7 @@
 - Registration tests stay in each widget's own suite instead of one shared parametrized test, to keep the shared index.test.tsx free of conflicts with four parallel widget sessions. decided by: default (review finding 7 declined)
 - docs/game-cards.md not changed: the catalogue allows optional params, and validate() error messages give the bounds. decided by: default
 
-PR: (filled at P5)
+PR: https://github.com/francisbrero/world-maths/pull/77
 
 ## Gates
 
