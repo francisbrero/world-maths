@@ -30,7 +30,7 @@ MATERIAL_FINDINGS: true (only for evidence not yet attached, which is in the PR)
 
 ## Test Evidence
 
-- `npm run verify`: check, 904 tests, build pass, after rebasing on origin/main at 2d377a9 (#97, #98, #99 merged).
+- `npm run verify`: check, 907 tests, build pass, after rebasing on origin/main at 63fab13 (#97, #98, #99, #100 merged).
 
 ## Story Evidence
 
