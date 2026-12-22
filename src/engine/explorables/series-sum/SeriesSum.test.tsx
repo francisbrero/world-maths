@@ -39,6 +39,7 @@ describe('SeriesSum', () => {
     for (let k = 0; k < 100; k++) expected += (k % 2 === 0 ? 4 : -4) / (2 * k + 1)
     expect(readout()['Sum of 100 terms']).toBe(expected.toFixed(10))
     expect(readout()['Off by']).toBe(Math.abs(expected - Math.PI).toFixed(10))
+    expect(readout()['Off by']).toBe('0.0099997500')
     expect(screen.getByRole('button', { name: 'Add a term' })).toHaveProperty('disabled', true)
 
     await user.click(screen.getByRole('button', { name: 'Start again' }))
@@ -61,6 +62,14 @@ describe('SeriesSum', () => {
     const [, , width, height] = (container.querySelector('svg')?.getAttribute('viewBox') ?? '').split(' ').map(Number)
     expect(width / height).toBeCloseTo(1.5)
     expect(container.querySelector('.series-sum__path')?.getAttribute('points')?.split(' ')).toHaveLength(12)
+  })
+
+  it('renders empty params as the placeholder in both modes', () => {
+    for (const mode of ['interactive', 'figure'] as const) {
+      render(<SeriesSum params={{}} mode={mode} />)
+      expect(screen.getByRole('img', { name: 'Interactive coming soon' })).toBeTruthy()
+      cleanup()
+    }
   })
 
   it('falls back to the placeholder for bad params', () => {

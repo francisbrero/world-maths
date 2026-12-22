@@ -12,7 +12,7 @@ export interface Step {
 export interface SignedNumbersParams {
   range: [number, number]
   operations?: Operation[]
-  /** Where the line starts, 0 by default. */
+  /** Where the line starts: 0 by default, 1 when multiply is the only operation. */
   start?: number
   /** The hop the figure draws. By default it starts right of zero and adds a debt that lands left of it. */
   example?: Step
@@ -69,4 +69,24 @@ export function defaultExample([min, max]: [number, number]): Step {
 export function labelStep(min: number, max: number): number {
   const span = max - min
   return span <= 12 ? 1 : span <= 24 ? 2 : span <= 60 ? 5 : 10
+}
+
+/** Closest two labels may sit, in SVG units; the marker's label needs a little more room. */
+const LABEL_GAP = 16
+const MARKER_GAP = 20
+
+/**
+ * Which ticks get a label: the ends and zero first, then every `every`, skipping any that would
+ * crowd one already placed or the marker's label at the value.
+ */
+export function tickLabels(min: number, max: number, every: number, unit: number, value: number): number[] {
+  const wanted = [min, max, 0, ...Array.from({ length: max - min + 1 }, (_, i) => min + i).filter((t) => t % every === 0)]
+  const kept: number[] = []
+  for (const tick of wanted) {
+    if (kept.includes(tick)) continue
+    if (Math.abs(tick - value) * unit < MARKER_GAP) continue
+    if (kept.some((other) => Math.abs(tick - other) * unit < LABEL_GAP)) continue
+    kept.push(tick)
+  }
+  return kept.sort((a, b) => a - b)
 }

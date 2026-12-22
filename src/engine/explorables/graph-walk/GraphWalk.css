@@ -93,6 +93,12 @@
   cursor: pointer;
 }
 
+/* Only live edges catch taps, so a blocked edge drawn on top never hides a live one. */
+.graph-walk__edge:not([data-state='available']),
+.graph-walk__edge:not([data-state='available']) .graph-walk__edge-hit {
+  pointer-events: none;
+}
+
 .graph-walk__edge[data-state='available'] .graph-walk__edge-line {
   stroke-width: 1.5;
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { SERIES, formatDecimal, formatGap, partialSums } from './series'
+import { SERIES, exactPartialSums, formatDecimal, formatGap, gapToLimit, partialSums } from './series'
 import { validateSeriesSum } from './validate'
 
 describe('series', () => {
@@ -41,6 +41,18 @@ describe('series', () => {
     }
   })
 
+  it('gets the gap right to the last digit shown, even after many terms', () => {
+    // After 1000 terms of 4 − 4/3 + …, π − S is 0.00099999975000031… (worked out exactly), so it shows as …998.
+    const leibniz = SERIES['leibniz-pi']
+    const gap = gapToLimit(leibniz, exactPartialSums(leibniz, 1000)[999])
+    expect(formatGap(gap)).toBe('0.0009999998')
+    expect(gap).toBeCloseTo(0.00099999975000031, 15)
+    // Plain double sums drift by about 2e-13 here and would show …997.
+    let plain = 0
+    for (let k = 0; k < 1000; k++) plain += leibniz.term(k)
+    expect(formatGap(Math.abs(plain - Math.PI))).toBe('0.0009999997')
+  })
+
   it('writes each term as it appears in the series', () => {
     expect(SERIES['madhava-pi'].termLabel(0)).toBe('√12')
     expect(SERIES['madhava-pi'].termLabel(1)).toBe('\u2212 √12/(3·3)')
@@ -56,8 +68,8 @@ describe('series', () => {
   it('shows ten decimals and a gap that never rounds to zero', () => {
     expect(formatDecimal(Math.PI)).toBe('3.1415926536')
     expect(formatDecimal(-0.5)).toBe('\u22120.5000000000')
-    expect(formatGap(3.14, Math.PI)).toBe('0.0015926536')
-    expect(formatGap(Math.PI + 1e-13, Math.PI)).toBe('less than 0.0000000001')
+    expect(formatGap(Math.PI - 3.14)).toBe('0.0015926536')
+    expect(formatGap(1e-13)).toBe('less than 0.0000000001')
   })
 })
 

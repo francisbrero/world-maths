@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { Button } from '../../ui'
 import { Placeholder } from '../Placeholder'
 import type { ExplorableProps } from '../types'
-import { SERIES, formatDecimal, formatGap, partialSums, type SeriesKind } from './series'
+import { SERIES, exactPartialSums, formatDecimal, formatGap, gapToLimit, type SeriesKind } from './series'
 import { validateSeriesSum } from './validate'
 import './SeriesSum.css'
 
@@ -43,9 +43,11 @@ function SeriesSumView({
   const interacted = useRef(false)
   const n = interactive ? terms : Math.min(maxTerms, FIGURE_TERMS)
 
-  const all = partialSums(series, maxTerms)
+  const exact = exactPartialSums(series, maxTerms)
+  const all = exact.map(({ high, low }) => high + low)
   const sums = all.slice(0, n)
   const sum = sums[n - 1]
+  const gap = gapToLimit(series, exact[n - 1])
 
   // A fixed vertical range, from every partial sum up to maxTerms and the limit, so the plot doesn't jump.
   const low = Math.min(series.limit, ...all)
@@ -132,7 +134,7 @@ function SeriesSumView({
         </div>
         <div>
           <dt>Off by</dt>
-          <dd data-accent="true">{formatGap(sum, series.limit)}</dd>
+          <dd data-accent="true">{formatGap(gap)}</dd>
         </div>
       </dl>
       <div className="series-sum__controls">

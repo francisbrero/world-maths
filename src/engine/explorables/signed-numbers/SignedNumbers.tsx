@@ -37,7 +37,8 @@ export function SignedNumbers({ params, mode, onInteract }: ExplorableProps) {
 function SignedNumbersPlay({ params, onInteract }: { params: SignedNumbersParams; onInteract?: () => void }) {
   const [min, max] = params.range
   const operations = params.operations ?? [...OPERATIONS]
-  const start = params.start ?? 0
+  // Multiplying zero only ever gives zero, so a multiply-only line starts at 1.
+  const start = params.start ?? (operations.length === 1 && operations[0] === 'multiply' ? 1 : 0)
   const limit = Math.min(10, max - min)
   const [value, setValue] = useState(start)
   const [operation, setOperation] = useState<Operation>(operations[0])

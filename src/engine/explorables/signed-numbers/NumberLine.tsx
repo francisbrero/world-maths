@@ -1,4 +1,4 @@
-import { labelStep, signed, type Step, apply } from './signed'
+import { apply, labelStep, signed, tickLabels, type Step } from './signed'
 
 const WIDTH = 320
 export const LINE_HEIGHT = 122
@@ -7,7 +7,6 @@ const RIGHT = 300
 const LINE_Y = 82
 const TOKEN_Y = 63
 const HOP_Y = 46
-
 /** The number line: unit tokens from zero to the value (fortunes right, debts left), the value marked, and the last hop. */
 export function NumberLine({
   range: [min, max],
@@ -75,11 +74,7 @@ export function NumberLine({
           y2={LINE_Y + (tick === 0 ? 7 : 4)}
         />
       ))}
-      {ticks
-        .filter((tick) => tick % every === 0 || tick === min || tick === max)
-        // The marker labels the value itself; drop tick labels it would cover.
-        .filter((tick) => Math.abs(tick - value) * unit >= 20)
-        .map((tick) => (
+      {tickLabels(min, max, every, unit, value).map((tick) => (
           <text key={tick} className="signed-numbers__label" data-zero={tick === 0 ? 'true' : undefined} x={x(tick)} y={LINE_Y + 17}>
             {signed(tick)}
           </text>

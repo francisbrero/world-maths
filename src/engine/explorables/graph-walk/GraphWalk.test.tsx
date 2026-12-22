@@ -117,6 +117,14 @@ describe('GraphWalk', () => {
     expect(container.querySelector('.graph-walk__status')).toBeNull()
   })
 
+  it('renders empty params as the placeholder in both modes', () => {
+    for (const mode of ['interactive', 'figure'] as const) {
+      render(<GraphWalk params={{}} mode={mode} />)
+      expect(screen.getByRole('img', { name: 'Interactive coming soon' })).toBeTruthy()
+      cleanup()
+    }
+  })
+
   it('falls back to the placeholder for bad params', () => {
     render(<GraphWalk params={{ nodes: [], edges: [] }} mode="interactive" />)
     expect(screen.getByRole('img', { name: 'Interactive coming soon' })).toBeTruthy()

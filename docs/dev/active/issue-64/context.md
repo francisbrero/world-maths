@@ -29,11 +29,34 @@ PR: (pending)
 
 Plan review: skipped. Background session, each widget self-contained; CLAUDE.md keeps plans short.
 
+## Code Review
+
+Round: 1/2
+Reviewer: hg:code-reviewer, external (codex hg)
+MATERIAL_FINDINGS: true
+- [high] signed-numbers with only multiply started at 0, so every product stayed 0 → fixed: a multiply-only line starts at 1, validate rejects start 0 with multiply alone, test added.
+- [major] graph-walk: a blocked edge's hit stroke could sit over a live edge and swallow taps → fixed: only live edges take pointer events.
+- [major] series-sum "Off by" was one unit off in the last decimal after 1000 Leibniz terms (double drift about 2e-13) → fixed: compensated (Neumaier) sums, and the gap is taken against π and π²/6 split into a double and its remainder; test pins 0.0009999998 and shows the plain double sum gives 0.0009999997.
+- [major] signed-numbers: end labels could crowd a neighbouring label (range [-16, 16]) → fixed: labels placed ends and zero first, then skipped when within 16 units of one already placed; tested on five ranges.
+- [major, below bar] no proof the tests catch breakage → answered: deliberate breaks listed under Test Evidence.
+- [major, below bar] the registry and placeholder tests repeat in the four component suites → declined: each widget folder stays self-contained, as the sibling widget sessions' folders are.
+- Checked and passed by the reviewer: the Euler rule, Fibonacci tiling and spiral, Pascal, partitions, Bernoulli (BigInt), primes, both π series and their term labels, signed wording; no engine text names a person or place.
+Converged at: fixes verified by tests; no second round (all findings were specific and are covered by new tests).
+
 ## Test Evidence
 
 - npm run verify: pass after rebasing on origin/main at 9e423d7 (#74, #75, #76).
 - Maths, computed and checked against independent values: Königsberg degrees 5, 3, 3, 3 and no walk over all seven bridges, both by the degree rule and by trying every walk from every start; an eighth bridge between two odd banks makes a walk exist; the house graph in one stroke; disconnected graphs. Fibonacci squares fill an F(n) by F(n + 1) rectangle with no overlap and the spiral joins up; Pascal rows equal C(n, k) and sum to 2^n; partitions listed equal p(n) counted (1, 2, 3, 5, 7, 11, 15, 22, 30, 42; p(100) = 190569292); Bernoulli B12 = −691/2730, B20 = −174611/330, odd ones 0; the 25 primes below 100. Leibniz sums 4, 8/3, 52/15 and within 4/(2n + 1) of π; the √12 series reaches π to 11 decimals at 22 terms (not 21); 1/2 + … leaves exactly 1/2ⁿ; Basel leaves between 1/(n + 1) and 1/n. Brahmagupta's rules: debt minus debt, debt times debt, zero minus a debt, never −0.
 - Interaction: start, cross, blocked bridges, stuck, done, undo, start again, Enter and Space with focus kept on a live control, onInteract once; Next and Back with bounds; slider and Add a term; operation buttons, amount slider, out-of-range refusal; figure mode has no controls, is aria-hidden and 3:2; bad params fall back to the placeholder.
+
+- The tests catch breakage. Each break below was made on purpose, the suite run, then reverted:
+  - Euler test without the connectedness check → "needs the edges to be connected" fails.
+  - Bernoulli recurrence with the sign dropped → "computes the numbers exactly" and the Bernoulli component test fail.
+  - Subtraction as addition → four signed-numbers maths tests and "adds a debt, then takes a debt away" fail.
+  - No focus move after a keyboard step → "works from the keyboard and keeps focus on something that can act" fails.
+  - √12 series with 3^(k+1) for 3^k → "22 terms give π to 11 decimal places" fails.
+  - Fibonacci spiral starting two turns later → no test fails, and none should: it is the same tiling turned 180 degrees.
+- Empty params {} render the placeholder in both modes for all four widgets.
 
 ## Story Evidence
 

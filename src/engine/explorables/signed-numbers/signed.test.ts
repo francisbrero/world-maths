@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { apply, defaultExample, equation, labelStep, sentence, signed, words } from './signed'
+import { apply, defaultExample, equation, labelStep, sentence, signed, tickLabels, words } from './signed'
 import { validateSignedNumbers } from './validate'
 
 describe('signed arithmetic', () => {
@@ -51,6 +51,26 @@ describe('signed arithmetic', () => {
     expect(labelStep(-10, 10)).toBe(2)
     expect(labelStep(-20, 20)).toBe(5)
   })
+
+  it('never puts two labels too close, keeps the ends and zero, and leaves room for the marker', () => {
+    for (const [min, max] of [
+      [-16, 16],
+      [-10, 10],
+      [-1, 1],
+      [-3, 37],
+      [-20, 20],
+    ]) {
+      const unit = 280 / (max - min)
+      for (const value of [min, 0, max, Math.round((min + max) / 2)]) {
+        const labels = tickLabels(min, max, labelStep(min, max), unit, value)
+        for (let i = 1; i < labels.length; i++) expect((labels[i] - labels[i - 1]) * unit).toBeGreaterThanOrEqual(16)
+        expect(labels.every((t) => Math.abs(t - value) * unit >= 20)).toBe(true)
+        if (Math.abs(min - value) * unit >= 20) expect(labels).toContain(min)
+        if (Math.abs(value) * unit >= 20) expect(labels).toContain(0)
+      }
+    }
+    expect(tickLabels(-16, 16, 5, 280 / 32, 3)).toEqual([-16, -10, -5, 0, 10, 16])
+  })
 })
 
 describe('validateSignedNumbers', () => {
@@ -69,6 +89,7 @@ describe('validateSignedNumbers', () => {
     ['no operations', { range: [-5, 5], operations: [] }],
     ['a repeated operation', { range: [-5, 5], operations: ['add', 'add'] }],
     ['a start off the line', { range: [-5, 5], start: 6 }],
+    ['multiply only from zero', { range: [-5, 5], operations: ['multiply'], start: 0 }],
     ['an example that lands off the line', { range: [-5, 5], example: { start: 4, operation: 'multiply', amount: -2 } }],
     ['a malformed example', { range: [-5, 5], example: { start: 1 } }],
   ])('rejects %s', (_, params) => {

@@ -47,6 +47,16 @@ describe('SignedNumbers', () => {
     expect(sentence()).toBe('A debt of 3 times a debt of 2 makes a fortune of 6.')
   })
 
+  it('starts a multiply-only line at 1, so products can move', async () => {
+    const user = userEvent.setup()
+    render(<SignedNumbers params={{ range: [-10, 10], operations: ['multiply'] }} mode="interactive" />)
+    expect(sentence()).toBe('You start with a fortune of 1.')
+    await user.click(screen.getByRole('button', { name: `Work out 1 × (${M}2)` }))
+    expect(equation()).toBe(`1 × (${M}2) = ${M}2`)
+    await user.click(screen.getByRole('button', { name: `Work out ${M}2 × (${M}2)` }))
+    expect(equation()).toBe(`${M}2 × (${M}2) = 4`)
+  })
+
   it('refuses a step that leaves the line, and says why', async () => {
     const user = userEvent.setup()
     render(<SignedNumbers params={{ range: [-10, 10], start: 3 }} mode="interactive" />)
@@ -74,6 +84,14 @@ describe('SignedNumbers', () => {
     expect(container.querySelectorAll('.signed-numbers__token[data-kind="debt"]')).toHaveLength(5)
     expect(container.querySelector('.signed-numbers__marker text')?.textContent).toBe(`${M}5`)
     expect(container.querySelector('.signed-numbers__hop')).toBeTruthy()
+  })
+
+  it('renders empty params as the placeholder in both modes', () => {
+    for (const mode of ['interactive', 'figure'] as const) {
+      render(<SignedNumbers params={{}} mode={mode} />)
+      expect(screen.getByRole('img', { name: 'Interactive coming soon' })).toBeTruthy()
+      cleanup()
+    }
   })
 
   it('falls back to the placeholder for bad params', () => {

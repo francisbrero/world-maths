@@ -78,6 +78,14 @@ describe('SequenceGrower', () => {
     expect(container.querySelectorAll('.sequence-grower__square')).toHaveLength(7)
   })
 
+  it('renders empty params as the placeholder in both modes', () => {
+    for (const mode of ['interactive', 'figure'] as const) {
+      render(<SequenceGrower params={{}} mode={mode} />)
+      expect(screen.getByRole('img', { name: 'Interactive coming soon' })).toBeTruthy()
+      cleanup()
+    }
+  })
+
   it('falls back to the placeholder for bad params', () => {
     render(<SequenceGrower params={{ sequence: 'squares', terms: 3 }} mode="figure" />)
     expect(screen.getByRole('img', { name: 'Interactive coming soon' })).toBeTruthy()
