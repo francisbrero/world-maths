@@ -28,7 +28,7 @@ type User = ReturnType<typeof userEvent.setup>
 /** Opens a location's card from its pin and moves on to the challenge. */
 async function openCard(user: User, name: string) {
   await user.click(screen.getByRole('button', { name }))
-  await user.click(screen.getByRole('button', { name: 'Take the challenge' }))
+  await user.click(screen.getByRole('tab', { name: 'Challenge' }))
 }
 
 /** Accomplishes every location of `lvl` by picking each card's right answer. */
@@ -149,7 +149,7 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: `${geography.name} (done)` }))
     const card = screen.getByRole('dialog', { name: geography.card.title })
     expect(within(card).getByRole('img', { name: 'Accomplished' })).toBeTruthy()
-    await user.click(within(card).getByRole('button', { name: 'See the challenge' }))
+    await user.click(within(card).getByRole('tab', { name: 'Challenge' }))
     expect((within(card).getByRole('button', { name: right }) as HTMLButtonElement).disabled).toBe(true)
   })
 
@@ -164,9 +164,9 @@ describe('App', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(document.activeElement).toBe(pin)
 
-    // From the keyboard: Enter on the pin, Take the challenge, Escape.
+    // From the keyboard: Enter on the pin, the Challenge tab, Escape.
     await user.keyboard('{Enter}')
-    await user.click(screen.getByRole('button', { name: 'Take the challenge' }))
+    await user.click(screen.getByRole('tab', { name: 'Challenge' }))
     await user.keyboard('{Escape}')
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(document.activeElement).toBe(pin)

@@ -40,15 +40,21 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: var(--space-6) var(--space-6) var(--space-7);
+  padding: var(--space-5) var(--space-6) var(--space-7);
   container: location-card / inline-size;
 }
 
+/* The top bar: the step tabs, and the close button at the right. */
+.location-card__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4) 0 var(--space-6);
+  border-bottom: 1px solid var(--color-line);
+}
+
 .location-card__close {
-  position: absolute;
-  z-index: 1;
-  top: var(--space-4);
-  right: var(--space-4);
+  flex: none;
   border-radius: 50%;
 }
 
@@ -69,29 +75,16 @@
     background: var(--color-paper);
   }
 
-  .button.location-card__back:hover {
-    color: var(--color-accent-strong);
-  }
-
   .location-card__option:hover:not(:disabled) {
     border-color: var(--color-accent);
     background: var(--color-accent-soft);
   }
 }
 
-/* A ghost Button in accent text, set flush with the content's left edge. */
-.button.location-card__back {
-  margin: calc(-1 * var(--space-3)) 0 var(--space-2) calc(-1 * var(--space-3));
-  padding: 0 var(--space-3);
-  color: var(--color-accent-strong);
-}
-
 /* Header: place, title, chips */
 
 .location-card__header {
-  margin-bottom: var(--space-6);
-  /* Clear of the close button. */
-  padding-right: var(--space-7);
+  margin-bottom: var(--space-5);
 }
 
 .location-card__eyebrow {
@@ -121,36 +114,7 @@
   gap: var(--space-2);
 }
 
-/* Story */
-
-.location-card__story {
-  max-width: var(--measure);
-}
-
-.location-card__story p {
-  margin: 0 0 var(--space-4);
-  font-size: var(--text-lg);
-  line-height: 1.65;
-}
-
-.location-card__story > p:last-child {
-  margin-bottom: 0;
-}
-
-.location-card__key-fact {
-  margin: var(--space-6) 0;
-  padding: var(--space-1) 0 var(--space-1) var(--space-5);
-  border-left: 3px solid var(--color-accent);
-}
-
-.location-card__story .location-card__key-fact p {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  line-height: 1.4;
-}
-
-/* Challenge */
+/* Challenge (the story and Try it steps are styled in card/) */
 
 .location-card__kicker {
   margin: 0 0 var(--space-2);
@@ -334,8 +298,9 @@
     top: auto;
     left: 0;
     width: auto;
-    max-height: 90vh;
-    max-height: 90dvh;
+    /* One height for every step and beat, so the sheet doesn't jump as the player moves through them. */
+    height: 90vh;
+    height: 90dvh;
     border-top: 1px solid var(--color-line);
     border-left: 0;
     padding-top: var(--space-5);
@@ -355,13 +320,12 @@
     transform: translateX(-50%);
   }
 
-  .location-card__close {
-    top: var(--space-4);
-    right: var(--space-3);
+  .location-card__bar {
+    padding: 0 var(--space-3) 0 var(--space-4);
   }
 
   .location-card__body {
-    padding: var(--space-3) var(--space-4) var(--space-6);
+    padding: var(--space-4) var(--space-4) var(--space-6);
   }
 
   .location-card__footer {

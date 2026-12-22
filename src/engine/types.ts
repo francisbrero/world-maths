@@ -1,4 +1,7 @@
 // Content types. Every level file in src/content/levels/ must match these.
+// The game cards contract (beats, visuals, explorables) is docs/game-cards.md.
+
+import type { ExplorableKind } from './explorables/types'
 
 /** A multiple-choice exercise. `id` stays stable so later versions can track failed questions. */
 export interface Question {
@@ -11,15 +14,43 @@ export interface Question {
   explanation?: string
 }
 
-/** The history card shown when a geography is opened. */
+/**
+ * A drawing for a story beat. Typed loosely here: #62 owns its exact shape (docs/game-cards.md, Visual)
+ * and its renderer in src/engine/visuals/.
+ */
+export type Visual = { kind: string } & Record<string, unknown>
+
+/** One screen of a card's story: a drawn visual above a short text. */
+export interface Beat {
+  /** At most 50 words. */
+  text: string
+  visual: Visual
+  /** Describes the visual for screen readers. */
+  alt: string
+}
+
+/** The history card shown when a geography is opened. A card has `beats`, or the older `history`. */
 export interface Card {
   title: string
   /** Display text, e.g. "c. 300 BCE". */
   date: string
-  /** Paragraphs of history text. */
-  history: string[]
-  /** One striking fact, shown as a pull quote after the first paragraph. At most 160 characters. */
+  /** The story, 2 to 4 beats. When present, `history` is not shown. */
+  beats?: Beat[]
+  /** The old format: paragraphs of history text, shown as beats with no visual. */
+  history?: string[]
+  /** One striking fact, shown as a pull quote on the story's last beat. At most 160 characters. */
   keyFact?: string
+}
+
+/** The hands-on widget of a place's Try it step. */
+export interface Explorable {
+  kind: ExplorableKind
+  params: Record<string, unknown>
+  title: string
+  /** One sentence: what to try. */
+  prompt: string
+  /** One sentence, shown once the player has interacted or asked to be shown. */
+  takeaway: string
 }
 
 /** A place on the map, with its card and its exercises. */
@@ -29,6 +60,8 @@ export interface Geography {
   lat: number
   lon: number
   card: Card
+  /** The Try it step. Without one, the story leads straight to the challenge. */
+  explorable?: Explorable
   questions: Question[]
 }
 
