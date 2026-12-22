@@ -11,6 +11,7 @@ import {
   MACHINES,
   MAX_ADD_ONE_DIGITS,
   MAX_COPY_ONES,
+  PROGRAMS,
   runBernoulli,
   runMachine,
   sub,
@@ -23,6 +24,7 @@ import {
   type TuringProgram,
 } from './machines'
 import './TuringMachine.css'
+import { validate } from './validate'
 
 const WIDTH = 420
 const RUN_MS = 450
@@ -73,18 +75,19 @@ function SubText({ text }: { text: string }) {
 
 /** Step a tiny tape machine (or a store of numbers, for the Bernoulli program) through its program. */
 export function TuringMachine({ params, mode, onInteract }: ExplorableProps) {
-  const program = params.program as Program
+  // Missing or bad params (see validate) fall back to neutral defaults, so the widget never crashes.
+  const program: Program = (PROGRAMS as readonly unknown[]).includes(params.program) ? (params.program as Program) : 'add-one'
   const isStore = program === 'bernoulli-steps'
   const [input, setInput] = useState(() =>
-    isStore ? '' : typeof params.input === 'string' ? params.input : DEFAULT_INPUT[program as TuringProgram],
+    isStore ? '' : validate({ program, input: params.input }) === null && typeof params.input === 'string' ? params.input : DEFAULT_INPUT[program as TuringProgram],
   )
-  const [upTo, setUpTo] = useState(() => (typeof params.upTo === 'number' ? params.upTo : 8))
+  const [upTo, setUpTo] = useState(() => (isStore && validate({ program, upTo: params.upTo }) === null && typeof params.upTo === 'number' ? params.upTo : 8))
   const frames = useMemo<(TapeFrame | StoreFrame)[]>(
     () => (isStore ? runBernoulli(upTo) : runMachine(MACHINES[program as TuringProgram], program === 'add-one' ? input || '0' : input)),
     [isStore, program, input, upTo],
   )
   const last = frames.length - 1
-  const figureStep = typeof params.step === 'number' ? Math.min(last, params.step) : isStore ? last : Math.floor(last / 2)
+  const figureStep = validate({ program, step: params.step }) === null && typeof params.step === 'number' ? Math.min(last, params.step) : isStore ? last : Math.floor(last / 2)
   const [index, setIndex] = useState(mode === 'figure' ? figureStep : 0)
   const [running, setRunning] = useState(false)
   const interacted = useRef(false)

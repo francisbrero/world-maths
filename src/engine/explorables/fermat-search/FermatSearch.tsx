@@ -3,6 +3,7 @@ import { Button, Chip } from '../../ui'
 import type { ExplorableProps } from '../types'
 import { gap, grouped, MAX_N, MIN_N, nearestZ, nearMisses, pythagoreanTriples, sup, type Try } from './powers'
 import './FermatSearch.css'
+import { validate } from './validate'
 
 const W = 420
 const H = 214
@@ -19,16 +20,24 @@ function figureBox(width: number, height: number): string {
 
 /** The interactive start, and the figure's default: a triple, then the classic near miss. */
 function startFrom(params: Record<string, unknown>, mode: 'interactive' | 'figure'): Try {
+  const maxValue = maxValueFrom(params)
   const s = params.start
-  if (Array.isArray(s) && s.length === 4) return { x: s[0], y: s[1], z: s[2], n: s[3] }
-  const maxValue = Number(params.maxValue)
+  if (s !== undefined && validate({ maxValue, start: s }) === null) {
+    const [x, y, z, n] = s as number[]
+    return { x, y, z, n }
+  }
   if (mode === 'figure' && maxValue >= 9) return { x: 6, y: 8, z: 9, n: 3 }
   return { x: 3, y: 4, z: 5, n: 2 }
 }
 
+/** Missing or bad params (see validate) fall back to neutral defaults, so the widget never crashes. */
+function maxValueFrom(params: Record<string, unknown>): number {
+  return validate({ maxValue: params.maxValue }) === null ? (params.maxValue as number) : 20
+}
+
 /** Try x, y, z and n on a balance: xⁿ + yⁿ on one side, zⁿ on the other. */
 export function FermatSearch({ params, mode, onInteract }: ExplorableProps) {
-  const maxValue = Number(params.maxValue)
+  const maxValue = maxValueFrom(params)
   const [t, setT] = useState<Try>(() => startFrom(params, mode))
   const [found, setFound] = useState(-1)
   const interacted = useRef(false)
