@@ -83,6 +83,7 @@ describe('number-bases validate', () => {
     expect(validate({ systems: ['roman'], start: 12.5 })).toMatch(/start/)
     expect(validate({ systems: ['roman'], start: 100, max: 50 })).toMatch(/start/)
     expect(validate({ systems: ['roman'], start: 1, max: 10_000_000 })).toMatch(/max/)
+    expect(validate({ systems: ['roman'], start: 1, max: 1 })).toMatch(/max/)
   })
 })
 
@@ -95,6 +96,7 @@ describe('NumberBases', () => {
     render(<NumberBases params={params} mode="interactive" onInteract={onInteract} />)
     const input = screen.getByRole('textbox', { name: 'Number' }) as HTMLInputElement
     fireEvent.click(screen.getByRole('button', { name: 'One more' }))
+    expect(onInteract).toHaveBeenCalledTimes(1)
     expect(input.value).toBe('60')
     expect(screen.getByText('1,0 = 1×60')).toBeTruthy()
     expect(screen.getByText('60: Babylonian 1, 0 in base 60; Roman LX; Binary 111100.')).toBeTruthy()

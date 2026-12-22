@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { FractionApprox } from './FractionApprox'
-import { closest, formatError, readParams, recordDenominators, reduced, sharedStart, truncated } from './maths'
+import { closest, formatError, fractionDigits, readParams, recordDenominators, reduced, sharedStart, truncated } from './maths'
 import { validate } from './validate'
 
 describe('fraction-approx maths', () => {
@@ -39,6 +39,11 @@ describe('fraction-approx maths', () => {
 
   it('writes the numbers honestly', () => {
     expect(truncated(22 / 7)).toBe('3.1428571428')
+    expect(fractionDigits(22, 7)).toBe('3.1428571428')
+    // 13939/4437 = 3.14153707459996…: cut, never rounded up.
+    expect(fractionDigits(13939, 4437)).toBe('3.1415370745')
+    expect(truncated(13939 / 4437)).toBe('3.1415370745')
+    expect(fractionDigits(3, 4, 3)).toBe('0.750')
     expect(truncated(Math.PI)).toBe('3.1415926535')
     expect(sharedStart(truncated(355 / 113), truncated(Math.PI))).toBe('3.141592')
     expect(sharedStart('3.2500000000', '3.1415926535')).toBe('3')
@@ -88,6 +93,7 @@ describe('FractionApprox', () => {
     render(<FractionApprox params={params} mode="interactive" onInteract={onInteract} />)
     expect(screen.getByRole('slider', { name: 'Denominator' }).getAttribute('aria-valuetext')).toBe('7: 22/7')
     fireEvent.click(screen.getByRole('button', { name: 'Denominator up one' }))
+    expect(onInteract).toHaveBeenCalledTimes(1)
     fireEvent.click(screen.getByRole('button', { name: 'Denominator up one' }))
     expect(onInteract).toHaveBeenCalledTimes(1)
     expect(screen.getByText('28/9 is 3.111111…, off by 0.0305.')).toBeTruthy()
@@ -100,6 +106,20 @@ describe('FractionApprox', () => {
     fireEvent.click(screen.getByRole('button', { name: '355/113' }))
     expect(screen.getByText('355/113 is 3.141592…, off by 2.67 × 10⁻⁷.')).toBeTruthy()
     expect((screen.getByRole('button', { name: 'None closer up to 120' }) as HTMLButtonElement).disabled).toBe(true)
+  })
+
+  it('finds a closer fraction even after the last record', () => {
+    render(<FractionApprox params={params} mode="interactive" />)
+    fireEvent.change(screen.getByRole('slider'), { target: { value: '114' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Find a closer one' }))
+    expect(screen.getByText('377/120 is 3.141666…, off by 7.40 × 10⁻⁵.')).toBeTruthy()
+  })
+
+  it('steps by one on a log scale', () => {
+    render(<FractionApprox params={{ target: 'sqrt2', maxDenominator: 21600 }} mode="interactive" />)
+    const slider = screen.getByRole('slider')
+    fireEvent.change(slider, { target: { value: '1' } })
+    expect(slider.getAttribute('aria-valuetext')).toBe('2: 3/2')
   })
 
   it('notes a fraction that is not in lowest terms', () => {

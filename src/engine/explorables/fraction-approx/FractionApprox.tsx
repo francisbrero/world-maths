@@ -1,10 +1,12 @@
 import { useId, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { Button, IconButton } from '../../ui'
+import { figureViewBox } from '../figureViewBox'
 import type { ExplorableProps } from '../types'
 import {
   closeness,
   closest,
   formatError,
+  fractionDigits,
   readParams,
   recordDenominators,
   reduced,
@@ -36,7 +38,7 @@ export function FractionApprox({ params, mode, onInteract }: ExplorableProps) {
   const approx = closest(p.value, den)
   const symbol = targetSymbol(p.target)
   const lowest = reduced(approx)
-  const shownValue = truncated(approx.value)
+  const shownValue = fractionDigits(approx.num, den)
   const shownTarget = truncated(p.value)
   const shared = sharedStart(shownValue, shownTarget)
   const exact = approx.error === 0
@@ -76,7 +78,10 @@ export function FractionApprox({ params, mode, onInteract }: ExplorableProps) {
   const ratio = Math.log(p.maxDenominator)
   const toSlider = (d: number) => (logScale ? Math.round((LOG_STEPS * Math.log(d)) / ratio) : d)
   const fromSlider = (v: number) => (logScale ? Math.round(Math.exp((v / LOG_STEPS) * ratio)) : v)
-  const nextCloser = records.find((r) => r > den)
+  // The next denominator whose fraction is closer than this one (not just the next record).
+  let nextCloser: number | undefined
+  for (let d = den + 1; d <= p.maxDenominator && nextCloser === undefined; d++)
+    if (closest(p.value, d).error < approx.error * (1 - 1e-9)) nextCloser = d
 
   return (
     <div className="fraction-approx" data-mode="interactive">
@@ -112,7 +117,7 @@ export function FractionApprox({ params, mode, onInteract }: ExplorableProps) {
           </p>
         )}
         <p className="fraction-approx__sr" aria-live="polite" aria-atomic="true">
-          {approx.num}/{den} is {truncated(approx.value, 6)}…, off by {offBy}.
+          {approx.num}/{den} is {fractionDigits(approx.num, den, 6)}…, off by {offBy}.
         </p>
       </div>
       <div className="fraction-approx__controls">
@@ -132,7 +137,12 @@ export function FractionApprox({ params, mode, onInteract }: ExplorableProps) {
             step={1}
             value={toSlider(den)}
             aria-valuetext={`${den}: ${approx.num}/${den}`}
-            onChange={(e) => choose(fromSlider(Number(e.target.value)))}
+            onChange={(e) => {
+              const position = Number(e.target.value)
+              const next = fromSlider(position)
+              // On the log scale one arrow step can round back to the same denominator: move by one instead.
+              choose(next === den ? den + Math.sign(position - toSlider(den)) : next)
+            }}
           />
           <IconButton
             label="Denominator up one"
@@ -245,7 +255,7 @@ function Chart({ value, maxDen, den, records, highlight, label, onPick }: ChartP
   return (
     <svg
       className="fraction-approx__chart"
-      viewBox={`0 0 ${W} ${H}`}
+      viewBox={onPick ? `0 0 ${W} ${H}` : figureViewBox(0, 0, W, H)}
       role="img"
       aria-label={label}
       onPointerDown={

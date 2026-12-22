@@ -1,5 +1,6 @@
 import { useId, useRef, useState, type PointerEvent } from 'react'
 import { IconButton } from '../../ui'
+import { figureViewBox } from '../figureViewBox'
 import type { ExplorableProps } from '../types'
 import { formatAngle, formatHalfChord, halfChord, readParams, tableAngles, toRadians } from './maths'
 import './UnitCircle.css'
@@ -179,7 +180,7 @@ function Drawing({ angle, step, angles, filled, label, radius, description, onPi
       : {}
 
   return (
-    <svg className="unit-circle__drawing" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={description}>
+    <svg className="unit-circle__drawing" viewBox={onPick ? `0 0 ${W} ${H}` : figureViewBox(0, 0, W, H)} role="img" aria-label={description}>
       <circle className="unit-circle__circle" cx={O.x} cy={O.y} r={R} />
       <line className="unit-circle__axis" x1={O.x - R} y1={O.y} x2={PLOT.right} y2={O.y} />
       {angle > 0 && <path className="unit-circle__bow" d={bow} />}

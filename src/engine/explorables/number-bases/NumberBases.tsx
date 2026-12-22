@@ -1,5 +1,6 @@
 import { useId, useRef, useState, type ReactNode } from 'react'
 import { IconButton } from '../../ui'
+import { figureViewBox } from '../figureViewBox'
 import type { ExplorableProps } from '../types'
 import { babylonianGlyphs, egyptianGlyphs, GLYPH_H, type Drawn } from './glyphs'
 import {
@@ -296,7 +297,7 @@ function Figure({ n, systems }: { n: number; systems: NumberSystem[] }) {
     <div className="number-bases" data-mode="figure">
       <svg
         className="number-bases__figure"
-        viewBox={`0 0 ${FIG_W} ${systems.length * ROW_H}`}
+        viewBox={figureViewBox(0, 0, FIG_W, systems.length * ROW_H)}
         role="img"
         aria-label={`${n} written ${systems.length} ways: ${systems.map((s) => `${SYSTEM_NAMES[s]} ${spoken(s, n)}`).join('; ')}`}
       >

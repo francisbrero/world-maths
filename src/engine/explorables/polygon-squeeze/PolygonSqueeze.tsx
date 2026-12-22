@@ -1,5 +1,6 @@
 import { useId, useRef, useState } from 'react'
 import { Button } from '../../ui'
+import { figureViewBox } from '../figureViewBox'
 import type { ExplorableProps } from '../types'
 import { bounds, polygonPoints, readParams, settledDigits, shownBounds } from './maths'
 import './PolygonSqueeze.css'
@@ -32,14 +33,14 @@ export function PolygonSqueeze({ params, mode, onInteract }: ExplorableProps) {
   const settled = settledDigits(shown.lower, shown.upper)
   const figure = mode === 'figure'
   // Crop to the widest outside polygon (at the fewest sides) and the lens, plus a margin.
-  const reach = outsideReach(p.minSides, radius)
+  const reach = outsideReach(p.minSides, p.maxSides, radius)
   const top = Math.min(CENTRE - reach - 12, LENS.y - LENS.r - 6)
   const bottom = CENTRE + reach + (figure ? 48 : 12)
 
   const drawing = (
     <svg
       className="polygon-squeeze__drawing"
-      viewBox={`0 ${top} ${WIDTH} ${bottom - top}`}
+      viewBox={figure ? figureViewBox(0, top, WIDTH, bottom - top) : `0 ${top} ${WIDTH} ${bottom - top}`}
       role="img"
       aria-label={`A circle with a regular ${sides}-sided polygon inside it and another outside it. ${shown.lower} < π < ${shown.upper}`}
     >
@@ -129,8 +130,8 @@ export function PolygonSqueeze({ params, mode, onInteract }: ExplorableProps) {
             variant="secondary"
             size="sm"
             aria-label="Halve the sides"
-            disabled={Math.ceil(sides / 2) < p.minSides}
-            onClick={() => choose(Math.ceil(sides / 2))}
+            disabled={sides % 2 === 1 || sides / 2 < p.minSides}
+            onClick={() => choose(sides / 2)}
           >
             ÷2
           </Button>
@@ -143,7 +144,12 @@ export function PolygonSqueeze({ params, mode, onInteract }: ExplorableProps) {
             step={1}
             value={toSlider(sides)}
             aria-valuetext={`${sides} sides`}
-            onChange={(e) => choose(fromSlider(Number(e.target.value)))}
+            onChange={(e) => {
+              const position = Number(e.target.value)
+              const next = fromSlider(position)
+              // On the log scale one arrow step can round back to the same count: move by one side instead.
+              choose(next === sides ? sides + Math.sign(position - toSlider(sides)) : next)
+            }}
           />
           <Button
             variant="secondary"
@@ -176,11 +182,17 @@ export function PolygonSqueeze({ params, mode, onInteract }: ExplorableProps) {
   )
 }
 
-/** How far above or below the centre the outside polygon reaches. */
-function outsideReach(sides: number, radius: number): number {
-  const corner = radius / Math.cos(Math.PI / sides)
+/**
+ * How far above or below the centre the outside polygon reaches, at any side
+ * count the player can pick (an odd count can reach further than a smaller
+ * even one). Past 200 sides the polygon is within a hair of the circle.
+ */
+function outsideReach(minSides: number, maxSides: number, radius: number): number {
   let reach = radius
-  for (let k = 0; k < sides; k++) reach = Math.max(reach, Math.abs(corner * Math.sin(-Math.PI / 2 + ((2 * k + 1) * Math.PI) / sides)))
+  for (let sides = minSides; sides <= Math.min(maxSides, 200); sides++) {
+    const corner = radius / Math.cos(Math.PI / sides)
+    for (let k = 0; k < sides; k++) reach = Math.max(reach, Math.abs(corner * Math.sin(-Math.PI / 2 + ((2 * k + 1) * Math.PI) / sides)))
+  }
   return reach
 }
 
@@ -206,6 +218,7 @@ function Polygons({ sides, radius }: { sides: number; radius: number }) {
  * the sides so the gap stays visible, and its label says by how much.
  */
 function Lens({ sides, radius }: { sides: number; radius: number }) {
+  const clipId = useId()
   const half = Math.PI / sides
   const phi = -Math.PI / 2 + half
   const cos = Math.cos(half)
@@ -231,7 +244,7 @@ function Lens({ sides, radius }: { sides: number; radius: number }) {
   const label = zoom >= 1e6 ? `${Math.round(zoom / 1e6).toLocaleString('en-US')} million` : Math.round(zoom).toLocaleString('en-US')
   return (
     <g className="polygon-squeeze__lens">
-      <clipPath id={`polygon-squeeze-lens-${sides}`}>
+      <clipPath id={clipId}>
         <circle cx={LENS.x} cy={LENS.y} r={LENS.r} />
       </clipPath>
       <circle className="polygon-squeeze__spot" cx={spot.x} cy={spot.y} r={7} />
@@ -243,7 +256,7 @@ function Lens({ sides, radius }: { sides: number; radius: number }) {
         y2={LENS.y - LENS.r * Math.sin(toward)}
       />
       <circle className="polygon-squeeze__lens-glass" cx={LENS.x} cy={LENS.y} r={LENS.r} />
-      <g clipPath={`url(#polygon-squeeze-lens-${sides})`}>
+      <g clipPath={`url(#${CSS.escape(clipId)})`}>
         <polyline className="polygon-squeeze__outside" points={outer.join(' ')} />
         <polyline className="polygon-squeeze__circle" points={arc.join(' ')} />
         <polyline className="polygon-squeeze__inside" points={inner.join(' ')} />

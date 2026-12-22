@@ -70,11 +70,27 @@ export function closeness(error: number): number {
   return error === 0 ? Infinity : -Math.log10(error)
 }
 
-/** x written with exactly this many decimals, cut (not rounded), so no digit is promised that isn't there. */
+/**
+ * x written with exactly this many decimals, cut (not rounded), so no digit is
+ * promised that isn't there. Good for a double to about 14 decimals; a
+ * fraction's own digits come exactly from fractionDigits().
+ */
 export function truncated(x: number, decimals = SHOWN_DECIMALS): string {
   const sign = x < 0 ? '-' : ''
-  const text = Math.abs(x).toFixed(decimals + 3)
-  return sign + text.slice(0, text.length - 3)
+  const text = Math.abs(x).toFixed(Math.max(decimals + 5, 15))
+  return sign + text.slice(0, text.indexOf('.') + decimals + 1)
+}
+
+/** num/den (both whole, den at least 1, num at least 0) to this many decimals, cut, by exact long division. */
+export function fractionDigits(num: number, den: number, decimals = SHOWN_DECIMALS): string {
+  let out = `${Math.floor(num / den)}.`
+  let rest = num % den
+  for (let i = 0; i < decimals; i++) {
+    rest *= 10
+    out += Math.floor(rest / den)
+    rest %= den
+  }
+  return out
 }
 
 /** The leading characters two decimal strings share, without a dangling point. */

@@ -79,6 +79,7 @@ describe('UnitCircle', () => {
     expect(within(table).getByText('Table of sin θ: 1 of 6 filled')).toBeTruthy()
     const slider = screen.getByRole('slider', { name: 'Angle' })
     fireEvent.change(slider, { target: { value: '45' } })
+    expect(onInteract).toHaveBeenCalledTimes(1)
     fireEvent.change(slider, { target: { value: '60' } })
     expect(onInteract).toHaveBeenCalledTimes(1)
     expect(within(table).getByText('Table of sin θ: 3 of 6 filled')).toBeTruthy()

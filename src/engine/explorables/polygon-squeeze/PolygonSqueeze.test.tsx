@@ -98,6 +98,7 @@ describe('PolygonSqueeze', () => {
     const slider = screen.getByRole('slider', { name: 'Sides' })
     expect(slider.getAttribute('aria-valuetext')).toBe('6 sides')
     fireEvent.change(slider, { target: { value: '7' } })
+    expect(onInteract).toHaveBeenCalledTimes(1)
     fireEvent.change(slider, { target: { value: '8' } })
     expect(onInteract).toHaveBeenCalledTimes(1)
     expect(screen.getByText('8 sides: π is between 3.06146 and 3.31371.')).toBeTruthy()
@@ -115,9 +116,20 @@ describe('PolygonSqueeze', () => {
     expect((screen.getByRole('button', { name: 'Double the sides' }) as HTMLButtonElement).disabled).toBe(true)
   })
 
+  it('halves only an even count', () => {
+    render(<PolygonSqueeze params={{ ...params, sides: 13 }} mode="interactive" />)
+    expect((screen.getByRole('button', { name: 'Halve the sides' }) as HTMLButtonElement).disabled).toBe(true)
+    fireEvent.click(screen.getByRole('button', { name: 'Double the sides' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Halve the sides' }))
+    expect(screen.getByRole('slider').getAttribute('aria-valuetext')).toBe('13 sides')
+  })
+
   it('moves on a log scale over a wide range', () => {
     render(<PolygonSqueeze params={{ minSides: 6, maxSides: 24576 }} mode="interactive" />)
     const slider = screen.getByRole('slider')
+    // One arrow step from the start rounds back to 6 sides on the log scale: it still moves by one.
+    fireEvent.change(slider, { target: { value: '1' } })
+    expect(slider.getAttribute('aria-valuetext')).toBe('7 sides')
     fireEvent.change(slider, { target: { value: '1000' } })
     expect(slider.getAttribute('aria-valuetext')).toBe('24576 sides')
     fireEvent.change(slider, { target: { value: '500' } })
