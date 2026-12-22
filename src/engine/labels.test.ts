@@ -71,7 +71,7 @@ describe('placeLabels', () => {
     expect(a.x + a.w).toBeLessThan(200)
   })
 
-  it('puts a label above or below, flush with its dot, when the centred and diagonal spots are blocked', () => {
+  it('puts a label above or below, over its dot, when the centred and diagonal spots are blocked', () => {
     // A at the left edge: left, centred and left-diagonal spots fall off the map;
     // B's dot blocks the right, C's and D's dots the right diagonals.
     const pins = [
@@ -82,7 +82,54 @@ describe('placeLabels', () => {
     ]
     const boxes = place(pins)
     expect(collisions(pins, boxes)).toEqual([])
-    expect(boxes[0].x).toBe(20 - DOT / 2)
+    expect(boxes[0].x).toBeGreaterThanOrEqual(0)
+    expect(boxes[0].x).toBeLessThanOrEqual(20 - DOT / 2)
+    expect(boxes[0].x + boxes[0].w).toBeGreaterThan(20 + DOT / 2)
+    expect(boxes[0].y + boxes[0].h <= 100 - DOT / 2 || boxes[0].y >= 100 + DOT / 2).toBe(true)
+  })
+
+  it('slides a label above its dot along, so it stays nearer its own dot than its neighbours in a tight row', () => {
+    // B, A and C in a row: A's label centred above or below A would be as near
+    // B's dot as A's, flush with either edge of A's dot as near B's or C's.
+    const pins = [
+      { x: 100, y: 100, w: 50, h: 14 },
+      { x: 70, y: 100, w: 1, h: 1 },
+      { x: 140, y: 100, w: 1, h: 1 },
+    ]
+    const offsets = placeLabels(pins, 400, 200, DOT)
+    const box = labelBox(pins[0], offsets[0])
+    const gap = (x: number, y: number) => Math.hypot(Math.max(box.x - x, 0, x - box.x - box.w), Math.max(box.y - y, 0, y - box.y - box.h))
+    expect(gap(70, 100)).toBeGreaterThanOrEqual(gap(100, 100) + 2)
+    expect(gap(140, 100)).toBeGreaterThanOrEqual(gap(100, 100) + 2)
+  })
+
+  it('moves two labels together when neither can move alone', () => {
+    // Era 4 on a 390px phone: London, Göttingen and Halle in a row. Göttingen's
+    // name only reads as its own above its dot, slid left, and that needs
+    // London's name to move left first.
+    const pins = [
+      { x: 160, y: 77, w: 145, h: 14 },
+      { x: 99, y: 98, w: 57, h: 14 },
+      { x: 304, y: 70, w: 36, h: 14 },
+      { x: 68, y: 117, w: 29, h: 14 },
+      { x: 53, y: 97, w: 44, h: 14 },
+      { x: 124, y: 99, w: 29, h: 14 },
+    ]
+    const dot = 21
+    const offsets = placeLabels(pins, 358, 186, dot)
+    const gap = (b: Box, x: number, y: number) => Math.hypot(Math.max(b.x - x, 0, x - b.x - b.w), Math.max(b.y - y, 0, y - b.y - b.h))
+    const misread = pins.flatMap((pin, i) => {
+      const box = labelBox(pin, offsets[i])
+      const own = gap(box, pin.x, pin.y)
+      return pins.flatMap((other, j) => (j !== i && gap(box, other.x, other.y) < own + 0.5 ? [`${i} / ${j}`] : []))
+    })
+    expect(misread).toEqual([])
+    const boxes = pins.map((pin, i) => labelBox(pin, offsets[i]))
+    const clashes = boxes.flatMap((a, i) => [
+      ...boxes.flatMap((b, j) => (j > i && intersects(a, b) ? [`label ${i} / label ${j}`] : [])),
+      ...pins.flatMap((p, j) => (j !== i && intersects(a, { x: p.x - dot / 2, y: p.y - dot / 2, w: dot, h: dot }) ? [`label ${i} / dot ${j}`] : [])),
+    ])
+    expect(clashes).toEqual([])
   })
 
   it('avoids a soft box when there is another free spot', () => {
@@ -156,6 +203,18 @@ describe('layoutMap', () => {
     const pins = [{ x: 200, y: 112, w: 40, h: 14 }]
     const { regions } = layoutMap(pins, [near, far], 400, 200, 2, DOT)
     expect(regions).toEqual([null, { dx: 0, dy: 0 }])
+  })
+
+  it("moves a region name to the first of its other places that is clear, and hides it when none is", () => {
+    // A pin's dot sits on the first place and on the second; the third is clear.
+    const pins = [
+      { x: 100, y: 50, w: 0, h: 0 },
+      { x: 200, y: 50, w: 0, h: 0 },
+    ]
+    const name = { ...region(100, 52), others: [{ x: 200, y: 52 }, { x: 300, y: 152 }, { x: 300, y: 100 }] }
+    expect(layoutMap(pins, [name], 400, 200, 1, DOT).regions).toEqual([{ dx: 200, dy: 100 }])
+    const crowded = { ...region(100, 52), others: [{ x: 200, y: 52 }] }
+    expect(layoutMap(pins, [crowded], 400, 200, 1, DOT).regions).toEqual([null])
   })
 
   it('keeps region names the same CSS pixels clear of pins whatever the scale', () => {

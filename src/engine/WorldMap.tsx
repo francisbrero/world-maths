@@ -24,9 +24,10 @@ export interface WorldMapProps {
  * geographies, with one pin button per geography. Pins too close for their
  * dots to stay apart are nudged apart, just enough. Each pin's label is placed
  * beside its dot where it covers no other label or dot. A region name is
- * moved inside the frame when it would be cut by its edge, and hidden when
- * its place is off the map, it would overlap an earlier name, or it lies under
- * a dot or under a label that can't avoid it.
+ * moved inside the frame when it would be cut by its edge, and moved to its
+ * next place in the map file when its place is off the map, it would overlap
+ * an earlier name, or it lies under a dot or under a label that can't avoid
+ * it; with no place left, it is hidden.
  */
 export function WorldMap({ mapId, geographies, doneIds = [], openId = null, onSelect }: WorldMapProps) {
   const baseMap = getBaseMap(mapId)
@@ -35,6 +36,10 @@ export function WorldMap({ mapId, geographies, doneIds = [], openId = null, onSe
   const shapes = useMemo(() => baseMap.shapes.features.map((f) => path(f) ?? ''), [baseMap, path])
   const pins = useMemo(() => geographies.map(({ lon, lat }) => projection([lon, lat]) ?? [0, 0]), [geographies, projection])
   const anchors = useMemo(() => baseMap.labels.map(({ lon, lat }) => projection([lon, lat]) ?? [0, 0]), [baseMap, projection])
+  const others = useMemo(
+    () => baseMap.labels.map(({ alternatives = [] }) => alternatives.map(({ lon, lat }) => projection([lon, lat]) ?? [0, 0])),
+    [baseMap, projection],
+  )
 
   const rootRef = useRef<HTMLDivElement>(null)
   // spots: where each pin's dot is drawn, in map units; its true spot unless
@@ -86,6 +91,7 @@ export function WorldMap({ mapId, geographies, doneIds = [], openId = null, onSe
             return {
               x,
               y,
+              others: others[i].map(([ox, oy]) => ({ x: ox, y: oy })),
               box: {
                 x: (box.x - Number(text.getAttribute('x'))) * k + x,
                 y: (box.y - Number(text.getAttribute('y'))) * k + y,
@@ -102,11 +108,17 @@ export function WorldMap({ mapId, geographies, doneIds = [], openId = null, onSe
       })
     }
     place()
-    if (typeof ResizeObserver === 'undefined') return
-    const observer = new ResizeObserver(place)
-    observer.observe(root)
-    return () => observer.disconnect()
-  }, [pins, anchors])
+    // Names measured before the web font has loaded have the fallback font's
+    // widths: lay out again once it has.
+    const fonts = typeof document.fonts?.addEventListener === 'function' ? document.fonts : undefined
+    fonts?.addEventListener('loadingdone', place)
+    const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(place)
+    observer?.observe(root)
+    return () => {
+      fonts?.removeEventListener('loadingdone', place)
+      observer?.disconnect()
+    }
+  }, [pins, anchors, others])
 
   return (
     <div ref={rootRef} className="world-map" data-map={mapId} data-theme={baseMap.theme}>

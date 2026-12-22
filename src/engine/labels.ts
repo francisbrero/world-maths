@@ -33,19 +33,26 @@ const REGION_PAD = 6
 const REGION_CLEAR = 4
 /** Weight of covering a label, a dot or the map edge, per pixel, against covering a soft box. */
 const HARD = 1000
-/** Cost of a label that sits nearer another pin's dot than its own, so it reads as that pin's. */
+/** Cost of a label that sits nearer another pin's dot than its own, so it reads as that pin's, per CLEAR it falls short by. */
 const MISLEADING = 400
 /** How much nearer its own dot than any other a label must be, so a near tie counts as misleading too. */
 const CLEAR = 2
+/** Steps a label above or below its dot can slide by, from flush left to flush right. */
+const SLIDE_STEPS = 8
+/** How many partial layouts the full search may try before it keeps the best found so far. */
+const SEARCH_STEPS = 200_000
 
 /**
  * Candidate spots around a dot of radius r, in order of preference: right,
- * left, above, below, the diagonals, then above and below with the label
- * flush with the dot's left or right edge.
+ * left, above, below, the diagonals, above and below with the label flush
+ * with the dot's left or right edge, then above and below at steps between
+ * those two (for a dot in a tight row, where only part of the way along keeps
+ * a long label nearer its own dot than its neighbours').
  */
 function candidates({ w, h }: PinLabel, r: number): Offset[] {
   const d = r * Math.SQRT1_2
   const edge = r - GAP
+  const steps = Array.from({ length: SLIDE_STEPS - 1 }, (_, k) => -edge + ((k + 1) / SLIDE_STEPS) * (2 * edge - w))
   return [
     { dx: r, dy: -h / 2 },
     { dx: -r - w, dy: -h / 2 },
@@ -59,6 +66,10 @@ function candidates({ w, h }: PinLabel, r: number): Offset[] {
     { dx: -edge, dy: r },
     { dx: edge - w, dy: -r - h },
     { dx: edge - w, dy: r },
+    ...steps.flatMap((dx) => [
+      { dx, dy: -r - h },
+      { dx, dy: r },
+    ]),
   ]
 }
 
@@ -77,30 +88,54 @@ const grow = (b: Box, by: number): Box => ({ x: b.x - by, y: b.y - by, w: b.w + 
 /** The box a label covers when placed at an offset from its pin. */
 export const labelBox = (pin: PinLabel, { dx, dy }: Offset): Box => ({ x: pin.x + dx, y: pin.y + dy, w: pin.w, h: pin.h })
 
-/** A name printed on the map: its box when drawn at its anchor point (x, y). */
-export interface Region {
-  box: Box
+/** A point on the map. */
+export interface Spot {
   x: number
   y: number
 }
 
 /**
- * Where each region name goes on a `width` by `height` map: the least shift
- * that keeps its box `pad` inside every edge, or null to hide it when its
- * anchor is off the map, it is too big to fit, or it would overlap a name
- * listed before it. So no name is ever cut by the edge of the map.
+ * A name printed on the map: its box when drawn at its anchor point (x, y),
+ * and other anchor points to try, in order, when the first has no room.
+ */
+export interface Region {
+  box: Box
+  x: number
+  y: number
+  others?: readonly Spot[]
+}
+
+/**
+ * The least shift that keeps `box`, drawn at anchor (x, y), `pad` inside
+ * every edge of a `width` by `height` map, or null when the anchor is off
+ * the map or the box is too big to fit.
+ */
+function fitInside(box: Box, x: number, y: number, width: number, height: number, pad: number): Offset | null {
+  if (x < 0 || x > width || y < 0 || y > height) return null
+  if (box.w > width - 2 * pad || box.h > height - 2 * pad) return null
+  return {
+    dx: Math.min(Math.max(box.x, pad), width - pad - box.w) - box.x,
+    dy: Math.min(Math.max(box.y, pad), height - pad - box.h) - box.y,
+  }
+}
+
+const shiftBox = (box: Box, { dx, dy }: Offset): Box => ({ ...box, x: box.x + dx, y: box.y + dy })
+
+/**
+ * Where each region name goes on a `width` by `height` map, from its first
+ * anchor: the least shift that keeps its box `pad` inside every edge, or null
+ * to hide it when its anchor is off the map, it is too big to fit, or it would
+ * overlap a name listed before it. So no name is ever cut by the edge of the map.
  */
 export function fitRegions(regions: readonly Region[], width: number, height: number, pad: number): (Offset | null)[] {
   const shown: Box[] = []
   return regions.map(({ box, x, y }) => {
-    if (x < 0 || x > width || y < 0 || y > height) return null
-    if (box.w > width - 2 * pad || box.h > height - 2 * pad) return null
-    const dx = Math.min(Math.max(box.x, pad), width - pad - box.w) - box.x
-    const dy = Math.min(Math.max(box.y, pad), height - pad - box.h) - box.y
-    const fitted = { ...box, x: box.x + dx, y: box.y + dy }
+    const shift = fitInside(box, x, y, width, height, pad)
+    if (!shift) return null
+    const fitted = shiftBox(box, shift)
     if (shown.some((other) => overlap(grow(fitted, LABEL_PAD), other) > 0)) return null
     shown.push(fitted)
-    return { dx, dy }
+    return shift
   })
 }
 
@@ -119,23 +154,32 @@ export function coveredBy(boxes: readonly Box[], pins: readonly PinLabel[], offs
 export function placeLabels(pins: readonly PinLabel[], width: number, height: number, dot: number, soft: readonly Box[] = []): Offset[] {
   const r = dot / 2 + GAP
   const spots = pins.map((pin) => candidates(pin, r))
+  const boxes = pins.map((pin, i) => spots[i].map((spot) => labelBox(pin, spot)))
   const dots = pins.map(({ x, y }) => ({ x: x - dot / 2, y: y - dot / 2, w: dot, h: dot }))
   const map: Box = { x: 0, y: 0, w: width, h: height }
-  let choice: number[] = []
 
-  const cost = (i: number, c: number): number => {
-    const box = labelBox(pins[i], spots[i][c])
-    const own = distance(box, pins[i].x, pins[i].y)
-    let hard = box.w * box.h - overlap(box, map)
-    let misleading = 0
-    pins.forEach((pin, j) => {
-      if (j === i) return
-      hard += overlap(grow(box, LABEL_PAD), labelBox(pin, spots[j][choice[j]])) + overlap(box, dots[j])
-      if (distance(box, pin.x, pin.y) < own + CLEAR) misleading++
-    })
-    const covered = soft.reduce((sum, b) => sum + overlap(box, b), 0)
-    return HARD * hard + MISLEADING * misleading + covered + c
-  }
+  // What a label costs on its own at spot c: off the map, on another pin's
+  // dot, nearer another dot than its own, over a soft box, and how far down
+  // the order of preference the spot is.
+  const alone = boxes.map((spotsOfI, i) =>
+    spotsOfI.map((box, c) => {
+      const own = distance(box, pins[i].x, pins[i].y)
+      let hard = box.w * box.h - overlap(box, map)
+      let misleading = 0
+      pins.forEach((pin, j) => {
+        if (j === i) return
+        hard += overlap(box, dots[j])
+        misleading += Math.max(0, own + CLEAR - distance(box, pin.x, pin.y)) / CLEAR
+      })
+      const covered = soft.reduce((sum, b) => sum + overlap(box, b), 0)
+      return HARD * hard + MISLEADING * misleading + covered + c
+    }),
+  )
+  // What label i at spot c and label j at spot d cost together: both overlapping.
+  const clash = (i: number, c: number, j: number, d: number) => HARD * overlap(grow(boxes[i][c], LABEL_PAD), boxes[j][d])
+
+  let choice: number[] = []
+  const cost = (i: number, c: number): number => pins.reduce((sum, _, j) => (j === i ? sum : sum + clash(i, c, j, choice[j])), alone[i][c])
 
   // Put every label on the same side, then move one label at a time to its
   // cheapest spot until nothing moves. Do that from each side and keep the
@@ -169,14 +213,44 @@ export function placeLabels(pins: readonly PinLabel[], width: number, height: nu
       bestTotal = total
     }
   }
+
+  // Moving one label at a time can't find a layout that needs two labels to
+  // move together: search every layout for the cheapest, skipping any that
+  // can't beat the best so far, within a budget of steps.
+  {
+    const order = alone.map((costs) => costs.map((_, c) => c).sort((a, b) => costs[a] - costs[b]))
+    // The least the labels from i on can add, each on its own.
+    const rest = alone.map((_, i) => alone.slice(i).reduce((sum, costs) => sum + Math.min(...costs), 0)).concat(0)
+    const pick: number[] = []
+    let steps = 0
+    const search = (i: number, sum: number) => {
+      if (i === pins.length) {
+        best = pick.slice()
+        bestTotal = sum
+        return
+      }
+      for (const c of order[i]) {
+        if (sum + alone[i][c] + rest[i + 1] >= bestTotal || ++steps > SEARCH_STEPS) return
+        let total = sum + alone[i][c]
+        for (let j = 0; j < i; j++) total += clash(i, c, j, pick[j]) + clash(j, pick[j], i, c)
+        if (total + rest[i + 1] >= bestTotal) continue
+        pick[i] = c
+        search(i + 1, total)
+      }
+    }
+    search(0, 0)
+  }
   return best.map((c, i) => spots[i][c])
 }
 
 /**
  * Lays out a map drawn `scale` CSS pixels per map unit, `width` by `height`
  * map units: places each pin's label (pins in CSS pixels) beside its dot of
- * diameter `dot`, and each region name (in map units) inside the edges; a
- * region name too close to a dot or a pin's label is hidden.
+ * diameter `dot`, keeping off the region names at their first anchors where
+ * it can. Then each region name (in map units), in order, takes the first of
+ * its anchors where it fits inside the edges, clear of the names shown before
+ * it and of every dot and pin label; with none, it is hidden. Each region's
+ * offset is from its first anchor.
  */
 export function layoutMap(
   pins: readonly PinLabel[],
@@ -186,21 +260,29 @@ export function layoutMap(
   scale: number,
   dot: number,
 ): { offsets: Offset[]; regions: (Offset | null)[] } {
-  const shifts = fitRegions(regions, width, height, REGION_PAD / scale)
-  const shown = regions.flatMap(({ box }, i) => {
-    const shift = shifts[i]
-    return shift ? [{ i, box: { x: (box.x + shift.dx) * scale, y: (box.y + shift.dy) * scale, w: box.w * scale, h: box.h * scale } }] : []
+  const pad = REGION_PAD / scale
+  const toPixels = (box: Box): Box => ({ x: box.x * scale, y: box.y * scale, w: box.w * scale, h: box.h * scale })
+  const first = fitRegions(regions, width, height, pad)
+  const soft = regions.flatMap(({ box }, i) => {
+    const shift = first[i]
+    return shift ? [toPixels(shiftBox(box, shift))] : []
   })
-  const boxes = shown.map(({ box }) => box)
-  const offsets = placeLabels(pins, width * scale, height * scale, dot, boxes)
-  const covered = coveredBy(
-    boxes.map((box) => grow(box, REGION_CLEAR)),
-    pins,
-    offsets,
-    dot,
-  )
-  shown.forEach(({ i }, k) => {
-    if (covered[k]) shifts[i] = null
+  const offsets = placeLabels(pins, width * scale, height * scale, dot, soft)
+
+  const shown: Box[] = []
+  const placed = regions.map(({ box, x, y, others = [] }) => {
+    for (const spot of [{ x, y }, ...others]) {
+      const moved = { dx: spot.x - x, dy: spot.y - y }
+      const shift = fitInside(shiftBox(box, moved), spot.x, spot.y, width, height, pad)
+      if (!shift) continue
+      const offset = { dx: moved.dx + shift.dx, dy: moved.dy + shift.dy }
+      const fitted = shiftBox(box, offset)
+      if (shown.some((other) => overlap(grow(fitted, LABEL_PAD), other) > 0)) continue
+      if (coveredBy([grow(toPixels(fitted), REGION_CLEAR)], pins, offsets, dot)[0]) continue
+      shown.push(fitted)
+      return offset
+    }
+    return null
   })
-  return { offsets, regions: shifts }
+  return { offsets, regions: placed }
 }

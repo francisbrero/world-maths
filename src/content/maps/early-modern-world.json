@@ -42,28 +42,39 @@
     },
     {
       "name": "Scotland",
-      "lat": 57.3,
-      "lon": -4.6
+      "lat": 57,
+      "lon": -4
     },
     {
       "name": "England",
-      "lat": 51,
-      "lon": -1.8
+      "lat": 53,
+      "lon": -2.6
     },
     {
       "name": "Dutch Republic",
-      "lat": 53.3,
-      "lon": 6.6
+      "lat": 53.1,
+      "lon": 7.1
     },
     {
       "name": "France",
       "lat": 46.6,
-      "lon": 2.4
+      "lon": 2.4,
+      "alternatives": [
+        {
+          "lat": 45.8,
+          "lon": 2.4
+        }
+      ]
     },
     {
       "name": "Papal States",
       "lat": 42.9,
       "lon": 12.6
+    },
+    {
+      "name": "Spain",
+      "lat": 40.4,
+      "lon": -3.7
     }
   ]
 }

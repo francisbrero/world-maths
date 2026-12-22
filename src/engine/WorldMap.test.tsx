@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react'
+import { act, cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { frameProjection } from './frame'
@@ -258,6 +258,56 @@ describe('WorldMap', () => {
       expect(hidden.every(Boolean)).toBe(allHidden)
     } finally {
       delete (SVGElement.prototype as { getBBox?: unknown }).getBBox
+    }
+  })
+
+  it('draws a region name at its next place in the map file when a pin covers its first', () => {
+    fakeLayout(888)
+    // A pin on France's first place; France's next place is clear of it.
+    const france = getBaseMap('early-modern-world').labels.find((l) => l.name === 'France')!
+    const next = france.alternatives![0]
+    const places = [
+      { id: 'p', name: 'P', lat: france.lat, lon: france.lon },
+      { id: 'q', name: 'Q', lat: 52, lon: 12 },
+    ]
+    const frame = frameProjection(places.map(({ lon, lat }) => [lon, lat] as const))
+    // Every name is 4 by 4 map units, centred on where it is drawn.
+    Object.defineProperty(SVGElement.prototype, 'getBBox', {
+      configurable: true,
+      value(this: SVGTextElement) {
+        return { x: Number(this.getAttribute('x')) - 2, y: Number(this.getAttribute('y')) - 2, width: 4, height: 4 }
+      },
+    })
+    try {
+      const { container } = render(<WorldMap mapId="early-modern-world" geographies={places} onSelect={() => {}} />)
+      const text = [...container.querySelectorAll<SVGTextElement>('.world-map__region')].find((t) => t.textContent === 'France')!
+      expect(text.getAttribute('visibility')).not.toBe('hidden')
+      const [x, y] = frame([next.lon, next.lat])!
+      expect(Number(text.getAttribute('x'))).toBeCloseTo(x)
+      expect(Number(text.getAttribute('y'))).toBeCloseTo(y)
+    } finally {
+      delete (SVGElement.prototype as { getBBox?: unknown }).getBBox
+    }
+  })
+
+  it('lays the names out again once the web font has loaded', () => {
+    fakeLayout(888)
+    const fonts = new EventTarget()
+    Object.defineProperty(document, 'fonts', { configurable: true, value: fonts })
+    try {
+      render(<WorldMap mapId="modern-world" geographies={[geographies[0]]} onSelect={() => {}} />)
+      const pin = screen.getByRole('button', { name: 'A' })
+      const before = labelOffset(pin)
+      // In the web font the name is too wide for either side of its centred dot.
+      vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (this: HTMLElement) {
+        return this.classList.contains('world-map__label') ? 460 : 12
+      })
+      act(() => {
+        fonts.dispatchEvent(new Event('loadingdone'))
+      })
+      expect(labelOffset(pin)).not.toEqual(before)
+    } finally {
+      delete (document as { fonts?: unknown }).fonts
     }
   })
 

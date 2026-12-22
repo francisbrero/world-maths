@@ -24,6 +24,8 @@ export interface MapLabel {
   name: string
   lat: number
   lon: number
+  /** Other places for the name, tried in order when a level's pins leave no room at the first. */
+  alternatives?: { lat: number; lon: number }[]
 }
 
 export interface BaseMap {

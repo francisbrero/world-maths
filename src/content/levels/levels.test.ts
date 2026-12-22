@@ -1,12 +1,13 @@
 import { geoContains } from 'd3-geo'
 import { describe, expect, it } from 'vitest'
 import { frameProjection } from '../../engine/frame'
-import { labelBox, layoutMap, placeLabels, type Box } from '../../engine/labels'
+import { labelBox, layoutMap, type Box } from '../../engine/labels'
 import { getBaseMap, MAP_HEIGHT, MAP_WIDTH } from '../../engine/maps'
 import { pinSize, pinSpacing, spreadPins } from '../../engine/spread'
 import type { Geography, Level, Question } from '../../engine/types'
 import { validateLevel } from '../../engine/validate'
 import { levelFiles, levels } from './index'
+import { pinNameWidth } from './textWidth'
 
 describe('level files', () => {
   it('finds at least one level', () => {
@@ -147,35 +148,70 @@ describe('game-card content rules', () => {
 /** Whether two boxes share any area; written apart from labels.ts's own overlap, so a bug there can't hide here. */
 const intersects = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
 
-// The map at a laptop (1280x800) and a phone (390x844) screen: its width in
-// pixels, the label font size, the dot size and the ring round it there
+// The map at a laptop (1280x800), a phone (390x844) and a small phone
+// (360x780) screen: its width in pixels, the label font size, the dot size and the ring round it there
 // (WorldMap.css: --text-sm labels and 20px dots, 12px labels and 14px dots
 // under 600px, a 3.5px ring; hovered, focused or open: scaled 1.15 with a
-// 4.5px ring; keep in step). Label widths are estimated from the name's length,
-// as jsdom draws no text. Pins are nudged apart first, as WorldMap does.
+// 4.5px ring; keep in step). jsdom draws no text, so label widths are summed
+// from a table of Inter's letter widths (textWidth.ts). Pins are nudged apart
+// first, as WorldMap does.
 const screens = [
   { screen: 'laptop', width: 896, font: 14, dot: 20 },
   { screen: 'phone', width: 358, font: 12, dot: 14 },
+  { screen: 'small phone', width: 328, font: 12, dot: 14 },
 ]
 const RING = 3.5
 const HIGHLIGHT = { scale: 1.15, ring: 4.5 }
 
-describe.each(levels.map((l) => [l.id, l] as const))('%s level map', (_id, level) => {
-  const layout = ({ width, font, dot }: (typeof screens)[number]) => {
-    const frame = frameProjection(level.geographies.map((g) => [g.lon, g.lat] as const))
-    const scale = width / MAP_WIDTH
-    const height = MAP_HEIGHT * scale
-    const truth = level.geographies.map(({ lon, lat }) => {
-      const [x, y] = frame([lon, lat])!
-      return { x: x * scale, y: y * scale }
-    })
-    const spots = spreadPins(truth, pinSpacing(dot), width, height)
-    const pins = level.geographies.map(({ name }, i) => ({ name, ...spots[i], w: name.length * font * 0.6, h: font * 1.2 }))
-    return { truth, pins, offsets: placeLabels(pins, width, height, pinSize(dot)) }
-  }
+// Region names are drawn 10 CSS px at any map width (--map-region-size in
+// index.css; keep in step), so in map units they grow as the map narrows.
+// Their widths are estimated at 0.8em a letter, wider than Georgia draws them.
+const REGION_FONT = 10
 
+// Names a level's laptop map must show: the ones placed by hand next to its
+// pins, which a pin or a pin's name would otherwise hide.
+const mustShow: Record<string, string[]> = {
+  medieval: ['Al-Andalus', 'Byzantium', 'Gurjara', 'Kerala'],
+  'early-modern': ['Scotland', 'England', 'Dutch Republic'],
+}
+
+/**
+ * A level's map on a screen, laid out as WorldMap does: pins nudged apart (in
+ * CSS px), then each pin's name and each region name (in map units) placed.
+ */
+function layout(level: (typeof levels)[number], { width, font, dot }: (typeof screens)[number]) {
+  const frame = frameProjection(level.geographies.map((g) => [g.lon, g.lat] as const))
+  const scale = width / MAP_WIDTH
+  const height = MAP_HEIGHT * scale
+  const truth = level.geographies.map(({ lon, lat }) => {
+    const [x, y] = frame([lon, lat])!
+    return { x: x * scale, y: y * scale }
+  })
+  const spots = spreadPins(truth, pinSpacing(dot), width, height)
+  const pins = level.geographies.map(({ name }, i) => ({ name, ...spots[i], w: pinNameWidth(name, font), h: font * 1.2 }))
+  const names = getBaseMap(level.map).labels
+  const size = REGION_FONT / scale
+  const regions = names.map(({ name, lon, lat, alternatives = [] }) => {
+    const [x, y] = frame([lon, lat])!
+    const w = name.length * size * 0.8
+    const others = alternatives.map((spot) => {
+      const [ox, oy] = frame([spot.lon, spot.lat])!
+      return { x: ox, y: oy }
+    })
+    return { x, y, others, box: { x: x - w / 2, y: y - size, w, h: size * 1.2 } }
+  })
+  const placed = layoutMap(pins, regions, MAP_WIDTH, MAP_HEIGHT, scale, pinSize(dot))
+  // Shown region names, in CSS px.
+  const shown = regions.flatMap(({ box }, i) => {
+    const shift = placed.regions[i]
+    return shift ? [{ name: names[i].name, x: (box.x + shift.dx) * scale, y: (box.y + shift.dy) * scale, w: box.w * scale, h: box.h * scale }] : []
+  })
+  return { width, height, truth, pins, offsets: placed.offsets, shown }
+}
+
+describe.each(levels.map((l) => [l.id, l] as const))('%s level map', (_id, level) => {
   it.each(screens)('keeps every two dots apart on a $screen, even with one highlighted', (screen) => {
-    const { pins } = layout(screen)
+    const { pins } = layout(level, screen)
     const rest = screen.dot / 2 + RING
     const lit = (screen.dot / 2 + HIGHLIGHT.ring) * HIGHLIGHT.scale
     const touching = pins.flatMap((a, i) =>
@@ -188,14 +224,14 @@ describe.each(levels.map((l) => [l.id, l] as const))('%s level map', (_id, level
   })
 
   it.each(screens)('keeps every nudged pin over its true spot on a $screen', (screen) => {
-    const { truth, pins } = layout(screen)
+    const { truth, pins } = layout(level, screen)
     const rest = screen.dot / 2 + RING
     const adrift = pins.flatMap((p, i) => (Math.hypot(p.x - truth[i].x, p.y - truth[i].y) >= rest ? [p.name] : []))
     expect(adrift).toEqual([])
   })
 
   it.each(screens)('puts every label clearly nearer its own dot than any other on a $screen', (screen) => {
-    const { pins, offsets } = layout(screen)
+    const { pins, offsets } = layout(level, screen)
     const gap = (b: Box, x: number, y: number) => Math.hypot(Math.max(b.x - x, 0, x - b.x - b.w), Math.max(b.y - y, 0, y - b.y - b.h))
     const misread = pins.flatMap((a, i) => {
       const box = labelBox(a, offsets[i])
@@ -205,13 +241,15 @@ describe.each(levels.map((l) => [l.id, l] as const))('%s level map', (_id, level
     expect(misread).toEqual([])
   })
 
-  it.each(screens)('fits every label without overlap on a $screen', (screen) => {
+  it.each(screens)('fits every label inside the map without overlap on a $screen', (screen) => {
     // A dot's ring counts: a label touching it reads as that pin's.
     const dot = screen.dot + 2 * RING
-    const { pins, offsets } = layout(screen)
+    const { width, height, pins, offsets, shown } = layout(level, screen)
     const boxes = pins.map((pin, i) => labelBox(pin, offsets[i]))
-    const clashes = pins.flatMap((a, i) =>
-      pins.flatMap((b, j) => {
+    const clashes = pins.flatMap((a, i) => [
+      ...(boxes[i].x < 0 || boxes[i].y < 0 || boxes[i].x + boxes[i].w > width || boxes[i].y + boxes[i].h > height ? [`${a.name} label cut`] : []),
+      ...shown.flatMap((region) => (intersects(boxes[i], region) ? [`${a.name} label / ${region.name}`] : [])),
+      ...pins.flatMap((b, j) => {
         if (i === j) return []
         const dotOfB = { x: b.x - dot / 2, y: b.y - dot / 2, w: dot, h: dot }
         return [
@@ -219,66 +257,34 @@ describe.each(levels.map((l) => [l.id, l] as const))('%s level map', (_id, level
           ...(intersects(boxes[i], dotOfB) ? [`${a.name} label / ${b.name} dot`] : []),
         ]
       }),
-    )
+    ])
     expect(clashes).toEqual([])
   })
 })
 
-// Region names are drawn 10 CSS px at any map width (--map-region-size in
-// index.css; keep in step), so in map units they grow as the map narrows.
-// Their widths are estimated from the name's length, like the pin names above.
-const REGION_FONT = 10
-
-// Names a level's laptop map must show: the ones placed by hand next to its
-// pins, which a pin or a pin's name would otherwise hide.
-const mustShow: Record<string, string[]> = {
-  medieval: ['Al-Andalus', 'Byzantium', 'Gurjara', 'Kerala'],
-}
-
 describe.each(levels.map((l) => [l.id, l] as const))('%s level region names', (_id, level) => {
-  it.each(screens)('are whole on a $screen, and at least two show on a laptop', ({ screen, width, font, dot }) => {
-    const frame = frameProjection(level.geographies.map((g) => [g.lon, g.lat] as const))
-    const scale = width / MAP_WIDTH
-    // Pins nudged apart, as WorldMap does.
-    const spots = spreadPins(
-      level.geographies.map(({ lon, lat }) => {
-        const [x, y] = frame([lon, lat])!
-        return { x: x * scale, y: y * scale }
-      }),
-      pinSpacing(dot),
-      width,
-      MAP_HEIGHT * scale,
-    )
-    const pins = level.geographies.map(({ name }, i) => ({ ...spots[i], w: name.length * font * 0.6, h: font * 1.2 }))
-    const names = getBaseMap(level.map).labels
-    const size = REGION_FONT / scale
-    const regions = names.map(({ name, lon, lat }) => {
-      const [x, y] = frame([lon, lat])!
-      const w = name.length * size * 0.8
-      return { x, y, box: { x: x - w / 2, y: y - size, w, h: size * 1.2 } }
-    })
-    const placed = layoutMap(pins, regions, MAP_WIDTH, MAP_HEIGHT, scale, pinSize(dot)).regions
-    const shown = regions.flatMap(({ box }, i) => {
-      const shift = placed[i]
-      return shift ? [{ name: names[i].name, x: box.x + shift.dx, y: box.y + shift.dy, w: box.w, h: box.h }] : []
-    })
+  it.each(screens)('are whole and clear of the pins on a $screen, and at least two show', (screen) => {
+    const dot = screen.dot + 2 * RING
+    const { width, height, pins, shown } = layout(level, screen)
     for (const box of shown) {
       expect(box.x, box.name).toBeGreaterThanOrEqual(0)
-      expect(box.x + box.w, box.name).toBeLessThanOrEqual(MAP_WIDTH)
+      expect(box.x + box.w, box.name).toBeLessThanOrEqual(width)
       expect(box.y, box.name).toBeGreaterThanOrEqual(0)
-      expect(box.y + box.h, box.name).toBeLessThanOrEqual(MAP_HEIGHT)
+      expect(box.y + box.h, box.name).toBeLessThanOrEqual(height)
     }
-    if (screen === 'laptop') {
-      expect(shown.length).toBeGreaterThanOrEqual(2)
-      expect(shown.map((box) => box.name)).toEqual(expect.arrayContaining(mustShow[level.id] ?? []))
-    }
+    const underDots = shown.flatMap((box) => pins.flatMap((p) => (intersects(box, { x: p.x - dot / 2, y: p.y - dot / 2, w: dot, h: dot }) ? [`${box.name} / ${p.name} dot`] : [])))
+    expect(underDots).toEqual([])
+    const overlapping = shown.flatMap((a, i) => shown.slice(i + 1).flatMap((b) => (intersects(a, b) ? [`${a.name} / ${b.name}`] : [])))
+    expect(overlapping).toEqual([])
+    expect(shown.length).toBeGreaterThanOrEqual(2)
+    if (screen.screen === 'laptop') expect(shown.map((box) => box.name)).toEqual(expect.arrayContaining(mustShow[level.id] ?? []))
   })
 })
 
-// A region name marks its region's land: its place is never in the sea.
+// A region name marks its region's land: its place, and each of its other places, is never in the sea.
 describe.each([...new Set(levels.map((l) => l.map))])('%s region names', (mapId) => {
   const land = getBaseMap('ancient-world').shapes
-  it.each(getBaseMap(mapId).labels.map((label) => [label.name, label] as const))('%s sits on land', (_name, { lon, lat }) => {
-    expect(geoContains(land, [lon, lat])).toBe(true)
+  it.each(getBaseMap(mapId).labels.map((label) => [label.name, label] as const))('%s sits on land', (_name, { lon, lat, alternatives = [] }) => {
+    for (const spot of [{ lon, lat }, ...alternatives]) expect(geoContains(land, [spot.lon, spot.lat]), `${spot.lat}, ${spot.lon}`).toBe(true)
   })
 })
