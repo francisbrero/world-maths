@@ -161,10 +161,15 @@ export function placeLabels(nodes: GraphNode[], shapes: EdgeShape[], mode: 'inte
       place.box.left >= 0.5 && place.box.right <= 99.5 && place.box.top >= 0.5 && place.box.bottom <= HEIGHT - 0.5
     // The paper halo round the lettering counts as part of it.
     const halo = (box: Box): Box => ({ left: box.left - 0.6, top: box.top - 0.6, right: box.right + 0.6, bottom: box.bottom + 0.6 })
+    const ringClear = (place: LabelPlace) => nodes.every((other) => other === node || distanceToBox(point(other), place.box) >= TAP_RING)
     const clear = (place: LabelPlace) =>
-      shapes.every((shape) => shape.points.every((p, i) => i === 0 || !segmentHits(shape.points[i - 1], p, halo(place.box)))) &&
-      nodes.every((other) => other === node || distanceToBox(point(other), place.box) >= TAP_RING)
-    places.set(node.id, options.find((o) => fits(o) && clear(o)) ?? options.find(fits) ?? options[0])
+      ringClear(place) &&
+      shapes.every((shape) => shape.points.every((p, i) => i === 0 || !segmentHits(shape.points[i - 1], p, halo(place.box))))
+    // Best: room, no lines, no rings. Then a line under the name rather than a ring over it.
+    places.set(
+      node.id,
+      options.find((o) => fits(o) && clear(o)) ?? options.find((o) => fits(o) && ringClear(o)) ?? options.find(fits) ?? options[0],
+    )
   }
   return places
 }

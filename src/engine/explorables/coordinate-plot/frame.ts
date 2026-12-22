@@ -37,7 +37,7 @@ export const INTERACTIVE_FRAME: PlotFrame = {
 /**
  * Figure: a wider window, x from −7.5 to 7.5 and y from −5 to 5, so the grid fills the 3:2 frame of a story beat
  * or a tap question edge to edge. The point (x, y) sits at 50 + 20x/3 percent across and 50 − 10y percent down.
- * The lettering is sized for a phone, where the frame is about 358px wide: 20 units there is 12px.
+ * The lettering is sized for a phone: a 360px screen shows the frame 328px wide, where 21 units is 11.5px (12.5px on a 390px screen).
  */
 export const FIGURE_FRAME: PlotFrame = {
   width: 600,
@@ -47,7 +47,7 @@ export const FIGURE_FRAME: PlotFrame = {
   yMax: LIMIT,
   ticksX: [-6, -4, -2, 2, 4, 6],
   ticksY: [-4, -2, 2, 4],
-  text: { tick: 20, axis: 22, equation: 22, area: 20 },
+  text: { tick: 21, axis: 22, equation: 22, area: 21 },
 }
 
 export const toSvgX = (frame: PlotFrame, x: number) => frame.width / 2 + x * frame.unit

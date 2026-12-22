@@ -77,6 +77,24 @@ describe('graph-walk labels', () => {
     expect(places.get('south')?.side).toBe('right')
   })
 
+  it('when every side meets a line, still keeps the name off the other rings', () => {
+    // Lines left, right and down from a node near the top, which has no room above it.
+    const star: GraphNode[] = [
+      { id: 'hub', x: 50, y: 12, label: 'Hub' },
+      // Close enough below that a name under the hub would sit in this dot's ring.
+      { id: 'down', x: 50, y: 38 },
+      { id: 'left', x: 20, y: 12 },
+      { id: 'right', x: 80, y: 12 },
+    ]
+    const lines: GraphEdge[] = [
+      ['hub', 'down'],
+      ['hub', 'left'],
+      ['hub', 'right'],
+    ]
+    const place = placeLabels(star, edgeShapes(star, lines), 'figure').get('hub') as LabelPlace
+    for (const node of star) expect(reach(point(node), place), node.id).toBeGreaterThan(TAP_RING)
+  })
+
   it('keeps a labelSide the content sets, at the figure gap', () => {
     const set = nodes.map((node) => (node.id === 'island' ? { ...node, labelSide: 'left' as const } : node))
     const place = placeLabels(set, edgeShapes(set, bridges), 'figure').get('island')

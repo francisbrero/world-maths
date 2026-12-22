@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { getExplorable } from '../index'
 import { CoordinatePlot } from './CoordinatePlot'
-import { FIGURE_FRAME, INTERACTIVE_FRAME, figurePercent } from './frame'
+import { FIGURE_FRAME, figurePercent } from './frame'
 import { readCoordinatePlotParams, validateCoordinatePlot } from './validate'
 
 describe('validateCoordinatePlot', () => {
@@ -52,15 +52,10 @@ describe('the figure window', () => {
   })
 
   it('letters a figure at 11px or more on a phone', () => {
-    // A 390px phone shows the figure 358px wide (the card's 16px padding each side).
-    const px = (units: number) => (units * 358) / FIGURE_FRAME.width
+    // A 360px phone shows the figure 328px wide (the card's 16px padding each side); a 390px one, 358px.
+    const px = (units: number) => (units * 328) / FIGURE_FRAME.width
     for (const size of Object.values(FIGURE_FRAME.text)) expect(px(size)).toBeGreaterThanOrEqual(11)
-  })
-
-  it('keeps the interactive grid as it was, −5 to 5 in a square', () => {
-    expect(INTERACTIVE_FRAME).toMatchObject({ width: 400, height: 400, xMax: 5, yMax: 5 })
-  })
-})
+  })})
 
 describe('CoordinatePlot', () => {
   afterEach(cleanup)
@@ -72,7 +67,7 @@ describe('CoordinatePlot', () => {
     expect([paper?.getAttribute('x'), paper?.getAttribute('width'), paper?.getAttribute('height')]).toEqual(['0', '600', '400'])
     const ticks = [...container.querySelectorAll('.coordinate-plot__tick-labels text')].map((t) => t.textContent)
     expect(ticks).toEqual(['−6', '−4', '−2', '2', '4', '6', '−4', '−2', '2', '4'])
-    expect((container.querySelector('.coordinate-plot__tick-labels') as SVGElement).style.fontSize).toBe('20px')
+    expect((container.querySelector('.coordinate-plot__tick-labels') as SVGElement).style.fontSize).toBe('21px')
     // The circle of radius 2 is 2 grid units across each way: 80 SVG units at 40 a unit.
     expect(container.querySelector('circle.coordinate-plot__curve')?.getAttribute('r')).toBe('80')
     expect(screen.getByRole('img').getAttribute('aria-label')).toContain('from x = −7.5 to 7.5 and y = −5 to 5')

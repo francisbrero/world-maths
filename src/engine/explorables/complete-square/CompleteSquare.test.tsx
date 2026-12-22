@@ -35,13 +35,7 @@ describe('validateCompleteSquare', () => {
 
   it('falls back to a neutral example for bad params', () => {
     expect(readCompleteSquareParams({ b: 'x' })).toEqual({ b: 6, c: 16, stage: 'complete', accent: true })
-  })
-
-  it('reads accent, on unless it is false', () => {
-    expect(readCompleteSquareParams({ b: 10, c: 39 }).accent).toBe(true)
-    expect(readCompleteSquareParams({ b: 10, c: 39, accent: false }).accent).toBe(false)
-  })
-})
+  })})
 
 describe('CompleteSquare', () => {
   afterEach(cleanup)

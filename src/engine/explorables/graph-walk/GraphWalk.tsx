@@ -175,7 +175,7 @@ function GraphWalkView({
           const canStart = interactive && status === 'unstarted'
           const deg = degree.get(node.id) ?? 0
           const labelAt = labels.get(node.id)
-          const side = labelAt?.side ?? 'above'
+          const side = labelAt?.side ?? (node.y < 50 ? 'above' : 'below')
           // The badge sits on a corner the label doesn't use.
           const badge = { x: side === 'right' ? x - 3.8 : x + 3.8, y: side === 'above' ? y + 3.8 : y - 3.8 }
           return (
