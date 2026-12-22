@@ -1,0 +1,23 @@
+import type { CSSProperties } from 'react'
+import { textWidth } from './fit'
+
+export interface FormulaProps {
+  text: string
+  caption?: string
+}
+
+/** Unicode maths set large in Fraunces between two fine rules, with an optional caption under it. */
+export function Formula({ text, caption }: FormulaProps) {
+  // Type size in hundredths of the frame's width: as large as fits 84% of it on one line, at most 11.
+  const fit = Math.max(4.5, Math.min(11, 84 / textWidth(text)))
+  return (
+    <div className="visual__formula" style={{ '--fit': fit.toFixed(2) } as CSSProperties}>
+      <svg className="visual__backdrop" viewBox="0 0 600 400" aria-hidden="true">
+        <path className="visual__rule" d="M70 56 H530 M70 344 H530" />
+        <path className="visual__diamond" d="M300 50 l6 6 l-6 6 l-6 -6 Z M300 338 l6 6 l-6 6 l-6 -6 Z" />
+      </svg>
+      <p className="visual__formula-text">{text}</p>
+      {caption && <p className="visual__caption">{caption}</p>}
+    </div>
+  )
+}

@@ -46,6 +46,17 @@ type TapQuestion      = QuestionBase & { type: 'tap'; figure: { widget: Explorab
 
 Every widget kind takes `mode: 'interactive' | 'figure'` and `params`. Figure mode draws a still, representative state with no controls, for beats and tap questions.
 
+### Visuals (src/engine/visuals)
+
+`<Visual visual alt place? />` draws any `Visual` in one 3:2 frame at the card's width, as one image named by the beat's `alt`. A `map-inset` needs `place` (the level's `map` and the geography's `lat`, `lon` and `name`). `validateVisual(value, path, fail)` checks one visual, for the level validator to call on each beat's `visual`. Limits keep the lettering readable on a phone:
+
+- artifact: 1 to 5 `lines`; the `title` and each line at most 32 characters. Write each line as it should break: lines never wrap.
+- portrait: `name` and `years` at most 40 characters each (a long name goes on two lines).
+- formula: `text` at most 40 characters, `caption` at most 100.
+- quote: `text` at most 200 characters, `by` at most 100.
+
+To see every kind, run `npm run dev` and open `/visuals.html` (`/visuals.html?longest` for the longest text allowed).
+
 ## Widget catalogue (ExplorableKind)
 
 Each widget lives in `src/engine/explorables/<kind>/` and is registered in `src/engine/explorables/index.ts`. An unknown kind renders a neutral placeholder, never a crash. Params below are the contract; widgets may add optional params.

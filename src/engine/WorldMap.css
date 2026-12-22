@@ -30,9 +30,11 @@
 }
 
 /* Map paint. Each theme sets the colours from the --map-* tokens in index.css;
-   the rules below draw with them. The modern theme is a quiet atlas (soft
+   the rules below draw with them, and so do the map insets of story beats
+   (src/engine/visuals/Visual.css). The modern theme is a quiet atlas (soft
    grey-blue sea, paper land, fine borders) so the pins carry the colour. */
-.world-map {
+.world-map,
+.visual__map {
   --map-sea: var(--map-modern-sea);
   --map-sea-edge: var(--map-modern-sea-edge);
   --map-land: var(--map-modern-land);
@@ -42,7 +44,8 @@
 }
 
 /* The ancient theme: a parchment map of the land with no modern borders. */
-.world-map[data-theme='ancient'] {
+.world-map[data-theme='ancient'],
+.visual__map[data-theme='ancient'] {
   --map-sea: var(--map-ancient-sea);
   --map-sea-edge: var(--map-ancient-ink);
   --map-land: var(--map-ancient-land);
@@ -52,7 +55,8 @@
 
 /* The medieval theme: vellum land drawn in brown ink, region names in red
    like a manuscript's rubrics, no graticule. */
-.world-map[data-theme='medieval'] {
+.world-map[data-theme='medieval'],
+.visual__map[data-theme='medieval'] {
   --map-sea: var(--map-medieval-sea);
   --map-sea-edge: var(--map-medieval-ink);
   --map-land: var(--map-medieval-land);
@@ -63,7 +67,8 @@
 
 /* The early modern theme: an engraved sea chart, pale blue sea, cream land
    and dark ink, with a graticule. */
-.world-map[data-theme='early-modern'] {
+.world-map[data-theme='early-modern'],
+.visual__map[data-theme='early-modern'] {
   --map-sea: var(--map-early-modern-sea);
   --map-sea-edge: var(--map-early-modern-ink);
   --map-land: var(--map-early-modern-land);
