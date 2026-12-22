@@ -1,0 +1,182 @@
+.complete-square {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.complete-square__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-display);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.complete-square__square {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 2;
+}
+
+.complete-square__half rect,
+rect.complete-square__half {
+  fill: var(--color-accent-soft);
+  stroke: var(--color-ink);
+  stroke-width: 2;
+}
+
+.complete-square__corner rect {
+  fill: var(--color-accent);
+  stroke: var(--color-ink);
+  stroke-width: 2;
+}
+
+.complete-square__piece {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: transform 450ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.complete-square__piece[data-draggable='true'] {
+  cursor: grab;
+  touch-action: none;
+}
+
+.complete-square__piece[data-draggable='true'] rect {
+  stroke: var(--color-accent-strong);
+  stroke-width: 2.5;
+}
+
+.complete-square__piece[data-dragging='true'] {
+  cursor: grabbing;
+  transition: none;
+}
+
+.complete-square__piece[data-dragging='true'] rect {
+  filter: drop-shadow(0 4px 6px rgb(74 52 24 / 0.25));
+}
+
+.complete-square__target {
+  fill: none;
+  stroke: var(--color-ink-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+}
+
+.complete-square__outline {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 4;
+  animation: complete-square-settle 500ms ease-out;
+}
+
+.complete-square__area,
+.complete-square__side,
+.complete-square__missing,
+.complete-square__caption {
+  fill: var(--color-ink);
+  pointer-events: none;
+}
+
+.complete-square__area {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.complete-square__area--corner {
+  fill: var(--color-on-accent);
+  font-weight: 600;
+}
+
+.complete-square__follow {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: transform 450ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.complete-square[data-mode='interactive'] .complete-square__piece[data-dragging='true'] ~ .complete-square__follow {
+  transition: none;
+}
+
+.complete-square__side {
+  font-size: 15px;
+  fill: var(--color-ink-muted);
+}
+
+.complete-square__side--total {
+  fill: var(--color-accent-strong);
+  font-weight: 600;
+}
+
+.complete-square__missing {
+  font-size: 18px;
+  fill: var(--color-ink-muted);
+}
+
+.complete-square__caption {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.complete-square__working {
+  min-height: 2.5em;
+}
+
+.complete-square__equation,
+.complete-square__steps {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+
+.complete-square__steps {
+  display: grid;
+  gap: var(--space-1);
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-lg);
+}
+
+.complete-square__steps li[data-answer='true'] {
+  color: var(--color-accent-strong);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.complete-square__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.complete-square__instruction {
+  font-size: var(--text-base);
+  color: var(--color-ink-muted);
+}
+
+.complete-square__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes complete-square-settle {
+  from {
+    stroke-width: 0;
+  }
+}
+
+/* Figure mode draws in a 3:2 viewBox, so at full width it fills a story beat's 3:2 frame exactly. */
+.complete-square[data-mode='figure'] {
+  display: block;
+  width: 100%;
+}

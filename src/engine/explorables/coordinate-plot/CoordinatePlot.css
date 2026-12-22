@@ -1,0 +1,155 @@
+.coordinate-plot {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.coordinate-plot__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-display);
+}
+
+.coordinate-plot__paper {
+  fill: var(--color-surface);
+}
+
+.coordinate-plot__frame {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-width: 1.5;
+}
+
+.coordinate-plot__grid {
+  stroke: var(--color-line);
+  stroke-width: 1;
+}
+
+.coordinate-plot__axis {
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+}
+
+.coordinate-plot__tick-labels text,
+.coordinate-plot__axis-name {
+  font-size: 13px;
+  fill: var(--color-ink-muted);
+  /* A paper halo, so a curve or a bound passing behind a number leaves it readable. */
+  paint-order: stroke;
+  stroke: var(--color-surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.coordinate-plot__axis-name {
+  font-size: 15px;
+  font-style: italic;
+  fill: var(--color-ink);
+}
+
+.coordinate-plot__curve {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.coordinate-plot__curve[data-area='true'] {
+  fill: color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+
+.coordinate-plot__centre {
+  fill: var(--color-ink);
+}
+
+.coordinate-plot__area-above {
+  fill: color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+
+.coordinate-plot__hatch {
+  stroke: var(--color-ink-muted);
+  stroke-width: 1.5;
+}
+
+.coordinate-plot__bound {
+  stroke: var(--color-ink-muted);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.coordinate-plot__label rect {
+  fill: var(--color-surface);
+  stroke: var(--color-line);
+}
+
+.coordinate-plot__label text {
+  font-size: 15px;
+  fill: var(--color-ink);
+}
+
+.coordinate-plot__label text[data-line='equation'] {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.coordinate-plot__readout {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.coordinate-plot__equation {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+.coordinate-plot__area-text {
+  font-size: var(--text-base);
+  color: var(--color-ink);
+}
+
+.coordinate-plot__note {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.coordinate-plot__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3) var(--space-5);
+}
+
+.coordinate-plot__field {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-base);
+  color: var(--color-ink);
+}
+
+.coordinate-plot__field em {
+  font-family: var(--font-display);
+  font-style: normal;
+}
+
+.coordinate-plot__field strong {
+  font-family: var(--font-display);
+  color: var(--color-accent-strong);
+}
+
+.coordinate-plot__field input[type='range'] {
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+/* Figure mode draws in a 3:2 viewBox, so at full width it fills a story beat's 3:2 frame exactly. */
+.coordinate-plot[data-mode='figure'] {
+  display: block;
+  width: 100%;
+}
