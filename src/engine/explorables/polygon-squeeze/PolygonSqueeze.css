@@ -1,0 +1,249 @@
+.polygon-squeeze {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  width: 100%;
+  color: var(--color-ink);
+}
+
+.polygon-squeeze[data-mode='figure'] {
+  display: block;
+  height: 100%;
+}
+
+.polygon-squeeze__drawing,
+.polygon-squeeze__line {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.polygon-squeeze[data-mode='figure'] .polygon-squeeze__drawing {
+  height: 100%;
+}
+
+.polygon-squeeze__lens .polygon-squeeze__outside,
+.polygon-squeeze__lens .polygon-squeeze__circle {
+  fill: none;
+}
+
+.polygon-squeeze__lens-glass {
+  fill: var(--color-surface);
+}
+
+.polygon-squeeze__lens-rim {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+}
+
+.polygon-squeeze__spot {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.25;
+}
+
+.polygon-squeeze__leader {
+  stroke: var(--color-ink);
+  stroke-width: 1;
+}
+
+.polygon-squeeze__lens-label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  fill: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.polygon-squeeze__outside {
+  fill: var(--color-accent-soft);
+  stroke: var(--color-ink-muted);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.polygon-squeeze__circle {
+  fill: var(--color-surface);
+  stroke: var(--color-accent);
+  stroke-width: 2.5;
+}
+
+.polygon-squeeze__inside {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.polygon-squeeze__diameter {
+  stroke: var(--color-ink-muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.polygon-squeeze__diameter-label,
+.polygon-squeeze__caption,
+.polygon-squeeze__tick-label,
+.polygon-squeeze__pi-label {
+  font-family: var(--font-display);
+  fill: var(--color-ink);
+}
+
+.polygon-squeeze__diameter-label {
+  font-size: 14px;
+  fill: var(--color-ink-muted);
+}
+
+.polygon-squeeze__caption {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.polygon-squeeze__axis,
+.polygon-squeeze__tick {
+  stroke: var(--color-ink);
+  stroke-width: 1;
+}
+
+.polygon-squeeze__tick-label {
+  font-size: 12px;
+  fill: var(--color-ink-muted);
+}
+
+.polygon-squeeze__bracket {
+  fill: var(--color-accent-soft);
+  stroke: var(--color-ink);
+  stroke-width: 1;
+  transition:
+    x 200ms ease,
+    width 200ms ease;
+}
+
+.polygon-squeeze__pi {
+  stroke: var(--color-accent);
+  stroke-width: 2.5;
+}
+
+.polygon-squeeze__pi-label {
+  font-size: 16px;
+  font-style: italic;
+  fill: var(--color-accent-strong);
+}
+
+.polygon-squeeze__readout {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.polygon-squeeze__sides {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+.polygon-squeeze__sides strong {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.polygon-squeeze__legend {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.polygon-squeeze__legend div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: var(--space-1);
+}
+
+.polygon-squeeze__legend dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-ink-muted);
+}
+
+.polygon-squeeze__legend dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-variant-numeric: tabular-nums;
+}
+
+.polygon-squeeze__swatch {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  border-top: 2px solid var(--color-ink);
+}
+
+.polygon-squeeze__swatch[data-line='circle'] {
+  border-top: 3px solid var(--color-accent);
+}
+
+.polygon-squeeze__swatch[data-line='outside'] {
+  border-top: 2px solid var(--color-ink-muted);
+}
+
+.polygon-squeeze__settled {
+  font-size: var(--text-base);
+}
+
+.polygon-squeeze__settled mark {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+  font-family: var(--font-display);
+  font-weight: 600;
+  padding: 0 0.2em;
+  border-radius: var(--radius-sm);
+}
+
+.polygon-squeeze__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.polygon-squeeze__controls {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.polygon-squeeze__label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.polygon-squeeze__slider-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.polygon-squeeze__slider {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  accent-color: var(--color-accent);
+}
+
+.polygon-squeeze__marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.polygon-squeeze__marks .button {
+  min-width: 44px;
+  min-height: 36px;
+  font-variant-numeric: tabular-nums;
+}

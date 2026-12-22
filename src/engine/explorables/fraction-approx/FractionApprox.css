@@ -1,0 +1,185 @@
+.fraction-approx {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  width: 100%;
+  color: var(--color-ink);
+}
+
+.fraction-approx[data-mode='figure'] {
+  display: block;
+  height: 100%;
+}
+
+.fraction-approx__chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fraction-approx[data-mode='figure'] .fraction-approx__chart {
+  height: 100%;
+}
+
+.fraction-approx__chart[data-pickable] {
+  cursor: pointer;
+  /* Sideways drags pick a bar; up and down still scroll the page. */
+  touch-action: pan-y;
+}
+
+.fraction-approx__bar {
+  fill: var(--color-line);
+}
+
+.fraction-approx__bar[data-kind='record'] {
+  fill: var(--color-ink-muted);
+}
+
+.fraction-approx__bar[data-kind='current'] {
+  fill: var(--color-accent);
+}
+
+.fraction-approx__grid {
+  stroke: var(--color-line);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.fraction-approx__axis {
+  stroke: var(--color-ink);
+  stroke-width: 1;
+}
+
+.fraction-approx__tick,
+.fraction-approx__axis-title,
+.fraction-approx__mark {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.fraction-approx__tick {
+  font-size: 12px;
+  fill: var(--color-ink-muted);
+}
+
+.fraction-approx__axis-title {
+  font-size: 12px;
+  font-style: italic;
+  fill: var(--color-ink-muted);
+}
+
+.fraction-approx__mark {
+  font-size: 13px;
+  fill: var(--color-ink);
+}
+
+.fraction-approx__mark[data-kind='current'] {
+  font-size: 15px;
+  font-weight: 600;
+  fill: var(--color-accent-strong);
+}
+
+.fraction-approx__readout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+}
+
+.fraction-approx__fraction {
+  display: inline-grid;
+  justify-items: center;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.fraction-approx__fraction span:first-child {
+  border-bottom: 2px solid var(--color-ink);
+  padding: 0 var(--space-1);
+}
+
+.fraction-approx__values {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.fraction-approx__values div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: var(--space-1);
+}
+
+.fraction-approx__values dt {
+  color: var(--color-ink-muted);
+}
+
+.fraction-approx__values dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-variant-numeric: tabular-nums;
+}
+
+.fraction-approx__digits mark {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+
+.fraction-approx__note {
+  grid-column: 1 / -1;
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.fraction-approx__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.fraction-approx__controls {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.fraction-approx__label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.fraction-approx__slider-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.fraction-approx__slider {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  accent-color: var(--color-accent);
+}
+
+.fraction-approx__jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.fraction-approx__jumps .button {
+  min-height: 36px;
+  font-variant-numeric: tabular-nums;
+}

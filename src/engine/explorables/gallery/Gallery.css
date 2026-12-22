@@ -1,0 +1,35 @@
+.gallery {
+  padding: var(--space-5) var(--space-4);
+}
+
+.gallery__kind {
+  margin-bottom: var(--space-7);
+}
+
+.gallery__modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  align-items: flex-start;
+}
+
+.gallery__frame {
+  /* The card's text column: about 448px wide on a laptop, the screen on a phone. */
+  width: min(448px, 100%);
+  margin: 0;
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+
+.gallery__frame[data-mode='figure'] .gallery__widget {
+  /* A story beat's visual box. */
+  height: 260px;
+}
+
+.gallery__frame figcaption {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
