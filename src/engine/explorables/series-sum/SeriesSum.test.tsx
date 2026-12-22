@@ -57,6 +57,9 @@ describe('SeriesSum', () => {
     expect(screen.queryAllByRole('button')).toHaveLength(0)
     expect(screen.queryByRole('slider')).toBeNull()
     expect(container.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true')
+    // 3:2, the figure frame's shape, so tap hotspots line up with the drawing.
+    const [, , width, height] = (container.querySelector('svg')?.getAttribute('viewBox') ?? '').split(' ').map(Number)
+    expect(width / height).toBeCloseTo(1.5)
     expect(container.querySelector('.series-sum__path')?.getAttribute('points')?.split(' ')).toHaveLength(12)
   })
 

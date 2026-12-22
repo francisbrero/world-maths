@@ -27,7 +27,7 @@ export function SignedNumbers({ params, mode, onInteract }: ExplorableProps) {
     const example = typed.example ?? defaultExample(typed.range)
     return (
       <div className="signed-numbers" data-mode="figure">
-        <NumberLine range={typed.range} value={apply(example.start, example.operation, example.amount)} hop={example} />
+        <NumberLine range={typed.range} value={apply(example.start, example.operation, example.amount)} hop={example} figure />
       </div>
     )
   }

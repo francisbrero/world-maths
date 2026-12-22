@@ -7,8 +7,9 @@ import { validateSeriesSum } from './validate'
 import './SeriesSum.css'
 
 const WIDTH = 320
-const HEIGHT = 210
-const PLOT = { left: 44, right: 280, top: 44, bottom: 172 }
+/** 3:2, the shape of the figure frame, so a figure fills it exactly. */
+const HEIGHT = (WIDTH * 2) / 3
+const PLOT = { left: 44, right: 280, top: 46, bottom: 174 }
 /** The figure shows this many terms (or maxTerms, if fewer). */
 const FIGURE_TERMS = 12
 /** The x axis always spans at least this many terms, so the first steps aren't stretched. */

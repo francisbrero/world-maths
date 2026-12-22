@@ -248,7 +248,21 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* A figure is a still drawing. */
+/* A figure is a still drawing that fits its frame: the whole of a fixed-size
+   frame (the drawing centred, never cropped), or the frame's width when its
+   height is free. */
+.sequence-grower[data-mode='figure'] {
+  display: block;
+  height: 100%;
+}
+
+.sequence-grower[data-mode='figure'] .sequence-grower__svg {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
 .sequence-grower[data-mode='figure'] * {
   animation: none !important;
   transition: none !important;

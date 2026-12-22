@@ -67,6 +67,9 @@ describe('SignedNumbers', () => {
     const { container } = render(<SignedNumbers params={{ range: [-10, 10] }} mode="figure" />)
     expect(screen.queryAllByRole('button')).toHaveLength(0)
     expect(container.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true')
+    // 3:2, the figure frame's shape, so tap hotspots line up with the drawing.
+    const [, , width, height] = (container.querySelector('svg')?.getAttribute('viewBox') ?? '').split(' ').map(Number)
+    expect(width / height).toBeCloseTo(1.5)
     // The default hop: 5 + (−10) = −5.
     expect(container.querySelectorAll('.signed-numbers__token[data-kind="debt"]')).toHaveLength(5)
     expect(container.querySelector('.signed-numbers__marker text')?.textContent).toBe(`${M}5`)

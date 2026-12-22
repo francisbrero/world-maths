@@ -1,5 +1,7 @@
+import { HEIGHT } from './layout'
+
 /**
- * The river for backdrop 'konigsberg', drawn in the widget's 100 x 70 box: one
+ * The river for backdrop 'konigsberg', drawn in a 100 x 70 box and squeezed to the widget's 100 x 66.7: one
  * stream from the west splits around an island, joins again, then forks into
  * two arms with a second piece of land between them. Four pieces of land: the
  * north bank, the south bank, the island and the land between the arms. The
@@ -7,7 +9,7 @@
  */
 export function KonigsbergBackdrop() {
   return (
-    <g className="graph-walk__backdrop" aria-hidden="true">
+    <g className="graph-walk__backdrop" aria-hidden="true" transform={`scale(1 ${HEIGHT / 70})`}>
       <rect className="graph-walk__land" x="0" y="0" width="100" height="70" />
       <g className="graph-walk__water-edge">
         <path d="M -2 35 L 22 35" strokeWidth="9.6" />

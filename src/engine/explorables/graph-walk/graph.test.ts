@@ -130,7 +130,7 @@ describe('graph maths', () => {
     expect(shapes[0].d).toContain(' Q ')
     expect(shapes[4].d).toContain(' L ')
     // The twins' middles sit either side of the straight line's middle.
-    const straight = { x: (40 + 35) / 2, y: ((12 + 50) * 0.7) / 2 }
+    const straight = { x: (40 + 35) / 2, y: ((12 + 50) * (2 / 3)) / 2 }
     expect((shapes[0].mid.x + shapes[1].mid.x) / 2).toBeCloseTo(straight.x)
     expect((shapes[0].mid.y + shapes[1].mid.y) / 2).toBeCloseTo(straight.y)
   })

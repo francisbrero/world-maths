@@ -14,12 +14,15 @@ export function NumberLine({
   value,
   hop,
   hopKey,
+  figure = false,
 }: {
   range: [number, number]
   value: number
   hop: Step | null
   /** Changes on every new hop, so its arrow draws again. */
   hopKey?: number
+  /** Draw it 3:2, the shape of the figure frame, with the line centred in it. */
+  figure?: boolean
 }) {
   const unit = (RIGHT - LEFT) / (max - min)
   const x = (v: number) => LEFT + (v - min) * unit
@@ -46,8 +49,8 @@ export function NumberLine({
     }
   }
 
-  return (
-    <svg className="signed-numbers__svg" viewBox={`0 0 ${WIDTH} ${LINE_HEIGHT}`} aria-hidden="true">
+  const content = (
+    <>
       {arc}
       {tokens.map((position) => (
         <g
@@ -93,6 +96,21 @@ export function NumberLine({
       <text className="signed-numbers__side" x={RIGHT + 8} y={LINE_HEIGHT - 4} textAnchor="end">
         fortunes →
       </text>
+    </>
+  )
+  if (figure) {
+    const height = (WIDTH * 2) / 3
+    return (
+      <svg className="signed-numbers__svg" viewBox={`0 0 ${WIDTH} ${height}`} aria-hidden="true">
+        <svg width={WIDTH} height={height} viewBox={`0 0 ${WIDTH} ${LINE_HEIGHT}`}>
+          {content}
+        </svg>
+      </svg>
+    )
+  }
+  return (
+    <svg className="signed-numbers__svg" viewBox={`0 0 ${WIDTH} ${LINE_HEIGHT}`} aria-hidden="true">
+      {content}
     </svg>
   )
 }

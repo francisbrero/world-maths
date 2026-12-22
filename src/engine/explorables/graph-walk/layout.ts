@@ -1,7 +1,7 @@
 import type { GraphEdge, GraphNode } from './graph'
 
-/** The drawing is 100 wide and HEIGHT tall; node y (0 to 100) is scaled to it. */
-export const HEIGHT = 70
+/** The drawing is 100 wide and HEIGHT tall (3:2, the figure frame's shape); node y (0 to 100) is scaled to it. */
+export const HEIGHT = 200 / 3
 /** Gap between twin edges joining the same two nodes. */
 const SPREAD = 7
 

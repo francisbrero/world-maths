@@ -14,6 +14,8 @@ import {
   type SequenceKind,
 } from './sequences'
 import { validateSequenceGrower } from './validate'
+
+const FIGURE_HEIGHT = (WIDTH * 2) / 3
 import './SequenceGrower.css'
 
 interface Readout {
@@ -117,16 +119,22 @@ function SequenceGrowerView({
     setStep(Math.max(1, Math.min(terms, next)))
   }
 
-  const svg = (
+  const svg = interactive ? (
     <svg
       className="sequence-grower__svg"
       viewBox={`0 0 ${WIDTH} ${drawing.height}`}
       data-sequence={kind}
-      role={interactive ? 'img' : undefined}
-      aria-label={interactive ? drawing.description : undefined}
-      aria-hidden={interactive ? undefined : true}
+      role="img"
+      aria-label={drawing.description}
     >
       {drawing.content}
+    </svg>
+  ) : (
+    // A figure is 3:2, the shape of the figure frame, with the picture centred in it.
+    <svg className="sequence-grower__svg" viewBox={`0 0 ${WIDTH} ${FIGURE_HEIGHT}`} data-sequence={kind} aria-hidden="true">
+      <svg width={WIDTH} height={FIGURE_HEIGHT} viewBox={`0 0 ${WIDTH} ${drawing.height}`}>
+        {drawing.content}
+      </svg>
     </svg>
   )
 

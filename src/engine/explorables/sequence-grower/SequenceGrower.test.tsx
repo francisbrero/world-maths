@@ -72,6 +72,9 @@ describe('SequenceGrower', () => {
     const { container } = render(<SequenceGrower params={{ sequence: 'fibonacci', terms: 7 }} mode="figure" />)
     expect(screen.queryAllByRole('button')).toHaveLength(0)
     expect(container.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true')
+    // 3:2, the figure frame's shape, so tap hotspots line up with the drawing.
+    const [, , width, height] = (container.querySelector('svg')?.getAttribute('viewBox') ?? '').split(' ').map(Number)
+    expect(width / height).toBeCloseTo(1.5)
     expect(container.querySelectorAll('.sequence-grower__square')).toHaveLength(7)
   })
 

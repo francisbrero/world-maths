@@ -208,7 +208,21 @@
   font-size: var(--text-sm);
 }
 
-/* A figure is a still drawing. */
+/* A figure is a still drawing that fits its frame: the whole of a fixed-size
+   frame (the drawing centred, never cropped), or the frame's width when its
+   height is free. */
+.signed-numbers[data-mode='figure'] {
+  display: block;
+  height: 100%;
+}
+
+.signed-numbers[data-mode='figure'] .signed-numbers__svg {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
 .signed-numbers[data-mode='figure'] * {
   animation: none !important;
   transition: none !important;
