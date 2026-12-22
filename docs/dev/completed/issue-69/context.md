@@ -10,6 +10,8 @@
 - Facts beyond eras.md's sources: Rhind opening words and the 4 extra problem numbers (Wikipedia, Rhind Mathematical Papyrus); radius 3,438 for Aryabhata's table (Wikipedia, Āryabhaṭa's sine table); jya → jiba → jaib → sinus (MacTutor, Trigonometric functions); Archimedes starting from hexagons (Measurement of a Circle, Prop. 3). decided by: default
 
 ## Gates
+- PR: https://github.com/francisbrero/world-maths/pull/85 (rebased on origin/main after #83 and #84; npm run verify: pass, 65 files, 865 tests, build ok)
+- Engine diff: `git diff --stat origin/main...HEAD -- src/engine` empty
 - Plan review: skipped (content only, short plan)
 - Gate 1 / Gate 3: not asked (background run; decisions listed for the PR)
 - Tracker: GitHub only
