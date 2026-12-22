@@ -1,6 +1,6 @@
 # Plan for #65: complete-square, log-scale, coordinate-plot, probability-sim
 
-Size: L (four widgets, about 1,400 production lines in 17 files under src/engine/explorables/). Plan review skipped: background session, short plan (CLAUDE.md).
+Size: L (four widgets; measured 2738 production lines including CSS, 775 test lines, under src/engine/explorables/). Plan review skipped: background session, short plan (CLAUDE.md).
 
 - One folder per widget under `src/engine/explorables/<kind>/`: the component (`ExplorableProps`), its CSS, `validate.ts`
   (the catalogue params plus optional extras, and a `read…Params` that falls back to a neutral example so a bad file never
