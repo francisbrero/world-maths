@@ -7,19 +7,27 @@ import { validateCoordinatePlot } from './coordinate-plot/validate'
 import { diagonalArgument } from './diagonal-argument'
 import { ellipticCurve } from './elliptic-curve'
 import { fermatSearch } from './fermat-search'
+import { fractionApprox } from './fraction-approx'
 import { LogScale } from './log-scale/LogScale'
 import { validateLogScale } from './log-scale/validate'
+import { numberBases } from './number-bases'
 import { Placeholder } from './Placeholder'
+import { polygonSqueeze } from './polygon-squeeze'
 import { ProbabilitySim } from './probability-sim/ProbabilitySim'
 import { validateProbabilitySim } from './probability-sim/validate'
 import { symmetryShuffle } from './symmetry-shuffle'
 import { turingMachine } from './turing-machine'
+import { unitCircle } from './unit-circle'
 import type { ExplorableDefinition, ExplorableKind } from './types'
 
 export * from './types'
 
 // One line per implemented widget, in catalogue order. Each widget lives in ./<kind>/.
 export const explorables: Partial<Record<ExplorableKind, ExplorableDefinition>> = {
+  'polygon-squeeze': polygonSqueeze,
+  'fraction-approx': fractionApprox,
+  'unit-circle': unitCircle,
+  'number-bases': numberBases,
   'complete-square': { component: CompleteSquare, validate: validateCompleteSquare },
   'log-scale': { component: LogScale, validate: validateLogScale },
   'coordinate-plot': { component: CoordinatePlot, validate: validateCoordinatePlot },

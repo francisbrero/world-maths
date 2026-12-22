@@ -1,0 +1,229 @@
+.number-bases {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  width: 100%;
+  color: var(--color-ink);
+  container-type: inline-size;
+}
+
+.number-bases[data-mode='figure'] {
+  display: block;
+  height: 100%;
+}
+
+.number-bases__figure {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.number-bases__controls {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.number-bases__label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.number-bases__input-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.number-bases__input {
+  flex: 1;
+  /* No intrinsic width: the row decides, so the buttons always fit. */
+  width: 0;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.number-bases__input[aria-invalid] {
+  border-color: var(--color-danger);
+}
+
+.number-bases__hint {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.number-bases__hint[data-error] {
+  color: var(--color-danger);
+}
+
+.number-bases__systems {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.number-bases__system {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  align-items: center;
+  gap: 0 var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.number-bases__name {
+  grid-row: span 2;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* In a narrow column the name goes above the number. */
+@container (max-width: 400px) {
+  .number-bases__system {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .number-bases__name {
+    grid-row: auto;
+    margin-bottom: var(--space-1);
+  }
+}
+
+.number-bases__shown {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+}
+
+.number-bases__glyphs {
+  display: block;
+  height: 34px;
+  max-width: 100%;
+}
+
+.number-bases__glyphs path,
+.number-bases__glyphs line,
+.number-bases__glyphs ellipse,
+.number-bases__glyphs circle,
+.number-bases__figure path,
+.number-bases__figure line:not(.number-bases__fig-rule),
+.number-bases__figure ellipse,
+.number-bases__figure circle {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.number-bases__wedges path,
+.number-bases [data-fill] {
+  fill: var(--color-ink);
+}
+
+.number-bases__wedges path {
+  stroke-width: 0.8;
+}
+
+.number-bases__empty {
+  fill: none;
+  stroke: var(--color-ink-muted);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.number-bases__text {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.number-bases__text[data-none] {
+  color: var(--color-ink-muted);
+}
+
+.number-bases__text .number-bases__place + .number-bases__place {
+  margin-left: 0.04em;
+}
+
+.number-bases__group + .number-bases__group {
+  margin-left: 0.4em;
+}
+
+.number-bases__reading {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.number-bases__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.number-bases__fig-name {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  fill: var(--color-ink-muted);
+}
+
+.number-bases__fig-text {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  fill: var(--color-ink);
+}
+
+.number-bases__fig-rule {
+  stroke: var(--color-line);
+  stroke-width: 1;
+}
+
+/* After the first nudge, the places that changed flash in the accent. */
+@media (prefers-reduced-motion: no-preference) {
+  .number-bases[data-live] .number-bases__text .number-bases__place {
+    animation: number-bases-text 700ms ease-out;
+  }
+
+  .number-bases[data-live] .number-bases__glyphs .number-bases__place {
+    animation: number-bases-glyph 700ms ease-out;
+  }
+}
+
+@keyframes number-bases-text {
+  from {
+    color: var(--color-accent);
+  }
+}
+
+/* Opacity only: a CSS transform would replace the group's SVG transform. */
+@keyframes number-bases-glyph {
+  from {
+    opacity: 0.15;
+  }
+}
