@@ -11,8 +11,17 @@
   font-family: var(--font-body);
 }
 
+/* Figure mode fills its box and the drawing fits inside it, centred (a story
+   beat's 3:2 frame); with no set height it takes the drawing's own shape. */
 .angle-sum[data-mode='figure'] {
   display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.angle-sum[data-mode='figure'] > svg {
+  width: 100%;
+  height: 100%;
 }
 
 .angle-sum__svg {

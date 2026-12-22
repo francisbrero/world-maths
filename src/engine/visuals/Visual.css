@@ -542,6 +542,8 @@
   position: absolute;
   inset: 0;
   display: grid;
+  /* One cell the size of the frame, so a widget can take height: 100% and fit inside. */
+  grid-template: 100% / 100%;
   place-items: center;
 }
 
