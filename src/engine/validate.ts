@@ -1,5 +1,6 @@
 import { getExplorable, isExplorableKind } from './explorables'
-import type { Beat, Card, Explorable, Geography, Level, Question, Visual } from './types'
+import type { Beat, Card, Explorable, Geography, Level, Question } from './types'
+import { validateVisual } from './visuals/validateVisual'
 
 type Obj = Record<string, unknown>
 
@@ -87,18 +88,11 @@ export function validateLevel(data: unknown, source: string): Level {
     }
   }
 
-  // Loose until #62 checks each kind's fields.
-  const visual = (value: unknown, path: string): Visual => {
-    const o = c.object(value, path)
-    c.string(o, 'kind', path)
-    return o as Visual
-  }
-
   const beat = (value: unknown, path: string): Beat => {
     const o = c.object(value, path)
     const beatText = c.string(o, 'text', path)
     if (beatText.trim().split(/\s+/).length > BEAT_WORDS_MAX) c.fail(join(path, 'text'), `must be at most ${BEAT_WORDS_MAX} words`)
-    return { text: beatText, visual: visual(o.visual, join(path, 'visual')), alt: c.string(o, 'alt', path) }
+    return { text: beatText, visual: validateVisual(o.visual, join(path, 'visual'), (at, problem) => c.fail(at, problem)), alt: c.string(o, 'alt', path) }
   }
 
   const card = (value: unknown, path: string): Card => {

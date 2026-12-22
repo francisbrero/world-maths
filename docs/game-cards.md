@@ -48,7 +48,7 @@ Every widget kind takes `mode: 'interactive' | 'figure'` and `params`. Figure mo
 
 ### Visuals (src/engine/visuals)
 
-`<Visual visual alt place? />` draws any `Visual` in one 3:2 frame at the card's width, as one image named by the beat's `alt`. A `map-inset` needs `place` (the level's `map` and the geography's `lat`, `lon` and `name`). `validateVisual(value, path, fail)` checks one visual, for the level validator to call on each beat's `visual`. Limits keep the lettering readable on a phone:
+`<Visual visual alt place? />` draws any `Visual` in one 3:2 frame at the card's width, as one image named by the beat's `alt`. A `map-inset` needs `place` (the level's `map` and the geography's `lat`, `lon` and `name`). `validateVisual(value, path, fail)` checks one visual; the level validator calls it on each beat's `visual`. Limits keep the lettering readable on a phone:
 
 - artifact: 1 to 5 `lines`; the `title` and each line at most 32 characters. Write each line as it should break: lines never wrap.
 - portrait: `name` at most 40 characters (a long name goes on two lines), `years` at most 24.

@@ -1,6 +1,6 @@
 import { useEffect, useRef, type TouchEvent } from 'react'
 import { Button } from '../ui'
-import { BeatVisual, type BeatVisualProps } from './BeatVisual'
+import { Visual } from '../visuals'
 import type { StoryBeat } from './beats'
 import './StoryStep.css'
 
@@ -15,7 +15,8 @@ interface StoryStepProps {
   onGo: (index: number) => void
   /** Shown on the last beat. */
   keyFact?: string
-  place?: BeatVisualProps['place']
+  /** The card's place, for a map inset: the level's base map, and the place's lat/lon and name. */
+  place?: { mapId?: string; lat: number; lon: number; name?: string }
 }
 
 /**
@@ -71,7 +72,7 @@ export function StoryStep({ beats, index, direction, onGo, keyFact, place }: Sto
       >
         {beat.visual && (
           <div className="story__visual">
-            <BeatVisual visual={beat.visual} alt={beat.alt ?? ''} place={place} />
+            <Visual visual={beat.visual} alt={beat.alt ?? ''} place={place?.mapId ? { ...place, mapId: place.mapId } : undefined} />
           </div>
         )}
         <p className="story__text">{beat.text}</p>

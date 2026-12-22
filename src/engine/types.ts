@@ -3,8 +3,6 @@
 
 import type { ExplorableKind } from './explorables/types'
 
-import type { ExplorableKind } from './explorables/types'
-
 /** A multiple-choice exercise. `id` stays stable so later versions can track failed questions. */
 export interface Question {
   id: string
@@ -15,12 +13,6 @@ export interface Question {
   hint?: string
   explanation?: string
 }
-
-/**
- * A drawing for a story beat. Typed loosely here: #62 owns its exact shape (docs/game-cards.md, Visual)
- * and its renderer in src/engine/visuals/.
- */
-export type Visual = { kind: string } & Record<string, unknown>
 
 /** One screen of a card's story: a drawn visual above a short text. */
 export interface Beat {
