@@ -212,7 +212,7 @@ function Split({ params, mode, onInteract }: ExplorableProps) {
     if (next >= 2n && next <= BigInt(MAX_TYPED)) setText(String(next))
   }
   const greedy = done || full ? null : greedyPiece(left, pieces)
-  const sameAsTable = table !== null && pieces.length === table.length && table.every((t, i) => t === pieces[i])
+  const sameAsTable = table !== null && pieces.length === table.length && table.every((t) => pieces.includes(t))
 
   let status: string
   if (!pieces.length) status = `Split ${num}/${den} into unit fractions, each with 1 on top, all different.`
@@ -320,8 +320,14 @@ function CircleDrawing({ diameter, k, label }: { diameter: number; k: number; la
   const bottomY = C.y + C.r + 16
   const sq = { x: C.x - side / 2, y: C.y - side / 2 }
   const percent = rule.relativeError * 100
+  // Exact: 8² = 64, 8.75² = 76.5625; or, when the side has no short decimal, (80/9)² ≈ 79.01.
+  const sideFrac = frac((k - 1) * diameter, k)
+  const shortSide = Number(decimal(rule.side)) === rule.side
+  const squareText = shortSide
+    ? `${decimal(rule.side)}² = ${decimal(rule.square, 4)}`
+    : `(${show(sideFrac)})² ≈ ${decimal(rule.square)}`
   const rows: [string, string][] = [
-    ['square', `${decimal(rule.side)}² = ${decimal(rule.square)}`],
+    ['square', squareText],
     ['circle', `π × ${decimal(diameter / 2)}² ≈ ${decimal(rule.circle)}`],
     ['off by', `${percent >= 0 ? '+' : '−'}${decimal(Math.abs(percent))}%`],
     ['π, in effect', `${show(rule.impliedPi)} ≈ ${toNumber(rule.impliedPi).toFixed(4)}`],
@@ -357,7 +363,7 @@ function CircleDrawing({ diameter, k, label }: { diameter: number; k: number; la
       <line className="unit-fractions__dim" x1={sq.x} x2={sq.x} y1={bottomY - 7} y2={bottomY + 7} />
       <line className="unit-fractions__dim" x1={sq.x + side} x2={sq.x + side} y1={bottomY - 7} y2={bottomY + 7} />
       <text className="unit-fractions__dim-label" x={C.x} y={bottomY + 22} textAnchor="middle">
-        {decimal(rule.side)}
+        {shortSide ? decimal(rule.side) : `≈ ${decimal(rule.side)}`}
       </text>
       {rows.map(([name, value], i) => (
         <g key={name}>
@@ -403,7 +409,7 @@ function CircleRule({ params, mode, onInteract }: ExplorableProps) {
       <CircleDrawing
         diameter={diameter}
         k={k}
-        label={`A circle ${diameter} across, and a square of side ${decimal(rule.side)}: the diameter less 1/${k} of it. The square's area is ${decimal(rule.square)}, the circle's ${decimal(rule.circle)}.`}
+        label={`A circle ${diameter} across, and a square of side ${decimal(rule.side)}: the diameter less 1/${k} of it. The square's area is about ${decimal(rule.square)}, the circle's about ${decimal(rule.circle)}.`}
       />
       <p className="unit-fractions__status" aria-live="polite">
         {status}
@@ -418,8 +424,9 @@ function CircleRule({ params, mode, onInteract }: ExplorableProps) {
         <Stepper
           label="Take away"
           value={`1/${k}`}
-          down={k > TAKE_AWAY_MIN ? () => (setK(k - 1), touch()) : undefined}
-          up={k < TAKE_AWAY_MAX ? () => (setK(k + 1), touch()) : undefined}
+          // Less taken away is a smaller fraction, 1/(k + 1).
+          down={k < TAKE_AWAY_MAX ? () => (setK(k + 1), touch()) : undefined}
+          up={k > TAKE_AWAY_MIN ? () => (setK(k - 1), touch()) : undefined}
         />
       </div>
     </div>

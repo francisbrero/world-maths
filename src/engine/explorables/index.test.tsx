@@ -1,12 +1,17 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { EXPLORABLE_KINDS, getExplorable, isExplorableKind } from './index'
+import { UnitFractions } from './unit-fractions/UnitFractions'
 
 describe('explorables registry', () => {
   it('knows every catalogue kind', () => {
     expect(EXPLORABLE_KINDS).toHaveLength(20)
     expect(isExplorableKind('graph-walk')).toBe(true)
     expect(isExplorableKind('nope')).toBe(false)
+  })
+
+  it('registers the unit-fractions widget', () => {
+    expect(getExplorable('unit-fractions').component).toBe(UnitFractions)
   })
 
   it('falls back to a placeholder for a kind with no widget yet', () => {

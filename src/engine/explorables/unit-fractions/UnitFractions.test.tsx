@@ -177,6 +177,15 @@ describe('unit-fractions widget', () => {
     expect(status()).toBe('Done, in 2 pieces.')
   })
 
+  it('knows the table split in any order', () => {
+    render(<UnitFractions mode="interactive" params={{}} />)
+    fireEvent.change(screen.getByLabelText('Add a unit fraction'), { target: { value: '28' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Add 1/28' }))
+    fireEvent.change(screen.getByLabelText('Add a unit fraction'), { target: { value: '4' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Add 1/4' }))
+    expect(status()).toBe('Done, in 2 pieces: the same split as the 2/n table.')
+  })
+
   it('draws a still figure with no controls, hidden from screen readers', () => {
     const { container } = render(<UnitFractions mode="figure" params={{ fractions: [[6, 10]], pieces: [2, 10] }} />)
     expect(container.querySelectorAll('button, input')).toHaveLength(0)
@@ -197,10 +206,15 @@ describe('unit-fractions widget', () => {
     render(<UnitFractions mode="interactive" params={{ mode: 'rhind-circle' }} onInteract={onInteract} />)
     expect(status()).toBe('Taking away 1/9 gives π ≈ 256/81 ≈ 3.1605, 0.6% too big. No other 1/k from 1/2 to 1/20 comes closer.')
     expect(screen.getByRole('img').textContent).toContain('8² = 64')
-    fireEvent.click(screen.getByRole('button', { name: 'Take away: less' }))
+    // Taking away more: 1/8.
+    fireEvent.click(screen.getByRole('button', { name: 'Take away: more' }))
     expect(status()).toBe('Taking away 1/8 gives π ≈ 49/16 ≈ 3.0625, 2.52% too small.')
     fireEvent.click(screen.getByRole('button', { name: 'Diameter: more' }))
-    expect(screen.getByRole('img').textContent).toContain('8.75² = 76.56')
+    expect(screen.getByRole('img').textContent).toContain('8.75² = 76.5625')
+    // Back to 1/9 on a field 10 across: the side 80/9 has no short decimal, so the square reads as a fraction.
+    fireEvent.click(screen.getByRole('button', { name: 'Take away: less' }))
+    expect(screen.getByRole('img').textContent).toContain('(80/9)² ≈ 79.01')
+    expect(screen.getByRole('img').textContent).toContain('≈ 8.89')
     expect(onInteract).toHaveBeenCalledTimes(1)
   })
 
