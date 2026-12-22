@@ -1,0 +1,80 @@
+# Game cards: the content contract
+
+Shared by every session in the "Game cards" milestone. Engine sessions implement it; content sessions write level files against it. Change it only in a PR that also updates every user of the changed part.
+
+## Card flow
+
+Story → Try it → Challenge.
+
+1. **Story:** 2 to 4 short beats, one per screen, each with a drawn visual. Next/Back buttons, swipe on touch, arrow keys, and dots that show where you are. The key fact (if any) shows on the last beat.
+2. **Try it:** one hands-on explorable for the place's breakthrough, with a title, a prompt (what to try) and a takeaway line shown once the player has interacted (or taps "Show me").
+3. **Challenge:** the existing flow (two tries, hint, rotation, current question remembered), now with five question types.
+
+A done card still opens on the story. The player can skip ahead with the step tabs at the top of the card (Story · Try it · Challenge).
+
+## Visual style
+
+Everything is drawn in code as SVG in the editorial atlas style: ink lines (`--color-ink`), paper and surface fills, the terracotta accent for the one thing to notice, Fraunces for labels on artifacts. No photos, no external images, no icon fonts. Animations are short and off under `prefers-reduced-motion`.
+
+## Schema additions (src/engine/types.ts)
+
+```ts
+type Visual =
+  | { kind: 'artifact'; style: 'tablet' | 'papyrus' | 'scroll' | 'codex' | 'letter' | 'notebook' | 'blackboard'; title?: string; lines: string[] }
+  | { kind: 'figure'; widget: ExplorableKind; params: Record<string, unknown> }   // an explorable widget drawn in its static figure mode
+  | { kind: 'portrait'; name: string; years?: string }                            // engraved medallion: ink silhouette and name plate
+  | { kind: 'formula'; text: string; caption?: string }                          // Unicode maths, e.g. "x² + 10x = 39"
+  | { kind: 'quote'; text: string; by?: string }
+  | { kind: 'map-inset' }                                                         // this place, zoomed on its era map
+
+type Beat = { text: string; visual: Visual; alt: string }   // text at most 50 words; alt describes the visual
+
+type Card = { title: string; date: string; beats: Beat[]; keyFact?: string; history?: string[] }
+// beats: 2 to 4. history is the old format: still accepted, shown as plain beats with no visual, so old files keep loading.
+
+type Explorable = { kind: ExplorableKind; params: Record<string, unknown>; title: string; prompt: string; takeaway: string }
+// Geography gains: explorable?: Explorable
+
+type QuestionBase = { id: string; prompt: string; hint?: string; explanation?: string }
+type ChoiceQuestion   = QuestionBase & { type?: 'choice'; options: string[]; answerIndex: number }                 // today's questions; type may be omitted
+type OrderQuestion    = QuestionBase & { type: 'order'; items: string[] }                                         // items in the correct order; shown shuffled; drag or move up/down
+type EstimateQuestion = QuestionBase & { type: 'estimate'; min: number; max: number; step: number; answer: number; tolerance: number; unit?: string }  // slider; right if within tolerance
+type FillQuestion     = QuestionBase & { type: 'fill'; answer: string; accept?: string[] }                        // short typed answer; trimmed, case-insensitive; numbers compared as numbers
+type TapQuestion      = QuestionBase & { type: 'tap'; figure: { widget: ExplorableKind; params: Record<string, unknown> }; hotspots: { id: string; x: number; y: number; r: number; label: string }[]; answerId: string }
+// tap: x, y, r in a 0–100 box over the figure; label is the accessible name of each hotspot button
+```
+
+Every widget kind takes `mode: 'interactive' | 'figure'` and `params`. Figure mode draws a still, representative state with no controls, for beats and tap questions.
+
+## Widget catalogue (ExplorableKind)
+
+Each widget lives in `src/engine/explorables/<kind>/` and is registered in `src/engine/explorables/index.ts`. An unknown kind renders a neutral placeholder, never a crash. Params below are the contract; widgets may add optional params.
+
+| Kind | What the player does | Params | Suggested places |
+|---|---|---|---|
+| `polygon-squeeze` | Slide the number of sides; polygons inside and outside a circle squeeze π between two bounds | `minSides`, `maxSides`, `marks?: number[]` | Syracuse, Kusumapura, Jiankang |
+| `fraction-approx` | Pick a denominator; see the best fraction for a target and its error | `target: 'pi' \| 'sqrt2' \| number`, `maxDenominator`, `highlight?: [num, den][]` | Jiankang, Babylon, Madras |
+| `unit-circle` | Turn an angle; watch sine as a half-chord and the sine table fill in | `showTable?: boolean`, `stepDegrees?` | Kusumapura, Maragheh |
+| `number-bases` | Type or nudge a number; see it in Babylonian wedges, Egyptian, Roman, Hindu–Arabic and binary | `systems: ('babylonian' \| 'egyptian' \| 'roman' \| 'hindu-arabic' \| 'binary')[]`, `start` | Babylon, Thebes, Pisa |
+| `graph-walk` | Tap edges to walk a graph; try to cross every edge once; degrees light up | `nodes: {id, x, y, label?}[]`, `edges: [from, to][]`, `backdrop?: 'konigsberg'` | Königsberg |
+| `sequence-grower` | Step a sequence forward with a picture per term | `sequence: 'fibonacci' \| 'pascal' \| 'partitions' \| 'bernoulli' \| 'primes'`, `terms` | Pisa, Toulouse, Madras, London, Alexandria |
+| `series-sum` | Add terms of an infinite series; watch partial sums close in on a value | `series: 'madhava-pi' \| 'leibniz-pi' \| 'geometric-half' \| 'basel'`, `maxTerms` | Sangamagrama, Paris (Leibniz), Madras |
+| `signed-numbers` | Move fortune and debt tokens on a number line through zero | `range: [min, max]`, `operations?: ('add' \| 'subtract' \| 'multiply')[]` | Bhillamala |
+| `complete-square` | Drag the rectangles of x² + bx = c into a square to solve it, as al-Khwarizmi did | `b`, `c` | Baghdad, Bologna |
+| `log-scale` | Slide two log rulers to multiply by adding lengths | `range: [min, max]` | Edinburgh |
+| `coordinate-plot` | Drag sliders for a curve's coefficients; optionally shade the area under it | `family: 'line' \| 'parabola' \| 'circle' \| 'cubic'`, `showArea?: boolean` | Leiden, Paris (Leibniz), Cambridge (Newton), Bologna |
+| `probability-sim` | Roll dice or play out an unfinished game many times; the histogram settles | `game: 'dice-sum' \| 'problem-of-points' \| 'coin-runs'`, `trials?` | Toulouse, Moscow |
+| `angle-sum` | Drag a triangle's corners on flat paper and on a hyperbolic disc; compare angle sums | `surfaces: ('flat' \| 'hyperbolic' \| 'sphere')[]` | Kazan, Alexandria |
+| `constructible-polygons` | Pick n; see whether a regular n-gon can be built with ruler and compass, and why (Fermat primes) | `maxN`, `highlight?: number[]` | Göttingen, Alexandria |
+| `symmetry-shuffle` | Rotate and flip a shape or swap roots; see which moves combine into a group | `shape: 'triangle' \| 'square' \| 'roots-of-unity'` | Paris (Galois) |
+| `diagonal-argument` | Build a new row that differs from every listed row on the diagonal | `rows`, `alphabet: 'binary' \| 'digits'` | Halle, Vienna |
+| `turing-machine` | Step a tiny tape machine through a program; edit the input | `program: 'add-one' \| 'copy' \| 'busy-beaver-2' \| 'bernoulli-steps'` | Cambridge (Turing), London, Vienna |
+| `elliptic-curve` | Drag a and b for y² = x³ + ax + b; find rational points; add two points | `a`, `b`, `showAddition?: boolean` | Tokyo, Princeton |
+| `fermat-search` | Try x, y, z, n; find Pythagorean triples for n = 2 and near misses for n > 2 | `maxValue` | Princeton, Toulouse |
+
+## Content rules for each place
+
+- 2 to 4 beats, each at most 50 words, each with a visual and alt text. Use at least two different visual kinds per place.
+- One explorable from the catalogue, with a short title, a one-sentence prompt and a one-sentence takeaway that ties back to the breakthrough.
+- 10 questions, at least 3 of them not multiple choice, using at least 2 of the new types. Keep the id of any question that stays the same question (saved progress tracks ids); give new questions new ids.
+- Facts stay true to docs/content/eras.md and its sources.
