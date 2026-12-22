@@ -4,7 +4,9 @@
 
 - Worktree: accepted the session's worktree, branch feat/issue-64-widgets-2 from origin/main (no EnterWorktree, per the launch brief). decided by: user brief
 - `madhava-pi` is the fast series π = √12 (1 − 1/(3·3) + 1/(5·3²) − …); `leibniz-pi` is 4 − 4/3 + 4/5 − …. The catalogue lists them as two series, and eras.md credits Madhava with π to 11 decimal places, which the √12 series reaches in 22 terms and the slow one never does in practice. decided by: eras.md
-- graph-walk node x and y run 0 to 100 across and down a 10:7 drawing, the same 0 to 100 box tap questions use. decided by: default (contract: tap hotspots are in a 0 to 100 box)
+- graph-walk node x and y run 0 to 100 across and down a 3:2 drawing, the figure frame's shape, so a tap hotspot at a node's x and y sits on it. decided by: coordinator (#68: hotspots are percentages of the 3:2 frame, figures must fill it)
+- Every figure is one 3:2 SVG with height 100%: it fills #62's 3:2 frame with no letterboxing. Sequence pictures and the number line sit centred inside it. decided by: coordinator (#62, #68)
+- src/engine/visuals/Visual.css: `.visual__figure` gets `grid-template: 100% / 100%`. Its grid row was auto, so a widget's percentage height (and the existing `max-height: 100%`) never resolved and tall figures were cropped. One line in #62's file. decided by: default (smallest fix; flagged in the PR)
 - graph-walk: the player taps a starting point first, then only bridges touching where they stand are live. Degree badges show in interactive mode (odd ones filled terracotta) and are off in figures unless `showDegrees` is set, so a figure doesn't give away a tap question. decided by: default (catalogue: "degrees light up")
 - graph-walk optional params added: `labelSide` per node and `showDegrees`. decided by: default (contract: widgets may add optional params)
 - sequence-grower: `terms` is how far the player can step; the figure shows all of them; interactive starts at term 1. Caps per sequence keep the picture readable (fibonacci 20, pascal 12, partitions 8, bernoulli 12, primes 25). decided by: default
@@ -21,6 +23,27 @@ Gate 3: not asked (background session); PR opened per the launch brief
 Blockers: none. Base: main
 Tracker: GitHub only, no Jira
 
+PR: (pending)
+
 ## Plan Review
 
 Plan review: skipped. Background session, each widget self-contained; CLAUDE.md keeps plans short.
+
+## Test Evidence
+
+- npm run verify: pass after rebasing on origin/main at 9e423d7 (#74, #75, #76).
+- Maths, computed and checked against independent values: Königsberg degrees 5, 3, 3, 3 and no walk over all seven bridges, both by the degree rule and by trying every walk from every start; an eighth bridge between two odd banks makes a walk exist; the house graph in one stroke; disconnected graphs. Fibonacci squares fill an F(n) by F(n + 1) rectangle with no overlap and the spiral joins up; Pascal rows equal C(n, k) and sum to 2^n; partitions listed equal p(n) counted (1, 2, 3, 5, 7, 11, 15, 22, 30, 42; p(100) = 190569292); Bernoulli B12 = −691/2730, B20 = −174611/330, odd ones 0; the 25 primes below 100. Leibniz sums 4, 8/3, 52/15 and within 4/(2n + 1) of π; the √12 series reaches π to 11 decimals at 22 terms (not 21); 1/2 + … leaves exactly 1/2ⁿ; Basel leaves between 1/(n + 1) and 1/n. Brahmagupta's rules: debt minus debt, debt times debt, zero minus a debt, never −0.
+- Interaction: start, cross, blocked bridges, stuck, done, undo, start again, Enter and Space with focus kept on a live control, onInteract once; Next and Back with bounds; slider and Add a term; operation buttons, amount slider, out-of-range refusal; figure mode has no controls, is aria-hidden and 3:2; bad params fall back to the placeholder.
+
+## Story Evidence
+
+- npx vite and playwright-core driving local Chrome headless at 1280x800 and 390x844 (phone as a touch device at 2x), reduced motion on.
+- Each widget in both modes from an uncommitted gallery page that mimics the card panel and the 3:2 figure frame: evidence/{laptop,phone}-{graph-walk,fibonacci,madhava,signed}-{interactive,figure}.png, phone-{pascal,partitions,bernoulli,primes}-interactive.png.
+- In the real card, with explorables, figure beats and a tap question added to the Ancient level locally for the screenshots only (restored after): Try it (laptop-card-try-it-graph-walk, phone-card-try-it-signed-numbers; taken on #74's main, before #75 and #76), figure beats in #62's frame (laptop-beat-figure-primes, phone-beat-figure-signed-numbers), and a tap question over the bridges (laptop-tap-graph-walk, phone-tap-graph-walk). The four hotspot buttons' centres equal the four node dots' centres to the pixel at both sizes. Every figure's SVG measured 447x298 (laptop) and 358x239 (phone), the frame's size.
+- Keyboard: Tab reaches the start points, Enter starts, focus moves to the first live bridge, Enter crosses, Tab moves to the next live bridge with a visible halo (laptop-graph-walk-keyboard.png).
+- No console errors.
+
+## Docs Impact
+
+- docs/game-cards.md: widget notes for the four widgets (coordinates, optional params, caps, the two π series, figure mode).
+- storyline.md: N/A, no decision changes.
