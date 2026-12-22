@@ -158,8 +158,8 @@
           },
           {
             "text": "Egyptian scribes wrote fractions as sums of different unit fractions, each with 1 on top, with 2/3 allowed as well. The first problems share loaves among 10 men: 6 loaves give each man 1/2 + 1/10.",
-            "visual": { "kind": "formula", "text": "6/10 = 1/2 + 1/10", "caption": "Each man's share when 6 loaves go to 10 men" },
-            "alt": "The fraction 6/10 written as 1/2 + 1/10"
+            "visual": { "kind": "figure", "widget": "unit-fractions", "params": { "fractions": [[6, 10]], "pieces": [2, 10] } },
+            "alt": "A loaf cut into tenths with 6 tenths shaded, one man's share, and below it that share made of 1/2 and 1/10 of a loaf: 6/10 = 1/2 + 1/10"
           },
           {
             "text": "Problem 50 finds the area of a round field 9 khet across: take away 1/9 of the width, leaving 8, and square it, 64. Squaring 8/9 of the diameter is like using π ≈ 3.16, within 1% of the true value.",
@@ -180,11 +180,11 @@
         "keyFact": "The Rhind Papyrus finds a circle's area by squaring 8/9 of its diameter, which is like using π ≈ 3.16."
       },
       "explorable": {
-        "kind": "number-bases",
-        "params": { "systems": ["egyptian", "babylonian", "hindu-arabic"], "start": 87 },
-        "title": "Egyptian numerals",
-        "prompt": "Start from the papyrus's 87 problems, then type 99 and 999 and nudge each up by one to see a new Egyptian sign take over.",
-        "takeaway": "Egyptian hieroglyphic numerals have no place value and repeat a sign for each power of ten, so 999 takes 27 signs; a Babylonian scribe wrote it in two places, 16,39."
+        "kind": "unit-fractions",
+        "params": { "fractions": [[2, 7], [2, 13], [6, 10]] },
+        "title": "Unit fractions",
+        "prompt": "Split 2/7 into different unit fractions, then press \"The 2/n table\" to see the papyrus's own split, and try 2/13 and 6/10.",
+        "takeaway": "A fraction splits into different unit fractions in many ways, and the papyrus's 2/n table makes its own choices: 2/13 = 1/8 + 1/52 + 1/104, where taking the biggest piece each time gives 1/7 + 1/91."
       },
       "questions": [
         {

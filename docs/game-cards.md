@@ -89,6 +89,7 @@ Each widget lives in `src/engine/explorables/<kind>/` and is registered in `src/
 | `turing-machine` | Step a tiny tape machine through a program; edit the input | `program: 'add-one' \| 'copy' \| 'busy-beaver-2' \| 'bernoulli-steps'` | Cambridge (Turing), London, Vienna |
 | `elliptic-curve` | Drag a and b for y² = x³ + ax + b; find rational points; add two points | `a`, `b`, `showAddition?: boolean` | Tokyo, Princeton |
 | `fermat-search` | Try x, y, z, n; find Pythagorean triples for n = 2 and near misses for n > 2 | `maxValue` | Princeton, Toulouse |
+| `unit-fractions` | Split a fraction of a loaf into different unit fractions, against the biggest-piece (greedy) split and the Rhind papyrus's 2/n table; or try the circle rule "take away 1/9 of the diameter and square the rest" | `mode?: 'split' \| 'rhind-circle'`; split: `fractions?: [num, den][]`, `pieces?: number[]`; rhind-circle: `diameter?`, `takeAway?` | Thebes |
 
 ## Content rules for each place
 
@@ -104,3 +105,8 @@ Each widget lives in `src/engine/explorables/<kind>/` and is registered in `src/
 - **`sequence-grower`:** `terms` is how far the player can step; the figure shows all of them. Caps: fibonacci 20, pascal 12 rows, partitions 8 (p(1) to p(8), every partition drawn), bernoulli 12 (B₀, B₁, B₂, B₄ … B₂₀, with B₁ = −1/2; the odd ones after B₁ are 0 and skipped), primes 25 (up to 97).
 - **`series-sum`:** `madhava-pi` is π = √12 × (1 − 1/(3·3) + 1/(5·3²) − …), and 21 terms give 3.14159265359, the value Madhava gave for π to 11 decimal places (MacTutor); its readout shows 12 decimals so the 11th place can be seen, the other series show 10. `leibniz-pi` is π = 4 − 4/3 + 4/5 − …. `maxTerms` runs from 2 to 2000. The figure shows the first 12 terms.
 - **`signed-numbers`:** `range` must run from below zero to above it, at most 40 wide. `operations` defaults to all three. Optional `start` (default 0) and `example: { start, operation, amount }`, the hop the figure draws; by default it starts half way to the right end and adds a debt that lands half way to the left end.
+
+## Widget notes: unit-fractions
+
+- **split** (the default): `fractions` is 1 to 6 fractions the player can pick, each `[num, den]` with 2 ≤ num < den ≤ 999 (default `[[2, 7]]`; 6/10 stays 6/10, cut in tenths). The player adds unit fractions 1/n, all different and never more than what is left, up to 8 pieces. "Biggest piece that fits" adds the greedy next piece; "The 2/n table" shows the papyrus's split when the fraction is 2/n with n odd from 3 to 101. The figure draws the first fraction with `pieces` (denominators, all different, adding up to at most that fraction; a short sum shows what is left), by default the table's split or else the greedy one. Sums are exact.
+- **rhind-circle**: a circle `diameter` across (1 to 99, default 9) and the square on the diameter less 1/`takeAway` of it (2 to 20, default 9), with both areas, how far off the square is, and the π the rule amounts to, 4(k − 1)²/k² (256/81 ≈ 3.1605 for 1/9). The player steps both.

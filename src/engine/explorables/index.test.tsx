@@ -4,7 +4,7 @@ import { EXPLORABLE_KINDS, getExplorable, isExplorableKind } from './index'
 
 describe('explorables registry', () => {
   it('knows every catalogue kind', () => {
-    expect(EXPLORABLE_KINDS).toHaveLength(19)
+    expect(EXPLORABLE_KINDS).toHaveLength(20)
     expect(isExplorableKind('graph-walk')).toBe(true)
     expect(isExplorableKind('nope')).toBe(false)
   })
