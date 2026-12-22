@@ -1,0 +1,230 @@
+/* symmetry-shuffle: turn and flip a shape, or swap roots (docs/game-cards.md).
+   The outline stays put; the numbered tokens move. Token 1 (or ζ) is terracotta. */
+
+.symmetry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+.symmetry[data-mode='figure'] {
+  display: block;
+}
+
+.symmetry__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.symmetry__svg--interactive {
+  max-width: 280px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.symmetry__shape {
+  fill: color-mix(in srgb, var(--color-accent-soft) 55%, var(--color-surface));
+  stroke: var(--color-ink);
+  stroke-width: 2.25;
+  stroke-linejoin: round;
+}
+
+.symmetry__axis {
+  stroke: var(--color-line);
+  stroke-width: 1.5;
+}
+
+.symmetry__seat {
+  fill: var(--color-ink);
+}
+
+.symmetry__equation {
+  fill: var(--color-ink-muted);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.symmetry__mirror {
+  stroke: var(--color-accent);
+  stroke-width: 1.75;
+  stroke-dasharray: 6 6;
+  stroke-linecap: round;
+}
+
+.symmetry__arrow {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+}
+
+.symmetry__arrowhead {
+  fill: var(--color-accent);
+}
+
+.symmetry__turn-label {
+  fill: var(--color-accent-strong);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.symmetry__token {
+  transition: transform 420ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.symmetry__token circle {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 2;
+}
+
+.symmetry__token text {
+  fill: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.symmetry__token[data-first='true'] circle {
+  fill: var(--color-accent);
+  stroke: var(--color-accent-strong);
+}
+
+.symmetry__token[data-first='true'] text {
+  fill: var(--color-on-accent);
+}
+
+.symmetry__moves {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.symmetry__moves .button span[aria-hidden='true'] {
+  font-size: 1.15em;
+}
+
+.symmetry__status {
+  min-height: 3.2em;
+  margin: 0;
+  max-width: var(--measure);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.symmetry__found-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.symmetry__found-title {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.symmetry__found-title strong {
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.symmetry__found {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.symmetry__cell {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 1.5px dashed var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  color: var(--color-ink-muted);
+  font-family: var(--font-display);
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.symmetry__cell[data-found='true'] {
+  border-style: solid;
+  border-color: var(--color-ink-muted);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.symmetry__cell[data-current='true'] {
+  border-width: 2px;
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.symmetry__thumb {
+  width: 54px;
+  height: 54px;
+}
+
+.symmetry__thumb-shape {
+  fill: none;
+  stroke: var(--color-ink-muted);
+  stroke-width: 1.25;
+}
+
+.symmetry__thumb text {
+  fill: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--color-surface);
+  stroke-width: 3px;
+}
+
+.symmetry__thumb text[data-first='true'] {
+  fill: var(--color-accent-strong);
+}
+
+.symmetry__thumb-text {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.symmetry__done {
+  margin: 0;
+  color: var(--color-success);
+  font-size: var(--text-base);
+  font-weight: 600;
+  text-align: center;
+}
+
+.symmetry__sr,
+.symmetry__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

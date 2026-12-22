@@ -1,0 +1,239 @@
+/* constructible-polygons: a regular n-gon in its compass circle (docs/game-cards.md).
+   Solid ink when it can be built with ruler and compass, dashed when it can't. */
+
+.constructible {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+.constructible[data-mode='figure'] {
+  display: block;
+}
+
+.constructible__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.constructible__svg--interactive {
+  max-width: 280px;
+  aspect-ratio: 1;
+}
+
+.constructible__circle {
+  fill: var(--color-surface);
+  stroke: var(--color-line);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 5;
+  stroke-linecap: round;
+}
+
+.constructible__centre {
+  fill: var(--color-ink-muted);
+}
+
+.constructible__shape {
+  stroke-linejoin: round;
+  transition: fill 200ms ease;
+}
+
+[data-constructible='true'] > .constructible__shape {
+  fill: color-mix(in srgb, var(--color-accent-soft) 80%, transparent);
+  stroke: var(--color-ink);
+  stroke-width: 2.25;
+}
+
+[data-constructible='false'] > .constructible__shape {
+  fill: none;
+  stroke: var(--color-ink-muted);
+  stroke-width: 2;
+  stroke-dasharray: 7 6;
+}
+
+.constructible__compass {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.constructible__corner {
+  fill: var(--color-ink);
+}
+
+[data-constructible='false'] > .constructible__corner {
+  fill: var(--color-ink-muted);
+}
+
+.constructible__n {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  stroke: var(--color-surface);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+
+[data-constructible='true'] > .constructible__n {
+  fill: var(--color-accent-strong);
+}
+
+[data-constructible='false'] > .constructible__n {
+  fill: var(--color-ink-muted);
+}
+
+.constructible__caption {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.constructible__caption[data-constructible='true'] {
+  fill: var(--color-success);
+}
+
+.constructible__caption[data-constructible='false'] {
+  fill: var(--color-ink-muted);
+}
+
+.constructible__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 400px;
+}
+
+.constructible__slider {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.constructible__slider-label {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.constructible__slider input {
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.constructible__picks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.constructible__picks .button[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.constructible__verdict {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: var(--measure);
+}
+
+.constructible__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.constructible__factors {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.constructible__reasons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-base);
+  line-height: 1.45;
+}
+
+.constructible__reasons li {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.constructible__tick {
+  flex: none;
+  width: 1.1em;
+  font-weight: 700;
+}
+
+[data-ok='true'] > .constructible__tick {
+  color: var(--color-success);
+}
+
+[data-ok='false'] > .constructible__tick {
+  color: var(--color-danger);
+}
+
+.constructible__found {
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.constructible__found-label {
+  color: var(--color-ink-muted);
+}
+
+.constructible__rule {
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-line);
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.constructible__rule sup {
+  line-height: 0;
+}
+
+.constructible__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
