@@ -57,6 +57,11 @@ describe('validateVisual', () => {
     expect(fails({ kind: 'formula', text: 'x', caption: 'c'.repeat(VISUAL_LIMITS.caption + 1) })).toThrow('beats[0].visual.caption must be at most 100 characters')
   })
 
+  it('rejects line breaks and tabs, which drawn text cannot show', () => {
+    expect(fails({ kind: 'artifact', style: 'letter', lines: ['one\ntwo'] })).toThrow('beats[0].visual.lines[0] must not contain line breaks or tabs')
+    expect(fails({ kind: 'portrait', name: 'A\tB' })).toThrow('beats[0].visual.name must not contain line breaks or tabs')
+  })
+
   it('rejects a portrait, formula or quote missing its text', () => {
     expect(fails({ kind: 'portrait', years: '1900' })).toThrow('beats[0].visual.name must be a non-empty string')
     expect(fails({ kind: 'portrait', name: 'N', years: 1900 })).toThrow('beats[0].visual.years must be a non-empty string')

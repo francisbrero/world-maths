@@ -48,7 +48,7 @@ function plateName(name: string, withYears: boolean): { rows: { text: string; y:
   const [first, second] = [upper.slice(0, at), upper.slice(at + 1)]
   const size = Math.min(22, PLATE_WIDTH / Math.max(capitalsWidth(first), capitalsWidth(second)))
   return withYears
-    ? { rows: [{ text: first, y: 331 }, { text: second, y: 331 + size * 1.02 }], size }
+    ? { rows: [{ text: first, y: 328 }, { text: second, y: 328 + size * 1.02 }], size }
     : { rows: [{ text: first, y: 340 }, { text: second, y: 340 + size * 1.1 }], size }
 }
 
@@ -104,7 +104,7 @@ export function Portrait({ name, years }: PortraitProps) {
         </text>
       ))}
       {years && (
-        <text className="visual__plate-years" x={300} y={rows.length > 1 ? 376 : 368} fontSize={(rows.length > 1 ? Math.min(yearsSize, 17) : yearsSize).toFixed(1)} textAnchor="middle">
+        <text className="visual__plate-years" x={300} y={rows.length > 1 ? 372 : 368} fontSize={(rows.length > 1 ? Math.min(yearsSize, 16) : yearsSize).toFixed(1)} textAnchor="middle">
           {years}
         </text>
       )}

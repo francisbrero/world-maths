@@ -8,8 +8,9 @@ export interface FormulaProps {
 
 /** Unicode maths set large in Fraunces between two fine rules, with an optional caption under it. */
 export function Formula({ text, caption }: FormulaProps) {
-  // Type size in hundredths of the frame's width: as large as fits 84% of it on one line, at most 11.
-  const fit = Math.max(4.5, Math.min(11, 84 / textWidth(text)))
+  // Type size in hundredths of the frame's width: as large as fits 84% of it on one line, at most
+  // 11. Below 3.6 (13px on a phone) it wraps instead.
+  const fit = Math.max(3.6, Math.min(11, 84 / textWidth(text)))
   return (
     <div className="visual__formula" style={{ '--fit': fit.toFixed(2) } as CSSProperties}>
       <svg className="visual__backdrop" viewBox="0 0 600 400" aria-hidden="true">

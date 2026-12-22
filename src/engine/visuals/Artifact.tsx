@@ -293,6 +293,8 @@ const STYLES: Record<ArtifactStyle, (props: ArtifactProps) => ReactElement> = {
 
 /** An object with writing on it, drawn in one of seven styles, its title and lines lettered inside. */
 export function Artifact(props: ArtifactProps) {
-  const Drawing = STYLES[props.style]
+  // Data that skipped validation (an unknown style, no lines) draws nothing, never a crash.
+  const Drawing = Object.hasOwn(STYLES, props.style) ? STYLES[props.style] : undefined
+  if (!Drawing || !Array.isArray(props.lines) || props.lines.length === 0) return null
   return <Drawing {...props} />
 }

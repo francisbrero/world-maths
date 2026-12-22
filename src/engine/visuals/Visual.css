@@ -393,6 +393,7 @@
   font-weight: 500;
   line-height: 1.15;
   font-variant-numeric: lining-nums;
+  overflow-wrap: anywhere;
 }
 
 .visual__caption {

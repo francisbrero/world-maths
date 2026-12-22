@@ -1,6 +1,6 @@
 import { levels } from '../content/levels'
 import type { Visual as VisualData } from '../engine/types'
-import { Visual, type VisualPlace } from '../engine/visuals'
+import { Visual, VISUAL_LIMITS, type VisualPlace } from '../engine/visuals'
 import './visuals.css'
 
 interface Sample {
@@ -70,17 +70,26 @@ const samples: Sample[] = [
 ]
 
 // The longest text validation allows, to check it still fits and reads.
-const long = 'Abcdefghij klmnopqrst uvwxyz 0123456789'
-const longLines = Array.from({ length: 5 }, (_, i) => `${i + 1}${long}`.slice(0, 32))
+const filler = 'Abcdefghij klmnopqrst uvwxyz 0123456789 '
+const text = (length: number, start = '') => (start + filler.repeat(Math.ceil(length / filler.length))).slice(0, length).trimEnd().padEnd(length, '.')
+const lines = Array.from({ length: VISUAL_LIMITS.lines }, (_, i) => text(VISUAL_LIMITS.line, String(i + 1)))
 const stress: Sample[] = [
   ...(['tablet', 'papyrus', 'scroll', 'codex', 'letter', 'notebook', 'blackboard'] as const).map((style) => ({
     label: `artifact · ${style}, longest`,
-    visual: { kind: 'artifact', style, title: 'The Longest Title Allowed, Here.', lines: longLines } as const,
+    visual: { kind: 'artifact', style, title: text(VISUAL_LIMITS.line, 'Title '), lines } as const,
     alt: style,
   })),
-  { label: 'portrait, longest', visual: { kind: 'portrait', name: 'Muhammad ibn Musa al-Khwarizmi', years: 'c. 780 – c. 850' }, alt: 'portrait' },
-  { label: 'formula, longest', visual: { kind: 'formula', text: 'π/4 = 1 − 1/3 + 1/5 − 1/7 + 1/9 − 1/11 …', caption: long + ' ' + long }, alt: 'formula' },
-  { label: 'quote, longest', visual: { kind: 'quote', text: (long + ' ').repeat(5).slice(0, 200), by: long }, alt: 'quote' },
+  {
+    label: 'portrait, longest',
+    visual: { kind: 'portrait', name: 'Muhammad ibn Musa al-Khwarizmi al-Majusi', years: text(VISUAL_LIMITS.years, 'c. 780 – c. 850 ') },
+    alt: 'portrait',
+  },
+  {
+    label: 'formula, longest',
+    visual: { kind: 'formula', text: '3.14159265358979323846264338327950288419', caption: text(VISUAL_LIMITS.caption) },
+    alt: 'formula',
+  },
+  { label: 'quote, longest', visual: { kind: 'quote', text: text(VISUAL_LIMITS.quote), by: text(VISUAL_LIMITS.caption) }, alt: 'quote' },
 ]
 
 export function VisualsSheet() {

@@ -1,5 +1,6 @@
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
+import { explorables, type ExplorableProps } from '../explorables'
 import type { Visual as VisualData } from '../types'
 import { ARTIFACT_STYLES } from './validateVisual'
 import { Visual } from './Visual'
@@ -7,7 +8,10 @@ import { Visual } from './Visual'
 const frame = (alt: string) => screen.getByRole('img', { name: alt })
 
 describe('Visual', () => {
-  afterEach(cleanup)
+  afterEach(() => {
+    cleanup()
+    delete explorables['graph-walk']
+  })
 
   it.each(ARTIFACT_STYLES)('draws a %s artifact with its title and lines lettered inside', (style) => {
     render(<Visual visual={{ kind: 'artifact', style, title: 'Problem 50', lines: ['A round field', '8 × 8 = 64'] }} alt={`A ${style}`} />)
@@ -76,15 +80,33 @@ describe('Visual', () => {
     expect(frame('A map').childElementCount).toBe(0)
   })
 
-  it('draws a figure with the widget from the registry, in figure mode', () => {
-    render(<Visual visual={{ kind: 'figure', widget: 'polygon-squeeze', params: { minSides: 6, maxSides: 96 } }} alt="Polygons round a circle" />)
-    const visual = frame('Polygons round a circle')
-    expect(visual.dataset.kind).toBe('figure')
-    expect(visual.querySelector('[data-mode="figure"]')).not.toBeNull()
+  it('draws a figure with the widget from the registry, in figure mode with its params', () => {
+    explorables['graph-walk'] = {
+      component: ({ mode, params }: ExplorableProps) => <p>{`${mode} with ${(params.nodes as unknown[]).length} nodes`}</p>,
+      validate: () => null,
+    }
+    render(<Visual visual={{ kind: 'figure', widget: 'graph-walk', params: { nodes: [1, 2, 3] } }} alt="A graph" />)
+    expect(frame('A graph').dataset.kind).toBe('figure')
+    expect(screen.getByText('figure with 3 nodes')).toBeTruthy()
   })
 
-  it('shows an empty frame for a kind it does not know, never a crash', () => {
-    render(<Visual visual={{ kind: 'photo' } as unknown as VisualData} alt="Unknown" />)
-    expect(frame('Unknown').childElementCount).toBe(0)
+  it('draws the placeholder for a widget not built yet', () => {
+    render(<Visual visual={{ kind: 'figure', widget: 'graph-walk', params: {} }} alt="A graph" />)
+    expect(screen.getByRole('img', { name: 'Interactive coming soon' }).dataset.mode).toBe('figure')
+  })
+
+  it('shows an empty frame for data that skipped validation, never a crash', () => {
+    const bad = [
+      { kind: 'photo' },
+      { kind: 'artifact', style: 'stone', lines: ['a'] },
+      { kind: 'artifact', style: 'notebook', lines: [] },
+    ] as unknown as VisualData[]
+    for (const visual of bad) {
+      render(<Visual visual={visual} alt="Unchecked" />)
+      expect(frame('Unchecked').childElementCount).toBe(0)
+      cleanup()
+    }
+    render(<Visual visual={{ kind: 'map-inset' }} alt="Unchecked" place={{ mapId: 'moon', lat: 0, lon: 0 }} />)
+    expect(frame('Unchecked').childElementCount).toBe(0)
   })
 })

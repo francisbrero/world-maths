@@ -20,8 +20,10 @@ export const VISUAL_LIMITS = {
   lines: 5,
   /** Characters in an artifact's title or one of its lines. */
   line: 32,
-  /** Characters in a portrait's name or years, or a formula. */
+  /** Characters in a portrait's name, or a formula. */
   short: 40,
+  /** Characters in a portrait's years. */
+  years: 24,
   /** Characters in a formula's caption or a quote's attribution. */
   caption: 100,
   /** Characters in a quote. */
@@ -48,12 +50,14 @@ export function validateVisual(value: unknown, path = 'visual', fail: Fail = thr
   if (!isObject(value)) fail(path, 'must be an object')
   const o = value
 
-  const text = (key: string, max: number): string => {
-    const v = o[key]
-    if (typeof v !== 'string' || v.trim() === '') fail(join(path, key), 'must be a non-empty string')
-    if (v.length > max) fail(join(path, key), `must be at most ${max} characters`)
+  // Drawn text never wraps at a line break or tab, so neither is allowed.
+  const checkText = (v: unknown, at: string, max: number): string => {
+    if (typeof v !== 'string' || v.trim() === '') fail(at, 'must be a non-empty string')
+    if (v.length > max) fail(at, `must be at most ${max} characters`)
+    if ([...v].some((ch) => ch.charCodeAt(0) < 32)) fail(at, 'must not contain line breaks or tabs')
     return v
   }
+  const text = (key: string, max: number): string => checkText(o[key], join(path, key), max)
   const optional = (key: string, max: number): Obj => (o[key] === undefined ? {} : { [key]: text(key, max) })
   const oneOf = <T extends string>(key: string, allowed: readonly T[]): T => {
     const v = o[key]
@@ -70,11 +74,8 @@ export function validateVisual(value: unknown, path = 'visual', fail: Fail = thr
       if (!Array.isArray(lines) || lines.length < 1 || lines.length > VISUAL_LIMITS.lines) {
         fail(at, `must be a list of 1 to ${VISUAL_LIMITS.lines} lines`)
       }
-      lines.forEach((line: unknown, i) => {
-        if (typeof line !== 'string' || line.trim() === '') fail(`${at}[${i}]`, 'must be a non-empty string')
-        if (line.length > VISUAL_LIMITS.line) fail(`${at}[${i}]`, `must be at most ${VISUAL_LIMITS.line} characters`)
-      })
-      return { kind, style, ...optional('title', VISUAL_LIMITS.line), lines: lines as string[] }
+      const checked = lines.map((line: unknown, i) => checkText(line, `${at}[${i}]`, VISUAL_LIMITS.line))
+      return { kind, style, ...optional('title', VISUAL_LIMITS.line), lines: checked }
     }
     case 'figure': {
       const widget = o.widget
@@ -86,7 +87,7 @@ export function validateVisual(value: unknown, path = 'visual', fail: Fail = thr
       return { kind, widget, params }
     }
     case 'portrait':
-      return { kind, name: text('name', VISUAL_LIMITS.short), ...optional('years', VISUAL_LIMITS.short) }
+      return { kind, name: text('name', VISUAL_LIMITS.short), ...optional('years', VISUAL_LIMITS.years) }
     case 'formula':
       return { kind, text: text('text', VISUAL_LIMITS.short), ...optional('caption', VISUAL_LIMITS.caption) }
     case 'quote':

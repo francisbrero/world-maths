@@ -27,7 +27,20 @@ const PLACE_SIZE = 22
  * the land round it, the era's region names that fit, a dot for the place
  * and its name, a compass rose and a double rule like an atlas inset.
  */
-export function MapInset({ mapId, lat, lon, name }: VisualPlace) {
+export function MapInset(place: VisualPlace) {
+  // A map id that skipped validation draws nothing, never a crash.
+  const known = (() => {
+    try {
+      getBaseMap(place.mapId)
+      return true
+    } catch {
+      return false
+    }
+  })()
+  return known ? <Inset {...place} /> : null
+}
+
+function Inset({ mapId, lat, lon, name }: VisualPlace) {
   const baseMap = getBaseMap(mapId)
   const drawing = useMemo(() => {
     // Centre the world map on the place, zoomed in, as frame.ts frames a level.
