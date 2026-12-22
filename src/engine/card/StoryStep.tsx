@@ -96,16 +96,8 @@ interface StoryNavProps {
 
 /** The story's footer: dots that show where you are (and jump), Back, and Next or the next step. */
 export function StoryNav({ count, index, onGo, nextLabel, onNext }: StoryNavProps) {
-  const navRef = useRef<HTMLDivElement>(null)
-
-  const back = () => {
-    // Back is disabled on the first beat: keep focus on a button that still works.
-    if (index === 1) navRef.current?.querySelector<HTMLButtonElement>('.story-nav__next')?.focus()
-    onGo(index - 1)
-  }
-
   return (
-    <div ref={navRef} className="story-nav">
+    <div className="story-nav">
       {count > 1 && (
         <div className="story-nav__dots">
           {Array.from({ length: count }, (_, i) => (
@@ -122,7 +114,14 @@ export function StoryNav({ count, index, onGo, nextLabel, onNext }: StoryNavProp
       )}
       <div className="story-nav__buttons">
         {count > 1 && (
-          <Button variant="secondary" size="lg" className="story-nav__back" disabled={index === 0} onClick={back}>
+          // aria-disabled, not disabled, on the first beat: a disabled button would drop keyboard focus out of the card.
+          <Button
+            variant="secondary"
+            size="lg"
+            className="story-nav__back"
+            aria-disabled={index === 0}
+            onClick={() => onGo(index - 1)}
+          >
             <span aria-hidden="true">←</span> <span className="story-nav__back-label">Back</span>
           </Button>
         )}

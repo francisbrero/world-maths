@@ -1,10 +1,15 @@
 /* The card's step tabs, in the bar at the top of the card beside the close button. */
 
+/* Sized by the room the bar leaves it (the side panel is 360 to 520px, a phone 320px and up), not the screen. */
 .step-tabs {
   display: flex;
   flex: 1;
-  gap: var(--space-5);
   min-width: 0;
+  container: step-tabs / inline-size;
+}
+
+.step-tabs__tab + .step-tabs__tab {
+  margin-left: var(--space-5);
 }
 
 .step-tabs__tab {
@@ -63,17 +68,14 @@
   }
 }
 
-@media (max-width: 719.98px) {
-  .step-tabs {
-    gap: var(--space-4);
+/* Three numbered tabs need about 300px: tighten, then drop the numbers. */
+@container step-tabs (max-width: 320px) {
+  .step-tabs__tab + .step-tabs__tab {
+    margin-left: var(--space-4);
   }
 }
 
-@media (max-width: 380px) {
-  .step-tabs {
-    gap: var(--space-3);
-  }
-
+@container step-tabs (max-width: 300px) {
   .step-tabs__number {
     display: none;
   }

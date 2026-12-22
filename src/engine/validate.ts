@@ -124,8 +124,9 @@ export function validateLevel(data: unknown, source: string): Level {
   const explorable = (value: unknown, path: string, place: string): Explorable => {
     const o = c.object(value, path)
     const kind = o.kind
-    if (!isExplorableKind(kind)) return c.fail(join(path, 'kind'), 'must be a widget kind from docs/game-cards.md')
-    const params = c.object(o.params, join(path, 'params'))
+    if (!isExplorableKind(kind)) return c.fail(join(path, 'kind'), `at ${place} must be a widget kind from docs/game-cards.md`)
+    if (typeof o.params !== 'object' || o.params === null || Array.isArray(o.params)) c.fail(join(path, 'params'), `for ${kind} at ${place} must be an object`)
+    const params = o.params as Record<string, unknown>
     const problem = getExplorable(kind).validate(params)
     if (problem !== null) c.fail(join(path, 'params'), `are wrong for ${kind} at ${place}: ${problem}`)
     return {

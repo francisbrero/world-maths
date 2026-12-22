@@ -94,6 +94,16 @@
   flex: 1;
 }
 
+/* Back on the first beat: looks like Button's disabled state, but keeps focus (see StoryNav). */
+.button.story-nav__back[aria-disabled='true'][data-variant],
+.button.story-nav__back[aria-disabled='true'][data-variant]:hover {
+  border-color: var(--color-line);
+  color: var(--color-ink);
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+}
+
 /* A narrow footer (a small phone, or the narrowest side panel): Back shows only its arrow; its name stays "Back". */
 @container story-nav (max-width: 340px) {
   .story-nav__back-label {

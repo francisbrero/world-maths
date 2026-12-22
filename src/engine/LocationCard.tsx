@@ -148,6 +148,8 @@ export function LocationCard({
   // Left and right arrows turn the story's beats, unless focus is on the tabs (which use them too).
   const onKeyDown = (event: ReactKeyboardEvent<HTMLElement>) => {
     if (step !== 'story' || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return
+    // Alt+Left and Cmd+Left are the browser's Back: leave them alone.
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
     if (event.target instanceof Element && event.target.closest('[role="tablist"], input, textarea, select')) return
     event.preventDefault()
     goToBeat(beat + (event.key === 'ArrowRight' ? 1 : -1))

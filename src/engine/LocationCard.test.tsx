@@ -300,7 +300,7 @@ describe('LocationCard story, Try it and tabs', () => {
     const visual = screen.getByRole('img', { name: 'Alt one' })
     expect(visual.compareDocumentPosition(screen.getByText('Beat one')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(screen.queryByText('Beat two')).toBeNull()
-    expect(button('Back').disabled).toBe(true)
+    expect(button('Back').getAttribute('aria-disabled')).toBe('true')
 
     await user.click(button('Next'))
     expect(screen.getByText('Beat two')).toBeTruthy()
@@ -317,8 +317,29 @@ describe('LocationCard story, Try it and tabs', () => {
     expect(screen.getByText('Beat two')).toBeTruthy()
     await user.click(button('Back'))
     expect(screen.getByText('Beat one')).toBeTruthy()
-    // Back is now disabled, so focus moved to Next rather than falling out of the card.
-    expect(document.activeElement).toBe(button('Next'))
+    // On the first beat Back is marked disabled and does nothing, but keeps focus inside the card.
+    expect(button('Back').getAttribute('aria-disabled')).toBe('true')
+    await user.click(button('Back'))
+    expect(screen.getByText('Beat one')).toBeTruthy()
+    expect(document.activeElement).toBe(button('Back'))
+  })
+
+  it('keeps arrow keys working when Back is focused and reaches the first beat', async () => {
+    const { user } = renderStory(storyGeography)
+    await user.click(button('Next'))
+    button('Back').focus()
+    await user.keyboard('{ArrowLeft}')
+    expect(screen.getByText('Beat one')).toBeTruthy()
+    expect(document.activeElement).toBe(button('Back'))
+    await user.keyboard('{ArrowRight}')
+    expect(screen.getByText('Beat two')).toBeTruthy()
+  })
+
+  it('leaves arrow keys with a modifier to the browser', async () => {
+    const { user } = renderStory(storyGeography)
+    await user.keyboard('{Alt>}{ArrowRight}{/Alt}')
+    await user.keyboard('{Meta>}{ArrowRight}{/Meta}')
+    expect(screen.getByText('Beat one')).toBeTruthy()
   })
 
   it('turns beats with the left and right arrow keys, stopping at the ends', async () => {
@@ -413,15 +434,24 @@ describe('LocationCard story, Try it and tabs', () => {
     await user.keyboard('{Home}')
     expect(document.activeElement).toBe(tab('Story'))
     expect(screen.getByText('Beat one')).toBeTruthy()
-    // On the tabs, arrows move between tabs, not beats; they wrap at the ends.
-    await user.keyboard('{ArrowLeft}')
+    await user.keyboard('{End}')
     expect(document.activeElement).toBe(tab('Challenge'))
-    await user.keyboard('{End}{ArrowRight}')
+    expect(tab('Challenge').getAttribute('aria-selected')).toBe('true')
+    // On the tabs, arrows move between tabs, not beats; they wrap at the ends.
+    await user.keyboard('{ArrowRight}')
     expect(tab('Story').getAttribute('aria-selected')).toBe('true')
     expect(screen.getByText('Beat one')).toBeTruthy()
+    await user.keyboard('{ArrowLeft}')
+    expect(document.activeElement).toBe(tab('Challenge'))
 
     // Only the selected tab is in the Tab order.
-    expect(screen.getAllByRole('tab').map((t) => t.tabIndex)).toEqual([0, -1, -1])
+    expect(screen.getAllByRole('tab').map((t) => t.tabIndex)).toEqual([-1, -1, 0])
+  })
+
+  it('shows the beats, not the history, of a card that has both', () => {
+    renderStory({ ...storyGeography, card: { ...storyGeography.card, history: ['Paragraph one'] } })
+    expect(screen.getByText('Beat one')).toBeTruthy()
+    expect(screen.queryByText('Paragraph one')).toBeNull()
   })
 
   it('remembers the beat when the player comes back to the story', async () => {

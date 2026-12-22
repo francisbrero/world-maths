@@ -39,7 +39,7 @@ describe('validateLevel', () => {
     expect(validateLevel(validLevel(), 'a.json').geographies[0].card).not.toHaveProperty('keyFact')
   })
 
-  it('accepts a story of beats in place of history, and keeps history when given', () => {
+  it('accepts a story of beats in place of history', () => {
     const data = validLevel()
     data.geographies[0].card.beats = [beat(), beat(), beat(), beat()]
     data.geographies[0].card.history = undefined
@@ -47,6 +47,14 @@ describe('validateLevel', () => {
     expect(card.beats).toHaveLength(4)
     expect(card).not.toHaveProperty('history')
     expect(validateLevel(validLevel(), 'a.json').geographies[0].card).not.toHaveProperty('beats')
+  })
+
+  it('accepts a card with both beats and history', () => {
+    const data = validLevel()
+    data.geographies[0].card.beats = [beat('One'), beat('Two')]
+    const card = validateLevel(data, 'a.json').geographies[0].card
+    expect(card.beats?.map((b) => b.text)).toEqual(['One', 'Two'])
+    expect(card.history).toEqual(['Paragraph A'])
   })
 
   it('accepts a beat of 50 words', () => {
@@ -93,8 +101,8 @@ describe('validateLevel', () => {
     ['a beat without alt', (d) => { d.geographies[0].card.beats = [beat(), { ...beat(), alt: '' }]; return d }, 'a.json: geographies[0].card.beats[1].alt must be a non-empty string'],
     ['a beat without visual', (d) => { d.geographies[0].card.beats = [{ ...beat(), visual: undefined }, beat()]; return d }, 'a.json: geographies[0].card.beats[0].visual must be an object'],
     ['a visual without kind', (d) => { d.geographies[0].card.beats = [{ ...beat(), visual: { text: 'x' } as never }, beat()]; return d }, 'a.json: geographies[0].card.beats[0].visual.kind must be a non-empty string'],
-    ['an unknown explorable kind', (d) => { d.geographies[0].explorable = { ...explorable(), kind: 'abacus' }; return d }, 'a.json: geographies[0].explorable.kind must be a widget kind from docs/game-cards.md'],
-    ['explorable params not an object', (d) => { d.geographies[0].explorable = { ...explorable(), params: [1] }; return d }, 'a.json: geographies[0].explorable.params must be an object'],
+    ['an unknown explorable kind', (d) => { d.geographies[0].explorable = { ...explorable(), kind: 'abacus' }; return d }, 'a.json: geographies[0].explorable.kind at "geo-a" must be a widget kind from docs/game-cards.md'],
+    ['explorable params not an object', (d) => { d.geographies[0].explorable = { ...explorable(), params: [1] }; return d }, 'a.json: geographies[0].explorable.params for log-scale at "geo-a" must be an object'],
     ['explorable without takeaway', (d) => { d.geographies[0].explorable = { ...explorable(), takeaway: undefined }; return d }, 'a.json: geographies[0].explorable.takeaway must be a non-empty string'],
     ['key fact too long', (d) => { d.geographies[0].card.keyFact = 'k'.repeat(161); return d }, 'a.json: geographies[0].card.keyFact must be at most 160 characters'],
     ['no questions', (d) => { d.geographies[0].questions = []; return d }, 'a.json: geographies[0].questions must be a list of at least 1'],
