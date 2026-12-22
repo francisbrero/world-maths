@@ -25,6 +25,13 @@ const PAD = { left: 10, right: 10, top: 34, bottom: 10 }
 
 type P = NonNullable<Point>
 
+/** Figure mode draws in a 3:2 box (a story beat's frame), the drawing centred in it, so the svg fills the frame exactly. */
+function figureBox(width: number, height: number): string {
+  const w = Math.max(width, height * 1.5)
+  const h = w / 1.5
+  return `${(width - w) / 2} ${(height - h) / 2} ${w} ${h}`
+}
+
 function viewFrom(params: Record<string, unknown>): View {
   const v = params.view as View | undefined
   return v && Array.isArray(v.x) && Array.isArray(v.y) ? v : DEFAULT_VIEW
@@ -144,7 +151,7 @@ export function EllipticCurve({ params, mode, onInteract }: ExplorableProps) {
       : `: ${found.map(pointText).join(', ')}.`)
 
   const drawing = (
-    <svg className="elliptic-curve__svg" viewBox={`0 0 ${W} ${H}`} role={interactive ? 'group' : 'img'} aria-label={interactive ? `Graph of ${equation}` : figureLabel}>
+    <svg className="elliptic-curve__svg" data-figure={interactive ? undefined : true} viewBox={interactive ? `0 0 ${W} ${H}` : figureBox(W, H)} role={interactive ? 'group' : 'img'} aria-label={interactive ? `Graph of ${equation}` : figureLabel}>
       <defs>
         <clipPath id={clipId}>
           <rect x={PAD.left} y={PAD.top} width={W - PAD.left - PAD.right} height={H - PAD.top - PAD.bottom} />
@@ -235,7 +242,8 @@ export function EllipticCurve({ params, mode, onInteract }: ExplorableProps) {
     </svg>
   )
 
-  if (!interactive) return <div className="elliptic-curve" data-mode="figure">{drawing}</div>
+  // Figure mode is the bare drawing, so a fixed frame can size it (see the CSS).
+  if (!interactive) return drawing
 
   return (
     <div className="elliptic-curve" data-mode="interactive">

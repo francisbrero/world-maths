@@ -27,6 +27,13 @@ import './TuringMachine.css'
 const WIDTH = 420
 const RUN_MS = 450
 
+/** Figure mode draws in a 3:2 box (a story beat's frame), the drawing centred in it, so the svg fills the frame exactly. */
+function figureBox(width: number, height: number): string {
+  const w = Math.max(width, height * 1.5)
+  const h = w / 1.5
+  return `${(width - w) / 2} ${(height - h) / 2} ${w} ${h}`
+}
+
 function moveArrow(move: 'L' | 'R' | 'N'): string {
   return move === 'R' ? '→' : move === 'L' ? '←' : '·'
 }
@@ -108,7 +115,8 @@ export function TuringMachine({ params, mode, onInteract }: ExplorableProps) {
     <TapeDrawing program={program as TuringProgram} frames={frames as TapeFrame[]} at={at} interactive={mode === 'interactive'} />
   )
 
-  if (mode === 'figure') return <div className="turing-machine" data-mode="figure">{drawing}</div>
+  // Figure mode is the bare drawing, so a fixed frame can size it (see the CSS).
+  if (mode === 'figure') return drawing
 
   const frame = frames[at]
   let status: string
@@ -296,7 +304,7 @@ function TapeDrawing({ program, frames, at, interactive }: { program: TuringProg
       .join('; ')}.`
 
   return (
-    <svg className="turing-machine__svg" viewBox={`0 0 ${WIDTH} ${height}`} role="img" aria-label={interactive ? `Tape and rule table, step ${at}` : label}>
+    <svg className="turing-machine__svg" data-figure={interactive ? undefined : true} viewBox={interactive ? `0 0 ${WIDTH} ${height}` : figureBox(WIDTH, height)} role="img" aria-label={interactive ? `Tape and rule table, step ${at}` : label}>
       <line className="turing-machine__tape-edge" x1={tapeX - 14} x2={tapeX + count * cell + 14} y1={tapeY} y2={tapeY} />
       <line className="turing-machine__tape-edge" x1={tapeX - 14} x2={tapeX + count * cell + 14} y1={tapeY + cell} y2={tapeY + cell} />
       {Array.from({ length: count }, (_, i) => {
@@ -401,7 +409,7 @@ function StoreDrawing({ frames, at, upTo, interactive }: { frames: StoreFrame[];
     `The program: ${BERNOULLI_OPS.join('; ')}.`
 
   return (
-    <svg className="turing-machine__svg" viewBox={`0 0 ${WIDTH} ${height}`} role="img" aria-label={interactive ? `Store and program, operation ${at}` : label}>
+    <svg className="turing-machine__svg" data-figure={interactive ? undefined : true} viewBox={interactive ? `0 0 ${WIDTH} ${height}` : figureBox(WIDTH, height)} role="img" aria-label={interactive ? `Store and program, operation ${at}` : label}>
       {labels.map((l, i) => {
         const x = tapeX + i * cell
         const value = frame.store[i]

@@ -9,6 +9,13 @@ const HEADER = 24
 const LABEL = 40
 const GAP = 22
 
+/** Figure mode draws in a 3:2 box (a story beat's frame), the drawing centred in it, so the svg fills the frame exactly. */
+function figureBox(width: number, height: number): string {
+  const w = Math.max(width, height * 1.5)
+  const h = w / 1.5
+  return `${(width - w) / 2} ${(height - h) / 2} ${w} ${h}`
+}
+
 function initialRows(params: Record<string, unknown>, alphabet: Alphabet): string[][] {
   const { rows } = params
   if (Array.isArray(rows)) return rowsFromStrings(rows as string[])
@@ -86,8 +93,9 @@ export function DiagonalArgument({ params, mode, onInteract }: ExplorableProps) 
   const drawing = (
     <svg
       className="diagonal-argument__svg"
-      viewBox={`0 0 ${width} ${height}`}
+      viewBox={interactive ? `0 0 ${width} ${height}` : figureBox(width, height)}
       style={interactive ? { maxWidth: width * 1.3 } : undefined}
+      data-figure={interactive ? undefined : true}
       role={interactive ? 'group' : 'img'}
       aria-label={interactive ? 'The list and your new row' : label}
     >
@@ -181,7 +189,8 @@ export function DiagonalArgument({ params, mode, onInteract }: ExplorableProps) 
     </svg>
   )
 
-  if (!interactive) return <div className="diagonal-argument" data-mode="figure">{drawing}</div>
+  // Figure mode is the bare drawing, so a fixed frame can size it (see the CSS).
+  if (!interactive) return drawing
 
   return (
     <div className="diagonal-argument" data-mode="interactive">

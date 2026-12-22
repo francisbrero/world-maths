@@ -10,6 +10,13 @@ const PIVOT = { x: 210, y: 146 }
 const ARM = 128
 const PLATE = 136
 
+/** Figure mode draws in a 3:2 box (a story beat's frame), the drawing centred in it, so the svg fills the frame exactly. */
+function figureBox(width: number, height: number): string {
+  const w = Math.max(width, height * 1.5)
+  const h = w / 1.5
+  return `${(width - w) / 2} ${(height - h) / 2} ${w} ${h}`
+}
+
 /** The interactive start, and the figure's default: a triple, then the classic near miss. */
 function startFrom(params: Record<string, unknown>, mode: 'interactive' | 'figure'): Try {
   const s = params.start
@@ -58,7 +65,8 @@ export function FermatSearch({ params, mode, onInteract }: ExplorableProps) {
   else if (t.n > 2 && Math.abs(d) === 1) status += ' A near miss: as close as whole numbers get.'
 
   const drawing = <Balance t={t} figure={mode === 'figure'} />
-  if (mode === 'figure') return <div className="fermat-search" data-mode="figure">{drawing}</div>
+  // Figure mode is the bare drawing, so a fixed frame can size it (see the CSS).
+  if (mode === 'figure') return drawing
 
   return (
     <div className="fermat-search" data-mode="interactive">
@@ -163,7 +171,7 @@ function Balance({ t, figure }: { t: Try; figure: boolean }) {
   const label = `A balance: ${t.x}${sup(t.n)} + ${t.y}${sup(t.n)} = ${grouped(lhs)} on the left, ${t.z}${sup(t.n)} = ${grouped(rhs)} on the right. ${d === 0 ? 'It balances.' : `The ${d > 0 ? 'left' : 'right'} side is heavier by ${grouped(Math.abs(d))}.`}`
 
   return (
-    <svg className="fermat-search__svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={figure ? label : `Balance: ${d === 0 ? 'level' : `tips ${d > 0 ? 'left' : 'right'}`}`}>
+    <svg className="fermat-search__svg" data-figure={figure || undefined} viewBox={figure ? figureBox(W, H) : `0 0 ${W} ${H}`} role="img" aria-label={figure ? label : `Balance: ${d === 0 ? 'level' : `tips ${d > 0 ? 'left' : 'right'}`}`}>
       <path className="fermat-search__stand" d={`M${PIVOT.x} ${PIVOT.y} L${PIVOT.x - 30} ${H - 14} L${PIVOT.x + 30} ${H - 14} Z`} />
       <line className="fermat-search__ground" x1={PIVOT.x - 70} x2={PIVOT.x + 70} y1={H - 14} y2={H - 14} />
       <g className="fermat-search__beam" style={{ transform: `rotate(${degrees}deg)`, transformOrigin: `${PIVOT.x}px ${PIVOT.y}px` }}>

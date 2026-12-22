@@ -215,7 +215,17 @@
   font-size: 0.72em;
 }
 
-/* A figure fills its container exactly, so a tap question's 0-100 hotspot box lines up with it. */
-.turing-machine[data-mode='figure'] .turing-machine__svg {
-  max-width: none;
+
+
+/* Figure mode is the bare drawing: as wide as its container, and never taller
+   than it, so it fits a story beat's 3:2 frame (the viewBox keeps the shape). */
+.turing-machine__svg[data-figure] {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  /* As a grid or flex item, don't let the drawing's own height win over max-height. */
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
 }
