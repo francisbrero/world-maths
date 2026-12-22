@@ -149,7 +149,7 @@ function LogScaleWidget({ params, mode, onInteract }: ExplorableProps) {
     <svg
       ref={svgRef}
       className="log-scale__svg"
-      viewBox={`0 0 ${VIEW_W} ${viewH}`}
+      viewBox={interactive ? `0 0 ${VIEW_W} ${viewH}` : frame32(VIEW_W, viewH)}
       role="img"
       aria-label={description}
       data-dragging={dragging}
@@ -290,4 +290,11 @@ function bracket(x1: number, x2: number, y: number): string {
 /** A fresh widget whenever the params or the mode change, so no state outlives the params it came from. */
 export function LogScale(props: ExplorableProps) {
   return <LogScaleWidget key={`${props.mode}:${JSON.stringify(props.params)}`} {...props} />
+}
+
+/** A 3:2 viewBox with a w × h drawing (from the origin) centred in it, so a figure fills a 3:2 frame exactly. */
+function frame32(w: number, h: number): string {
+  const width = Math.max(w, h * 1.5)
+  const height = width / 1.5
+  return [(w - width) / 2, (h - height) / 2, width, height].map((n) => Number(n.toFixed(2))).join(' ')
 }

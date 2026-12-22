@@ -46,7 +46,7 @@ export function Histogram({ labels, exact, counts, last, description, title }: H
   const labelEvery = slot < 16 ? 2 : 1
 
   return (
-    <svg className="probability-sim__chart" viewBox={`0 0 ${VIEW_W} ${VIEW_H + titleH}`} role="img" aria-label={description}>
+    <svg className="probability-sim__chart" viewBox={counts ? `0 0 ${VIEW_W} ${VIEW_H + titleH}` : frame32(VIEW_W, VIEW_H + titleH)} role="img" aria-label={description}>
       {titleLines.map((line, i) => (
         <text key={line} className="probability-sim__chart-title" x={LEFT} y={16 + i * 22} data-line={i}>
           {line}
@@ -85,4 +85,11 @@ export function Histogram({ labels, exact, counts, last, description, title }: H
       })}
     </svg>
   )
+}
+
+/** A 3:2 viewBox with a w × h drawing (from the origin) centred in it, so a figure fills a 3:2 frame exactly. */
+function frame32(w: number, h: number): string {
+  const width = Math.max(w, h * 1.5)
+  const height = width / 1.5
+  return [(w - width) / 2, (h - height) / 2, width, height].map((n) => Number(n.toFixed(2))).join(' ')
 }

@@ -147,3 +147,9 @@
   margin: 0;
   accent-color: var(--color-accent);
 }
+
+/* Figure mode draws in a 3:2 viewBox, so at full width it fills a story beat's 3:2 frame exactly. */
+.coordinate-plot[data-mode='figure'] {
+  display: block;
+  width: 100%;
+}

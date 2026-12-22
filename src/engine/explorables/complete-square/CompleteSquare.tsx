@@ -155,7 +155,7 @@ function CompleteSquareWidget({ params, mode, onInteract }: ExplorableProps) {
     <svg
       ref={svgRef}
       className="complete-square__svg"
-      viewBox={`0 0 ${viewW.toFixed(1)} ${viewH.toFixed(1)}`}
+      viewBox={interactive ? `0 0 ${viewW.toFixed(1)} ${viewH.toFixed(1)}` : frame32(viewW, viewH)}
       role="img"
       aria-label={description}
     >
@@ -326,4 +326,11 @@ function CompleteSquareWidget({ params, mode, onInteract }: ExplorableProps) {
 /** A fresh widget whenever the params or the mode change, so no state outlives the params it came from. */
 export function CompleteSquare(props: ExplorableProps) {
   return <CompleteSquareWidget key={`${props.mode}:${JSON.stringify(props.params)}`} {...props} />
+}
+
+/** A 3:2 viewBox with a w × h drawing (from the origin) centred in it, so a figure fills a 3:2 frame exactly. */
+function frame32(w: number, h: number): string {
+  const width = Math.max(w, h * 1.5)
+  const height = width / 1.5
+  return [(w - width) / 2, (h - height) / 2, width, height].map((n) => Number(n.toFixed(2))).join(' ')
 }

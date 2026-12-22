@@ -113,7 +113,7 @@ function CoordinatePlotWidget({ params, mode, onInteract }: ExplorableProps) {
   const svg = (
     <svg
       className="coordinate-plot__svg"
-      viewBox={`0 0 ${VIEW} ${VIEW}`}
+      viewBox={interactive ? `0 0 ${VIEW} ${VIEW}` : frame32(VIEW, VIEW)}
       role="img"
       aria-label={`The curve ${equation} on a grid from −${LIMIT} to ${LIMIT}.${area ? ` ${area.text}.` : ''}`}
     >
@@ -237,4 +237,11 @@ function CoordinatePlotWidget({ params, mode, onInteract }: ExplorableProps) {
 /** A fresh widget whenever the params or the mode change, so no state outlives the params it came from. */
 export function CoordinatePlot(props: ExplorableProps) {
   return <CoordinatePlotWidget key={`${props.mode}:${JSON.stringify(props.params)}`} {...props} />
+}
+
+/** A 3:2 viewBox with a w × h drawing (from the origin) centred in it, so a figure fills a 3:2 frame exactly. */
+function frame32(w: number, h: number): string {
+  const width = Math.max(w, h * 1.5)
+  const height = width / 1.5
+  return [(w - width) / 2, (h - height) / 2, width, height].map((n) => Number(n.toFixed(2))).join(' ')
 }
