@@ -102,6 +102,7 @@ describe('UnitCircle', () => {
   it('names the radius when it is not 1', () => {
     render(<UnitCircle params={{ stepDegrees: 3.75, radius: 3438, angle: 3.75 }} mode="interactive" />)
     expect(screen.getByText('3°45′: R sin θ is 225.')).toBeTruthy()
+    expect(screen.getByRole('img').getAttribute('aria-label')).toMatch(/R sin θ, is half of the chord under the angle 2θ; it is 225 for a radius of 3438\.$/)
   })
 
   it('draws a still figure with no controls', () => {
@@ -111,14 +112,5 @@ describe('UnitCircle', () => {
     expect(screen.getByRole('img').getAttribute('aria-label')).toBe(
       'A circle with the angle θ = 60° at its centre. The half-chord, sin θ, is half of the chord under the angle 2θ; it is 0.8660.',
     )
-  })
-
-  it('calls the half-chord half of the chord under 2θ, never the chord under θ', () => {
-    render(<UnitCircle params={{ stepDegrees: 3.75, radius: 3438, angle: 30 }} mode="interactive" />)
-    const label = screen.getByRole('img').getAttribute('aria-label') ?? ''
-    expect(label).toBe(
-      'A circle with the angle θ = 30° at its centre. The half-chord, R sin θ, is half of the chord under the angle 2θ; it is 1719 for a radius of 3438.',
-    )
-    expect(label).not.toMatch(/half-chord under/)
   })
 })

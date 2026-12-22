@@ -17,3 +17,16 @@
   - Kusumapura beat 4 alt and Try it, Maragheh Try it: new description. evidence/{laptop,phone}-{kusumapura,maragheh}-unit-circle.png
   - Paris Try it (leibniz-pi): still 10 decimals. evidence/{laptop,phone}-paris-leibniz.png
 - Cards re-read: Sangamagrama beat 3 and takeaway already say 21 terms give 3.14159265359 (MacTutor); Paris, Maragheh, Vienna unchanged; Halle prompt already says to skip 0 and 9.
+
+## Code Review
+
+### Round 1 (hg:code-reviewer, external codex), MATERIAL_FINDINGS false
+1. [major] evidence lacked npm run verify and a failing-before check → both run and recorded below.
+2. [major] series.test restated the `decimals` constants → dropped; SeriesSum.test checks the readout.
+3. [major] stepSymbol 20-step traversal repeated the tap-cycle test → dropped.
+4. [major] second unit-circle test repeated the figure test's wording → dropped; one focused assertion on the radius variant kept.
+
+## Verification
+
+- Failing before: with the five widget sources from origin/main and the new tests, 5 tests fail (Madhava 12-decimal readout, unit-circle description ×2, digit stepping, typing 0 or 9); with the fix, 36/36 pass.
+- npm run verify passes after rebase on origin/main.

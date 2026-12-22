@@ -32,12 +32,6 @@ describe('series', () => {
     expect(Math.abs(sums[20] - Math.PI)).toBeGreaterThan(5e-12)
     expect(Math.abs(sums[21] - Math.PI)).toBeLessThan(5e-12)
   })
-
-  it('shows 12 decimals for the √12 series, so its 11th place can be seen, and 10 for the others', () => {
-    expect(SERIES['madhava-pi'].decimals).toBe(12)
-    for (const kind of ['leibniz-pi', 'geometric-half', 'basel'] as const) expect(SERIES[kind].decimals).toBe(10)
-  })
-
   it('1/2 + 1/4 + …: n terms leave exactly 1/2ⁿ', () => {
     const sums = partialSums(SERIES['geometric-half'], 30)
     sums.forEach((sum, i) => expect(sum).toBe(1 - 2 ** -(i + 1)))

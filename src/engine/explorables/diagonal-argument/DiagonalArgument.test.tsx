@@ -32,15 +32,6 @@ describe('diagonal argument maths', () => {
     expect(stepSymbol('8', 'digits')).toBe('1')
     expect(stepSymbol('1', 'digits', -1)).toBe('8')
   })
-
-  it('never offers 0 or 9 for a new digit row, however far it steps', () => {
-    let symbol: string | null = null
-    const seen = new Set<string>()
-    for (let i = 0; i < 20; i++) seen.add((symbol = stepSymbol(symbol, 'digits')))
-    for (let i = 0; i < 20; i++) seen.add((symbol = stepSymbol(symbol, 'digits', -1)))
-    expect([...seen].sort()).toEqual(['1', '2', '3', '4', '5', '6', '7', '8'])
-  })
-
   it('validates its params', () => {
     expect(validate({ rows: 6, alphabet: 'binary' })).toBeNull()
     expect(validate({ rows: ['0101', '1100', '0011', '1111'], alphabet: 'binary' })).toBeNull()
