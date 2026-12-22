@@ -24,8 +24,9 @@
 }
 
 .gallery__frame[data-mode='figure'] .gallery__widget {
-  /* A story beat's visual box. */
-  height: 260px;
+  /* The 3:2 frame of a story beat or a tap question. */
+  aspect-ratio: 3 / 2;
+  background: var(--color-paper);
 }
 
 .gallery__frame figcaption {

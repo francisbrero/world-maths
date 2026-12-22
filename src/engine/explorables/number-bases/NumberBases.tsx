@@ -68,10 +68,10 @@ function spoken(system: NumberSystem, n: number): string {
   }
 }
 
-/** Binary digits in fours from the right. */
-function binaryGroups(n: number): number[][] {
-  const bits = digitsIn(n, 2)
-  const groups: number[][] = []
+/** Binary digits in fours from the right, each with its place (0 for the ones). */
+function binaryGroups(n: number): { bit: number; place: number }[][] {
+  const bits = digitsIn(n, 2).map((bit, i, all) => ({ bit, place: all.length - 1 - i }))
+  const groups: { bit: number; place: number }[][] = []
   for (let end = bits.length; end > 0; end -= 4) groups.unshift(bits.slice(Math.max(0, end - 4), end))
   return groups
 }
@@ -222,19 +222,15 @@ function Rendering({ system, n }: { system: NumberSystem; n: number }) {
     }
     case 'binary': {
       const groups = binaryGroups(n)
-      let place = digitsIn(n, 2).length
       shown = (
         <span className="number-bases__text" data-binary aria-label={digitsIn(n, 2).join('')}>
           {groups.map((group, g) => (
             <span key={g} className="number-bases__group">
-              {group.map((b) => {
-                place--
-                return (
-                  <span key={`${place}-${b}`} className="number-bases__place">
-                    {b}
-                  </span>
-                )
-              })}
+              {group.map(({ bit, place }) => (
+                <span key={`${place}-${bit}`} className="number-bases__place">
+                  {bit}
+                </span>
+              ))}
             </span>
           ))}
         </span>
@@ -274,7 +270,7 @@ function Figure({ n, systems }: { n: number; systems: NumberSystem[] }) {
           ? (toRoman(n) ?? '—')
           : system === 'binary'
             ? binaryGroups(n)
-                .map((g) => g.join(''))
+                .map((g) => g.map(({ bit }) => bit).join(''))
                 .join(' ')
             : String(n)
       body = (
@@ -297,7 +293,7 @@ function Figure({ n, systems }: { n: number; systems: NumberSystem[] }) {
     <div className="number-bases" data-mode="figure">
       <svg
         className="number-bases__figure"
-        viewBox={figureViewBox(0, 0, FIG_W, systems.length * ROW_H)}
+        viewBox={figureViewBox(-16, -8, FIG_W + 32, systems.length * ROW_H + 16)}
         role="img"
         aria-label={`${n} written ${systems.length} ways: ${systems.map((s) => `${SYSTEM_NAMES[s]} ${spoken(s, n)}`).join('; ')}`}
       >

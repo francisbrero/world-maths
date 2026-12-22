@@ -15,10 +15,10 @@ describe('validateVisual', () => {
       expect(validateVisual({ kind: 'artifact', style, title: 'T', lines: ['a', 'b'], extra: 1 })).toEqual({ kind: 'artifact', style, title: 'T', lines: ['a', 'b'] })
     }
     expect(validateVisual({ kind: 'artifact', style: 'tablet', lines: ['a'] })).toEqual({ kind: 'artifact', style: 'tablet', lines: ['a'] })
-    expect(validateVisual({ kind: 'figure', widget: 'polygon-squeeze', params: { minSides: 6 } })).toEqual({
+    expect(validateVisual({ kind: 'figure', widget: 'polygon-squeeze', params: { minSides: 6, maxSides: 96 } })).toEqual({
       kind: 'figure',
       widget: 'polygon-squeeze',
-      params: { minSides: 6 },
+      params: { minSides: 6, maxSides: 96 },
     })
     expect(validateVisual({ kind: 'portrait', name: 'N', years: '1–2' })).toEqual({ kind: 'portrait', name: 'N', years: '1–2' })
     expect(validateVisual({ kind: 'portrait', name: 'N' })).toEqual({ kind: 'portrait', name: 'N' })
