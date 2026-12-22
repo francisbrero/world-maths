@@ -1,0 +1,215 @@
+/* signed-numbers: fortunes and debts on a number line through zero. A 320 x 122
+   SVG box that scales to its container; tokens from src/index.css. */
+
+.signed-numbers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  color: var(--color-ink);
+}
+
+.signed-numbers__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+}
+
+.signed-numbers__line {
+  stroke: var(--color-ink);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.signed-numbers__tick {
+  stroke: var(--color-ink);
+  stroke-width: 1;
+}
+
+.signed-numbers__tick[data-zero='true'] {
+  stroke-width: 2;
+}
+
+.signed-numbers__label,
+.signed-numbers__marker text {
+  fill: var(--color-ink-muted);
+  font-family: var(--font-body);
+  font-size: 10px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-variant-numeric: tabular-nums;
+}
+
+.signed-numbers__label[data-zero='true'] {
+  fill: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.signed-numbers__side {
+  fill: var(--color-ink-muted);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* Fortunes are solid ink, debts are hollow. */
+.signed-numbers__token {
+  animation: signed-numbers-pop 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.signed-numbers__token circle {
+  stroke-width: 1.2;
+}
+
+.signed-numbers__token path {
+  fill: none;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.signed-numbers__token[data-kind='fortune'] circle {
+  fill: var(--color-ink);
+  stroke: var(--color-ink);
+}
+
+.signed-numbers__token[data-kind='fortune'] path {
+  stroke: var(--color-surface);
+}
+
+.signed-numbers__token[data-kind='debt'] circle {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+}
+
+.signed-numbers__token[data-kind='debt'] path {
+  stroke: var(--color-ink);
+}
+
+@keyframes signed-numbers-pop {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Where the total is now. */
+.signed-numbers__marker {
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.signed-numbers__marker circle {
+  fill: var(--color-accent);
+  stroke: var(--color-surface);
+  stroke-width: 1.5;
+}
+
+.signed-numbers__marker text {
+  fill: var(--color-accent-strong);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* The last hop. */
+.signed-numbers__hop path {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: signed-numbers-draw 420ms ease-out both;
+}
+
+.signed-numbers__hop .signed-numbers__hop-head {
+  fill: var(--color-accent);
+  stroke: none;
+  stroke-dasharray: none;
+  animation: signed-numbers-pop 420ms ease-in both;
+}
+
+.signed-numbers__hop-start {
+  fill: var(--color-surface);
+  stroke: var(--color-accent);
+  stroke-width: 1.4;
+}
+
+@keyframes signed-numbers-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Text and controls. */
+.signed-numbers__readout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.signed-numbers__equation {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: lining-nums;
+}
+
+.signed-numbers__sentence {
+  color: var(--color-ink-muted);
+  font-size: var(--text-base);
+  line-height: 1.45;
+}
+
+.signed-numbers__controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.signed-numbers__operations,
+.signed-numbers__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.signed-numbers__amount {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.signed-numbers__amount strong {
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.signed-numbers__amount input {
+  width: 100%;
+  min-height: 32px;
+  accent-color: var(--color-accent);
+}
+
+.signed-numbers__note {
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
+
+/* A figure is a still drawing. */
+.signed-numbers[data-mode='figure'] * {
+  animation: none !important;
+  transition: none !important;
+}
