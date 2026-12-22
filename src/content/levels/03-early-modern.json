@@ -51,7 +51,7 @@
         "params": { "b": 6, "c": 16 },
         "title": "Complete the square",
         "prompt": "Drag the pieces of x² + 6x = 16 into one square to find x.",
-        "takeaway": "Completing the square solves any quadratic, and the cubic formula needs it too: Cardano's method turns x³ + mx = n into a quadratic, solves that, then takes cube roots."
+        "takeaway": "Completing the square solves any quadratic, and the cubic formula rests on it too: Cardano's method turns x³ + mx = n into a quadratic, solves that, then takes cube roots."
       },
       "questions": [
         {

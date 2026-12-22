@@ -25,7 +25,12 @@
 - Tracker: GitHub only
 - CI: none; `npm run verify` is the gate
 
+## Code Review
+
+### Round 1 (hg:code-reviewer, external codex; MATERIAL_FINDINGS: false)
+1. [major as passed through; a wording nit by the review bar] Bologna takeaway "the cubic formula needs it too" overstated: the quadratic step needs a quadratic solved, not completing the square as such → fixed: "rests on it too".
+
 ## Story Evidence
 
-- npm run verify: 65 test files, 865 tests, build OK (before rebase)
+- npm run verify: 65 test files, 882 tests, build OK, after rebasing on origin/main at e6c0dd3 (with #97)
 - Browser (playwright-core, local Chrome, npm run dev): London beat 2, Bologna Try it takeaway, Paris beat 2 and Try it takeaway, at 1280x800 and 390x844. No console errors. evidence/laptop.png, evidence/phone.png.
