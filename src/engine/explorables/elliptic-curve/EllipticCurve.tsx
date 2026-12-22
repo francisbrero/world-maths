@@ -18,6 +18,7 @@ import {
   type View,
 } from './curve'
 import './EllipticCurve.css'
+import { validate } from './validate'
 
 const W = 420
 const H = 330
@@ -32,9 +33,14 @@ function figureBox(width: number, height: number): string {
   return `${(width - w) / 2} ${(height - h) / 2} ${w} ${h}`
 }
 
+// Missing or bad params (see validate) fall back to neutral defaults, so the widget never crashes.
 function viewFrom(params: Record<string, unknown>): View {
-  const v = params.view as View | undefined
-  return v && Array.isArray(v.x) && Array.isArray(v.y) ? v : DEFAULT_VIEW
+  return params.view !== undefined && validate({ a: 0, b: 0, view: params.view }) === null ? (params.view as View) : DEFAULT_VIEW
+}
+
+/** a or b: a whole number in the sliders' range, else the default (y² = x³ − x + 1). */
+function coefficient(value: unknown, fallback: number): number {
+  return typeof value === 'number' && Number.isInteger(value) && Math.abs(value) <= COEFFICIENT_RANGE ? value : fallback
 }
 
 /** y² = x³ + ax + b: slide a and b, see its rational points, add two of them by chord and tangent. */
@@ -42,8 +48,8 @@ export function EllipticCurve({ params, mode, onInteract }: ExplorableProps) {
   const view = viewFrom(params)
   const showAddition = params.showAddition === true
   const interactive = mode === 'interactive'
-  const [a, setA] = useState(() => Number(params.a))
-  const [b, setB] = useState(() => Number(params.b))
+  const [a, setA] = useState(() => coefficient(params.a, -1))
+  const [b, setB] = useState(() => coefficient(params.b, 1))
   const [extra, setExtra] = useState<P[]>([])
   const found = useMemo(() => rationalPoints(a, b, view), [a, b, view])
   const singular = isSingular(a, b)

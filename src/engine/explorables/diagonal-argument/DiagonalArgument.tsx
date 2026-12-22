@@ -3,6 +3,7 @@ import { Button } from '../../ui'
 import type { ExplorableProps } from '../types'
 import { differences, diagonal, flipDiagonal, makeRows, rowsFromStrings, stepSymbol, SYMBOLS, type Alphabet } from './diagonal'
 import './DiagonalArgument.css'
+import { validate } from './validate'
 
 const CELL = 40
 const HEADER = 24
@@ -16,10 +17,12 @@ function figureBox(width: number, height: number): string {
   return `${(width - w) / 2} ${(height - h) / 2} ${w} ${h}`
 }
 
+/** The rows to list; missing or bad `rows` (see validate) fall back to 6 generated rows, so the widget never crashes. */
 function initialRows(params: Record<string, unknown>, alphabet: Alphabet): string[][] {
   const { rows } = params
+  if (validate({ rows, alphabet }) !== null) return makeRows(6, alphabet)
   if (Array.isArray(rows)) return rowsFromStrings(rows as string[])
-  return makeRows(typeof rows === 'number' ? rows : 6, alphabet)
+  return makeRows(rows as number, alphabet)
 }
 
 /** List some rows, mark the diagonal, and build a new row that differs from row i at place i. */
