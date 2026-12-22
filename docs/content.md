@@ -87,25 +87,30 @@ The map frames each level on its own: it zooms in on the level's locations,
 with room around them, up to 8 times the whole-world view. Pins too close for
 their dots to stay apart on the screen (Göttingen and Halle on a phone, say) are
 nudged apart just enough, along the line between them; each still covers its
-true place. Each pin's name goes beside its dot (right, left, above, below or a
-diagonal), wherever it covers no other name or dot. Nothing to set in the level
-file.
+true place. Each pin's name goes beside its dot (right, left, above, below, a
+diagonal, or above or below slid along), wherever it covers no other name or
+dot and reads as its own pin's. Nothing to set in the level file.
 
 The base map's region names follow the same frame. A name that the edge of the
-map would cut is moved inside it; a name whose place is off the map, that would
-overlap a name listed before it in the map file, or that a pin or its name
-would cover or crowd, is hidden. So a level shows only the names around its
-locations. Region names are drawn at one size, 10 CSS px (`--map-region-size`
-in `src/index.css`), on a phone as on a laptop, so they stay readable; a phone
-shows fewer of them, only those with room clear of the pins.
+map would cut is moved inside it. A name whose place is off the map, that would
+overlap a name shown before it in the map file, or that a pin or its name would
+cover or crowd, moves to its next place in the map file (`alternatives`, see
+Base maps), and is hidden when it has none left. So a level shows only the
+names around its locations. Region names are drawn at one size, 10 CSS px
+(`--map-region-size` in `src/index.css`), on a phone as on a laptop, so they
+stay readable; a phone shows fewer of them, only those with room clear of the
+pins.
 
-`npm test` checks every level on a laptop and a phone screen: no two dots
-touch, even with one highlighted, every name sits clearly nearer its own dot
-than any other, and no name overlaps another name or dot. It estimates each
-name's width from its length. When a level fails, shorten a long `name` or move
-a pin to the city that best fits the card. It also checks that every level
-shows at least two whole region names on a laptop; when one doesn't, add names
-near its locations to its base map. A name placed by hand beside a pin is
+`npm test` checks every level on a laptop (1280x800), a phone (390x844) and a
+small phone (360x780): no two dots touch, even with one highlighted, every name
+sits clearly nearer its own dot than any other, and no name overlaps another
+name or dot. It sums each pin name's width from a table of the font's letter
+widths (`src/content/levels/textWidth.ts`) and estimates region names at 0.8em
+a letter. When a level fails, shorten a long `name` or move a pin to the city
+that best fits the card. It also checks that every level shows at least two
+whole region names on every screen; when one doesn't, give a name near the
+level's locations another place where the pins leave room, or add a name to its
+base map. A name placed by hand beside a pin is
 listed in `mustShow` in `levels.test.ts`, so the test fails if a pin or its
 name hides it on a laptop.
 
@@ -197,8 +202,11 @@ All four are drawn from [Natural Earth](https://www.naturalearthdata.com/) 1:110
 data (public domain), shipped by the `world-atlas` package (ISC licence). The
 region names of each base map live in `src/content/maps/<id>.json` as
 `{ "name", "lat", "lon" }` entries, placed like pins. They mark the region
-roughly, on its land and away from the pins of [eras.md](content/eras.md);
-`npm test` fails when a name's place is in the sea. List the
+roughly, on its land and away from the pins of [eras.md](content/eras.md). An
+entry can add `"alternatives": [{ "lat", "lon" }, …]`: other places in the same
+region, tried in order when a level's pins leave no room at the first, which is
+how a phone finds room for a name. `npm test` fails when a name's place, or
+any of its alternatives, is in the sea. List the
 names that matter most first: when two would overlap at a level's zoom, the
 later one is hidden. Pins land in the same place on every base map, so a level
 needs only its geographies' lat/long.
