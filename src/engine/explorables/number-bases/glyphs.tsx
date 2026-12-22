@@ -47,30 +47,36 @@ function stack(count: number, cellW: number, draw: (x: number, y: number, h: num
   return { width: Math.min(count, 3) * cellW, items }
 }
 
+/** One base-60 digit, drawn from x = 0: its wedges, or a dashed gap for an empty place. */
+export function babylonianDigit(digit: number, place: number, x = 0): Drawn {
+  if (digit === 0)
+    return {
+      width: EMPTY_W,
+      node: <rect key={`${place}-0`} className="number-bases__empty" x={x} y={4} width={EMPTY_W} height={GLYPH_H - 8} rx={2} />,
+    }
+  const { tens, units } = wedges(digit)
+  const t = stack(tens, TEN_W, tenWedge, 0)
+  const u = stack(units, ONE_W + 1, oneWedge, t.width + (tens && units ? 3 : 0))
+  return {
+    width: t.width + (tens && units ? 3 : 0) + u.width,
+    node: (
+      <g key={`${place}-${digit}`} className="number-bases__place" transform={`translate(${x} 0)`}>
+        {t.items}
+        {u.items}
+      </g>
+    ),
+  }
+}
+
 export function babylonianGlyphs(n: number): Drawn {
   const digits = digitsIn(n, 60)
   let x = 0
   const clusters: ReactNode[] = []
   digits.forEach((digit, i) => {
-    const place = digits.length - 1 - i
     if (i > 0) x += CLUSTER_GAP
-    if (digit === 0) {
-      clusters.push(
-        <rect key={`${place}-0`} className="number-bases__empty" x={x} y={4} width={EMPTY_W} height={GLYPH_H - 8} rx={2} />,
-      )
-      x += EMPTY_W
-      return
-    }
-    const { tens, units } = wedges(digit)
-    const t = stack(tens, TEN_W, tenWedge, 0)
-    const u = stack(units, ONE_W + 1, oneWedge, t.width + (tens && units ? 3 : 0))
-    clusters.push(
-      <g key={`${place}-${digit}`} className="number-bases__place" transform={`translate(${x} 0)`}>
-        {t.items}
-        {u.items}
-      </g>,
-    )
-    x += t.width + (tens && units ? 3 : 0) + u.width
+    const drawn = babylonianDigit(digit, digits.length - 1 - i, x)
+    clusters.push(drawn.node)
+    x += drawn.width
   })
   return { width: x, node: <g className="number-bases__wedges">{clusters}</g> }
 }
@@ -129,6 +135,32 @@ const SIGNS: { width: number; draw: ReactNode }[] = [
 const SIGN_GAP = 3
 const GROUP_GAP = 9
 
+/** So many of one Egyptian sign (count 1 to 9), drawn from x = 0. */
+export function egyptianGroup(power: number, count: number, x = 0): Drawn {
+  const sign = SIGNS[power]
+  // Up to four in a row; five or more in two rows at half size, the longer row on top.
+  const scale = count > 4 ? 0.5 : 1
+  const rows = count > 4 ? [Math.ceil(count / 2), Math.floor(count / 2)] : [count]
+  const step = (sign.width + SIGN_GAP) * scale
+  const items: ReactNode[] = []
+  rows.forEach((inRow, r) => {
+    for (let i = 0; i < inRow; i++)
+      items.push(
+        <g key={`${r}-${i}`} transform={`translate(${(i * step).toFixed(2)} ${r * GLYPH_H * scale}) scale(${scale})`}>
+          {sign.draw}
+        </g>,
+      )
+  })
+  return {
+    width: rows[0] * step - SIGN_GAP * scale,
+    node: (
+      <g key={`${power}-${count}`} className="number-bases__place" transform={`translate(${x.toFixed(2)} 0)`}>
+        {items}
+      </g>
+    ),
+  }
+}
+
 export function egyptianGlyphs(n: number): Drawn {
   const counts = egyptianCounts(n)
   let x = 0
@@ -137,26 +169,9 @@ export function egyptianGlyphs(n: number): Drawn {
     const count = counts[power]
     if (!count) continue
     if (groups.length) x += GROUP_GAP
-    const sign = SIGNS[power]
-    // Up to four in a row; five or more in two rows at half size, the longer row on top.
-    const scale = count > 4 ? 0.5 : 1
-    const rows = count > 4 ? [Math.ceil(count / 2), Math.floor(count / 2)] : [count]
-    const step = (sign.width + SIGN_GAP) * scale
-    const items: ReactNode[] = []
-    rows.forEach((inRow, r) => {
-      for (let i = 0; i < inRow; i++)
-        items.push(
-          <g key={`${r}-${i}`} transform={`translate(${(i * step).toFixed(2)} ${r * GLYPH_H * scale}) scale(${scale})`}>
-            {sign.draw}
-          </g>,
-        )
-    })
-    groups.push(
-      <g key={`${power}-${count}`} className="number-bases__place" transform={`translate(${x.toFixed(2)} 0)`}>
-        {items}
-      </g>,
-    )
-    x += rows[0] * step - SIGN_GAP * scale
+    const drawn = egyptianGroup(power, count, x)
+    groups.push(drawn.node)
+    x += drawn.width
   }
   return { width: x, node: <g className="number-bases__hieroglyphs">{groups}</g> }
 }

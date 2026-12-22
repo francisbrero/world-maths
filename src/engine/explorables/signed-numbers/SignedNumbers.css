@@ -51,6 +51,15 @@
   font-weight: 700;
 }
 
+.signed-numbers__caption {
+  fill: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  text-anchor: middle;
+  font-variant-numeric: lining-nums;
+}
+
 .signed-numbers__side {
   fill: var(--color-ink-muted);
   font-family: var(--font-display);
