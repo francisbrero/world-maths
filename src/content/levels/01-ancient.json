@@ -573,7 +573,7 @@
           {
             "text": "The book also gives a table of sines every 3°45′, as half-chords in a circle of radius 3,438. Aryabhata taught, too, that the daily turning of the sky comes from the Earth spinning on its axis.",
             "visual": { "kind": "figure", "widget": "unit-circle", "params": { "showTable": true, "stepDegrees": 3.75, "radius": 3438, "angle": 30 } },
-            "alt": "A circle of radius R with an angle of 30° at its centre; the half-chord under it, R sin θ, is 1719 when R is 3,438"
+            "alt": "A circle of radius R with an angle of 30° at its centre; the half-chord R sin θ, half of the chord under twice that angle, is 1719 when R is 3,438"
           }
         ],
         "keyFact": "In 499 CE, aged 23, Aryabhata gave π as 62,832 ÷ 20,000 = 3.1416, correct to four decimal places."

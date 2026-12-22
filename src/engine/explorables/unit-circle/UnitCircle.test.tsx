@@ -108,6 +108,17 @@ describe('UnitCircle', () => {
     render(<UnitCircle params={{ showTable: true, angle: 60 }} mode="figure" />)
     expect(screen.queryAllByRole('button')).toHaveLength(0)
     expect(screen.queryAllByRole('slider')).toHaveLength(0)
-    expect(screen.getByRole('img').getAttribute('aria-label')).toMatch(/θ = 60°.*sin θ, is 0.8660/)
+    expect(screen.getByRole('img').getAttribute('aria-label')).toBe(
+      'A circle with the angle θ = 60° at its centre. The half-chord, sin θ, is half of the chord under the angle 2θ; it is 0.8660.',
+    )
+  })
+
+  it('calls the half-chord half of the chord under 2θ, never the chord under θ', () => {
+    render(<UnitCircle params={{ stepDegrees: 3.75, radius: 3438, angle: 30 }} mode="interactive" />)
+    const label = screen.getByRole('img').getAttribute('aria-label') ?? ''
+    expect(label).toBe(
+      'A circle with the angle θ = 30° at its centre. The half-chord, R sin θ, is half of the chord under the angle 2θ; it is 1719 for a radius of 3438.',
+    )
+    expect(label).not.toMatch(/half-chord under/)
   })
 })
