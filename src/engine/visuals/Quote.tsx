@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { ScriptedText } from './Scripted'
 
 export interface QuoteProps {
   text: string
@@ -16,8 +17,14 @@ export function Quote({ text, by }: QuoteProps) {
       <span className="visual__quote-mark" aria-hidden="true">
         “
       </span>
-      <p className="visual__quote-text">{text}</p>
-      {by && <p className="visual__quote-by">{by}</p>}
+      <p className="visual__quote-text">
+        <ScriptedText text={text} />
+      </p>
+      {by && (
+        <p className="visual__quote-by">
+          <ScriptedText text={by} />
+        </p>
+      )}
     </div>
   )
 }

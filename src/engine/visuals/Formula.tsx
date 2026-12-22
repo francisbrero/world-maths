@@ -1,12 +1,13 @@
 import type { CSSProperties } from 'react'
 import { textWidth } from './fit'
+import { ScriptedText } from './Scripted'
 
 export interface FormulaProps {
   text: string
   caption?: string
 }
 
-/** Unicode maths set large in Fraunces between two fine rules, with an optional caption under it. */
+/** Unicode maths set large in Fraunces between two fine rules, with an optional caption under it. Superscripts and subscripts are raised and lowered in the same font. */
 export function Formula({ text, caption }: FormulaProps) {
   // Type size in hundredths of the frame's width: as large as fits 84% of it on one line, at most
   // 11. Below 3.6 (13px on a phone) it wraps instead.
@@ -17,8 +18,14 @@ export function Formula({ text, caption }: FormulaProps) {
         <path className="visual__rule" d="M70 56 H530 M70 344 H530" />
         <path className="visual__diamond" d="M300 50 l6 6 l-6 6 l-6 -6 Z M300 338 l6 6 l-6 6 l-6 -6 Z" />
       </svg>
-      <p className="visual__formula-text">{text}</p>
-      {caption && <p className="visual__caption">{caption}</p>}
+      <p className="visual__formula-text">
+        <ScriptedText text={text} />
+      </p>
+      {caption && (
+        <p className="visual__caption">
+          <ScriptedText text={caption} />
+        </p>
+      )}
     </div>
   )
 }
