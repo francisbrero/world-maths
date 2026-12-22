@@ -21,6 +21,7 @@ export const EXPLORABLE_KINDS = [
   'turing-machine',
   'elliptic-curve',
   'fermat-search',
+  'unit-fractions',
 ] as const
 
 export type ExplorableKind = (typeof EXPLORABLE_KINDS)[number]

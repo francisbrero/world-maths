@@ -22,6 +22,7 @@ import { signedNumbers } from './signed-numbers'
 import { symmetryShuffle } from './symmetry-shuffle'
 import { turingMachine } from './turing-machine'
 import { unitCircle } from './unit-circle'
+import { unitFractions } from './unit-fractions'
 import type { ExplorableDefinition, ExplorableKind } from './types'
 
 export * from './types'
@@ -47,6 +48,7 @@ export const explorables: Partial<Record<ExplorableKind, ExplorableDefinition>> 
   'turing-machine': turingMachine,
   'elliptic-curve': ellipticCurve,
   'fermat-search': fermatSearch,
+  'unit-fractions': unitFractions,
 }
 
 export function getExplorable(kind: ExplorableKind): ExplorableDefinition {

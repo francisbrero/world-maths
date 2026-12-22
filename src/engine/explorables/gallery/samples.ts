@@ -9,4 +9,9 @@ export const samples: Partial<Record<ExplorableKind, Record<string, unknown>[]>>
   'fraction-approx': [{ target: 'pi', maxDenominator: 120, highlight: [[22, 7], [355, 113]] }],
   'unit-circle': [{ showTable: true, stepDegrees: 3.75, radius: 3438 }],
   'number-bases': [{ systems: ['babylonian', 'egyptian', 'roman', 'hindu-arabic', 'binary'], start: 3661 }],
+  'unit-fractions': [
+    { fractions: [[2, 7], [2, 13], [6, 10]] },
+    { mode: 'rhind-circle' },
+    { fractions: [[6, 10]], pieces: [2, 10] },
+  ],
 }
