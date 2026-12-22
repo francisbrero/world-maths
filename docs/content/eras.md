@@ -126,7 +126,7 @@ The research list for the content track (issue #12). Each era is one game level,
 - Breakthrough: The first formula for solving a cubic equation (del Ferro), and later the first rules for calculating with complex numbers (Bombelli's Algebra).
 - People: Scipione del Ferro, Rafael Bombelli
 - Date: early 16th century (cubic); 1572 (complex numbers)
-- Sources: [MacTutor: Scipione del Ferro](https://mathshistory.st-andrews.ac.uk/Biographies/Ferro/); [MacTutor: Rafael Bombelli](https://mathshistory.st-andrews.ac.uk/Biographies/Bombelli/)
+- Sources: [MacTutor: Scipione del Ferro](https://mathshistory.st-andrews.ac.uk/Biographies/Ferro/); [MacTutor: Rafael Bombelli](https://mathshistory.st-andrews.ac.uk/Biographies/Bombelli/); [MacTutor: Quadratic, cubic and quartic equations](https://mathshistory.st-andrews.ac.uk/HistTopics/Quadratic_etc_equations/) (Cardano's solution of x³ + mx = n in Ars Magna, in modern notation: x = a − b with 3ab = m and a³ − b³ = n gives a quadratic equation in a³, solved by the usual formula, then cube roots give a and b)
 - Note: Del Ferro taught at Bologna and never published; Tartaglia found the method again and Cardano published it in Ars Magna (1545). Bombelli was born in Bologna but wrote his Algebra while working in the Val di Chiana and Rome.
 
 ### Edinburgh
@@ -152,7 +152,7 @@ The research list for the content track (issue #12). Each era is one game level,
 - Breakthrough: Letters between Fermat and Pascal solved the "problem of points" (sharing the stakes of an unfinished game) and laid the foundations of probability theory.
 - People: Pierre de Fermat, Blaise Pascal
 - Date: 1654
-- Sources: [MacTutor: Pierre de Fermat](https://mathshistory.st-andrews.ac.uk/Biographies/Fermat/); [MacTutor: Blaise Pascal](https://mathshistory.st-andrews.ac.uk/Biographies/Pascal/)
+- Sources: [MacTutor: Pierre de Fermat](https://mathshistory.st-andrews.ac.uk/Biographies/Fermat/); [MacTutor: Blaise Pascal](https://mathshistory.st-andrews.ac.uk/Biographies/Pascal/) (the correspondence consisted of five letters, in the summer of 1654; besides the problem of points, it took up how many throws of two dice it takes to expect a double six)
 - Note: Fermat, a councillor at the Toulouse parliament, wrote from Toulouse; Pascal began the correspondence.
 
 ### Cambridge
@@ -170,7 +170,7 @@ The research list for the content track (issue #12). Each era is one game level,
 - Breakthrough: Leibniz developed his calculus and the notation still used today, including ∫ and dx.
 - People: Gottfried Wilhelm Leibniz
 - Date: 1675
-- Sources: [MacTutor: Gottfried Leibniz](https://mathshistory.st-andrews.ac.uk/Biographies/Leibniz/)
+- Sources: [MacTutor: Gottfried Leibniz](https://mathshistory.st-andrews.ac.uk/Biographies/Leibniz/) (in Paris from 1672; on Huygens' advice he read up on summing series and made discoveries of his own); [Richard T. W. Arthur: The remarkable fecundity of Leibniz's work on infinite series](https://www.humanities.mcmaster.ca/~rarthur/papers/Fecundity.pdf) (a review of the Akademie edition of his Paris papers of 1672–1676: he found the series π/4 = 1 − 1/3 + 1/5 − 1/7 + … in the autumn of 1673)
 - Note: He first wrote ∫ f(x) dx in a manuscript of 21 November 1675 and published his calculus in 1684. Newton and Leibniz found it independently.
 
 ## Era 4: 18th and 19th centuries
@@ -193,7 +193,7 @@ The research list for the content track (issue #12). Each era is one game level,
 - Breakthrough: Gauss showed a regular 17-sided polygon can be built with ruler and compass, the most important advance in this field since the Greeks.
 - People: Carl Friedrich Gauss
 - Date: 1796
-- Sources: [MacTutor: Carl Friedrich Gauss](https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/); [MacTutor: 30 March](https://mathshistory.st-andrews.ac.uk/OfTheDay/oftheday-03-30/); [Wikipedia: Constructible polygon](https://en.wikipedia.org/wiki/Constructible_polygon) (Fermat primes, 2^(2^k) + 1: 3, 5, 17, 257, 65537; a regular n-gon can be built exactly when n is a power of 2 times distinct Fermat primes, Wantzel proving the "only when" in 1837; so the 7-gon and 9-gon cannot be built)
+- Sources: [MacTutor: Carl Friedrich Gauss](https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/); [MacTutor: 30 March](https://mathshistory.st-andrews.ac.uk/OfTheDay/oftheday-03-30/); [Wikipedia: Constructible polygon](https://en.wikipedia.org/wiki/Constructible_polygon) (Fermat primes, 2^(2^k) + 1: 3, 5, 17, 257, 65537; a regular n-gon can be built exactly when n is a power of 2 times distinct Fermat primes, Wantzel proving the "only when" in 1837; so the 7-gon and 9-gon cannot be built); [David E. Rowe: Göttingen's SUB as repository for the papers of distinguished mathematicians, EMS Newsletter, September 2016](https://ems.press/content/serial-article-files/8718) (the Latin of the diary's first entry, after Klein 1903 and Gray 1984: "Principia quibus innititur sectio circuli, ac divisibilitas eiusdem geometrica in septemdecim partes etc."); [Euclid's Elements, Book IV, ed. D. E. Joyce](https://mathcs.clarku.edu/~djoyce/elements/bookIV/bookIV.html) (Propositions 2, 6, 11 and 15 build the regular triangle, square, pentagon and hexagon in a circle; Book I, Proposition 1 builds the equilateral triangle on a line)
 - Note: He began his mathematical diary with this result on 30 March 1796, while a student at Göttingen (1795–1798).
 
 ### Kazan
@@ -220,7 +220,7 @@ The research list for the content track (issue #12). Each era is one game level,
 - Breakthrough: Ada Lovelace's Notes on Babbage's Analytical Engine included a step-by-step method for the machine to compute Bernoulli numbers, often called the first computer program.
 - People: Ada Lovelace, Charles Babbage
 - Date: 1843
-- Sources: [MacTutor: Augusta Ada King (Lovelace)](https://mathshistory.st-andrews.ac.uk/Biographies/Lovelace/)
+- Sources: [MacTutor: Augusta Ada King (Lovelace)](https://mathshistory.st-andrews.ac.uk/Biographies/Lovelace/) (Menabrea's article of 1842; the Notes in Taylor's Scientific Memoirs, 1843, signed AAL, about three times the length of the article); [Project Gutenberg: Sketch of the Analytical Engine](https://www.gutenberg.org/ebooks/75107) (a transcription of the 1843 offprint; its title page reads "Sketch of the Analytical Engine invented by Charles Babbage, Esq. By L. F. Menabrea, of Turin, Officer of the Military Engineers. With notes by the Translator.")
 
 ### Halle
 
@@ -228,7 +228,7 @@ The research list for the content track (issue #12). Each era is one game level,
 - Breakthrough: Cantor proved the real numbers cannot be listed one by one: some infinities are bigger than others.
 - People: Georg Cantor
 - Date: 1874
-- Sources: [MacTutor: Georg Cantor](https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/); [MacTutor: Joseph Liouville](https://mathshistory.st-andrews.ac.uk/Biographies/Liouville/) (he proved transcendental numbers exist in 1844, and published further results on them in 1851)
+- Sources: [MacTutor: Georg Cantor](https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/); [MacTutor: Joseph Liouville](https://mathshistory.st-andrews.ac.uk/Biographies/Liouville/) (he proved transcendental numbers exist in 1844, and published further results on them in 1851); [MacTutor: The beginnings of set theory](https://mathshistory.st-andrews.ac.uk/HistTopics/Beginnings_of_set_theory/) (the 1874 proof used nested intervals; the argument used today is from a later paper of 1891); [Wikipedia: Cantor's diagonal argument](https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument) (published in 1891 in the first volume of the Jahresbericht der Deutschen Mathematiker-Vereinigung, with sequences of two symbols, m and w, rather than decimals)
 - Note: Some sources date Liouville's transcendental numbers to his 1851 paper rather than 1844, so the card says "a few decades earlier" than 1874.
 
 ## Era 5: 20th century

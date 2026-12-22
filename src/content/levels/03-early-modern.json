@@ -51,7 +51,7 @@
         "params": { "b": 6, "c": 16 },
         "title": "Complete the square",
         "prompt": "Drag the pieces of x² + 6x = 16 into one square to find x.",
-        "takeaway": "Completing the square solves any quadratic, and the cubic formula of del Ferro and Cardano rests on it too: it brings x³ + mx = n down to a quadratic first."
+        "takeaway": "Completing the square solves any quadratic, and the cubic formula rests on it too: Cardano's method turns x³ + mx = n into a quadratic, solves that, then takes cube roots."
       },
       "questions": [
         {
@@ -707,7 +707,7 @@
             "alt": "An engraved medallion of Gottfried Wilhelm Leibniz, 1646 to 1716"
           },
           {
-            "text": "On Huygens' advice he read up on summing infinite series, and made discoveries of his own. One of them: π = 4 − 4/3 + 4/5 − 4/7 + …. Madhava had found it in Kerala around 1400, so today it is called the Madhava–Leibniz series.",
+            "text": "On Huygens' advice he read up on summing infinite series, and made discoveries of his own. One of them, in 1673: π = 4 − 4/3 + 4/5 − 4/7 + …. Madhava had found it in Kerala around 1400, so today it is called the Madhava–Leibniz series.",
             "visual": { "kind": "figure", "widget": "series-sum", "params": { "series": "leibniz-pi", "maxTerms": 12 } },
             "alt": "The sums of 4 − 4/3 + 4/5 − … after 1 to 12 terms, zigzagging closer and closer to π"
           },
