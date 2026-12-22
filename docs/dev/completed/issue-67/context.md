@@ -12,7 +12,7 @@
 - fermat-search: a balance, xⁿ + yⁿ against zⁿ, squares of area xⁿ (cubes for n = 3). n from 2 to 5, maxValue 5 to 100. The interactive starts on 3, 4, 5 (n = 2); the figure shows 6³ + 8³ against 9³ (off by 1) unless `start` is given. A near miss tips the beam at least 1.5° so it never looks level. decided by: default
 - No committed gallery page: other widget sessions would all add one. Screenshots come from a throwaway page that renders each widget in a box as wide as the card panel, and inside #75's figure frame. decided by: default
 
-PR: (filled at PR time)
+PR: https://github.com/francisbrero/world-maths/pull/79
 
 ## Gates
 
