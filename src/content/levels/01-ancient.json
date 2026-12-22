@@ -62,6 +62,7 @@
           "type": "fill",
           "prompt": "In base 60, what does a 1 in the second place from the right stand for?",
           "answer": "60",
+          "accept": ["sixty"],
           "hint": "In base 10 the second place counts tens. What does it count in base 60?",
           "explanation": "Each place is worth 60 times the place to its right: ones, then sixties, then 3,600s. So a 1 in the second place means 60."
         },
@@ -70,6 +71,7 @@
           "type": "fill",
           "prompt": "A Babylonian number has 1 in the sixties place and 30 in the ones place. What is it in our numbers?",
           "answer": "90",
+          "accept": ["ninety"],
           "hint": "Multiply the sixties digit by 60, then add the ones.",
           "explanation": "1 × 60 + 30 = 90."
         },
@@ -170,7 +172,7 @@
             "alt": "A papyrus with Problem 50: a round field 9 khet across, take away 1/9 to leave 8, and 8 × 8 = 64"
           },
           {
-            "text": "The papyrus, about 6 metres long, is named after A. Henry Rhind, a Scottish collector who bought it in Luxor, ancient Thebes, in 1858. It is now in the British Museum.",
+            "text": "The papyrus is named after A. Henry Rhind, a Scottish collector who bought it in Luxor, ancient Thebes, in 1858. Most of it is now in the British Museum.",
             "visual": { "kind": "map-inset" },
             "alt": "Thebes, now Luxor, marked on the map of the ancient world"
           }
@@ -181,8 +183,8 @@
         "kind": "number-bases",
         "params": { "systems": ["egyptian", "babylonian", "hindu-arabic"], "start": 87 },
         "title": "Egyptian numerals",
-        "prompt": "Start from the papyrus's 87 problems and nudge the number past 99 and 999 to see each new Egyptian sign appear.",
-        "takeaway": "Egyptian numerals have no place value and repeat a sign for each power of ten, so 999 takes 27 signs; a Babylonian scribe wrote it in two places, 16,39."
+        "prompt": "Start from the papyrus's 87 problems, then type 99 and 999 and nudge each up by one to see a new Egyptian sign take over.",
+        "takeaway": "Egyptian hieroglyphic numerals have no place value and repeat a sign for each power of ten, so 999 takes 27 signs; a Babylonian scribe wrote it in two places, 16,39."
       },
       "questions": [
         {
@@ -222,6 +224,7 @@
           "type": "fill",
           "prompt": "The papyrus finds a circle's area by taking 8/9 of the diameter and squaring it. What area does it give for a circle 9 units across?",
           "answer": "64",
+          "accept": ["64 square units"],
           "hint": "8/9 of 9 is 8.",
           "explanation": "8/9 × 9 = 8, and 8 × 8 = 64. The true area is π × 4.5² ≈ 63.6, so the rule is very close."
         },
@@ -287,7 +290,7 @@
             "alt": "An engraved medallion of Euclid, c. 300 BCE"
           },
           {
-            "text": "His Elements, in 13 books, starts from a short list of definitions and axioms and proves every result from them, step by step. The books cover plane geometry, ratios, whole numbers and solid geometry.",
+            "text": "His Elements, in 13 books, starts from a short list of definitions and axioms and proves its results from them, step by step. The books cover plane geometry, ratios, whole numbers and solid geometry.",
             "visual": {
               "kind": "artifact",
               "style": "scroll",
@@ -384,7 +387,7 @@
           "prompt": "Which book of the Elements proves that there are infinitely many primes?",
           "options": ["Book I", "Book V", "Book IX", "Book XIII"],
           "answerIndex": 2,
-          "hint": "It is one of the books on whole numbers, after the geometry.",
+          "hint": "It is one of the books on whole numbers, after the plane geometry.",
           "explanation": "Book IX proves it. Book VII, also on whole numbers, gives Euclid's algorithm."
         },
         {
@@ -580,7 +583,7 @@
         "params": { "showTable": true, "stepDegrees": 3.75, "radius": 3438 },
         "title": "Half-chords",
         "prompt": "Turn the angle in steps of 3°45′ and fill in a table of half-chords for a circle of radius 3,438.",
-        "takeaway": "Each half-chord is R sin θ: Aryabhata's 24 values, 3°45′ apart, make one of the earliest tables of what we now call sines."
+        "takeaway": "Aryabhata's 24 numbers, 3°45′ apart, add up to these half-chords, R sin θ: one of the earliest tables of what we now call sines."
       },
       "questions": [
         {
@@ -602,7 +605,7 @@
         {
           "id": "year",
           "type": "estimate",
-          "prompt": "Slide to the year when Aryabhata finished the Aryabhatiya.",
+          "prompt": "About when did Aryabhata finish the Aryabhatiya? Slide to the year.",
           "min": 200,
           "max": 1000,
           "step": 1,
@@ -704,7 +707,7 @@
             "alt": "Bars showing how far the best fraction for each denominator from 1 to 120 is from π; 355/113 stands far above the rest"
           },
           {
-            "text": "His book, the Zhui Shu, was lost by the 12th century. His results on π survive because the official history of the Sui dynasty recorded them. The pin marks his home city.",
+            "text": "His book, the Zhui Shu, was lost in the early 12th century. His results on π survive because the official history of the Sui dynasty recorded them. The pin marks his home city.",
             "visual": { "kind": "map-inset" },
             "alt": "Jiankang, now Nanjing, marked on the map of the ancient world"
           }
@@ -783,10 +786,10 @@
         {
           "id": "book",
           "prompt": "What happened to Zu Chongzhi's book, the Zhui Shu?",
-          "options": ["It was printed in 1900", "It was lost by the 12th century", "It became a school textbook in Europe", "It is kept in his tomb"],
+          "options": ["It was printed in 1900", "It was lost in the early 12th century", "It became a school textbook in Europe", "It is kept in his tomb"],
           "answerIndex": 1,
           "hint": "We know his results only second-hand.",
-          "explanation": "The Zhui Shu was lost by the 12th century; his results on π survive in the official history of the Sui dynasty."
+          "explanation": "The Zhui Shu was lost in the early 12th century; his results on π survive in the official history of the Sui dynasty."
         },
         {
           "id": "source",
