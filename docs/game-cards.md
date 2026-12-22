@@ -62,7 +62,9 @@ Every widget kind takes `mode: 'interactive' | 'figure'` and `params`. Figure mo
 - formula: `text` at most 40 characters, `caption` at most 100.
 - quote: `text` at most 200 characters, `by` at most 100.
 
-To see every kind, run `npm run dev` and open `/visuals.html` (`/visuals.html?longest` for the longest text allowed).
+Write superscripts and subscripts as Unicode (x², aⁿ, 2ⁿ⁻¹, x₀): artifacts, formulas, captions and quotes draw each one from its base character, smaller and raised or lowered, in the lettering's own font, so ⁿ matches ². Artifact lettering is sized from widths measured in the browser (an estimate in tests).
+
+To see every kind, run `npm run dev` and open `/visuals.html` (`/visuals.html?longest` for the longest text allowed, `?capitals` for a line of wide capitals in every style).
 
 ## Widget catalogue (ExplorableKind)
 

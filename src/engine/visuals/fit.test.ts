@@ -10,6 +10,12 @@ describe('textWidth', () => {
     expect(textWidth('mmm')).toBeGreaterThan(textWidth('iii'))
     expect(textWidth('ab cd')).toBeCloseTo(textWidth('ab') + textWidth(' ') + textWidth('cd'))
   })
+
+  it('counts superscripts and subscripts at their smaller size', () => {
+    expect(textWidth('xⁿ')).toBeCloseTo(textWidth('x') + textWidth('n') * 0.68)
+    expect(textWidth('x²')).toBeCloseTo(textWidth('x') + textWidth('2') * 0.68)
+    expect(textWidth('B₂')).toBeCloseTo(textWidth('B') + textWidth('2') * 0.68)
+  })
 })
 
 describe('letter', () => {
@@ -47,6 +53,27 @@ describe('letter', () => {
     expect(size).toBe(30)
     expect(rows[0].size).toBeLessThan(30 * 1.25)
     expect(textWidth(title) * rows[0].size).toBeLessThan(box.w)
+  })
+
+  it('fits the widths the browser measured, wider or narrower than the estimate', () => {
+    const line = 'MAXIMUM AND MINIMUM OF MOMENTUMS'
+    // Measured wider than estimated: the type gets smaller, so the line still fits.
+    const wide = letter({ lines: [line] }, box, { maxSize: 30, measure: () => 30 })
+    expect(wide.size).toBeCloseTo(box.w / 30)
+    // Measured narrower: larger, up to the largest size.
+    const narrow = letter({ lines: [line] }, box, { maxSize: 30, measure: () => 20 })
+    expect(narrow.size).toBeCloseTo(box.w / 20)
+    expect(letter({ lines: [line] }, box, { maxSize: 15, measure: () => 20 }).size).toBe(15)
+  })
+
+  it('uses a measured title width as is, and the estimate for a line not measured yet', () => {
+    const title = 'A TITLE OF WIDE CAPITALS'
+    const measured = new Map([[title, 25]])
+    const { rows, size } = letter({ title, lines: ['abc'] }, box, { maxSize: 30, measure: (text) => measured.get(text) })
+    expect(size).toBe(30)
+    expect(rows[0].size).toBeCloseTo(box.w / 25)
+    const line = 'a much longer line of lettering here'
+    expect(letter({ lines: [line] }, box, { maxSize: 30, measure: () => undefined }).size).toBeCloseTo(box.w / textWidth(line))
   })
 
   it('centres the block, or starts it at the top left', () => {

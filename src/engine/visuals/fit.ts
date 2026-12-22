@@ -1,6 +1,9 @@
 // Lettering laid out inside a drawn box. SVG text doesn't wrap or shrink to
-// fit, so each line's width is estimated from its characters and the type is
-// set as large as the longest line and the number of lines allow.
+// fit, so the type is set as large as the longest line and the number of
+// lines allow. Line widths come from the browser when it has measured them
+// (`measure`), and otherwise from an estimate made from their characters.
+
+import { SCRIPT_SCALE, scriptRuns } from './scripts'
 
 /** A rectangle in the drawing's units. */
 export interface Box {
@@ -22,12 +25,10 @@ export interface Row {
 // Advance widths in em, a little over Fraunces' at display sizes, so an
 // estimate errs on the side of fitting.
 const NARROW = new Set(" iljtfr.,;:!'|()[]")
-const SUPERSCRIPTS = new Set('⁰¹²³⁴⁵⁶⁷⁸⁹ⁿⁱ')
 
 function charWidth(ch: string): number {
   if (ch === ' ') return 0.27
   if (NARROW.has(ch)) return 0.36
-  if (SUPERSCRIPTS.has(ch)) return 0.4
   if (ch === 'm' || ch === 'w') return 0.84
   if (ch === 'M' || ch === 'W') return 0.98
   if (/[A-Z]/.test(ch)) return 0.72
@@ -36,12 +37,18 @@ function charWidth(ch: string): number {
   return 0.66
 }
 
-/** The estimated width of a line of text, in em. */
+/** The estimated width of a line of text, in em, with superscripts and subscripts set small (scripts.ts). */
 export function textWidth(text: string): number {
   let width = 0
-  for (const ch of text) width += charWidth(ch)
+  for (const run of scriptRuns(text)) {
+    const scale = run.shift === 'base' ? 1 : SCRIPT_SCALE
+    for (const ch of run.text) width += charWidth(ch) * scale
+  }
   return width
 }
+
+/** A line's width in em as the browser draws it, or undefined where it hasn't been measured. */
+export type Measure = (text: string) => number | undefined
 
 /** Bold titles run a little wider than the estimate. */
 const TITLE_WIDTH = 1.06
@@ -55,6 +62,8 @@ export interface LetterOptions {
   lineHeight?: number
   align?: 'start' | 'middle'
   valign?: 'top' | 'middle'
+  /** Widths measured in the browser; an unmeasured line falls back to the estimate. */
+  measure?: Measure
 }
 
 /**
@@ -65,12 +74,14 @@ export interface LetterOptions {
 export function letter(
   { title, lines }: { title?: string; lines: readonly string[] },
   box: Box,
-  { maxSize, titleScale = 1.25, lineHeight = 1.4, align = 'middle', valign = 'middle' }: LetterOptions,
+  { maxSize, titleScale = 1.25, lineHeight = 1.4, align = 'middle', valign = 'middle', measure }: LetterOptions,
 ): { rows: Row[]; size: number } {
-  const widest = Math.max(...lines.map(textWidth), 1)
+  const lineWidth = (text: string) => measure?.(text) ?? textWidth(text)
+  const titleWidth = (text: string) => measure?.(text) ?? textWidth(text) * TITLE_WIDTH
+  const widest = Math.max(...lines.map(lineWidth), 1)
   // Heights in em of the lines' size: the title's line at its largest, a gap under it, then the lines.
   const size = Math.min(maxSize, box.w / widest, box.h / ((title ? titleScale * lineHeight + 0.3 : 0) + lines.length * lineHeight))
-  const titleSize = title ? Math.min(size * titleScale, box.w / (textWidth(title) * TITLE_WIDTH)) : 0
+  const titleSize = title ? Math.min(size * titleScale, box.w / titleWidth(title)) : 0
   const titleHeight = title ? titleSize * lineHeight + 0.3 * size : 0
   const height = titleHeight + lines.length * lineHeight * size
   const x = align === 'middle' ? box.x + box.w / 2 : box.x

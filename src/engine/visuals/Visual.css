@@ -396,6 +396,26 @@
   overflow-wrap: anywhere;
 }
 
+/* Superscripts and subscripts drawn from base characters in the text's own
+   font (scripts.ts): sized and shifted as SCRIPT_SCALE, SCRIPT_RAISE and
+   SCRIPT_LOWER, in em of the text around them (0.4 / 0.68 = 0.59 em of their
+   own size). Moved with relative positioning, so lines keep their height. */
+.visual__script {
+  position: relative;
+  font-size: 0.68em;
+  line-height: 0;
+  /* Kept as written inside capitals (a quote's attribution): ⁿ never became N. */
+  text-transform: none;
+}
+
+.visual__script--super {
+  bottom: 0.59em;
+}
+
+.visual__script--sub {
+  top: 0.24em;
+}
+
 .visual__caption {
   position: relative;
   max-width: 80cqw;

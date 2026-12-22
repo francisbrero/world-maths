@@ -1,7 +1,8 @@
-import { useId, useMemo, type ReactElement } from 'react'
+import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState, type ReactElement } from 'react'
 import type { ArtifactStyle } from '../types'
-import { letter, textWidth, type Box, type LetterOptions, type Row } from './fit'
+import { letter, textWidth, type Box, type LetterOptions, type Measure, type Row } from './fit'
 import { seededRandom } from './random'
+import { ScriptedTspans } from './Scripted'
 
 export interface ArtifactProps {
   style: ArtifactStyle
@@ -12,10 +13,50 @@ export interface ArtifactProps {
 // Every drawing is 600 by 400 units, the visual's 3:2 frame.
 const VIEW = '0 0 600 400'
 
-/** Lines of lettering, one <text> per row. `tilt` turns each row a little, for a hand-written look. */
-function Lettering({ rows, anchor, className, filter, tilt }: { rows: Row[]; anchor: 'start' | 'middle'; className: string; filter?: string; tilt?: number[] }) {
+/** Widths in em of an artifact's lines as the browser drew them, keyed by the line's text. */
+type OnMeasure = (widths: ReadonlyMap<string, number>) => void
+
+/** What a drawing needs to fit its lettering: the measured widths, and where to report new ones. */
+interface Fit {
+  measure: Measure
+  onMeasure: OnMeasure
+}
+
+type DrawingProps = ArtifactProps & { fit: Fit }
+
+/**
+ * Lines of lettering, one <text> per row. `tilt` turns each row a little, for a hand-written look.
+ * After each render, and again when web fonts finish loading, it measures every row
+ * (getComputedTextLength) and reports the widths, so the artifact can set the type to fit them.
+ * Where the browser can't measure (jsdom in tests), nothing is reported and the estimate stays.
+ */
+function Lettering({ rows, anchor, className, filter, tilt, onMeasure }: { rows: Row[]; anchor: 'start' | 'middle'; className: string; filter?: string; tilt?: number[]; onMeasure: OnMeasure }) {
+  const ref = useRef<SVGGElement>(null)
+  useLayoutEffect(() => {
+    const group = ref.current
+    if (!group) return
+    const measure = () => {
+      const widths = new Map<string, number>()
+      group.querySelectorAll('text').forEach((element, i) => {
+        const row = rows[i]
+        if (!row || typeof element.getComputedTextLength !== 'function') return
+        const length = element.getComputedTextLength()
+        // The size the text is drawn at now: a CSS transition (as the reduced-motion rule sets on
+        // every element) can still hold the size from before this render.
+        const size = parseFloat(getComputedStyle(element).fontSize) || row.size
+        // A title and a line with the same text keep the wider of the two.
+        if (length > 0) widths.set(row.text, Math.max(length / size, widths.get(row.text) ?? 0))
+      })
+      if (widths.size > 0) onMeasure(widths)
+    }
+    measure()
+    // Until the web fonts load, the browser draws a fallback font: measure again once they have.
+    const fonts = typeof document === 'undefined' ? undefined : document.fonts
+    fonts?.addEventListener?.('loadingdone', measure)
+    return () => fonts?.removeEventListener?.('loadingdone', measure)
+  }, [rows, onMeasure])
   return (
-    <g className={className} textAnchor={anchor} filter={filter}>
+    <g ref={ref} className={className} textAnchor={anchor} filter={filter}>
       {rows.map((row, i) => (
         <text
           key={i}
@@ -25,14 +66,14 @@ function Lettering({ rows, anchor, className, filter, tilt }: { rows: Row[]; anc
           data-role={row.role}
           transform={tilt?.[i] ? `rotate(${tilt[i].toFixed(2)} ${row.x} ${row.y})` : undefined}
         >
-          {row.text}
+          <ScriptedTspans text={row.text} size={row.size} />
         </text>
       ))}
     </g>
   )
 }
 
-const set = (props: ArtifactProps, box: Box, options: LetterOptions) => letter({ title: props.title, lines: props.lines }, box, options).rows
+const set = (props: DrawingProps, box: Box, options: LetterOptions) => letter({ title: props.title, lines: props.lines }, box, { ...options, measure: props.fit.measure }).rows
 
 /** The seed of an artifact's random texture: the same artifact is drawn the same on every render. */
 const seedOf = (props: ArtifactProps) => [props.style, props.title ?? '', ...props.lines].join('|')
@@ -53,7 +94,7 @@ function ragged(rand: () => number, x0: number, y0: number, x1: number, y1: numb
 }
 
 /** A clay tablet: a pillow-shaped slab with rows of wedge marks and the text pressed in. */
-function Tablet(props: ArtifactProps) {
+function Tablet(props: DrawingProps) {
   const seed = seedOf(props)
   const rows = set(props, { x: 122, y: 102, w: 356, h: 196 }, { maxSize: 34 })
   const { wedges, specks } = useMemo(() => {
@@ -87,13 +128,13 @@ function Tablet(props: ArtifactProps) {
           {w.angle !== 225 && <path className="visual__wedge-tail" d="M2 0 H12" />}
         </g>
       ))}
-      <Lettering rows={rows} anchor="middle" className="visual__lettering visual__lettering--clay" />
+      <Lettering rows={rows} onMeasure={props.fit.onMeasure} anchor="middle" className="visual__lettering visual__lettering--clay" />
     </svg>
   )
 }
 
 /** A papyrus sheet: torn sides, crossed reed fibres, the heading in red ink as in Egyptian papyri. */
-function Papyrus(props: ArtifactProps) {
+function Papyrus(props: DrawingProps) {
   const seed = seedOf(props)
   const rows = set(props, { x: 100, y: 90, w: 400, h: 220 }, { maxSize: 34 })
   const { sheet, fibres } = useMemo(() => {
@@ -121,13 +162,13 @@ function Papyrus(props: ArtifactProps) {
       ))}
       <path className="visual__papyrus-join" d="M222 64 V336" />
       <path className="visual__papyrus-edge" d={sheet} />
-      <Lettering rows={rows} anchor="middle" className="visual__lettering visual__lettering--ink visual__lettering--rubric" />
+      <Lettering rows={rows} onMeasure={props.fit.onMeasure} anchor="middle" className="visual__lettering visual__lettering--ink visual__lettering--rubric" />
     </svg>
   )
 }
 
 /** A scroll: a sheet of vellum unrolled between two rollers on wooden rods. */
-function Scroll(props: ArtifactProps) {
+function Scroll(props: DrawingProps) {
   const rows = set(props, { x: 112, y: 108, w: 376, h: 184 }, { maxSize: 34 })
   const roller = (x: number) => (
     <g className="visual__roller">
@@ -145,13 +186,13 @@ function Scroll(props: ArtifactProps) {
       <path className="visual__vellum-rule" d="M98 100 Q300 93 502 100 M98 308 Q300 301 502 308" />
       {roller(48)}
       {roller(518)}
-      <Lettering rows={rows} anchor="middle" className="visual__lettering visual__lettering--ink visual__lettering--rubric" />
+      <Lettering rows={rows} onMeasure={props.fit.onMeasure} anchor="middle" className="visual__lettering visual__lettering--ink visual__lettering--rubric" />
     </svg>
   )
 }
 
 /** A page of a codex: a bound book's leaf with ruled margins and a red heading. */
-function Codex(props: ArtifactProps) {
+function Codex(props: DrawingProps) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const rows = set(props, { x: 138, y: 82, w: 330, h: 238 }, { maxSize: 32 })
   return (
@@ -169,15 +210,16 @@ function Codex(props: ArtifactProps) {
       <rect className="visual__vellum visual__leaf" x={98} y={44} width={408} height={318} />
       <rect x={98} y={44} width={34} height={318} fill={`url(#${id}-gutter)`} />
       <path className="visual__margin-rule" d="M126 44 V362 M480 44 V362 M98 72 H506 M98 334 H506" />
-      <Lettering rows={rows} anchor="middle" className="visual__lettering visual__lettering--ink visual__lettering--rubric" />
+      <Lettering rows={rows} onMeasure={props.fit.onMeasure} anchor="middle" className="visual__lettering visual__lettering--ink visual__lettering--rubric" />
     </svg>
   )
 }
 
 /** A letter: a folded sheet of writing paper, a little askew, with a wax seal and hand-written lines. */
-function Letter(props: ArtifactProps) {
+function Letter(props: DrawingProps) {
   const seed = seedOf(props)
   const { rows } = letter({ title: props.title, lines: props.lines }, { x: 132, y: 64, w: 336, h: 248 }, {
+    measure: props.fit.measure,
     maxSize: 30,
     titleScale: 1.05,
     lineHeight: 1.5,
@@ -195,7 +237,7 @@ function Letter(props: ArtifactProps) {
         <rect className="visual__sheet" x={100} y={34} width={400} height={332} />
         <path className="visual__fold" d="M100 145 H500 M100 255 H500" />
         <path className="visual__fold-light" d="M100 146.5 H500 M100 256.5 H500" />
-        <Lettering rows={rows} anchor="start" tilt={tilt} className="visual__lettering visual__lettering--hand" />
+        <Lettering rows={rows} onMeasure={props.fit.onMeasure} anchor="start" tilt={tilt} className="visual__lettering visual__lettering--hand" />
         <circle className="visual__seal" cx={464} cy={330} r={17} />
         <circle className="visual__seal-ring" cx={464} cy={330} r={10.5} />
       </g>
@@ -204,11 +246,11 @@ function Letter(props: ArtifactProps) {
 }
 
 /** A notebook page: spiral-bound, blue rules under each line of hand-writing, a red margin. */
-function Notebook(props: ArtifactProps) {
+function Notebook(props: DrawingProps) {
   const seed = seedOf(props)
   const lineHeight = 1.5
   const texts = props.title ? [props.title, ...props.lines] : props.lines
-  const { rows, size } = letter({ lines: texts }, { x: 172, y: 50, w: 312, h: 300 }, { maxSize: 28, lineHeight, align: 'start', valign: 'top' })
+  const { rows, size } = letter({ lines: texts }, { x: 172, y: 50, w: 312, h: 300 }, { maxSize: 28, lineHeight, align: 'start', valign: 'top', measure: props.fit.measure })
   const marked = rows.map((row, i) => (props.title && i === 0 ? { ...row, role: 'title' as const } : row))
   const tilt = useMemo(() => {
     const rand = seededRandom(seed)
@@ -232,13 +274,13 @@ function Notebook(props: ArtifactProps) {
           <path className="visual__spiral" d={`M116 ${y} C 96 ${y + 2}, 84 ${y - 6}, 94 ${y - 12}`} />
         </g>
       ))}
-      <Lettering rows={marked} anchor="start" tilt={tilt} className="visual__lettering visual__lettering--hand" />
+      <Lettering rows={marked} onMeasure={props.fit.onMeasure} anchor="start" tilt={tilt} className="visual__lettering visual__lettering--hand" />
     </svg>
   )
 }
 
 /** A blackboard in a wooden frame, with chalk lettering, eraser smudges, a chalk stick and an eraser on the tray. */
-function Blackboard(props: ArtifactProps) {
+function Blackboard(props: DrawingProps) {
   const seed = seedOf(props)
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const rows = set(props, { x: 92, y: 74, w: 416, h: 236 }, { maxSize: 36 })
@@ -251,7 +293,7 @@ function Blackboard(props: ArtifactProps) {
     })
   }, [seed])
   const title = rows.find((row) => row.role === 'title')
-  const underline = title && Math.min(textWidth(title.text) * title.size, 416) / 2
+  const underline = title && Math.min((props.fit.measure(title.text) ?? textWidth(title.text)) * title.size, 416) / 2
   return (
     <svg viewBox={VIEW} aria-hidden="true">
       <defs>
@@ -272,7 +314,7 @@ function Blackboard(props: ArtifactProps) {
       <rect className="visual__eraser-felt" x={136} y={337} width={62} height={5} rx={1.5} />
       <rect className="visual__chalk-stick" x={402} y={333} width={34} height={8} rx={3.5} />
       <g filter={`url(#${id}-chalk)`}>
-        <Lettering rows={rows} anchor="middle" className="visual__lettering visual__lettering--chalk" />
+        <Lettering rows={rows} onMeasure={props.fit.onMeasure} anchor="middle" className="visual__lettering visual__lettering--chalk" />
         {title && underline && (
           <path className="visual__chalk-line" d={`M${300 - underline} ${title.y + title.size * 0.28} Q300 ${title.y + title.size * 0.36} ${300 + underline} ${title.y + title.size * 0.24}`} />
         )}
@@ -281,7 +323,7 @@ function Blackboard(props: ArtifactProps) {
   )
 }
 
-const STYLES: Record<ArtifactStyle, (props: ArtifactProps) => ReactElement> = {
+const STYLES: Record<ArtifactStyle, (props: DrawingProps) => ReactElement> = {
   tablet: Tablet,
   papyrus: Papyrus,
   scroll: Scroll,
@@ -291,10 +333,48 @@ const STYLES: Record<ArtifactStyle, (props: ArtifactProps) => ReactElement> = {
   blackboard: Blackboard,
 }
 
+/** A measured width counts as new when it differs from the one in use by more than this share. */
+const REMEASURE = 0.01
+/** At most this many re-fits per artifact's text: a safety stop, as fitting settles in one or two. */
+const MAX_FITS = 6
+
+interface Measured {
+  /** The artifact the widths belong to (seedOf). */
+  seed: string
+  widths: ReadonlyMap<string, number>
+  fits: number
+}
+
+/**
+ * The widths the browser measured for an artifact's lettering. The first render sets the type from
+ * the estimate; each measurement that differs re-sets it before the browser paints. Fraunces'
+ * optical sizes change its width only a little with size, so a second pass changes almost nothing.
+ */
+function useMeasuredWidths(seed: string): Fit {
+  const [measured, setMeasured] = useState<Measured>({ seed, widths: new Map(), fits: 0 })
+  const widths = measured.seed === seed ? measured.widths : undefined
+  const measure = useCallback<Measure>((text) => widths?.get(text), [widths])
+  const onMeasure = useCallback<OnMeasure>(
+    (next) =>
+      setMeasured((current) => {
+        const base = current.seed === seed ? current : { seed, widths: new Map<string, number>(), fits: 0 }
+        const changed = [...next].some(([text, width]) => {
+          const was = base.widths.get(text)
+          return was === undefined || Math.abs(width - was) > was * REMEASURE
+        })
+        if (!changed || base.fits >= MAX_FITS) return current
+        return { seed, widths: new Map([...base.widths, ...next]), fits: base.fits + 1 }
+      }),
+    [seed],
+  )
+  return useMemo(() => ({ measure, onMeasure }), [measure, onMeasure])
+}
+
 /** An object with writing on it, drawn in one of seven styles, its title and lines lettered inside. */
 export function Artifact(props: ArtifactProps) {
+  const fit = useMeasuredWidths(Array.isArray(props.lines) ? seedOf(props) : '')
   // Data that skipped validation (an unknown style, no lines) draws nothing, never a crash.
   const Drawing = Object.hasOwn(STYLES, props.style) ? STYLES[props.style] : undefined
   if (!Drawing || !Array.isArray(props.lines) || props.lines.length === 0) return null
-  return <Drawing {...props} />
+  return <Drawing {...props} fit={fit} />
 }

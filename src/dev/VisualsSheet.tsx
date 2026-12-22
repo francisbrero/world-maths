@@ -53,6 +53,16 @@ const samples: Sample[] = [
     alt: 'The equation x squared plus 10 x equals 39.',
   },
   {
+    label: 'formula · superscripts',
+    visual: { kind: 'formula', text: 'xⁿ + yⁿ ≠ zⁿ when n > 2', caption: 'for positive whole numbers x, y and z: proved in 1994' },
+    alt: 'Fermat’s Last Theorem.',
+  },
+  {
+    label: 'formula · superscripts in a product',
+    visual: { kind: 'formula', text: 'y² = x(x − aⁿ)(x + bⁿ)', caption: 'Frey’s curve, built from a solution of aⁿ + bⁿ = cⁿ' },
+    alt: 'Frey’s curve.',
+  },
+  {
     label: 'quote',
     visual: { kind: 'quote', text: 'A mathematician, like a painter or a poet, is a maker of patterns.', by: "G. H. Hardy, A Mathematician's Apology" },
     alt: 'A quote by G. H. Hardy.',
@@ -92,8 +102,17 @@ const stress: Sample[] = [
   { label: 'quote, longest', visual: { kind: 'quote', text: text(VISUAL_LIMITS.quote), by: text(VISUAL_LIMITS.caption) }, alt: 'quote' },
 ]
 
+// A line of only wide capitals at the line limit, in every style: the widest lettering allowed.
+const CAPITALS = 'MAXIMUM AND MINIMUM OF MOMENTUMS'
+const capitals: Sample[] = (['tablet', 'papyrus', 'scroll', 'codex', 'letter', 'notebook', 'blackboard'] as const).map((style) => ({
+  label: `artifact · ${style}, capitals`,
+  visual: { kind: 'artifact', style, title: CAPITALS, lines: [CAPITALS, 'and 2ⁿ⁻¹ + x₀ below it'] } as const,
+  alt: style,
+}))
+
 export function VisualsSheet() {
-  const set = new URLSearchParams(location.search).has('longest') ? stress : samples
+  const query = new URLSearchParams(location.search)
+  const set = query.has('longest') ? stress : query.has('capitals') ? capitals : samples
   return (
     <main className="visuals-sheet">
       <h1>Drawn visuals</h1>
