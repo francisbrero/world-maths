@@ -46,7 +46,7 @@ function areaText(family: Family, k: number[], from: number, to: number): { text
 }
 
 /** Drag a curve's coefficients and watch it move on the grid; optionally shade the area under it. */
-export function CoordinatePlot({ params, mode, onInteract }: ExplorableProps) {
+function CoordinatePlotWidget({ params, mode, onInteract }: ExplorableProps) {
   const start = readCoordinatePlotParams(params)
   const { family, showArea } = start
   const [k, setK] = useState(start.coefficients)
@@ -232,4 +232,9 @@ export function CoordinatePlot({ params, mode, onInteract }: ExplorableProps) {
       </div>
     </div>
   )
+}
+
+/** A fresh widget whenever the params or the mode change, so no state outlives the params it came from. */
+export function CoordinatePlot(props: ExplorableProps) {
+  return <CoordinatePlotWidget key={`${props.mode}:${JSON.stringify(props.params)}`} {...props} />
 }

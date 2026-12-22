@@ -31,7 +31,7 @@ function labelFits(text: string, width: number, height: number, size = 16): bool
  * x² + bx = c solved by completing the square: the bx rectangle is split in two,
  * one half is moved under the x² square, and the missing (b/2)² corner completes it.
  */
-export function CompleteSquare({ params, mode, onInteract }: ExplorableProps) {
+function CompleteSquareWidget({ params, mode, onInteract }: ExplorableProps) {
   const { b, c, stage: figureStage } = readCompleteSquareParams(params)
   const [stage, setStage] = useState<SquareStage>('start')
   const [drag, setDrag] = useState<Drag | null>(null)
@@ -141,7 +141,7 @@ export function CompleteSquare({ params, mode, onInteract }: ExplorableProps) {
       : { x: cornerTray.x + (cornerDrag?.dx ?? 0), y: cornerTray.y + (cornerDrag?.dy ?? 0) }
 
   const rectLabel = `${hText}x`
-  const cornerLabel = formatNumber(corner)
+  const cornerLabel = formatNumber(corner, 4)
   const description =
     shown === 'start'
       ? `A square of side x and two rectangles of ${hText} by x beside it: ${steps.start}.`
@@ -321,4 +321,9 @@ export function CompleteSquare({ params, mode, onInteract }: ExplorableProps) {
       </p>
     </div>
   )
+}
+
+/** A fresh widget whenever the params or the mode change, so no state outlives the params it came from. */
+export function CompleteSquare(props: ExplorableProps) {
+  return <CompleteSquareWidget key={`${props.mode}:${JSON.stringify(props.params)}`} {...props} />
 }

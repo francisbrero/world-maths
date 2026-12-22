@@ -72,6 +72,12 @@ describe('CoordinatePlot', () => {
     expect(screen.getByText(/Area from x = 0 to x = 2 = −2/)).toBeTruthy()
   })
 
+  it('starts again from the new params when they change', () => {
+    const { rerender } = render(<CoordinatePlot mode="figure" params={{ family: 'line' }} />)
+    rerender(<CoordinatePlot mode="figure" params={{ family: 'circle' }} />)
+    expect(screen.getByRole('img').getAttribute('aria-label')).toContain('x² + y² = 9')
+  })
+
   it('gives a circle the area πr²', () => {
     render(<CoordinatePlot mode="interactive" params={{ family: 'circle', showArea: true }} />)
     expect(screen.getByText('x² + y² = 9')).toBeTruthy()

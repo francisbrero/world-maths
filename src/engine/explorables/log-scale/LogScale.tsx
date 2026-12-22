@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import type { ChangeEvent, PointerEvent as ReactPointerEvent } from 'react'
 import type { ExplorableProps } from '../types'
-import { formatValue, multiply, nearestIndex, pickLabels, rulerTicks, rulerValues, type Tick } from './math'
+import { equalsSign, formatValue, multiply, nearestIndex, pickLabels, rulerTicks, rulerValues, type Tick } from './math'
 import { readLogScaleParams } from './validate'
 import './LogScale.css'
 
@@ -30,7 +30,7 @@ interface Drag {
  * Two log rulers. The top one slides: put its 1 over a on the bottom ruler, find b on the top
  * ruler with the cursor, and read a × b under it, because log a + log b = log ab.
  */
-export function LogScale({ params, mode, onInteract }: ExplorableProps) {
+function LogScaleWidget({ params, mode, onInteract }: ExplorableProps) {
   const { max, a: startA, b: startB } = readLogScaleParams(params)
   const values = useMemo(() => rulerValues(max), [max])
   const [ia, setIa] = useState(() => nearestIndex(values, startA))
@@ -109,7 +109,7 @@ export function LogScale({ params, mode, onInteract }: ExplorableProps) {
     }
   }
 
-  const sum = `${formatValue(a)} × ${formatValue(b)} = ${formatValue(ab)}`
+  const sum = `${formatValue(a)} × ${formatValue(b)} ${equalsSign(ab)} ${formatValue(ab)}`
   const description = `Two log rulers. The top ruler's 1 sits over ${formatValue(a)} on the bottom ruler. The cursor over ${formatValue(b)} on the top ruler points to ${formatValue(ab)} on the bottom ruler: ${sum}.`
   const dragging = drag ? drag.what : undefined
   const viewH = interactive ? DRAW_H : DRAW_H + CAPTION_H
@@ -245,7 +245,8 @@ export function LogScale({ params, mode, onInteract }: ExplorableProps) {
         {sum}
       </p>
       <p className="log-scale__explain">
-        The length to {formatValue(a)} plus the length to {formatValue(b)} is the length to {formatValue(ab)}.
+        The length to {formatValue(a)} plus the length to {formatValue(b)} is the length to {equalsSign(ab) === '=' ? '' : 'about '}
+        {formatValue(ab)}.
       </p>
       <div className="log-scale__fields">
         <label className="log-scale__field">
@@ -284,4 +285,9 @@ export function LogScale({ params, mode, onInteract }: ExplorableProps) {
 /** A thin bracket from x1 to x2 hanging under a line at y. */
 function bracket(x1: number, x2: number, y: number): string {
   return `M${x1} ${y - 5}V${y}H${x2}V${y - 5}`
+}
+
+/** A fresh widget whenever the params or the mode change, so no state outlives the params it came from. */
+export function LogScale(props: ExplorableProps) {
+  return <LogScaleWidget key={`${props.mode}:${JSON.stringify(props.params)}`} {...props} />
 }

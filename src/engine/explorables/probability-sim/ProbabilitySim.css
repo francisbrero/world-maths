@@ -17,7 +17,8 @@
   fill: var(--color-ink);
 }
 
-.probability-sim__chart-title[data-line='1'] {
+.probability-sim__chart-title[data-line='1'],
+.probability-sim__chart-title[data-line='2'] {
   font-weight: 500;
   fill: var(--color-accent-strong);
 }

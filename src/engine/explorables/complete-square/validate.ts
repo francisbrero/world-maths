@@ -24,8 +24,12 @@ export function validateCompleteSquare(params: Record<string, unknown>): string 
   if (stage !== undefined && !(SQUARE_STAGES as readonly unknown[]).includes(stage)) {
     return `complete-square: stage must be one of ${SQUARE_STAGES.join(', ')}`
   }
-  if (completeSquare(b, c).x < b / 10) {
+  const { x, half } = completeSquare(b, c)
+  if (x < b / 10 - 1e-9) {
     return 'complete-square: the root x is under a tenth of b, so the x² square would be too small to see; use a larger c'
+  }
+  if (half < x / 20 - 1e-9) {
+    return 'complete-square: b is under a tenth of the root x, so the rectangles would be too thin to see; use a larger b'
   }
   return null
 }

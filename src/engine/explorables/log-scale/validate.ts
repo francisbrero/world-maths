@@ -1,3 +1,5 @@
+import { rulerValues } from './math'
+
 export interface LogScaleParams {
   /** The largest number on the sliding ruler; the fixed ruler goes to max², so every product fits. */
   max: number
@@ -25,6 +27,9 @@ export function validateLogScale(params: Record<string, unknown>): string | null
     ['b', b],
   ] as const) {
     if (v !== undefined && (!isNumber(v) || v < 1 || v > max)) return `log-scale: ${name} must be a number from 1 to ${max}`
+    if (v !== undefined && !rulerValues(max).includes(v)) {
+      return `log-scale: ${name} must have at most two significant figures (like 2.5 or 36), so the ruler can show it`
+    }
   }
   return null
 }

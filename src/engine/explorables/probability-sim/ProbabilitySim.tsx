@@ -20,7 +20,7 @@ import './ProbabilitySim.css'
 type GameProps = { p: ProbabilitySimParams; interactive: boolean; touch: () => void }
 
 /** Roll dice or play out an unfinished game many times; the histogram settles on the exact chances. */
-export function ProbabilitySim({ params, mode, onInteract }: ExplorableProps) {
+function ProbabilitySimWidget({ params, mode, onInteract }: ExplorableProps) {
   const p = readProbabilitySimParams(params)
   const interacted = useRef(false)
   const touch = () => {
@@ -41,13 +41,12 @@ function fractionText(num: number, den: number): string {
   return f.den === 1 ? String(f.num) : `${f.num}/${f.den}`
 }
 
-function Controls({ one, many, onOne, onMany, onClear, cleared }: {
+function Controls({ one, many, onOne, onMany, onClear }: {
   one: string
   many: string
   onOne: () => void
   onMany: () => void
   onClear: () => void
-  cleared: boolean
 }) {
   return (
     <div className="probability-sim__controls">
@@ -57,7 +56,8 @@ function Controls({ one, many, onOne, onMany, onClear, cleared }: {
       <Button size="sm" variant="secondary" onClick={onMany}>
         {many}
       </Button>
-      <Button size="sm" variant="ghost" onClick={onClear} disabled={cleared}>
+      {/* Never disabled: a button that disabled itself on click would drop keyboard focus. */}
+      <Button size="sm" variant="ghost" onClick={onClear}>
         Clear
       </Button>
     </div>
@@ -177,7 +177,6 @@ function DiceSum({ p, interactive, touch }: GameProps) {
         onOne={one}
         onMany={many}
         onClear={clear}
-        cleared={n === 0}
       />
     </>
   )
@@ -204,7 +203,9 @@ function Points({ p, interactive, touch }: GameProps) {
     const rounded = Math.round(v * 100) / 100
     return Math.abs(v - rounded) < 1e-9 ? String(rounded) : `≈ ${rounded}`
   }
-  const split = `Fair split: A ${shareA}, B ${shareB}${p.stake !== undefined ? ` (of ${p.stake}: A ${money(pa)}, B ${money(1 - pa)})` : ''}.`
+  const fair = `Fair split: A ${shareA}, B ${shareB}`
+  const stakeLine = p.stake !== undefined ? `Of ${p.stake}: A ${money(pa)}, B ${money(1 - pa)}` : null
+  const split = `${fair}${stakeLine ? ` (${stakeLine.replace('Of', 'of')})` : ''}.`
 
   const scoreboard = (
     <p className="probability-sim__score">
@@ -218,7 +219,7 @@ function Points({ p, interactive, touch }: GameProps) {
       <Histogram
         labels={labels}
         exact={exact}
-        title={[stopped, split.replace(/\.$/, '')]}
+        title={stakeLine ? [stopped, fair, stakeLine] : [stopped, fair]}
         description={`${stopped}. ${split}`}
       />
     )
@@ -281,7 +282,6 @@ function Points({ p, interactive, touch }: GameProps) {
         onOne={one}
         onMany={many}
         onClear={clear}
-        cleared={n === 0}
       />
     </>
   )
@@ -378,8 +378,12 @@ function CoinRuns({ p, interactive, touch }: GameProps) {
         onOne={one}
         onMany={many}
         onClear={clear}
-        cleared={n === 0}
       />
     </>
   )
+}
+
+/** A fresh widget whenever the params or the mode change, so no state outlives the params it came from. */
+export function ProbabilitySim(props: ExplorableProps) {
+  return <ProbabilitySimWidget key={`${props.mode}:${JSON.stringify(props.params)}`} {...props} />
 }

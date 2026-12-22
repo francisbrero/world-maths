@@ -18,6 +18,10 @@ describe('validateCompleteSquare', () => {
     expect(validateCompleteSquare({ b: 10, c: 39, stage: 'end' })).toMatch(/stage/)
     // x² + 40x = 1: x ≈ 0.025, far too small next to the 20 by x rectangles
     expect(validateCompleteSquare({ b: 40, c: 1 })).toMatch(/too small/)
+    // x² + 0.001x = 10000: rectangles 0.0005 wide next to x ≈ 100
+    expect(validateCompleteSquare({ b: 0.001, c: 10000 })).toMatch(/too thin/)
+    // x² + x = 0.11 has x = 0.1 exactly, the smallest allowed
+    expect(validateCompleteSquare({ b: 1, c: 0.11 })).toBeNull()
   })
 
   it('is registered', () => {

@@ -52,9 +52,14 @@ export function rulerTicks(max: number, withMinor: boolean): Tick[] {
   return ticks
 }
 
-/** Up to 2 decimals, trailing zeros dropped. Ruler values and their products never need more. */
+/** Up to 2 decimals, trailing zeros dropped. Two-figure values from 1 to 10 and their products never need more. */
 export function formatValue(v: number): string {
   return String(Math.round(v * 100) / 100)
+}
+
+/** "=" when formatValue shows v exactly, "≈" when it rounds (a max like 2.25 squared is 5.0625). */
+export function equalsSign(v: number): '=' | '≈' {
+  return Math.abs(v - Math.round(v * 100) / 100) < 1e-9 ? '=' : '≈'
 }
 
 function mantissaRank(v: number): number {

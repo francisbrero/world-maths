@@ -45,6 +45,18 @@ describe('squareSteps', () => {
   })
 })
 
+describe('squareSteps with quarter halves', () => {
+  it('shows the corner and the square to 4 decimals instead of rounding them', () => {
+    // x² + 1.5x = 2.5: half 0.75, corner 0.5625, (x + 0.75)² = 3.0625, x + 0.75 = 1.75, x = 1
+    expect(squareSteps(1.5, 2.5).complete).toEqual([
+      'x² + 1.5x + 0.5625 = 2.5 + 0.5625',
+      '(x + 0.75)² = 3.0625',
+      'x + 0.75 = 1.75',
+      'x = 1',
+    ])
+  })
+})
+
 describe('formatNumber', () => {
   it('keeps two decimals at most and uses a true minus sign', () => {
     expect(formatNumber(6.25)).toBe('6.25')

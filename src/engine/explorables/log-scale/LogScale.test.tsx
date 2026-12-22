@@ -17,6 +17,7 @@ describe('validateLogScale', () => {
     expect(validateLogScale({ range: [1, 1] })).toMatch(/max/)
     expect(validateLogScale({ range: [1, 10], a: 12 })).toMatch(/a must be/)
     expect(validateLogScale({ range: [1, 10], b: '3' })).toMatch(/b must be/)
+    expect(validateLogScale({ range: [1, 10], a: 2.25 })).toMatch(/two significant figures/)
   })
 
   it('is registered', () => {
@@ -50,6 +51,21 @@ describe('LogScale', () => {
     expect(screen.getByText('2.5 × 4 = 10').getAttribute('aria-live')).toBe('polite')
     expect(second.getAttribute('aria-valuetext')).toBe('4')
     expect(onInteract).toHaveBeenCalledTimes(1)
+  })
+
+  it('says ≈ when the product is rounded', () => {
+    render(<LogScale mode="interactive" params={{ range: [1, 2.25], a: 2.25, b: 2.25 }} />)
+    expect(screen.getByText('2.25 × 2.25 ≈ 5.06')).toBeTruthy()
+  })
+
+  it('puts the cursor at the length of a plus the length of b', () => {
+    const { container } = render(<LogScale mode="figure" params={{ range: [1, 10] }} />)
+    const cursor = container.querySelector('.log-scale__hairline') as SVGElement
+    // 22 units of padding, 436 units for log10(100): the cursor sits at 22 + 218 × log10(6)
+    const x = Number(/translateX\(([\d.]+)px\)/.exec(cursor.style.transform)?.[1])
+    expect(x).toBeCloseTo(22 + 218 * Math.log10(6), 3)
+    const slide = container.querySelector('.log-scale__slide') as SVGElement
+    expect(Number(/translateX\(([\d.]+)px\)/.exec(slide.style.transform)?.[1])).toBeCloseTo(218 * Math.log10(2), 3)
   })
 
   it('reads a product past the first ruler on the long fixed ruler', () => {

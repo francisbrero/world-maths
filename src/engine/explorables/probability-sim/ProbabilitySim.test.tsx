@@ -47,6 +47,12 @@ describe('ProbabilitySim', () => {
     expect(screen.queryByRole('button')).toBeNull()
   })
 
+  it('puts the stake on its own line in a figure', () => {
+    const { container } = render(<ProbabilitySim mode="figure" params={{ game: 'problem-of-points', stake: 64 }} />)
+    const lines = [...container.querySelectorAll('.probability-sim__chart-title')].map((t) => t.textContent)
+    expect(lines).toEqual(['First to 3, stopped at A 2, B 1', 'Fair split: A 3/4, B 1/4', 'Of 64: A 48, B 16'])
+  })
+
   it('rolls the dice and counts the total, calling onInteract once', async () => {
     // Faces: 0.5 → 4, 0.3 → 2: a total of 6, whose exact chance is 5/36
     vi.spyOn(Math, 'random').mockReturnValueOnce(0.5).mockReturnValueOnce(0.3)

@@ -22,14 +22,16 @@ export function completeSquare(b: number, c: number): SquareSolution {
   return { half, corner, total, side, x: side - half }
 }
 
-/** True when n has at most 2 decimals, so it can be printed without "≈". */
-export function isExact(n: number): boolean {
-  return Math.abs(n - Math.round(n * 100) / 100) < 1e-9
+/** True when n has at most `decimals` decimals, so it can be printed without "≈". */
+export function isExact(n: number, decimals = 2): boolean {
+  const f = 10 ** decimals
+  return Math.abs(n - Math.round(n * f) / f) < 1e-9
 }
 
-/** At most 2 decimals, trailing zeros dropped, a true minus sign. */
-export function formatNumber(n: number): string {
-  const rounded = Math.round(n * 100) / 100
+/** At most `decimals` decimals (2 by default), trailing zeros dropped, a true minus sign. */
+export function formatNumber(n: number, decimals = 2): string {
+  const f = 10 ** decimals
+  const rounded = Math.round(n * f) / f
   const text = String(Object.is(rounded, -0) ? 0 : rounded)
   return text.replace('-', '−')
 }
@@ -50,16 +52,20 @@ export interface SquareSteps {
 export function squareSteps(b: number, c: number): SquareSteps {
   const { half, corner, total, side, x } = completeSquare(b, c)
   const h = formatNumber(half)
+  // The square of a 2-decimal half needs up to 4 decimals; past that, say ≈.
+  const exactSquares = isExact(corner, 4) && isExact(total, 4)
+  const sq = (n: number) => formatNumber(n, 4)
+  const eq = exactSquares ? '=' : '≈'
   const rootLine = isExact(side)
     ? `x + ${h} = ${formatNumber(side)}`
-    : `x + ${h} = √${formatNumber(total)} ≈ ${formatNumber(side)}`
+    : `x + ${h} = √${sq(total)} ≈ ${formatNumber(side)}`
   const rootValue = isExact(side) && isExact(x) ? `x = ${formatNumber(x)}` : `x ≈ ${formatNumber(x)}`
   return {
     start: `x² + ${times(b, 'x')} = ${formatNumber(c)}`,
     split: `x² + ${times(half, 'x')} + ${times(half, 'x')} = ${formatNumber(c)}`,
     complete: [
-      `x² + ${times(b, 'x')} + ${formatNumber(corner)} = ${formatNumber(c)} + ${formatNumber(corner)}`,
-      `(x + ${h})² = ${formatNumber(total)}`,
+      `x² + ${times(b, 'x')} + ${sq(corner)} = ${formatNumber(c)} + ${sq(corner)}`,
+      `(x + ${h})² ${eq} ${sq(total)}`,
       rootLine,
       rootValue,
     ],
