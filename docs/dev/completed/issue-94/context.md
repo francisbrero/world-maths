@@ -20,6 +20,8 @@ Gate 3: not asked (background session); PR opened per the launch brief
 Blockers: none. Base: main
 Tracker: GitHub only, no Jira
 
+PR: https://github.com/francisbrero/world-maths/pull/101
+
 ## Plan Review
 
 Plan review: skipped. Under about 200 production lines of logic per CLAUDE.md's trimmed flow, one self-contained widget.
