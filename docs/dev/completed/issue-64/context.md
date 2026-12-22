@@ -45,7 +45,7 @@ Converged at: fixes verified by tests; no second round (all findings were specif
 
 ## Test Evidence
 
-- npm run verify: pass, 857 tests, after rebasing on origin/main at 6984980 (#74 to #80). In-card screenshots retaken on that base.
+- npm run verify: pass, 865 tests, after rebasing on origin/main at 45b12a7 (#74 to #81). In-card screenshots retaken on that base.
 - Maths, computed and checked against independent values: Königsberg degrees 5, 3, 3, 3 and no walk over all seven bridges, both by the degree rule and by trying every walk from every start; an eighth bridge between two odd banks makes a walk exist; the house graph in one stroke; disconnected graphs. Fibonacci squares fill an F(n) by F(n + 1) rectangle with no overlap and the spiral joins up; Pascal rows equal C(n, k) and sum to 2^n; partitions listed equal p(n) counted (1, 2, 3, 5, 7, 11, 15, 22, 30, 42; p(100) = 190569292); Bernoulli B12 = −691/2730, B20 = −174611/330, odd ones 0; the 25 primes below 100. Leibniz sums 4, 8/3, 52/15 and within 4/(2n + 1) of π; the √12 series reaches π to 11 decimals at 22 terms (not 21); 1/2 + … leaves exactly 1/2ⁿ; Basel leaves between 1/(n + 1) and 1/n. Brahmagupta's rules: debt minus debt, debt times debt, zero minus a debt, never −0.
 - Interaction: start, cross, blocked bridges, stuck, done, undo, start again, Enter and Space with focus kept on a live control, onInteract once; Next and Back with bounds; slider and Add a term; operation buttons, amount slider, out-of-range refusal; figure mode has no controls, is aria-hidden and 3:2; bad params fall back to the placeholder.
 
