@@ -218,3 +218,12 @@
 .elliptic-curve[data-mode='figure'] .elliptic-curve__svg {
   max-width: none;
 }
+
+/* Drawn over the points: let taps through to the point underneath. */
+.elliptic-curve__sum,
+.elliptic-curve__label,
+.elliptic-curve__third,
+.elliptic-curve__chord,
+.elliptic-curve__mirror {
+  pointer-events: none;
+}

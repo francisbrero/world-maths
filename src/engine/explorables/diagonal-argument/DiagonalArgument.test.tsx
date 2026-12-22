@@ -59,13 +59,13 @@ describe('DiagonalArgument', () => {
     const onInteract = vi.fn()
     render(<DiagonalArgument params={{ rows: ['010', '111', '000'], alphabet: 'binary' }} mode="interactive" onInteract={onInteract} />)
     const status = () => document.querySelector('[aria-live]')!.textContent
-    expect(status()).toBe('Your row differs from none of the 3 rows yet.')
+    expect(status()).toBe('None of the 3 diagonal places changed yet.')
 
     // place 1: tap once gives 0, the same as row 1's 0
     await user.click(screen.getByRole('button', { name: /^Place 1 of your row/ }))
     expect(status()).toBe('Place 1 is the same as row 1 there. Change it.')
     await user.click(screen.getByRole('button', { name: /^Place 1 of your row/ }))
-    expect(status()).toBe('Your row differs from 1 of 3 rows so far.')
+    expect(status()).toBe('1 of 3 diagonal places changed so far.')
 
     // place 2 by keyboard: ArrowUp gives 0 (row 2 has 1 there); place 3 by typing 1
     screen.getByRole('button', { name: /^Place 2 of your row/ }).focus()
@@ -83,6 +83,6 @@ describe('DiagonalArgument', () => {
     await user.click(screen.getByRole('button', { name: 'Flip the diagonal' }))
     expect(document.querySelector('[aria-live]')!.textContent).toMatch(/differs from every row/)
     await user.click(screen.getByRole('button', { name: 'New list' }))
-    expect(document.querySelector('[aria-live]')!.textContent).toBe('Your row differs from none of the 5 rows yet.')
+    expect(document.querySelector('[aria-live]')!.textContent).toBe('None of the 5 diagonal places changed yet.')
   })
 })

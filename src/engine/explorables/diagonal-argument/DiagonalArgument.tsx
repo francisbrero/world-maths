@@ -76,8 +76,8 @@ export function DiagonalArgument({ params, mode, onInteract }: ExplorableProps) 
   let status: string
   if (count === n) status = 'Your row differs from every row in the list at its diagonal place, so it is not in the list.'
   else if (matches.length > 0) status = `Place ${matches[0]} is the same as row ${matches[0]} there. Change it.`
-  else if (count === 0) status = `Your row differs from none of the ${n} rows yet.`
-  else status = `Your row differs from ${count} of ${n} rows so far.`
+  else if (count === 0) status = `None of the ${n} diagonal places changed yet.`
+  else status = `${count} of ${n} diagonal places changed so far.`
 
   const label =
     `A list of ${n} rows of ${alphabet === 'digits' ? 'digits' : 'zeros and ones'} with the diagonal marked: ${diag.join(' ')}. ` +

@@ -1,5 +1,8 @@
 import { COEFFICIENT_RANGE } from './curve'
 
+/** Keeps the rational point search (every x = p/d² in view) small. */
+const MAX_VIEW = 50
+
 const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v)
 
 /**
@@ -20,6 +23,7 @@ export function validate(params: Record<string, unknown>): string | null {
       if (!Array.isArray(range) || range.length !== 2 || !range.every((n) => typeof n === 'number' && Number.isFinite(n)) || range[0] >= range[1]) {
         return `view.${axis} must be [min, max] with min below max`
       }
+      if (range.some((n: number) => Math.abs(n) > MAX_VIEW)) return `view.${axis} must stay within −${MAX_VIEW} and ${MAX_VIEW}`
     }
   }
   return null

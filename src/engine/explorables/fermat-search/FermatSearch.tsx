@@ -54,7 +54,8 @@ export function FermatSearch({ params, mode, onInteract }: ExplorableProps) {
   const verdict = d === 0 ? 'equal' : `off by ${grouped(Math.abs(d))}`
   let status = `${equation} and ${t.z}${sup(t.n)} = ${grouped(rhs)}: ${verdict}.`
   if (d === 0) status += t.n === 2 ? ' A Pythagorean triple.' : ''
-  else if (t.n > 2 && Math.abs(d) <= Math.max(1, rhs / 1000)) status += ' A near miss: as close as whole numbers get.'
+  // For n > 2 the gap is never 0, so 1 is as close as it gets.
+  else if (t.n > 2 && Math.abs(d) === 1) status += ' A near miss: as close as whole numbers get.'
 
   const drawing = <Balance t={t} figure={mode === 'figure'} />
   if (mode === 'figure') return <div className="fermat-search" data-mode="figure">{drawing}</div>

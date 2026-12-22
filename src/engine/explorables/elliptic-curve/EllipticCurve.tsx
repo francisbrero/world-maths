@@ -75,9 +75,9 @@ export function EllipticCurve({ params, mode, onInteract }: ExplorableProps) {
   }
 
   function showMe() {
+    if (!suggestion) return
     touch()
-    const pair = pickPair(points, a, view)
-    if (!pair) return
+    const pair = suggestion
     setPicked(pair)
     const sum = addPoints(pair[0], pair[1], a)
     if (sum && inView(sum) && !points.some((e) => samePoint(e, sum))) setExtra((list) => [...list, sum])
@@ -88,6 +88,8 @@ export function EllipticCurve({ params, mode, onInteract }: ExplorableProps) {
   const inView = (p: Point) => !!p && qNum(p.x) >= view.x[0] && qNum(p.x) <= view.x[1] && qNum(p.y) >= view.y[0] && qNum(p.y) <= view.y[1]
   const paths = curvePaths(a, b, view).map((path) => path.map(([x, y], i) => `${i ? 'L' : 'M'}${sx(x).toFixed(2)} ${sy(y).toFixed(2)}`).join(' '))
 
+  // A pair the "add two points for me" button can show; none on some curves, which disables it.
+  const suggestion = showAddition && !singular ? pickPair(points, a, view) : null
   const [pP, pQ] = selection
   const sum = selection.length === 2 ? addPoints(pP, pQ, a) : undefined
   const third = selection.length === 2 ? thirdPoint(pP, pQ, a) : undefined
@@ -114,7 +116,7 @@ export function EllipticCurve({ params, mode, onInteract }: ExplorableProps) {
       : `${name} is the point at infinity, O: the line is vertical and meets the curve nowhere else.`
   } else if (selection.length === 1) status = `P = ${pointText(pP)}. Now pick Q, or P again to double it.`
   else
-    status = `${equation}: ${found.length} rational ${found.length === 1 ? 'point' : 'points'} with small denominators in view.${showAddition && found.length > 0 ? ' Pick one as P.' : ''}`
+    status = `${equation}: ${found.length} rational ${found.length === 1 ? 'point' : 'points'} with small denominators in view.${showAddition && found.length > 0 ? ' Pick one as P.' : ''}${showAddition && found.length > 0 && !suggestion ? ' Adding these gives points outside this view.' : ''}`
 
   function onDotKey(i: number, p: P, event: KeyboardEvent<SVGGElement>) {
     if (event.key === 'Enter' || event.key === ' ') {
@@ -263,7 +265,7 @@ export function EllipticCurve({ params, mode, onInteract }: ExplorableProps) {
       </div>
       {showAddition && (
         <div className="elliptic-curve__actions">
-          <Button size="sm" variant="secondary" disabled={singular || found.length === 0} onClick={showMe}>
+          <Button size="sm" variant="secondary" disabled={!suggestion} onClick={showMe}>
             Add two points for me
           </Button>
           <Button size="sm" variant="ghost" disabled={picked.length === 0} onClick={() => setPicked([])}>

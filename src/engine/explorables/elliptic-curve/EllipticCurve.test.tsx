@@ -44,6 +44,13 @@ describe('EllipticCurve', () => {
     expect(screen.queryByRole('button', { name: /^Point/ })).toBeNull()
   })
 
+  it('disables "add two points for me" when no pair adds up inside the view', () => {
+    // y² = x³ + 2: only (−1, ±1) are in view, and 2·(−1, 1) lands far outside it
+    render(<EllipticCurve params={{ a: 0, b: 2, showAddition: true }} mode="interactive" />)
+    expect((screen.getByRole('button', { name: 'Add two points for me' }) as HTMLButtonElement).disabled).toBe(true)
+    expect(status()).toMatch(/outside this view\.$/)
+  })
+
   it('draws a still figure of an addition with no controls', () => {
     render(<EllipticCurve params={{ a: 0, b: 1, showAddition: true }} mode="figure" />)
     const label = screen.getByRole('img').getAttribute('aria-label')!
@@ -60,5 +67,6 @@ describe('EllipticCurve', () => {
     expect(validate({ a: 0, b: 11 })).toMatch(/b must/)
     expect(validate({ a: 0, b: 1, showAddition: 'yes' })).toMatch(/showAddition/)
     expect(validate({ a: 0, b: 1, view: { x: [2, 1], y: [-1, 1] } })).toMatch(/view.x/)
+    expect(validate({ a: 0, b: 1, view: { x: [-1, 1e9], y: [-1, 1] } })).toMatch(/within/)
   })
 })

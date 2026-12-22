@@ -38,6 +38,14 @@ describe('FermatSearch', () => {
     expect(status()).toMatch(/12³ = 1 728/)
   })
 
+  it('only calls a gap of 1 a near miss', async () => {
+    const user = userEvent.setup()
+    render(<FermatSearch params={{ maxValue: 30, start: [18, 20, 24, 3] }} mode="interactive" />)
+    expect(status()).toBe('18³ + 20³ = 13 832 and 24³ = 13 824: off by 8.')
+    await user.click(screen.getByRole('button', { name: 'Closest z' }))
+    expect(status()).toMatch(/24³ = 13 824: off by 8\.$/)
+  })
+
   it('moves x with its slider and its buttons', async () => {
     const user = userEvent.setup()
     render(<FermatSearch params={{ maxValue: 20 }} mode="interactive" />)

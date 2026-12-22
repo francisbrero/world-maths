@@ -29,12 +29,12 @@ export function pythagoreanTriples(maxValue: number): Try[] {
   return triples
 }
 
-/** The whole z, bigger than y, with zⁿ closest to xⁿ + yⁿ. */
-export function nearestZ(x: number, y: number, n: number): number {
+/** The whole z, at least minZ, with zⁿ closest to xⁿ + yⁿ. */
+export function nearestZ(x: number, y: number, n: number, minZ = 1): number {
   const target = x ** n + y ** n
   const root = Math.round(target ** (1 / n))
-  let best = Math.max(y + 1, root - 1)
-  for (let z = best; z <= root + 1; z++) if (Math.abs(target - z ** n) < Math.abs(target - best ** n)) best = z
+  let best = Math.max(minZ, root - 1)
+  for (let z = best; z <= Math.max(best, root + 1); z++) if (Math.abs(target - z ** n) < Math.abs(target - best ** n)) best = z
   return best
 }
 
@@ -46,7 +46,7 @@ export function nearMisses(n: number, maxValue: number): Try[] {
   const misses: Try[] = []
   for (let x = 2; x <= maxValue; x++) {
     for (let y = x; y <= maxValue; y++) {
-      const z = nearestZ(x, y, n)
+      const z = nearestZ(x, y, n, y + 1)
       if (z <= maxValue) misses.push({ x, y, z, n })
     }
   }

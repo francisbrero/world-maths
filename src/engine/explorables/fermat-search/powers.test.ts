@@ -27,9 +27,12 @@ describe('fermat search', () => {
     expect(nearMisses(3, 150).filter((t) => Math.abs(gap(t)) === 1).map(text)).toEqual(['6,8,9', '9,10,12', '64,94,103', '71,138,144', '73,144,150'])
   })
 
-  it('picks the nearest z above y', () => {
+  it('picks the nearest z, above y only when asked', () => {
     expect(nearestZ(3, 4, 2)).toBe(5)
     expect(nearestZ(6, 8, 3)).toBe(9)
-    expect(nearestZ(1, 10, 3)).toBe(11)
+    // 1 + 1000 is 1 from 10³
+    expect(nearestZ(1, 10, 3)).toBe(10)
+    expect(nearestZ(1, 10, 3, 11)).toBe(11)
+    expect(nearestZ(5, 100, 3)).toBe(100)
   })
 })
