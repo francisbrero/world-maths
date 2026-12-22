@@ -1,0 +1,231 @@
+/* turing-machine: a tape (or a store) with a moving head, the rule table under it, controls below. */
+
+.turing-machine {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.turing-machine__svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+  font-family: var(--font-display);
+}
+
+.turing-machine__svg text {
+  dominant-baseline: central;
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.turing-machine__tape-edge {
+  stroke: var(--color-ink);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.turing-machine__cell {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 1;
+}
+
+.turing-machine__cell--result {
+  fill: var(--color-paper);
+}
+
+.turing-machine__symbol {
+  fill: var(--color-ink);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.turing-machine__symbol--store {
+  font-size: 16px;
+}
+
+.turing-machine__frac {
+  fill: var(--color-ink);
+  font-size: 15px;
+}
+
+.turing-machine__frac-bar {
+  stroke: var(--color-ink);
+  stroke-width: 1;
+}
+
+.turing-machine__cell-label {
+  fill: var(--color-ink-muted);
+  font-size: 16px;
+}
+
+.turing-machine__head {
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.turing-machine__head-frame {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.5;
+}
+
+.turing-machine__head-pointer,
+.turing-machine__badge {
+  fill: var(--color-accent);
+}
+
+.turing-machine__badge-text {
+  fill: var(--color-on-accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.turing-machine__head[data-halted] .turing-machine__badge {
+  fill: var(--color-ink);
+}
+
+.turing-machine__th {
+  fill: var(--color-ink-muted);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.turing-machine__rule-line {
+  stroke: var(--color-line);
+  stroke-width: 1;
+}
+
+.turing-machine__state {
+  fill: var(--color-ink-muted);
+  font-size: 18px;
+}
+
+.turing-machine__state--current {
+  fill: var(--color-accent-strong);
+  font-weight: 700;
+}
+
+.turing-machine__rule {
+  fill: var(--color-ink);
+  font-size: 18px;
+}
+
+.turing-machine__op {
+  fill: var(--color-ink);
+  font-size: 16px;
+}
+
+.turing-machine__svg .turing-machine__op,
+.turing-machine__svg .turing-machine__list-title {
+  text-anchor: start;
+}
+
+.turing-machine__list-title {
+  fill: var(--color-ink-muted);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.turing-machine__rule-next {
+  fill: var(--color-accent-soft);
+  stroke: var(--color-accent);
+  stroke-width: 1;
+}
+
+.turing-machine__rule--next {
+  fill: var(--color-accent-strong);
+  font-weight: 600;
+}
+
+.turing-machine__status {
+  min-height: 3em;
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+.turing-machine__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.turing-machine__input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.turing-machine__field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.turing-machine__field input {
+  width: 9.5em;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  letter-spacing: 0.15em;
+}
+
+.turing-machine__stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.turing-machine__stepper .button {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: var(--text-lg);
+}
+
+.turing-machine__stepper-value {
+  min-width: 2.5em;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  text-align: center;
+}
+
+.turing-machine__note {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.turing-machine__sub {
+  font-size: 0.72em;
+}
+
+
+
+/* Figure mode is the bare drawing: as wide as its container, and never taller
+   than it, so it fits a story beat's 3:2 frame (the viewBox keeps the shape). */
+.turing-machine__svg[data-figure] {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  /* As a grid or flex item, don't let the drawing's own height win over max-height. */
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+}

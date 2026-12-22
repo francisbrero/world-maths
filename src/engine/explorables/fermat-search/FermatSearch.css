@@ -1,0 +1,197 @@
+/* fermat-search: a balance with xⁿ + yⁿ on the left pan and zⁿ on the right. */
+
+.fermat-search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.fermat-search__svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+  font-family: var(--font-display);
+}
+
+.fermat-search__svg text {
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-variant-numeric: tabular-nums;
+}
+
+.fermat-search__stand {
+  fill: var(--color-paper);
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.fermat-search__ground {
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+}
+
+.fermat-search__beam,
+.fermat-search__pan {
+  transition: transform 400ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.fermat-search__beam-bar {
+  fill: var(--color-ink);
+}
+
+.fermat-search__needle {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.fermat-search__needle[data-level] {
+  stroke: var(--color-success);
+}
+
+.fermat-search__pivot {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 2;
+}
+
+.fermat-search__post {
+  stroke: var(--color-ink);
+  stroke-width: 2;
+}
+
+.fermat-search__plate {
+  fill: var(--color-ink);
+}
+
+.fermat-search__face {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+}
+
+.fermat-search__face-top {
+  fill: var(--color-paper);
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.fermat-search__face-side {
+  fill: var(--color-line);
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.fermat-search__block-label {
+  fill: var(--color-ink);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.fermat-search__total {
+  fill: var(--color-ink);
+  font-size: 19px;
+}
+
+.fermat-search__sign {
+  fill: var(--color-accent-strong);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.fermat-search__sign[data-level] {
+  fill: var(--color-success);
+}
+
+.fermat-search__readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.fermat-search__equation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.fermat-search__status {
+  min-height: 3em;
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+.fermat-search__powers,
+.fermat-search__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.fermat-search__sliders {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.fermat-search__slider {
+  display: grid;
+  grid-template-columns: 1.25em auto 1fr auto 2.5em;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.fermat-search__slider-name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.fermat-search__slider .button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: var(--text-lg);
+}
+
+.fermat-search__slider input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.fermat-search__slider-value {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+
+
+/* Figure mode is the bare drawing: as wide as its container, and never taller
+   than it, so it fits a story beat's 3:2 frame (the viewBox keeps the shape). */
+.fermat-search__svg[data-figure] {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  /* As a grid or flex item, don't let the drawing's own height win over max-height. */
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+}

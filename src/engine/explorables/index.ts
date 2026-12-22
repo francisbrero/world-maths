@@ -4,12 +4,16 @@ import { validateCompleteSquare } from './complete-square/validate'
 import { constructiblePolygons } from './constructible-polygons'
 import { CoordinatePlot } from './coordinate-plot/CoordinatePlot'
 import { validateCoordinatePlot } from './coordinate-plot/validate'
+import { diagonalArgument } from './diagonal-argument'
+import { ellipticCurve } from './elliptic-curve'
+import { fermatSearch } from './fermat-search'
 import { LogScale } from './log-scale/LogScale'
 import { validateLogScale } from './log-scale/validate'
 import { Placeholder } from './Placeholder'
 import { ProbabilitySim } from './probability-sim/ProbabilitySim'
 import { validateProbabilitySim } from './probability-sim/validate'
 import { symmetryShuffle } from './symmetry-shuffle'
+import { turingMachine } from './turing-machine'
 import type { ExplorableDefinition, ExplorableKind } from './types'
 
 export * from './types'
@@ -23,6 +27,10 @@ export const explorables: Partial<Record<ExplorableKind, ExplorableDefinition>> 
   'angle-sum': angleSum,
   'constructible-polygons': constructiblePolygons,
   'symmetry-shuffle': symmetryShuffle,
+  'diagonal-argument': diagonalArgument,
+  'turing-machine': turingMachine,
+  'elliptic-curve': ellipticCurve,
+  'fermat-search': fermatSearch,
 }
 
 export function getExplorable(kind: ExplorableKind): ExplorableDefinition {
