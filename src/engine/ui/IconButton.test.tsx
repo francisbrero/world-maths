@@ -1,4 +1,5 @@
 import { cleanup, render, screen } from '@testing-library/react'
+import { createRef } from 'react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { IconButton } from './IconButton'
@@ -22,6 +23,16 @@ describe('IconButton', () => {
       </IconButton>,
     )
     expect(screen.getByRole('button', { name: 'Close the card' }).getAttribute('title')).toBe('Close (Esc)')
+  })
+
+  it('passes its ref to the button element', () => {
+    const ref = createRef<HTMLButtonElement>()
+    render(
+      <IconButton ref={ref} label="Menu">
+        …
+      </IconButton>,
+    )
+    expect(ref.current).toBe(screen.getByRole('button', { name: 'Menu' }))
   })
 
   it('calls onClick when enabled, and not when disabled', async () => {

@@ -65,6 +65,17 @@
   color: var(--color-ink);
 }
 
+.button[data-variant='danger'] {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-on-accent);
+}
+
+.button[data-variant='danger']:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-danger) 85%, var(--color-ink));
+  border-color: color-mix(in srgb, var(--color-danger) 85%, var(--color-ink));
+}
+
 .button:active:not(:disabled) {
   transform: translateY(1px);
 }

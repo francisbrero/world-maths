@@ -53,6 +53,7 @@ describe('Header', () => {
 
     await user.click(menuButton())
     await user.click(screen.getByRole('button', { name: 'Reset progress' }))
+    expect(screen.getByRole('button', { name: 'Reset' }).dataset.variant).toBe('danger')
     await user.click(screen.getByRole('button', { name: 'Reset' }))
     expect(onReset).toHaveBeenCalledOnce()
     expect(screen.queryByRole('alertdialog')).toBeNull()

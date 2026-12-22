@@ -15,7 +15,8 @@ export interface WorldMapProps {
   doneIds?: readonly string[]
   /** Id of the geography whose card is open: its pin stays highlighted. */
   openId?: string | null
-  onSelect: (geographyId: string) => void
+  /** Called with the id of the pin pressed and the pin itself, so focus can go back to it later. */
+  onSelect: (geographyId: string, pin: HTMLButtonElement) => void
 }
 
 /**
@@ -145,7 +146,7 @@ export function WorldMap({ mapId, geographies, doneIds = [], openId = null, onSe
             data-open={id === openId || undefined}
             aria-label={done ? `${name} (done)` : name}
             style={{ left: `${(x / MAP_WIDTH) * 100}%`, top: `${(y / MAP_HEIGHT) * 100}%` }}
-            onClick={() => onSelect(id)}
+            onClick={(event) => onSelect(id, event.currentTarget)}
           >
             <span className="world-map__dot" aria-hidden="true">
               {done && (

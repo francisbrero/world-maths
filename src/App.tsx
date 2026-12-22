@@ -23,6 +23,8 @@ import { WorldMap } from './engine/WorldMap'
 function App() {
   const [progress, setProgress] = useState(loadProgress)
   const [openId, setOpenId] = useState<string | null>(null)
+  // The pin that opened the card, for focus to go back to when it closes.
+  const [opener, setOpener] = useState<HTMLElement | null>(null)
   // The level whose level-complete panel the player closed to look at the map.
   const [dismissedId, setDismissedId] = useState<string | null>(null)
 
@@ -65,7 +67,10 @@ function App() {
             geographies={level.geographies}
             doneIds={doneIds}
             openId={openId}
-            onSelect={setOpenId}
+            onSelect={(id, pin) => {
+              setOpenId(id)
+              setOpener(pin)
+            }}
           />
         </div>
         {showComplete && (
@@ -85,6 +90,7 @@ function App() {
           levelTitle={level.title}
           mapId={level.map}
           accomplished={doneIds.includes(open.id)}
+          opener={opener}
           onComplete={complete}
           failedIds={failedAt(progress, level.id, open.id)}
           currentId={currentAt(progress, level.id, open.id)}
