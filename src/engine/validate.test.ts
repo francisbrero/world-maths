@@ -1,4 +1,6 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
+import { explorables } from './explorables'
+import { Placeholder } from './explorables/Placeholder'
 import { validateLevel } from './validate'
 
 const validLevel = () => ({
@@ -13,13 +15,17 @@ const validLevel = () => ({
       name: 'Geo A',
       lat: 10,
       lon: 20,
-      card: { title: 'Card A', date: 'Date A', history: ['Paragraph A'] } as { title: string; date: string; history: string[]; keyFact?: unknown },
+      card: { title: 'Card A', date: 'Date A', history: ['Paragraph A'] } as { title: string; date: string; history?: unknown; beats?: unknown; keyFact?: unknown },
+      explorable: undefined as Record<string, unknown> | undefined,
       questions: [{ id: 'q-a', prompt: 'Prompt A', options: ['x', 'y'], answerIndex: 1, hint: 'Hint A' }],
     },
   ],
 })
 
 type Data = ReturnType<typeof validLevel>
+
+const beat = (text = 'Beat text') => ({ text, visual: { kind: 'formula', text: 'x² + 10x = 39' }, alt: 'Alt text' })
+const explorable = (params: Record<string, unknown> = { range: [1, 10] }) => ({ kind: 'log-scale', params, title: 'Title', prompt: 'Prompt', takeaway: 'Takeaway' })
 
 describe('validateLevel', () => {
   it('accepts a well-formed level', () => {
@@ -33,14 +39,63 @@ describe('validateLevel', () => {
     expect(validateLevel(validLevel(), 'a.json').geographies[0].card).not.toHaveProperty('keyFact')
   })
 
+  it('accepts a story of beats in place of history, and keeps history when given', () => {
+    const data = validLevel()
+    data.geographies[0].card.beats = [beat(), beat(), beat(), beat()]
+    data.geographies[0].card.history = undefined
+    const card = validateLevel(data, 'a.json').geographies[0].card
+    expect(card.beats).toHaveLength(4)
+    expect(card).not.toHaveProperty('history')
+    expect(validateLevel(validLevel(), 'a.json').geographies[0].card).not.toHaveProperty('beats')
+  })
+
+  it('accepts a beat of 50 words', () => {
+    const data = validLevel()
+    data.geographies[0].card.beats = [beat(Array(50).fill('word').join(' ')), beat()]
+    expect(() => validateLevel(data, 'a.json')).not.toThrow()
+  })
+
+  it('accepts an explorable, after its widget checks the params', () => {
+    const data = validLevel()
+    data.geographies[0].explorable = explorable()
+    expect(validateLevel(data, 'a.json').geographies[0].explorable).toEqual(explorable())
+    expect(validateLevel(validLevel(), 'a.json').geographies[0]).not.toHaveProperty('explorable')
+  })
+
+  describe('with a widget that checks its params', () => {
+    const saved = explorables['log-scale']
+    afterEach(() => {
+      explorables['log-scale'] = saved
+    })
+
+    it('rejects bad params, naming the file, the place and the kind', () => {
+      explorables['log-scale'] = { component: Placeholder, validate: (p) => (Array.isArray(p.range) ? null : 'range must be [min, max]') }
+      const data = validLevel()
+      data.geographies[0].explorable = explorable({ range: 10 })
+      expect(() => validateLevel(data, 'a.json')).toThrow('a.json: geographies[0].explorable.params are wrong for log-scale at "geo-a": range must be [min, max]')
+      data.geographies[0].explorable = explorable({ range: [1, 10] })
+      expect(() => validateLevel(data, 'a.json')).not.toThrow()
+    })
+  })
+
   it.each<[string, (d: Data) => unknown, string]>([
     ['not an object', () => null, 'a.json: (root) must be an object'],
     ['missing title', (d) => ({ ...d, title: undefined }), 'a.json: title must be a non-empty string'],
     ['order not an integer', (d) => ({ ...d, order: 1.5 }), 'a.json: order must be an integer'],
     ['no geographies', (d) => ({ ...d, geographies: [] }), 'a.json: geographies must be a list of at least 1'],
     ['lat out of range', (d) => { d.geographies[0].lat = 91; return d }, 'a.json: geographies[0].lat must be a number from -90 to 90'],
-    ['card history not text', (d) => { d.geographies[0].card.history = [3 as unknown as string]; return d }, 'a.json: geographies[0].card.history[0] must be a non-empty string'],
+    ['card history not text', (d) => { d.geographies[0].card.history = [3]; return d }, 'a.json: geographies[0].card.history[0] must be a non-empty string'],
     ['key fact empty', (d) => { d.geographies[0].card.keyFact = ' '; return d }, 'a.json: geographies[0].card.keyFact must be a non-empty string'],
+    ['neither beats nor history', (d) => { d.geographies[0].card.history = undefined; return d }, 'a.json: geographies[0].card.beats must be a list of 2 to 4 beats (or give the older history)'],
+    ['one beat', (d) => { d.geographies[0].card.beats = [beat()]; return d }, 'a.json: geographies[0].card.beats must be a list of at least 2'],
+    ['five beats', (d) => { d.geographies[0].card.beats = [beat(), beat(), beat(), beat(), beat()]; return d }, 'a.json: geographies[0].card.beats must be a list of 2 to 4 beats'],
+    ['a beat over 50 words', (d) => { d.geographies[0].card.beats = [beat(), beat(Array(51).fill('word').join(' '))]; return d }, 'a.json: geographies[0].card.beats[1].text must be at most 50 words'],
+    ['a beat without alt', (d) => { d.geographies[0].card.beats = [beat(), { ...beat(), alt: '' }]; return d }, 'a.json: geographies[0].card.beats[1].alt must be a non-empty string'],
+    ['a beat without visual', (d) => { d.geographies[0].card.beats = [{ ...beat(), visual: undefined }, beat()]; return d }, 'a.json: geographies[0].card.beats[0].visual must be an object'],
+    ['a visual without kind', (d) => { d.geographies[0].card.beats = [{ ...beat(), visual: { text: 'x' } as never }, beat()]; return d }, 'a.json: geographies[0].card.beats[0].visual.kind must be a non-empty string'],
+    ['an unknown explorable kind', (d) => { d.geographies[0].explorable = { ...explorable(), kind: 'abacus' }; return d }, 'a.json: geographies[0].explorable.kind must be a widget kind from docs/game-cards.md'],
+    ['explorable params not an object', (d) => { d.geographies[0].explorable = { ...explorable(), params: [1] }; return d }, 'a.json: geographies[0].explorable.params must be an object'],
+    ['explorable without takeaway', (d) => { d.geographies[0].explorable = { ...explorable(), takeaway: undefined }; return d }, 'a.json: geographies[0].explorable.takeaway must be a non-empty string'],
     ['key fact too long', (d) => { d.geographies[0].card.keyFact = 'k'.repeat(161); return d }, 'a.json: geographies[0].card.keyFact must be at most 160 characters'],
     ['no questions', (d) => { d.geographies[0].questions = []; return d }, 'a.json: geographies[0].questions must be a list of at least 1'],
     ['one option', (d) => { d.geographies[0].questions[0].options = ['x']; return d }, 'a.json: geographies[0].questions[0].options must be a list of at least 2'],

@@ -31,8 +31,11 @@ describe('the game', () => {
 // Content-track rules from docs/content.md that validateLevel doesn't enforce.
 describe.each(levels.map((l) => [l.id, l] as const))('%s level content', (_id, level) => {
   it.each(level.geographies.map((g) => [g.id, g] as const))('%s follows the content-track rules', (_geoId, geography) => {
-    expect(geography.card.history.length).toBeGreaterThanOrEqual(2)
-    expect(geography.card.history.length).toBeLessThanOrEqual(3)
+    // A card in the older history format (no beats) has 2 or 3 paragraphs; validateLevel checks beats.
+    if (!geography.card.beats) {
+      expect(geography.card.history?.length).toBeGreaterThanOrEqual(2)
+      expect(geography.card.history?.length).toBeLessThanOrEqual(3)
+    }
     expect(geography.questions).toHaveLength(10)
     expect(new Set(geography.questions.map((q) => q.prompt)).size).toBe(geography.questions.length)
     for (const question of geography.questions) {

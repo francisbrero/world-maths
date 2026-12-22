@@ -83,6 +83,7 @@ function App() {
           key={open.id}
           geography={open}
           levelTitle={level.title}
+          mapId={level.map}
           accomplished={doneIds.includes(open.id)}
           onComplete={complete}
           failedIds={failedAt(progress, level.id, open.id)}

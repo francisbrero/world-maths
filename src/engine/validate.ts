@@ -1,9 +1,15 @@
-import type { Card, Geography, Level, Question } from './types'
+import { getExplorable, isExplorableKind } from './explorables'
+import type { Beat, Card, Explorable, Geography, Level, Question, Visual } from './types'
 
 type Obj = Record<string, unknown>
 
 /** The longest a card's `keyFact` may be, in characters. */
 export const KEY_FACT_MAX = 160
+/** The fewest and most beats in a card's story. */
+export const BEATS_MIN = 2
+export const BEATS_MAX = 4
+/** The most words in a beat's text. */
+export const BEAT_WORDS_MAX = 50
 
 class Checker {
   private readonly source: string
@@ -81,28 +87,68 @@ export function validateLevel(data: unknown, source: string): Level {
     }
   }
 
+  // Loose until #62 checks each kind's fields.
+  const visual = (value: unknown, path: string): Visual => {
+    const o = c.object(value, path)
+    c.string(o, 'kind', path)
+    return o as Visual
+  }
+
+  const beat = (value: unknown, path: string): Beat => {
+    const o = c.object(value, path)
+    const beatText = c.string(o, 'text', path)
+    if (beatText.trim().split(/\s+/).length > BEAT_WORDS_MAX) c.fail(join(path, 'text'), `must be at most ${BEAT_WORDS_MAX} words`)
+    return { text: beatText, visual: visual(o.visual, join(path, 'visual')), alt: c.string(o, 'alt', path) }
+  }
+
   const card = (value: unknown, path: string): Card => {
     const o = c.object(value, path)
     const keyFact = c.optionalString(o, 'keyFact', path)
     if (keyFact !== undefined && keyFact.length > KEY_FACT_MAX) c.fail(join(path, 'keyFact'), `must be at most ${KEY_FACT_MAX} characters`)
+    if (o.beats === undefined && o.history === undefined) c.fail(join(path, 'beats'), `must be a list of ${BEATS_MIN} to ${BEATS_MAX} beats (or give the older history)`)
+    let beats: Beat[] | undefined
+    if (o.beats !== undefined) {
+      beats = c.list(o, 'beats', path, BEATS_MIN, beat)
+      if (beats.length > BEATS_MAX) c.fail(join(path, 'beats'), `must be a list of ${BEATS_MIN} to ${BEATS_MAX} beats`)
+    }
+    const history = o.history === undefined ? undefined : c.list(o, 'history', path, 1, text)
     return {
       title: c.string(o, 'title', path),
       date: c.string(o, 'date', path),
-      history: c.list(o, 'history', path, 1, text),
+      ...(beats === undefined ? {} : { beats }),
+      ...(history === undefined ? {} : { history }),
       ...(keyFact === undefined ? {} : { keyFact }),
+    }
+  }
+
+  const explorable = (value: unknown, path: string, place: string): Explorable => {
+    const o = c.object(value, path)
+    const kind = o.kind
+    if (!isExplorableKind(kind)) return c.fail(join(path, 'kind'), 'must be a widget kind from docs/game-cards.md')
+    const params = c.object(o.params, join(path, 'params'))
+    const problem = getExplorable(kind).validate(params)
+    if (problem !== null) c.fail(join(path, 'params'), `are wrong for ${kind} at ${place}: ${problem}`)
+    return {
+      kind,
+      params,
+      title: c.string(o, 'title', path),
+      prompt: c.string(o, 'prompt', path),
+      takeaway: c.string(o, 'takeaway', path),
     }
   }
 
   const geography = (value: unknown, path: string): Geography => {
     const o = c.object(value, path)
+    const id = c.string(o, 'id', path)
     const questions = c.list(o, 'questions', path, 1, question)
     c.uniqueIds(questions, join(path, 'questions'))
     return {
-      id: c.string(o, 'id', path),
+      id,
       name: c.string(o, 'name', path),
       lat: c.number(o, 'lat', path, -90, 90),
       lon: c.number(o, 'lon', path, -180, 180),
       card: card(o.card, join(path, 'card')),
+      ...(o.explorable === undefined ? {} : { explorable: explorable(o.explorable, join(path, 'explorable'), `"${id}"`) }),
       questions,
     }
   }

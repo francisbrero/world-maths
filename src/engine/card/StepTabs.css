@@ -1,0 +1,87 @@
+/* The card's step tabs, in the bar at the top of the card beside the close button. */
+
+.step-tabs {
+  display: flex;
+  flex: 1;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.step-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  margin: 0 0 -1px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--color-ink-muted);
+  font: inherit;
+  font-size: var(--text-base);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.step-tabs__tab[aria-selected='true'] {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.step-tabs__number {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-paper);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.step-tabs__tab[aria-selected='true'] .step-tabs__number {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+@media (hover: hover) {
+  .step-tabs__tab:hover {
+    color: var(--color-ink);
+  }
+}
+
+@media (max-width: 719.98px) {
+  .step-tabs {
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 380px) {
+  .step-tabs {
+    gap: var(--space-3);
+  }
+
+  .step-tabs__number {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-tabs__tab,
+  .step-tabs__number {
+    transition: none;
+  }
+}
