@@ -12,6 +12,8 @@
 - A dev-only gallery page at /src/engine/explorables/gallery/ (not in the build), with sample params per widget. decided by: issue ("only if it's cheap")
 - src/engine/visuals/validateVisual.test.ts: its polygon-squeeze figure now has catalogue-valid params (minSides 6, maxSides 96); it relied on the placeholder accepting anything. decided by: default
 
+PR: https://github.com/francisbrero/world-maths/pull/80
+
 ## Gates
 
 Gate 1: not asked (background session); requirements taken as written
