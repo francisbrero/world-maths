@@ -32,5 +32,5 @@
 
 ## Story Evidence
 
-- npm run verify: 65 test files, 882 tests, build OK, after rebasing on origin/main at e6c0dd3 (with #97)
+- npm run verify: 65 test files, 887 tests, build OK, after rebasing on origin/main at f22e3d8 (with #97 and #98)
 - Browser (playwright-core, local Chrome, npm run dev): London beat 2, Bologna Try it takeaway, Paris beat 2 and Try it takeaway, at 1280x800 and 390x844. No console errors. evidence/laptop.png, evidence/phone.png.
