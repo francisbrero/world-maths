@@ -37,6 +37,7 @@
 .story-nav {
   display: grid;
   gap: var(--space-2);
+  container: story-nav / inline-size;
 }
 
 .story-nav__dots {
@@ -83,8 +84,26 @@
   gap: var(--space-3);
 }
 
+/* Two large buttons side by side: tighter sides, so "Take the challenge" fits beside Back on a phone. */
+.button.story-nav__back,
+.button.story-nav__next {
+  padding: 0 var(--space-4);
+}
+
 .story-nav__next {
   flex: 1;
+}
+
+/* A narrow footer (a small phone, or the narrowest side panel): Back shows only its arrow; its name stays "Back". */
+@container story-nav (max-width: 340px) {
+  .story-nav__back-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 @keyframes story-in-forward {

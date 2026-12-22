@@ -25,12 +25,40 @@ A geography (a place on the map):
 | `name` | string | Shown on the map and card. |
 | `lat` | number | Latitude, from -90 to 90. |
 | `lon` | number | Longitude, from -180 to 180. |
-| `card` | object | The history card: `title`, `date` (display text, e.g. `"c. 300 BCE"`), `history` (a list of paragraphs, at least 1) and an optional `keyFact`. |
+| `card` | object | The history card: `title`, `date` (display text, e.g. `"c. 300 BCE"`), `beats` (2 to 4, see below) and an optional `keyFact`. |
+| `explorable` | object, optional | The hands-on widget of the card's Try it step (see below). |
 | `questions` | list, at least 1 | The exercises. Ids unique within the geography. |
 
+The card plays in three steps, with tabs at the top: **Story**, **Try it**
+(only when the place has an `explorable`) and **Challenge**. What each step
+shows, the visual kinds and the widget catalogue are the game cards contract,
+[docs/game-cards.md](game-cards.md).
+
+A story beat is one screen of the story: a drawn visual above a short text.
+
+| Field | Type | Rule |
+|---|---|---|
+| `text` | string | At most 50 words. |
+| `visual` | object | What to draw, with a `kind` (`artifact`, `figure`, `portrait`, `formula`, `quote` or `map-inset`) and that kind's fields, as in [docs/game-cards.md](game-cards.md). |
+| `alt` | string | Describes the visual for screen readers. |
+
+The older card format, `history` (a list of paragraphs, at least 1) instead of
+`beats`, still loads: each paragraph shows as a beat with no visual. A card
+needs one or the other; when it has both, `beats` wins.
+
 A card's `keyFact` is one striking fact from the card, at most 160 characters,
-shown as a pull quote after the first paragraph of the story. Leave it out
-when no fact stands out; the card shows the paragraphs alone.
+shown as a pull quote on the story's last beat. Leave it out when no fact
+stands out.
+
+An explorable:
+
+| Field | Type | Rule |
+|---|---|---|
+| `kind` | string | A widget from the catalogue in [docs/game-cards.md](game-cards.md), e.g. `polygon-squeeze`. |
+| `params` | object | The widget's settings, as the catalogue lists them. The widget checks them. |
+| `title` | string | A short title. |
+| `prompt` | string | One sentence: what to try. |
+| `takeaway` | string | One sentence tying back to the breakthrough, shown once the player has played with the widget or tapped "Show me". |
 
 A question (multiple choice):
 
@@ -81,8 +109,9 @@ name hides it on a laptop.
 
 ## An example
 
-A shortened Ancient level: one location with one paragraph and one question.
-A real location has 2 or 3 paragraphs and 10 questions (see the rules below).
+A shortened Ancient level: one location with two beats, an explorable and one
+question. A real location has 2 to 4 beats, an explorable and 10 questions (see
+the rules below and [docs/game-cards.md](game-cards.md)).
 
 ```json
 {
@@ -100,9 +129,25 @@ A real location has 2 or 3 paragraphs and 10 questions (see the rules below).
       "card": {
         "title": "Alexandria: Euclid's Elements",
         "date": "c. 300 BCE",
-        "history": [
-          "Around 300 BCE Euclid taught mathematics in Alexandria, the Greek city on the coast of Egypt. His Elements, in 13 books, starts from a short list of definitions and axioms and proves its results from them, step by step."
+        "beats": [
+          {
+            "text": "Around 300 BCE Euclid taught mathematics in Alexandria, the Greek city on the coast of Egypt. His Elements, in 13 books, starts from a short list of definitions and axioms and proves its results from them, step by step.",
+            "visual": { "kind": "artifact", "style": "scroll", "title": "Elements, Book I", "lines": ["A point is that which has no part."] },
+            "alt": "A scroll of the Elements open at its first definition"
+          },
+          {
+            "text": "Book IX proves that there are infinitely many primes: multiply any finite list of primes together and add 1, and the result has a prime factor that is not on the list.",
+            "visual": { "kind": "formula", "text": "2 × 3 × 5 + 1 = 31", "caption": "31 is a prime not on the list" },
+            "alt": "The sum 2 × 3 × 5 + 1 = 31"
+          }
         ]
+      },
+      "explorable": {
+        "kind": "constructible-polygons",
+        "params": { "maxN": 20, "highlight": [3, 4, 5, 6] },
+        "title": "Ruler and compass",
+        "prompt": "Pick a number of sides and see whether that regular polygon can be built with ruler and compass.",
+        "takeaway": "The Elements builds the triangle, square, pentagon and hexagon; the 17-gon had to wait for Gauss in 1796."
       },
       "questions": [
         {
@@ -121,8 +166,9 @@ A real location has 2 or 3 paragraphs and 10 questions (see the rules below).
 
 ## Content-track rules
 
-These apply to every level. `npm test` checks the first one, the hints and
-2 or 3 history paragraphs per card.
+These apply to every level. `npm test` checks the first one, the hints,
+2 to 4 beats per card (or 2 or 3 paragraphs in the older history format), and
+each explorable's params.
 
 - **10 questions per location.** After two wrong tries the card rotates to one
   of the other 9 at random, never one already failed (storyline.md, V2). A
@@ -165,6 +211,13 @@ one fails with the file and the field named, for example:
 
 ```text
 Error: 01-ancient.json: geographies[0].lat must be a number from -90 to 90
+```
+
+An explorable's params are checked by its widget, and the error names the
+place and the widget kind too:
+
+```text
+Error: 01-ancient.json: geographies[3].explorable.params are wrong for polygon-squeeze at "syracuse": …
 ```
 
 Two levels with the same `id` or `order` fail too, naming both files.

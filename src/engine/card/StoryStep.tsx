@@ -123,7 +123,7 @@ export function StoryNav({ count, index, onGo, nextLabel, onNext }: StoryNavProp
       <div className="story-nav__buttons">
         {count > 1 && (
           <Button variant="secondary" size="lg" className="story-nav__back" disabled={index === 0} onClick={back}>
-            <span aria-hidden="true">←</span> Back
+            <span aria-hidden="true">←</span> <span className="story-nav__back-label">Back</span>
           </Button>
         )}
         <Button size="lg" className="story-nav__next" onClick={onNext}>
