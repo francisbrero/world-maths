@@ -4,6 +4,7 @@ import { frameProjection } from '../../engine/frame'
 import { labelBox, layoutMap, placeLabels, type Box } from '../../engine/labels'
 import { getBaseMap, MAP_HEIGHT, MAP_WIDTH } from '../../engine/maps'
 import { pinSize, pinSpacing, spreadPins } from '../../engine/spread'
+import type { Geography, Level, Question } from '../../engine/types'
 import { validateLevel } from '../../engine/validate'
 import { levelFiles, levels } from './index'
 
@@ -43,6 +44,103 @@ describe.each(levels.map((l) => [l.id, l] as const))('%s level content', (_id, l
       expect(question.explanation, question.id).toBeTruthy()
       if ('options' in question) expect(new Set(question.options).size, question.id).toBe(question.options.length)
     }
+  })
+})
+
+/**
+ * The game-card rules from docs/game-cards.md (Content rules for each place),
+ * for each place written as a game card (one with beats). One line per broken
+ * rule, starting with the level and the place. A level file with too few or too
+ * many beats never gets here: validateLevel rejects it on load, naming the file
+ * and the place (tested below).
+ */
+const count = (n: number, thing: string) => `${n} ${thing}${n === 1 ? '' : 's'}`
+const gameCardProblems = (level: Level): string[] =>
+  level.geographies.flatMap((place) => {
+    const beats = place.card.beats
+    if (!beats) return []
+    const problems: string[] = []
+    if (beats.length < 2 || beats.length > 4) problems.push(`has ${count(beats.length, 'beat')}, not 2 to 4`)
+    const kinds = new Set(beats.map((beat) => beat.visual.kind))
+    if (kinds.size < 2) problems.push(`draws its beats with ${count(kinds.size, 'visual kind')}, not at least 2`)
+    if (!place.explorable) problems.push('has no explorable')
+    if (place.questions.length !== 10) problems.push(`has ${count(place.questions.length, 'question')}, not 10`)
+    const others = place.questions.filter((q) => (q.type ?? 'choice') !== 'choice')
+    if (others.length < 3) problems.push(`has ${count(others.length, 'question')} that aren't multiple choice, not at least 3`)
+    const types = new Set(others.map((q) => q.type))
+    if (types.size < 2) problems.push(`uses ${count(types.size, 'new question type')}, not at least 2`)
+    return problems.map((problem) => `level ${level.id}, place ${place.id}: ${problem}`)
+  })
+
+describe('game-card content rules', () => {
+  it.each(levels.map((l) => [l.id, l] as const))('hold for every place in the %s level', (_id, level) => {
+    expect(gameCardProblems(level)).toEqual([])
+  })
+
+  // Each rule, checked by breaking a copy of a real game-card place.
+  const level = levels.find((l) => l.geographies.some((g) => g.card.beats))!
+  const at = level.geographies.findIndex((g) => g.card.beats)
+  const where = `level ${level.id}, place ${level.geographies[at].id}: `
+  const choice = (id: string): Question => ({ id, prompt: id, options: ['a', 'b'], answerIndex: 0 })
+  const fill = (id: string): Question => ({ id, prompt: id, type: 'fill', answer: '1' })
+  const order = (id: string): Question => ({ id, prompt: id, type: 'order', items: ['a', 'b', 'c'] })
+  const choices = (n: number) => Array.from({ length: n }, (_, i) => choice(`c${i}`))
+  const broken = (change: (place: Geography) => unknown) => {
+    const copy = structuredClone(level)
+    change(copy.geographies[at])
+    return gameCardProblems(copy)
+  }
+
+  it('passes the copy before it is broken', () => {
+    expect(broken(() => {})).toEqual([])
+  })
+
+  it.each([
+    [
+      '1 beat',
+      (p) => (p.card.beats = p.card.beats!.slice(0, 1)),
+      ['has 1 beat, not 2 to 4', 'draws its beats with 1 visual kind, not at least 2'],
+    ],
+    ['5 beats', (p) => (p.card.beats = [...p.card.beats!, ...p.card.beats!, ...p.card.beats!].slice(0, 5)), ['has 5 beats, not 2 to 4']],
+    [
+      'one visual kind',
+      (p) => (p.card.beats = p.card.beats!.map((beat) => ({ ...beat, visual: p.card.beats![0].visual }))),
+      ['draws its beats with 1 visual kind, not at least 2'],
+    ],
+    ['no explorable', (p) => delete p.explorable, ['has no explorable']],
+    [
+      '9 questions',
+      (p) => p.questions.splice(p.questions.findIndex((q) => (q.type ?? 'choice') === 'choice'), 1),
+      ['has 9 questions, not 10'],
+    ],
+    ['11 questions', (p) => (p.questions = [...p.questions, choice('extra')]), ['has 11 questions, not 10']],
+    [
+      '2 questions that are not multiple choice',
+      (p) => (p.questions = [fill('f'), order('o'), ...choices(8)]),
+      ["has 2 questions that aren't multiple choice, not at least 3"],
+    ],
+    [
+      'one new question type',
+      (p) => (p.questions = [fill('f1'), fill('f2'), fill('f3'), ...choices(7)]),
+      ['uses 1 new question type, not at least 2'],
+    ],
+  ] satisfies [string, (place: Geography) => unknown, string[]][])(
+    'fails a place with %s, naming the level and place',
+    (_name, change, problems) => {
+      expect(broken(change)).toEqual(problems.map((problem) => where + problem))
+    },
+  )
+
+  it.each([1, 5])('rejects a level file whose place has %i beats on load, naming the file and the place', (count) => {
+    const [path, data] = Object.entries(levelFiles).find(([, d]) => (d as Level).id === level.id)!
+    const copy = structuredClone(data) as Level
+    const place = copy.geographies[at]
+    place.card.beats = Array.from({ length: count }, (_, i) => place.card.beats![i % place.card.beats!.length])
+    expect(() => validateLevel(copy, path)).toThrow(`${path}: geographies[${at}].card.beats at "${place.id}" must be a list of 2 to 4 beats`)
+  })
+
+  it('leaves a place in the older history format alone', () => {
+    expect(broken((p) => delete p.card.beats)).toEqual([])
   })
 })
 
